@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartcookIA - Optimizador y Categorizador Inteligente de Recetas</title>
+  <meta name="description" content="Exoesqueleto en Java para Web Scraping, Categorización y Optimización de Recetas basado en ingredientes existentes y potenciales.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos Custom Glassmorphism -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       BARRA DE NAVEGACIÓN SUPERIOR
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo">
+        <span class="brand-icon">🍳</span>
+        <div class="brand-text">
+          <h1>SmartcookIA</h1>
+        </div>
+        <span class="brand-badge">Java Engine 25</span>
+      </a>
+
+      <div class="nav-actions">
+        <div id="user-pill-container" class="user-pill" style="display: none;">
+          <div class="user-avatar" id="user-avatar-text">C</div>
+          <span id="user-display-name">Chef Demo</span>
+          <button class="btn-header" id="btn-logout" title="Cerrar sesión">🚪 Salir</button>
+        </div>
+
+        <button class="btn-header btn-primary" id="btn-open-auth">
+          <span>🔐 Iniciar Sesión / Registro</span>
+        </button>
+
+        <a href="#scraper-section" class="btn-header">
+          <span>🕷️ Web Scraper Hub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL
+       ======================================================================== -->
+  <main class="main-content">
+    
+    <!-- Hero / Presentación -->
+    <section class="hero-banner">
+      <div class="hero-tag">⚡ Optimizador Culinario Basado en Inventario Real</div>
+      <h2>Cocina Más, Desperdicia Menos con <span class="gradient-text">SmartcookIA</span></h2>
+      <p>Ingresa tus ingredientes en dos cuadrillas independientes para descubrir recetas 100% viables y planificar ingredientes clave por adquirir.</p>
+    </section>
+
+    <!-- ====================================================================
+         REQUISITO 1: INGRESO ÚNICO EN DOS CUADRILLAS DISTINTAS
+         ==================================================================== -->
+    <section class="dual-grid-section">
+      <div class="dual-grid-header">
+        <div class="section-title">
+          <span>📦</span>
+          <span>Gestor de Ingredientes en Dos Cuadrillas</span>
+        </div>
+        <div class="grid-presets">
+          <button class="btn-preset" id="preset-pantry-basic">🛒 Despensa Básica</button>
+          <button class="btn-preset" id="preset-mediterranean">🫒 Despensa Mediterránea</button>
+          <button class="btn-preset" id="preset-fitness">💪 Despensa Fitness</button>
+          <button class="btn-preset" id="preset-clear-all">🗑️ Limpiar Todo</button>
+        </div>
+      </div>
+
+      <div class="inventory-layout">
+        
+        <!-- COLUMNA IZQUIERDA: LAS DOS CUADRILLAS -->
+        <div class="inventory-lists">
+          
+          <!-- CUADRILLA 1: INGREDIENTES EXISTENTES (EN DESPENSA / REFRIGERADOR) -->
+          <div class="cuadrilla-card cuadrilla-existing">
+            <div class="cuadrilla-header">
+              <div class="cuadrilla-title">
+                <span>🟢</span>
+                <span>1. Ingredientes Existentes</span>
+              </div>
+              <span class="badge-counter badge-existing" id="existing-count-badge">0 ingredientes</span>
+            </div>
+            
+            <p class="cuadrilla-desc">Ingredientes que <strong>ya tienes en casa</strong> (refrigerador o despensa). Base para recetas 100% listas.</p>
+            
+            <!-- Input Bar -->
+            <div class="input-chip-bar">
+              <input type="text" id="input-existing" class="custom-input" placeholder="Escribe un ingrediente (ej. Huevos, Patatas)..." list="ingredients-datalist" autocomplete="off">
+              <button class="btn-add-chip btn-add-existing" id="btn-add-existing" data-target="EXISTING">
+                <span>+ Añadir</span>
+              </button>
+            </div>
+
+            <!-- Active Chips Container -->
+            <div class="active-chips-box" id="existing-chips-container">
+              <span class="empty-chip-msg">No hay ingredientes en despensa. Añade arriba o usa los accesos rápidos.</span>
+            </div>
+          </div>
+
+          <!-- CUADRILLA 2: INGREDIENTES POTENCIALES (POR ADQUIRIR / SUSTITUTOS) -->
+          <div class="cuadrilla-card cuadrilla-potential">
+            <div class="cuadrilla-header">
+              <div class="cuadrilla-title">
+                <span>🟡</span>
+                <span>2. Ingredientes Potenciales</span>
+              </div>
+              <span class="badge-counter badge-potential" id="potential-count-badge">0 ingredientes</span>
+            </div>
+            
+            <p class="cuadrilla-desc">Ingredientes que <strong>podrías comprar rápidamente o sustitutos</strong> que expanden tus opciones culinarias.</p>
+            
+            <!-- Input Bar -->
+            <div class="input-chip-bar">
+              <input type="text" id="input-potential" class="custom-input" placeholder="Ingrediente que podrías adquirir (ej. Queso Parmesano)..." list="ingredients-datalist" autocomplete="off">
+              <button class="btn-add-chip btn-add-potential" id="btn-add-potential" data-target="POTENTIAL">
+                <span>+ Añadir</span>
+              </button>
+            </div>
+
+            <!-- Active Chips Container -->
+            <div class="active-chips-box" id="potential-chips-container">
+              <span class="empty-chip-msg">No hay ingredientes potenciales. Añade ingredientes que estarías dispuesto a comprar.</span>
+            </div>
+          </div>
+
+        </div> <!-- /inventory-lists -->
+
+        <!-- COLUMNA DERECHA: MENÚ DE CATEGORÍAS (Oculto por defecto) -->
+        <div class="inventory-sidebar" id="inventory-sidebar" style="display: none;">
+          <div class="category-menu-card">
+            
+            <!-- Vista 1: Lista de categorías -->
+            <div id="category-main-view">
+              <div class="category-menu-header">
+                <h3>Selecciona una Categoría</h3>
+                <button class="btn-close-sidebar" id="btn-close-sidebar">&times;</button>
+              </div>
+              <p class="category-menu-desc" id="category-menu-desc">Añadiendo a: <strong>Existentes</strong></p>
+              
+              <div class="category-list">
+                <button class="btn-category-select" data-type="Proteínas">🥩 Proteínas</button>
+                <button class="btn-category-select" data-type="Verduras">🥬 Verduras</button>
+                <button class="btn-category-select" data-type="Frutas">🍎 Frutas</button>
+                <button class="btn-category-select" data-type="Cereales">🌾 Cereales</button>
+                <button class="btn-category-select" data-type="Lácteos">🥛 Lácteos</button>
+                <button class="btn-category-select" data-type="Frutos secos y semillas">🥜 Frutos secos y semillas</button>
+                <button class="btn-category-select" data-type="Hierbas y especias">🌿 Hierbas y especias</button>
+                <button class="btn-category-select" data-type="Condimentos, salsas y grasas">🧂 Condimentos, salsas y grasas</button>
+              </div>
+            </div>
+
+            <!-- Vista 2: Lista de ingredientes dentro de la categoría -->
+            <div id="category-ingredients-view" style="display: none;">
+              <div class="category-menu-header">
+                <button class="btn-back-categories" id="btn-back-categories">⬅ Volver</button>
+                <h4 id="selected-category-title">Proteínas</h4>
+              </div>
+              <div class="ingredients-cloud" id="category-ingredients-list">
+                <!-- Se llenará dinámicamente con JS -->
+              </div>
+            </div>
+
+          </div>
+        </div> <!-- /inventory-sidebar -->
+
+      </div>
+    </section>
+
+    <!-- Datalist para Autocomplete nativo -->
+    <datalist id="ingredients-datalist"></datalist>
+
+    <!-- ====================================================================
+         BARRA DE FILTRADO Y CATEGORIZACIÓN
+         ==================================================================== -->
+    <section class="filter-control-card">
+      
+      <!-- Fila 1: Filtro por Categorías Culinarias -->
+      <div class="filter-row-primary">
+        <div class="category-scroll-container" id="category-pills-bar">
+          <button class="btn-cat-chip active" data-category="TODAS">🍽️ Todas</button>
+          <button class="btn-cat-chip" data-category="RAPIDA">⚡ Rápida & Fácil</button>
+          <button class="btn-cat-chip" data-category="VEGETARIANA">🥗 Vegetariana</button>
+          <button class="btn-cat-chip" data-category="ALTA_PROTEINA">💪 Alta en Proteína</button>
+          <button class="btn-cat-chip" data-category="ECONOMICA">💰 Económica</button>
+          <button class="btn-cat-chip" data-category="GOURMET">🍷 Gourmet</button>
+          <button class="btn-cat-chip" data-category="MEDITERRANEA">🫒 Mediterránea</button>
+          <button class="btn-cat-chip" data-category="SOPA_Y_GUISO">🍲 Sopas y Guisos</button>
+          <button class="btn-cat-chip" data-category="DESAYUNO">☕ Desayunos</button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Filtros de Viabilidad, Tiempo, Dificultad y Orden -->
+      <div class="filter-row-secondary">
+        
+        <!-- Modo de coincidencia -->
+        <div class="filter-group">
+          <label>Modo de Coincidencia:</label>
+          <div class="btn-mode-toggle" id="match-mode-toggle">
+            <button class="mode-btn active" data-mode="ALL">Todas</button>
+            <button class="mode-btn" data-mode="ONLY_READY">⭐ 100% Despensa</button>
+            <button class="mode-btn" data-mode="POTENTIAL_READY">✨ Viables (≥70%)</button>
+          </div>
+        </div>
+
+        <!-- Tiempo Máximo -->
+        <div class="filter-group">
+          <label for="filter-max-time">Tiempo Máx:</label>
+          <select id="filter-max-time" class="select-custom">
+            <option value="0">Cualquier tiempo</option>
+            <option value="15">Menos de 15 min</option>
+            <option value="30">Menos de 30 min</option>
+            <option value="45">Menos de 45 min</option>
+            <option value="60">Menos de 1 hora</option>
+          </select>
+        </div>
+
+        <!-- Dificultad -->
+        <div class="filter-group">
+          <label for="filter-difficulty">Dificultad:</label>
+          <select id="filter-difficulty" class="select-custom">
+            <option value="TODAS">Todas</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Media">Media</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </div>
+
+        <!-- Criterio de Orden -->
+        <div class="filter-group">
+          <label for="filter-sort-by">Ordenar por:</label>
+          <select id="filter-sort-by" class="select-custom">
+            <option value="BEST_MATCH">🔥 Mayor Coincidencia</option>
+            <option value="FASTEST">⏱️ Más Rápidas Primero</option>
+            <option value="HIGHEST_RATING">⭐ Mejor Calificadas</option>
+            <option value="LEAST_MISSING">🛒 Menos Faltantes</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         REQUISITO 2: EMISIÓN FILTRADA DE RECETAS OPTIMIZADAS
+         ==================================================================== -->
+    <section class="recipes-section">
+      <div class="recipes-section-header">
+        <div class="section-title">
+          <span>🍲</span>
+          <span>Recetas Optimizadas Emitidas</span>
+        </div>
+        <span class="recipes-count-badge" id="results-count-text">Mostrando recetas optimizadas</span>
+      </div>
+
+      <!-- Cuadrícula Dinámica de Recetas -->
+      <div class="recipes-grid" id="recipes-grid-container">
+        <!-- Renderizado dinámicamente con JavaScript -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PUNTO CLAVE DE APLICACIÓN: WEB SCRAPING HUB
+         ==================================================================== -->
+    <section class="scraper-section" id="scraper-section">
+      <div class="scraper-header">
+        <div class="scraper-title">
+          <span>🕷️</span>
+          <span>Módulo Base de Web Scraping (Exoesqueleto Extensible)</span>
+        </div>
+        <span class="scraper-badge">Schema.org JSON-LD & Custom Connectors</span>
+      </div>
+      
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.2rem;">
+        Extrae e indexa recetas en tiempo real desde cualquier portal culinario web que utilice estándares Schema.org/Recipe o selectores personalizados.
+      </p>
+
+      <div class="scraper-input-group">
+        <input type="url" id="scraper-url-input" class="scraper-url-input" placeholder="Pega aquí la URL de una receta web (ej. Allrecipes, Directo al Paladar, Cookpad)...">
+        <button class="btn-scrape" id="btn-trigger-scrape">
+          <span>Extraer e Indexar</span>
+        </button>
+      </div>
+
+      <div class="scraper-samples">
+        <span>🔗 Probar URLs de demostración:</span>
+        <a class="sample-link" data-url="https://recetas.smartcookia.local/demo-risotto">Demo Risotto de Champiñones</a> &bull;
+        <a class="sample-link" data-url="https://recetas.smartcookia.local/demo-guacamole">Demo Guacamole Mexicano</a> &bull;
+        <a class="sample-link" data-url="https://recetas.smartcookia.local/demo-brownie">Demo Brownie Fit</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL DE AUTENTICACIÓN CON HASH VISUALIZER (REQUISITO 1)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="auth-modal-title">🔐 Acceso con Autenticación Segura</h3>
+        <button class="btn-close-modal" id="btn-close-auth">&times;</button>
+      </div>
+
+      <!-- Selector de Pestañas: Login vs Registro -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Iniciar Sesión</button>
+        <button class="auth-tab" id="tab-register">Crear Cuenta</button>
+      </div>
+
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="auth-username">Nombre de Usuario:</label>
+          <input type="text" id="auth-username" class="form-control" placeholder="ej. chef_benja" required autocomplete="username">
+        </div>
+
+        <div class="form-group" id="group-email" style="display: none;">
+          <label for="auth-email">Correo Electrónico:</label>
+          <input type="email" id="auth-email" class="form-control" placeholder="ej. benja@smartcook.io" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Contraseña:</label>
+          <input type="password" id="auth-password" class="form-control" placeholder="Tu contraseña secreta" required autocomplete="current-password">
+        </div>
+
+        <!-- Visualizador Criptográfico de Hash en Vivo -->
+        <div class="hash-visualizer-box">
+          <div class="hash-label">
+            <span>🔒</span>
+            <span>Cálculo Criptográfico de Hash SHA-256 + Salt:</span>
+          </div>
+          <div class="hash-preview" id="live-hash-preview">Ingresa tu contraseña para visualizar el hash generado...</div>
+        </div>
+
+        <button type="submit" class="btn-submit-auth" id="btn-auth-submit">Entrar a SmartcookIA</button>
+      </form>
+
+      <button class="btn-demo-quick" id="btn-quick-demo-login">
+        ⚡ Iniciar sesión instantáneo con Chef Demo (cook1234)
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL DE DETALLE DE RECETA
+       ======================================================================== -->
+  <div class="modal-backdrop" id="recipe-modal">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-recipe-title">Detalles de la Receta</h3>
+        <button class="btn-close-modal" id="btn-close-recipe">&times;</button>
+      </div>
+      <div id="recipe-modal-body">
+        <!-- Inyectado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts de la Aplicación -->
+  <script src="js/auth.js"></script>
+  <script src="js/scraper.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
