@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas De Reyes</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuente para darle un toque gastronómico/limpio -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <h1>Recetas De Reyes</h1>
+        <p class="subtitle">Recetas gastronómicas recopiladas mediante web scraping</p>
+        <p id="recipe-count" class="counter">Cargando recetas...</p>
+    </header>
+
+    <main class="container">
+        <!-- Manejador de estado y cuadrícula de recetas -->
+        <div id="status-message" class="status-message"></div>
+        <div id="recipe-grid" class="grid"></div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
