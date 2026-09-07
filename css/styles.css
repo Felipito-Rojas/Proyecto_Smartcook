@@ -1290,3 +1290,7 @@ body {
 .ingredients-cloud::-webkit-scrollbar-thumb { background: var(--border-glass-bright); border-radius: 4px; }
 .btn-cat-ingredient { background: var(--bg-glass); border: 1px solid var(--border-glass); padding: 0.5rem 0.8rem; border-radius: var(--radius-full); color: var(--text-main); font-size: 0.85rem; cursor: pointer; transition: var(--transition-fast); }
 .btn-cat-ingredient:hover { background: var(--accent-emerald-glow); border-color: var(--accent-emerald); }
+
+.recipes-grid { grid-template-columns: repeat(1, 1fr) !important; }
+@media (min-width: 768px) { .recipes-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (min-width: 1024px) { .recipes-grid { grid-template-columns: repeat(3, 1fr) !important; } }

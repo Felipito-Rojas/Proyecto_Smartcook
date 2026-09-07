@@ -1,0 +1,1539 @@
+[
+    {
+        "ID_receta": 1,
+        "nombre": "Budín de Pan con Duraznos",
+        "descripcion": "El postre más querido de las abuelas chilenas, elevado con Duraznos en Almíbar De Reyes.",
+        "porciones": 8,
+        "tiempo_receta": 70,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 lata de Duraznos en Almíbar De Reyes",
+                "normalizado": [
+                    "duraznos en almibar"
+                ]
+            },
+            {
+                "original": "1/2 taza de Azúcar De Reyes (para el caramelo)",
+                "normalizado": [
+                    "azucar"
+                ]
+            },
+            {
+                "original": "4 tazas de pan del día anterior en trozos",
+                "normalizado": [
+                    "pan del dia anterior"
+                ]
+            },
+            {
+                "original": "2 tazas de leche tibia",
+                "normalizado": [
+                    "leche"
+                ]
+            },
+            {
+                "original": "3 huevos",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "1/2 taza de Azúcar De Reyes (para la mezcla)",
+                "normalizado": [
+                    "azucar"
+                ]
+            },
+            {
+                "original": "1 cucharadita de esencia de vainilla",
+                "normalizado": [
+                    "esencia de vainilla"
+                ]
+            },
+            {
+                "original": "1 cucharadita de canela molida",
+                "normalizado": [
+                    "canela"
+                ]
+            },
+            {
+                "original": "1/4 taza de pasas (opcional)",
+                "normalizado": [
+                    "pasas"
+                ]
+            },
+            {
+                "original": "1 cucharada de mantequilla para el molde",
+                "normalizado": [
+                    "mantequilla"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Remojar el pan en la leche tibia por 30 minutos hasta que se ablande completamente. Desmenuzar con un tenedor o las manos.",
+            "Preparar el caramelo: en un molde apto para horno (budinera), derretir 1/2 taza de Azúcar De Reyes a fuego medio sin revolver, solo girando el molde, hasta obtener un caramelo dorado. Cubrir todo el fondo y los lados.",
+            "Escurrir los Duraznos De Reyes y cortarlos en cubos. Reservar algunos gajos enteros para decorar el fondo del molde.",
+            "Disponer los gajos de durazno sobre el caramelo en el fondo del molde, formando un patrón decorativo.",
+            "Batir los huevos con 1/2 taza de Azúcar De Reyes, vainilla y canela. Mezclar con el pan remojado en leche. Agregar los cubos de durazno y las pasas.",
+            "Verter la mezcla en el molde caramelizado con cuidado de no mover los duraznos del fondo.",
+            "Hornear a 180 °C por 45-50 minutos hasta que esté firme y dorado. Dejar enfriar 15 minutos.",
+            "Desmoldar invirtiendo sobre un plato. El caramelo se derramará como salsa y los duraznos quedarán como decoración arriba. Servir tibio o frío."
+        ]
+    },
+    {
+        "ID_receta": 2,
+        "nombre": "Pan de Pascua",
+        "descripcion": "El protagonista de la navidad chilena.",
+        "porciones": 10,
+        "tiempo_receta": 80,
+        "dificultad": "Avanzado",
+        "ingredientes": [
+            {
+                "original": "4 tazas de Harina Harinísima De Reyes",
+                "normalizado": [
+                    "harina"
+                ]
+            },
+            {
+                "original": "1/2 taza de Azúcar De Reyes",
+                "normalizado": [
+                    "azucar"
+                ]
+            },
+            {
+                "original": "2 cucharadas de levadura seca",
+                "normalizado": [
+                    "levadura seca"
+                ]
+            },
+            {
+                "original": "150 g de mantequilla blanda",
+                "normalizado": [
+                    "mantequilla blanda"
+                ]
+            },
+            {
+                "original": "3 huevos",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "3/4 taza de leche tibia",
+                "normalizado": [
+                    "leche"
+                ]
+            },
+            {
+                "original": "1 cucharadita de canela",
+                "normalizado": [
+                    "canela"
+                ]
+            },
+            {
+                "original": "1/2 cucharadita de clavo molido",
+                "normalizado": [
+                    "clavo"
+                ]
+            },
+            {
+                "original": "1/2 cucharadita de nuez moscada",
+                "normalizado": [
+                    "nuez moscada"
+                ]
+            },
+            {
+                "original": "Ralladura de 1 naranja",
+                "normalizado": [
+                    "ralladura de naranja"
+                ]
+            },
+            {
+                "original": "1/2 taza de pasas remojadas en ron",
+                "normalizado": [
+                    "pasas remojadas en ron"
+                ]
+            },
+            {
+                "original": "1/2 taza de frutas confitadas",
+                "normalizado": [
+                    "frutas confitadas"
+                ]
+            },
+            {
+                "original": "1/2 taza de nueces picadas",
+                "normalizado": [
+                    "nueces"
+                ]
+            },
+            {
+                "original": "1/2 taza de almendras",
+                "normalizado": [
+                    "almendras"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Remojar las pasas en ron o pisco por 1 hora mínimo. Escurrir conservando el licor.",
+            "Activar la levadura: mezclar la leche tibia, 1 cucharadita de Azúcar De Reyes y la levadura. Esperar 10 min hasta que espume.",
+            "En un bowl grande, mezclar la Harina Harinísima, el resto del Azúcar De Reyes, las especias y la ralladura de naranja.",
+            "Agregar la mantequilla blanda, los huevos y la mezcla de levadura. Amasar 10 minutos hasta obtener una masa suave pero sin pegar.",
+            "Incorporar las pasas, frutas confitadas, nueces y almendras amasando para distribuir parejo.",
+            "Colocar en un molde redondo aceitado. Cubrir y dejar leudar 1-2 horas hasta que doble el volumen.",
+            "Hornear a 170 °C por 45-50 minutos. Cubrir con papel aluminio si se dora muy rápido.",
+            "Al sacar, pincelar con el ron reservado mientras está tibio. Dejar enfriar. Espolvorear con azúcar flor antes de servir."
+        ]
+    },
+    {
+        "ID_receta": 3,
+        "nombre": "Pan Amasado",
+        "descripcion": "El pan más chileno de todos.",
+        "porciones": 8,
+        "tiempo_receta": 100,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "4 tazas de Harina Harinísima De Reyes",
+                "normalizado": [
+                    "harina"
+                ]
+            },
+            {
+                "original": "1 cucharada de levadura seca instantánea",
+                "normalizado": [
+                    "levadura seca instantanea"
+                ]
+            },
+            {
+                "original": "1 cucharadita de sal",
+                "normalizado": [
+                    "sal"
+                ]
+            },
+            {
+                "original": "1 cucharada de Azúcar De Reyes",
+                "normalizado": [
+                    "azucar"
+                ]
+            },
+            {
+                "original": "2 cucharadas de Aceite De Reyes o manteca",
+                "normalizado": [
+                    "aceite o manteca"
+                ]
+            },
+            {
+                "original": "1 y 1/4 tazas de agua tibia (no caliente)",
+                "normalizado": [
+                    "agua"
+                ]
+            }
+        ],
+        "preparacion": [
+            "En un bowl grande, mezclar la Harina Harinísima De Reyes con la levadura, sal y Azúcar De Reyes.",
+            "Hacer un volcán en el centro. Agregar el Aceite De Reyes y el agua tibia gradualmente, mezclando con las manos.",
+            "Amasar sobre una superficie enharinada por 10 minutos hasta obtener una masa lisa y elástica que no se pegue en las manos.",
+            "Formar una bola, colocar en un bowl aceitado y cubrir con un paño húmedo. Dejar leudar 1 hora o hasta que duplique su tamaño.",
+            "Desgasificar la masa presionando con los puños. Dividir en 8 porciones iguales y formar bolitas aplastadas de unos 2 cm de grosor.",
+            "Colocar en una bandeja enharinada, cubrir y dejar reposar 15 minutos más.",
+            "Cocinar en una sartén de hierro a fuego medio-bajo, 7-8 minutos por lado, o en el horno a 200 °C por 18-20 minutos hasta que estén dorados."
+        ]
+    },
+    {
+        "ID_receta": 4,
+        "nombre": "Empanadas de Queso al Horno",
+        "descripcion": "Masa crujiente hecha con Harina Harinísima, rellena de queso mantecoso que se derrite al hornear.",
+        "porciones": 12,
+        "tiempo_receta": 65,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "3 tazas de Harina Harinísima De Reyes",
+                "normalizado": [
+                    "harina"
+                ]
+            },
+            {
+                "original": "150 g de manteca o mantequilla fría en cubos",
+                "normalizado": [
+                    "manteca o mantequilla"
+                ]
+            },
+            {
+                "original": "1/2 taza de agua tibia",
+                "normalizado": [
+                    "agua"
+                ]
+            },
+            {
+                "original": "1 cucharadita de sal",
+                "normalizado": [
+                    "sal"
+                ]
+            },
+            {
+                "original": "1 huevo para pincelar",
+                "normalizado": [
+                    "huevo"
+                ]
+            },
+            {
+                "original": "400 g de queso mantecoso o chanco en cubos",
+                "normalizado": [
+                    "queso mantecoso o chanco"
+                ]
+            },
+            {
+                "original": "Orégano fresco o seco (opcional)",
+                "normalizado": [
+                    "oregano o seco"
+                ]
+            }
+        ],
+        "preparacion": [
+            "En un bowl, mezclar la Harina Harinísima De Reyes con la sal. Incorporar la manteca fría y trabajar con los dedos hasta obtener una textura arenosa.",
+            "Agregar el agua tibia de a poco, amasando hasta formar una masa lisa y elástica. No sobre-amasar. Envolver en film y refrigerar 30 minutos.",
+            "Estirar la masa sobre una superficie enharinada hasta lograr un grosor de 3 mm. Cortar discos de 12-14 cm con un cortante o plato.",
+            "Colocar cubos de queso en el centro de cada disco. Agregar una pizca de orégano si se desea.",
+            "Humedecer los bordes con agua, doblar formando una media luna y sellar presionando con un tenedor o haciendo el repulgue tradicional.",
+            "Disponer las empanadas en una bandeja con papel manteca. Pincelar con huevo batido para lograr un dorado parejo.",
+            "Hornear a 200 °C por 20-25 minutos hasta que estén doradas y el queso se derrita por dentro. Servir calientes."
+        ]
+    },
+    {
+        "ID_receta": 5,
+        "nombre": "Ensalada de Legumbres",
+        "descripcion": "Fresca, colorida y llena de proteínas.",
+        "porciones": 6,
+        "tiempo_receta": 65,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 taza de Lentejas De Reyes cocidas y frías",
+                "normalizado": [
+                    "lentejas"
+                ]
+            },
+            {
+                "original": "1 taza de Porotos De Reyes cocidos y fríos",
+                "normalizado": [
+                    "porotos"
+                ]
+            },
+            {
+                "original": "2 tomates maduros picados en cubos",
+                "normalizado": [
+                    "tomates"
+                ]
+            },
+            {
+                "original": "1/2 cebolla morada en pluma fina",
+                "normalizado": [
+                    "cebolla morada en pluma"
+                ]
+            },
+            {
+                "original": "1 pimentón verde en cubitos",
+                "normalizado": [
+                    "pimenton verde en cubitos"
+                ]
+            },
+            {
+                "original": "1 pepino en medias lunas",
+                "normalizado": [
+                    "pepino en medias lunas"
+                ]
+            },
+            {
+                "original": "1/4 taza de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "Jugo de 2 limones",
+                "normalizado": [
+                    "jugo de limones"
+                ]
+            },
+            {
+                "original": "1 diente de ajo rallado",
+                "normalizado": [
+                    "ajo"
+                ]
+            },
+            {
+                "original": "Cilantro y perejil fresco picado",
+                "normalizado": [
+                    "cilantro",
+                    "perejil"
+                ]
+            },
+            {
+                "original": "Sal, pimienta y comino a gusto",
+                "normalizado": [
+                    "sal",
+                    "pimienta",
+                    "comino"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Remojar los porotos la noche anterior. Cocinar porotos y lentejas por separado hasta que estén tiernos pero firmes. Enfriar completamente.",
+            "Preparar la vinagreta: mezclar el Aceite De Reyes, jugo de limón, ajo rallado, comino, sal y pimienta en un frasco. Agitar bien.",
+            "En un bowl grande, combinar las legumbres frías con el tomate, cebolla morada, pimentón y pepino.",
+            "Verter la vinagreta sobre la ensalada y mezclar con cuidado para no romper las legumbres.",
+            "Agregar el cilantro y perejil picado. Dejar reposar en el refrigerador al menos 15 minutos antes de servir.",
+            "Servir fría como plato principal liviano o como acompañamiento. Se conserva bien en el refrigerador por 2 días."
+        ]
+    },
+    {
+        "ID_receta": 6,
+        "nombre": "Arroz con Atún",
+        "descripcion": "El salvavidas de cualquier almuerzo chileno.",
+        "porciones": 4,
+        "tiempo_receta": 30,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "2 tazas de Arroz De Reyes grado 1",
+                "normalizado": [
+                    "arroz grado"
+                ]
+            },
+            {
+                "original": "2 latas de Atún De Reyes en agua (desmenuzado)",
+                "normalizado": [
+                    "atun en agua"
+                ]
+            },
+            {
+                "original": "1 cebolla picada en cubitos",
+                "normalizado": [
+                    "cebolla en cubitos"
+                ]
+            },
+            {
+                "original": "1 pimentón rojo en cubitos",
+                "normalizado": [
+                    "pimenton rojo en cubitos"
+                ]
+            },
+            {
+                "original": "1 tomate picado sin semillas",
+                "normalizado": [
+                    "tomate"
+                ]
+            },
+            {
+                "original": "2 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "Jugo de 1 limón",
+                "normalizado": [
+                    "jugo de limon"
+                ]
+            },
+            {
+                "original": "Cilantro fresco picado",
+                "normalizado": [
+                    "cilantro"
+                ]
+            },
+            {
+                "original": "2 huevos duros (opcional — el toque chileno)",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "Sal y pimienta a gusto",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "4 tazas de agua",
+                "normalizado": [
+                    "agua"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Lavar el Arroz De Reyes hasta que el agua salga clara. En una olla, calentar 1 cucharada de Aceite De Reyes y tostar el arroz por 2 minutos.",
+            "Agregar las 4 tazas de agua con sal. Llevar a hervor, tapar y cocinar a fuego bajo por 18 minutos sin destapar.",
+            "Mientras el arroz se cocina, en una sartén calentar el Aceite De Reyes restante y sofreír la cebolla y el pimentón por 3 minutos.",
+            "Escurrir el Atún De Reyes y agregarlo a la sartén junto con el tomate. Saltear 2 minutos.",
+            "Una vez listo el arroz, soltar con un tenedor y mezclar con el sofrito de atún y verduras.",
+            "Agregar el jugo de limón y el cilantro picado. Rectificar sal y pimienta. Servir caliente, y si quieres al estilo chileno clásico, con rodajas de huevo duro encima."
+        ]
+    },
+    {
+        "ID_receta": 7,
+        "nombre": "Arroz con Huevo y Plátano Frito",
+        "descripcion": "El almuerzo de infancia que levanta el ánimo.",
+        "porciones": 2,
+        "tiempo_receta": 25,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 taza de Arroz De Reyes grado 1",
+                "normalizado": [
+                    "arroz grado"
+                ]
+            },
+            {
+                "original": "2 tazas de agua",
+                "normalizado": [
+                    "agua"
+                ]
+            },
+            {
+                "original": "2 plátanos bien maduros (idealmente con manchas en la cáscara)",
+                "normalizado": [
+                    "platanos bien"
+                ]
+            },
+            {
+                "original": "2 huevos",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "3 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "Sal y pimienta",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Cocinar el Arroz De Reyes: lavar hasta que el agua salga clara, tostar 1 minuto en una cucharada de Aceite De Reyes, agregar 2 tazas de agua con sal, tapar y cocinar 18 minutos a fuego bajo. Soltar con tenedor.",
+            "Pelar los plátanos y cortarlos en diagonal en rodajas gruesas (1,5 cm) o por la mitad a lo largo.",
+            "En una sartén con Aceite De Reyes caliente, freír los plátanos 1-2 minutos por lado hasta que estén bien dorados por fuera y tiernos por dentro. Retirar sobre papel absorbente.",
+            "En la misma sartén freír los huevos, salar y dejar la yema jugosa.",
+            "Servir en plato: una montaña de arroz en el centro, huevo frito encima y plátano dorado al lado. Pimienta recién molida."
+        ]
+    },
+    {
+        "ID_receta": 8,
+        "nombre": "Lentejas Guisadas",
+        "descripcion": "Lentejas De Reyes guisadas al estilo chileno: espesas, aromáticas y con ese sofrito de cebolla, zanahoria y comino que las hace irresisti…",
+        "porciones": 6,
+        "tiempo_receta": 55,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "500 g de Lentejas De Reyes",
+                "normalizado": [
+                    "lentejas"
+                ]
+            },
+            {
+                "original": "1 cebolla grande picada en cubitos",
+                "normalizado": [
+                    "cebolla en cubitos"
+                ]
+            },
+            {
+                "original": "2 zanahorias en cubitos pequeños",
+                "normalizado": [
+                    "zanahorias en cubitos"
+                ]
+            },
+            {
+                "original": "2 dientes de ajo picados fino",
+                "normalizado": [
+                    "ajo"
+                ]
+            },
+            {
+                "original": "1 papa grande en cubos (opcional, para espesar)",
+                "normalizado": [
+                    "papa"
+                ]
+            },
+            {
+                "original": "2 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "1 cucharadita de comino molido",
+                "normalizado": [
+                    "comino"
+                ]
+            },
+            {
+                "original": "1 cucharadita de orégano",
+                "normalizado": [
+                    "oregano"
+                ]
+            },
+            {
+                "original": "1 hoja de laurel",
+                "normalizado": [
+                    "laurel"
+                ]
+            },
+            {
+                "original": "Sal y pimienta a gusto",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "1,5 litros de agua o caldo de verduras",
+                "normalizado": [
+                    "agua o caldo de verduras"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Lavar las Lentejas De Reyes bajo el chorro de agua fría. A diferencia de los porotos, las lentejas no necesitan remojo previo.",
+            "En una olla, calentar el Aceite De Reyes y sofreír la cebolla, ajo y zanahoria por 5 minutos hasta que la cebolla esté dorada.",
+            "Agregar el comino, orégano y la hoja de laurel. Revolver un minuto para que suelten su aroma.",
+            "Incorporar las lentejas y cubrir con el agua o caldo. Llevar a hervor.",
+            "Bajar a fuego medio-bajo, tapar y cocinar 30-35 minutos, revolviendo ocasionalmente. Si se usa papa, agregarla a los 15 minutos.",
+            "Las lentejas están listas cuando estén tiernas pero no deshechas. Sazonar con sal y pimienta. Retirar el laurel.",
+            "Servir calientes, idealmente con un huevo frito encima y ensalada chilena de tomate y cebolla."
+        ]
+    },
+    {
+        "ID_receta": 9,
+        "nombre": "Porotos con Riendas",
+        "descripcion": "Porotos con fideos largos (las \"riendas\"), tocino y longaniza.",
+        "porciones": 6,
+        "tiempo_receta": 90,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "500 g de Porotos De Reyes (burros o tórtolas)",
+                "normalizado": [
+                    "porotos"
+                ]
+            },
+            {
+                "original": "200 g de Fideos Spaghetti De Reyes (las riendas) partidos en 3",
+                "normalizado": [
+                    "fideos spaghetti partidos"
+                ]
+            },
+            {
+                "original": "150 g de tocino en cubos",
+                "normalizado": [
+                    "tocino"
+                ]
+            },
+            {
+                "original": "2 longanizas en rodajas",
+                "normalizado": [
+                    "longanizas"
+                ]
+            },
+            {
+                "original": "1 cebolla picada fina",
+                "normalizado": [
+                    "cebolla"
+                ]
+            },
+            {
+                "original": "2 dientes de ajo picados",
+                "normalizado": [
+                    "ajo"
+                ]
+            },
+            {
+                "original": "1 zanahoria en cubitos",
+                "normalizado": [
+                    "zanahoria en cubitos"
+                ]
+            },
+            {
+                "original": "2 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "1 cucharadita de ají de color, comino y orégano",
+                "normalizado": [
+                    "aji de color",
+                    "comino",
+                    "oregano"
+                ]
+            },
+            {
+                "original": "1 hoja de laurel",
+                "normalizado": [
+                    "laurel"
+                ]
+            },
+            {
+                "original": "Sal y pimienta",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "1,5 litros de agua",
+                "normalizado": [
+                    "agua"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Remojar los Porotos De Reyes toda la noche en agua fría. Escurrir.",
+            "En olla grande, dorar el tocino hasta soltar su grasa. Agregar la longaniza y dorar 2 minutos. Reservar ambos.",
+            "En la misma grasa, agregar el Aceite De Reyes y sofreír cebolla, ajo y zanahoria. Añadir ají de color, comino, orégano y laurel.",
+            "Incorporar los porotos remojados, el tocino y la longaniza. Cubrir con agua caliente. Cocinar tapado 45-50 minutos hasta que los porotos estén casi tiernos.",
+            "Agregar los Fideos Spaghetti De Reyes partidos directamente al caldo. Cocinar destapado 10-12 minutos hasta que los fideos estén al dente y el caldo haya espesado.",
+            "Sazonar con sal y pimienta. Retirar el laurel. Debe quedar caldoso pero espeso. Servir bien caliente con un buen pebre al lado."
+        ]
+    },
+    {
+        "ID_receta": 10,
+        "nombre": "Chupe de Camarones",
+        "descripcion": "Guiso cremoso del litoral chileno: caldo de cabezas tostadas como base de sabor, miga de marraqueta remojada y exprimida, sofrito largo y…",
+        "porciones": 4,
+        "tiempo_receta": 85,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "500 g de cabezas y cáscaras de camarón (preferir nailon chileno)",
+                "normalizado": [
+                    "cabezas",
+                    "cascaras de camaron"
+                ]
+            },
+            {
+                "original": "1 cebolla en cuartos + 1 zanahoria + 2 ramas apio + 1 L agua (para el caldo)",
+                "normalizado": [
+                    "cebolla",
+                    "zanahoria",
+                    "apio",
+                    "agua"
+                ]
+            },
+            {
+                "original": "30 ml aceite vegetal para tostar las cabezas",
+                "normalizado": [
+                    "aceite vegetal"
+                ]
+            },
+            {
+                "original": "350 g de colas de camarón limpias",
+                "normalizado": [
+                    "colas de camaron limpias"
+                ]
+            },
+            {
+                "original": "200 g de miga de marraqueta dura desmenuzada",
+                "normalizado": [
+                    "miga de marraqueta desmenuzada"
+                ]
+            },
+            {
+                "original": "300 ml de leche entera para remojar la miga",
+                "normalizado": [
+                    "leche"
+                ]
+            },
+            {
+                "original": "1 cebolla grande picada fina + 3 dientes de ajo picados",
+                "normalizado": [
+                    "cebolla",
+                    "ajo"
+                ]
+            },
+            {
+                "original": "60 g de mantequilla",
+                "normalizado": [
+                    "mantequilla"
+                ]
+            },
+            {
+                "original": "1 cda de ají de color + 1 cdita de merkén ahumado",
+                "normalizado": [
+                    "cda de aji de color",
+                    "merken ahumado"
+                ]
+            },
+            {
+                "original": "50 ml de cognac, pisco o brandy",
+                "normalizado": [
+                    "cognac",
+                    "pisco o brandy"
+                ]
+            },
+            {
+                "original": "200 ml de crema fresca espesa",
+                "normalizado": [
+                    "crema espesa"
+                ]
+            },
+            {
+                "original": "1 cdita de orégano + pizca de nuez moscada + sal y pimienta blanca",
+                "normalizado": [
+                    "oregano",
+                    "nuez moscada",
+                    "sal",
+                    "pimienta blanca"
+                ]
+            },
+            {
+                "original": "320 g de queso mantecoso o chanco rallado grueso (80 g por paila)",
+                "normalizado": [
+                    "queso mantecoso o chanco"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Tuesta las cabezas y cáscaras de camarón en aceite hasta que estén anaranjadas (6-8 min), agrega cebolla, zanahoria y apio.",
+            "Cubre con agua fría, hervor suave 30 min y cuela presionando — obtienes unos 700 ml de caldo.",
+            "Remoja la miga de marraqueta en leche tibia 10 min, exprime y reserva. Guarda la leche sobrante.",
+            "Sofríe la cebolla en mantequilla 10-12 min hasta dorada. Suma ajo, ají de color y merkén (sin quemar).",
+            "Saltea los camarones 30-60 seg por lado, retíralos. Flambea con cognac y deja evaporar.",
+            "Vuelve el fuego bajo: suma la miga exprimida y el caldo. Cocina 8-10 min revolviendo hasta crema espesa.",
+            "Apaga, suma crema, nuez moscada, devuelve los camarones. Rectifica sal con cuidado.",
+            "Reparte en pailas de greda precalentadas, cubre con 80 g de queso por paila y gratina a 230 °C 5-7 min.",
+            "Sirve INMEDIATAMENTE con pan tostado."
+        ]
+    },
+    {
+        "ID_receta": 11,
+        "nombre": "Humitas",
+        "descripcion": "Paquetitos de pasta de choclo molido envueltos en sus propias hojas y cocidos parados con poca agua (no sumergidos).",
+        "porciones": 10,
+        "tiempo_receta": 90,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "12 choclos grandes frescos con sus hojas (≈ 2 kg granos molidos)",
+                "normalizado": [
+                    "choclos con sus"
+                ]
+            },
+            {
+                "original": "1 cebolla grande picada en cubitos finos",
+                "normalizado": [
+                    "cebolla en cubitos"
+                ]
+            },
+            {
+                "original": "80 g de manteca de cerdo derretida (o mantequilla clarificada)",
+                "normalizado": [
+                    "manteca de cerdo derretida"
+                ]
+            },
+            {
+                "original": "1 cdita ají de color + 1 ají verde picado fino",
+                "normalizado": [
+                    "aji de color",
+                    "aji verde"
+                ]
+            },
+            {
+                "original": "Manojo de albahaca fresca (20-25 hojas)",
+                "normalizado": [
+                    "albahaca"
+                ]
+            },
+            {
+                "original": "60 ml leche entera (SOLO si el choclo está maduro/seco)",
+                "normalizado": [
+                    "leche"
+                ]
+            },
+            {
+                "original": "1 cda azúcar + 10 g sal fina + pimienta negra",
+                "normalizado": [
+                    "cda azucar",
+                    "sal",
+                    "pimienta negra"
+                ]
+            },
+            {
+                "original": "Tiras de panca (de las propias hojas) para atar",
+                "normalizado": [
+                    "tiras de panca"
+                ]
+            },
+            {
+                "original": "1 L de agua salada (solo para cubrir 3 dedos del fondo)",
+                "normalizado": [
+                    "agua salada"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Deshoja los choclos cuidando las hojas grandes. Lava y reserva.",
+            "Corta los granos de la mazorca con cuchillo, raspando el cabozo. Muele en procesadora con pulsos cortos hasta pasta gruesa.",
+            "Sofríe la cebolla en manteca 8-10 min hasta dulce. Fuera del fuego suma ají de color. Deja enfriar.",
+            "Mezcla pasta + sofrito + ají verde + sal + pimienta + azúcar. Suma leche SOLO si la pasta queda seca. Albahaca al final.",
+            "Arma: 2 hojas en cruz, 2-3 cdas de pasta, pliega lados largos, luego puntas. Ata en 3 puntos con tira de panca.",
+            "Tapiza el fondo de olla alta con hojas pequeñas. Coloca humitas PARADAS y agrega agua hasta 3 dedos — no sumerjas.",
+            "Tapa, hervor 35-45 min hasta que la pasta se separe limpia de la hoja.",
+            "Sirve caliente con ensalada chilena. Cada comensal abre la suya en el plato."
+        ]
+    },
+    {
+        "ID_receta": 12,
+        "nombre": "Mote con Huesillos",
+        "descripcion": "El trago-postre del verano chileno.",
+        "porciones": 8,
+        "tiempo_receta": 70,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "500 g de huesillos (12-15 unidades con carozo)",
+                "normalizado": [
+                    "huesillos"
+                ]
+            },
+            {
+                "original": "3 L de agua",
+                "normalizado": [
+                    "agua"
+                ]
+            },
+            {
+                "original": "500 g de chancaca en pan partida",
+                "normalizado": [
+                    "chancaca en pan partida"
+                ]
+            },
+            {
+                "original": "2 ramas de canela ceylán + 4 clavos de olor",
+                "normalizado": [
+                    "canela ceylan",
+                    "clavos de olor"
+                ]
+            },
+            {
+                "original": "1 cáscara de naranja + 1 cáscara de limón",
+                "normalizado": [
+                    "cascara de naranja",
+                    "cascara de limon"
+                ]
+            },
+            {
+                "original": "400 g de mote de trigo pelado precocido",
+                "normalizado": [
+                    "mote de trigo precocido"
+                ]
+            },
+            {
+                "original": "1 L de agua tibia para enjuagar el mote",
+                "normalizado": [
+                    "agua"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Remoja los huesillos toda la noche en agua fría.",
+            "Al día siguiente escurre y descarta el agua. Pasa los huesillos a la olla con 3 L de agua nueva.",
+            "Suma chancaca, canela, clavos, cáscaras de naranja y limón. Hervor → fuego medio-bajo.",
+            "Cocina 45-50 min hasta huesillos tiernos y almíbar reducido a punto gota gruesa.",
+            "Retira especias y cáscaras (clave para que no amarguen al enfriar).",
+            "Enjuaga el mote con agua tibia hasta que salga clara. Si viene seco, hidrata 10 min.",
+            "Deja enfriar completo y refrigera 4 h mínimo (idealmente 24 h).",
+            "Sirve en vaso alto: mote + 1-2 huesillos + almíbar bien frío. Sin hielo."
+        ]
+    },
+    {
+        "ID_receta": 13,
+        "nombre": "Sopaipillas",
+        "descripcion": "La merienda chilena por excelencia en días de lluvia.",
+        "porciones": 8,
+        "tiempo_receta": 50,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "500 g de harina 000 (Harinísima)",
+                "normalizado": [
+                    "harina"
+                ]
+            },
+            {
+                "original": "250 g de zapallo camote cocido en puré seco",
+                "normalizado": [
+                    "zapallo camote en pure seco"
+                ]
+            },
+            {
+                "original": "50 g de manteca de cerdo derretida (o 50 ml de aceite vegetal)",
+                "normalizado": [
+                    "manteca de cerdo derretida"
+                ]
+            },
+            {
+                "original": "8 g de sal fina",
+                "normalizado": [
+                    "sal"
+                ]
+            },
+            {
+                "original": "5 g de polvos de hornear (opcional, omitir en versión tradicional con manteca)",
+                "normalizado": [
+                    "polvos de hornear"
+                ]
+            },
+            {
+                "original": "1 L de aceite vegetal de fritura",
+                "normalizado": [
+                    "aceite vegetal de fritura"
+                ]
+            },
+            {
+                "original": "Para almíbar: 250 g chancaca, 500 ml agua, cáscara de 1 naranja, 2 ramas canela, 3 clavos olor",
+                "normalizado": [
+                    "agua",
+                    "cascara de naranja",
+                    "canela",
+                    "clavos olor"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Cuece el zapallo al vapor 12-15 min hasta tierno, escurre bien y haz puré seco. Pesa 250 g.",
+            "Cuando el puré esté tibio, mézclalo con la harina, sal (y polvos si usas) y la manteca derretida.",
+            "Amasa 4-5 min hasta una masa lisa y firme. Reposa cubierta 20 min.",
+            "Estira a 4-5 mm de grosor, corta discos de 10 cm y pincha cada uno con tenedor 4-5 veces.",
+            "Calienta el aceite a 180-185 °C con termómetro. Fríe 2-3 piezas por vez, 1½ min por lado.",
+            "Escurre sobre rejilla. Sirve calientes con pebre o palta, o pasadas en almíbar de chancaca.",
+            "Para almíbar: reduce chancaca con agua, cáscara de naranja, canela y clavos 25-30 min a punto hilo. Sumerge las sopaipillas 30 seg por lado."
+        ]
+    },
+    {
+        "ID_receta": 14,
+        "nombre": "Charquicán",
+        "descripcion": "Guiso ancestral de origen mapuche adaptado por generaciones chilenas.",
+        "porciones": 4,
+        "tiempo_receta": 65,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "400 g de carne molida (antiguamente se usaba charqui desmenuzado)",
+                "normalizado": [
+                    "carne"
+                ]
+            },
+            {
+                "original": "600 g de zapallo camote pelado y en cubos",
+                "normalizado": [
+                    "zapallo camote"
+                ]
+            },
+            {
+                "original": "4 papas grandes peladas y en cubos",
+                "normalizado": [
+                    "papas"
+                ]
+            },
+            {
+                "original": "1 choclo desgranado",
+                "normalizado": [
+                    "choclo desgranado"
+                ]
+            },
+            {
+                "original": "1 cebolla grande picada fina",
+                "normalizado": [
+                    "cebolla"
+                ]
+            },
+            {
+                "original": "2 dientes de ajo picados",
+                "normalizado": [
+                    "ajo"
+                ]
+            },
+            {
+                "original": "1 zanahoria rallada gruesa",
+                "normalizado": [
+                    "zanahoria"
+                ]
+            },
+            {
+                "original": "2 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "1 cucharadita de ají de color, comino, orégano",
+                "normalizado": [
+                    "aji de color",
+                    "comino",
+                    "oregano"
+                ]
+            },
+            {
+                "original": "Sal y pimienta",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "4 huevos (uno por comensal)",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "Cilantro fresco picado",
+                "normalizado": [
+                    "cilantro"
+                ]
+            }
+        ],
+        "preparacion": [
+            "En una olla grande, sofreír la cebolla, ajo y zanahoria con el Aceite De Reyes hasta que estén tiernos (5 min). Agregar ají de color, comino y orégano.",
+            "Incorporar la carne molida y dorar. Sazonar.",
+            "Agregar las papas, el zapallo y el choclo desgranado. Cubrir apenas con agua caliente. Cocinar tapado por 30-35 minutos hasta que las papas y el zapallo estén bien tiernos.",
+            "Destapar y machacar grueso con un utensilio (mazo o cuchara de palo) hasta lograr una textura de puré rústico con grumos — no debe quedar liso. Ajustar sal.",
+            "Freír los huevos aparte en Aceite De Reyes, dejando la yema blanda.",
+            "Servir cada porción con un huevo frito encima y cilantro picado. La yema al romperse baña el charquicán."
+        ]
+    },
+    {
+        "ID_receta": 15,
+        "nombre": "Porotos Granados",
+        "descripcion": "El plato más emblemático del verano chileno.",
+        "porciones": 6,
+        "tiempo_receta": 120,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "500 g de Porotos De Reyes (hallados o burros)",
+                "normalizado": [
+                    "porotos"
+                ]
+            },
+            {
+                "original": "500 g de zapallo camote en cubos",
+                "normalizado": [
+                    "zapallo camote"
+                ]
+            },
+            {
+                "original": "3 mazorcas de choclo desgranado",
+                "normalizado": [
+                    "mazorcas de choclo desgranado"
+                ]
+            },
+            {
+                "original": "1 cebolla picada fina",
+                "normalizado": [
+                    "cebolla"
+                ]
+            },
+            {
+                "original": "2 dientes de ajo picados",
+                "normalizado": [
+                    "ajo"
+                ]
+            },
+            {
+                "original": "2 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "1 manojo de albahaca fresca",
+                "normalizado": [
+                    "albahaca"
+                ]
+            },
+            {
+                "original": "1 cucharadita de ají de color (pimentón)",
+                "normalizado": [
+                    "aji de color"
+                ]
+            },
+            {
+                "original": "Sal y pimienta a gusto",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "1,5 litros de agua",
+                "normalizado": [
+                    "agua"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Remojar los Porotos De Reyes en abundante agua fría durante toda la noche (mínimo 8 horas). Escurrir y enjuagar.",
+            "En una olla grande, calentar el Aceite De Reyes y sofreír la cebolla y el ajo hasta que estén transparentes. Agregar el ají de color y revolver.",
+            "Incorporar los porotos remojados y cubrir con el agua. Llevar a hervor, bajar el fuego y cocinar tapado por 45 minutos o hasta que los porotos estén casi tiernos.",
+            "Agregar el zapallo en cubos. Cocinar 20 minutos hasta que el zapallo comience a deshacerse y espese el guiso naturalmente.",
+            "Incorporar el choclo desgranado y cocinar 15 minutos más. El choclo aporta dulzor y cremosidad.",
+            "Sazonar con sal y pimienta. Apagar el fuego y agregar las hojas de albahaca fresca. Tapar y dejar reposar 5 minutos antes de servir."
+        ]
+    },
+    {
+        "ID_receta": 16,
+        "nombre": "Empanadas de Pino al Horno",
+        "descripcion": "La empanada chilena por excelencia.",
+        "porciones": 12,
+        "tiempo_receta": 82,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "600 g de posta negra picada a cuchillo o molida gruesa",
+                "normalizado": [
+                    "posta negra a cuchillo o"
+                ]
+            },
+            {
+                "original": "700 g de cebolla en cuadraditos finos",
+                "normalizado": [
+                    "cebolla"
+                ]
+            },
+            {
+                "original": "4 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "1 cucharada de ají de color, 1 cucharadita de comino, 1 cucharadita de orégano",
+                "normalizado": [
+                    "aji de color",
+                    "comino",
+                    "oregano"
+                ]
+            },
+            {
+                "original": "1 cucharada de harina (para ligar el pino)",
+                "normalizado": [
+                    "harina"
+                ]
+            },
+            {
+                "original": "80 ml de caldo de carne caliente",
+                "normalizado": [
+                    "caldo de carne"
+                ]
+            },
+            {
+                "original": "Sal y pimienta a gusto",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "600 g de Harina Harinísima 000 De Reyes",
+                "normalizado": [
+                    "harina"
+                ]
+            },
+            {
+                "original": "150 g de manteca de cerdo o margarina fría",
+                "normalizado": [
+                    "manteca de cerdo o margarina"
+                ]
+            },
+            {
+                "original": "50 g de mantequilla fría",
+                "normalizado": [
+                    "mantequilla"
+                ]
+            },
+            {
+                "original": "1 cucharadita de sal fina",
+                "normalizado": [
+                    "sal"
+                ]
+            },
+            {
+                "original": "300 ml de agua tibia (30-35 °C) con sal disuelta",
+                "normalizado": [
+                    "agua con sal disuelta"
+                ]
+            },
+            {
+                "original": "2 yemas de huevo para la masa",
+                "normalizado": [
+                    "yemas de huevo"
+                ]
+            },
+            {
+                "original": "12 aceitunas negras con carozo",
+                "normalizado": [
+                    "aceitunas negras con carozo"
+                ]
+            },
+            {
+                "original": "3 huevos duros en gajos",
+                "normalizado": [
+                    "huevos en gajos"
+                ]
+            },
+            {
+                "original": "40 g de pasas rubias remojadas",
+                "normalizado": [
+                    "pasas rubias remojadas"
+                ]
+            },
+            {
+                "original": "1 huevo batido con 1 cucharada de leche para pincelar",
+                "normalizado": [
+                    "huevo batido con de leche"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Sofríe la cebolla con aceite, ají de color, comino y orégano 20-25 min hasta translúcida.",
+            "Sube el fuego, sella la carne, sazona, espolvorea harina y suma caldo caliente. Cocina 5-7 min.",
+            "Enfría y refrigera tapado mínimo 8 horas (idealmente noche entera).",
+            "Mezcla harina con sal, integra manteca y mantequilla frías hasta obtener arena gruesa.",
+            "Haz volcán, suma yemas y agua tibia salada. Amasa 5-7 min, forma disco, reposa 30 min envuelto.",
+            "Estira a 3 mm y corta discos de 15 cm.",
+            "Rellena con pino frío, aceituna, huevo duro y pasas. Deja borde libre.",
+            "Humedece borde, cierra en medialuna y haz repulgue trenzado.",
+            "Coloca en bandeja, puntea con tenedor para liberar vapor controlado.",
+            "Pincela con huevo y leche, refrigera 15 min.",
+            "Hornea a 220 °C por 18-22 min hasta dorado profundo, rotando bandeja.",
+            "Reposa 3-5 min sobre rejilla y sirve con pebre."
+        ]
+    },
+    {
+        "ID_receta": 17,
+        "nombre": "Pastel de Choclo",
+        "descripcion": "El plato más identitario del verano chileno.",
+        "porciones": 6,
+        "tiempo_receta": 85,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "8 choclos grandes frescos (~1.6 kg de granos molidos)",
+                "normalizado": [
+                    "choclos"
+                ]
+            },
+            {
+                "original": "600 g de posta negra molida gruesa o picada a cuchillo",
+                "normalizado": [
+                    "posta negra o a cuchillo"
+                ]
+            },
+            {
+                "original": "2 presas de pollo cocidas y deshilachadas (opcional)",
+                "normalizado": [
+                    "pollo",
+                    "deshilachadas"
+                ]
+            },
+            {
+                "original": "700 g de cebolla en cuadraditos finos (3 cebollas grandes)",
+                "normalizado": [
+                    "cebolla"
+                ]
+            },
+            {
+                "original": "3 cucharadas de Aceite De Reyes",
+                "normalizado": [
+                    "aceite"
+                ]
+            },
+            {
+                "original": "1 cucharada de ají de color, 1 cucharadita de comino, 1 cucharadita de orégano",
+                "normalizado": [
+                    "aji de color",
+                    "comino",
+                    "oregano"
+                ]
+            },
+            {
+                "original": "50 ml de caldo de carne",
+                "normalizado": [
+                    "caldo de carne"
+                ]
+            },
+            {
+                "original": "3 huevos duros en rodajas",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "12 aceitunas negras chilenas con carozo",
+                "normalizado": [
+                    "aceitunas negras chilenas con carozo"
+                ]
+            },
+            {
+                "original": "30 g de pasas rubias remojadas",
+                "normalizado": [
+                    "pasas rubias remojadas"
+                ]
+            },
+            {
+                "original": "6 huevos crudos para el \"pichón\" (opcional)",
+                "normalizado": [
+                    "huevos"
+                ]
+            },
+            {
+                "original": "60 g de mantequilla y 2 cucharadas de Aceite De Reyes para la pasta",
+                "normalizado": [
+                    "mantequilla",
+                    "aceite"
+                ]
+            },
+            {
+                "original": "200 ml de leche entera tibia (solo si la pasta queda seca)",
+                "normalizado": [
+                    "leche"
+                ]
+            },
+            {
+                "original": "15 g de hojas de albahaca fresca",
+                "normalizado": [
+                    "de albahaca"
+                ]
+            },
+            {
+                "original": "3 cucharadas de Azúcar De Reyes para gratinar",
+                "normalizado": [
+                    "azucar"
+                ]
+            },
+            {
+                "original": "Sal y pimienta negra a gusto",
+                "normalizado": [
+                    "sal",
+                    "pimienta negra"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Sofríe la cebolla con ají de color, comino y orégano a fuego medio-bajo durante 18-20 min hasta que esté translúcida.",
+            "Sube el fuego, sella la carne 2 min sin mezclar, luego integra. Sazona y suma caldo. Cocina 5 min más.",
+            "Apaga, agrega pasas y pollo. Enfría y refrigera tapado mínimo 12 horas.",
+            "Al día siguiente, muele los choclos crudos con albahaca hasta pasta gruesa.",
+            "En olla de fondo grueso derrite mantequilla con aceite, vierte la pasta y cocina revolviendo 18-25 min hasta que se despegue del fondo.",
+            "Precalienta el horno a 220 °C con gratinador.",
+            "Arma cada paila: pino frío, huevo, aceitunas, pasas, huevo crudo entero al centro (pichón).",
+            "Cubre con pasta de choclo gruesa y espolvorea Azúcar De Reyes generosa.",
+            "Hornea 220 °C por 12-15 min hasta dorado intenso.",
+            "Reposa 5 min y sirve hirviendo en la misma paila con ensalada chilena."
+        ]
+    },
+    {
+        "ID_receta": 18,
+        "nombre": "Cazuela de Pollo",
+        "descripcion": "La reina de la mesa chilena en invierno.",
+        "porciones": 6,
+        "tiempo_receta": 80,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "6 presas de pollo con piel (trutro, encuentro, pechuga partida)",
+                "normalizado": [
+                    "pollo"
+                ]
+            },
+            {
+                "original": "2.5 L de agua hirviendo",
+                "normalizado": [
+                    "agua hirviendo"
+                ]
+            },
+            {
+                "original": "1 cebolla entera + 1 diente de ajo entero + 1 zanahoria + 4 granos pimienta + 1 hoja de laurel",
+                "normalizado": [
+                    "cebolla",
+                    "ajo",
+                    "zanahoria",
+                    "pimienta",
+                    "laurel"
+                ]
+            },
+            {
+                "original": "6 papas medianas peladas enteras",
+                "normalizado": [
+                    "papas"
+                ]
+            },
+            {
+                "original": "600 g de zapallo camote en 6 trozos",
+                "normalizado": [
+                    "zapallo camote"
+                ]
+            },
+            {
+                "original": "2 choclos en 3 rodajas cada uno",
+                "normalizado": [
+                    "choclos en cada"
+                ]
+            },
+            {
+                "original": "150 g de porotos verdes en juliana (opcional, tradicional)",
+                "normalizado": [
+                    "porotos verdes"
+                ]
+            },
+            {
+                "original": "30 ml de aceite vegetal + 1 cdita ají de color + pizca de comino",
+                "normalizado": [
+                    "aceite vegetal",
+                    "aji de color",
+                    "comino"
+                ]
+            },
+            {
+                "original": "Sal y pimienta negra (al final)",
+                "normalizado": [
+                    "sal",
+                    "pimienta negra"
+                ]
+            },
+            {
+                "original": "Manojo de cilantro fresco picado para servir",
+                "normalizado": [
+                    "cilantro"
+                ]
+            },
+            {
+                "original": "250 g de arroz grado 1 (se cocina aparte y se sirve en bol)",
+                "normalizado": [
+                    "arroz grado"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Lleva el agua a hervor con cebolla, ajo, zanahoria, pimienta y laurel.",
+            "Sumerge las presas y espuma religiosamente los primeros 10 min — sin salar.",
+            "Cocina a hervor suave 30-35 min para soltar colágeno.",
+            "Suma ají de color tibio en aceite (no directo al caldo). Retira cebolla, ajo y zanahoria.",
+            "Agrega las papas. A los 15 min suma el zapallo en trozos grandes.",
+            "Últimos 10 min: choclo en rodajas y porotos verdes.",
+            "Cocina 250 g de arroz APARTE en 500 ml agua, 18 min.",
+            "Apaga, sazona con sal y pimienta al final. Rectifica.",
+            "Sirve en plato hondo: presa, papa, zapallo, choclo, porotos verdes + caldo. Cilantro encima. Arroz en bol aparte."
+        ]
+    }
+]

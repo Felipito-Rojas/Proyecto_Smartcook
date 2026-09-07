@@ -6,8 +6,8 @@
 
 const AppModule = {
   state: {
-    existingIngredients: ['Huevos', 'Papa / Patata', 'Cebolla', 'Aceite de Oliva', 'Sal'],
-    potentialIngredients: ['Queso Parmesano', 'Pechuga de Pollo'],
+    existingIngredients: [],
+    potentialIngredients: [],
     categoryFilter: 'TODAS',
     matchMode: 'ALL',
     maxTotalMinutes: 0,
@@ -387,49 +387,33 @@ const AppModule = {
     const countText = document.getElementById('results-count-text');
 
     try {
-      // Cargar recetas del archivo estático generado por el scraper
-      const res = await fetch('scraping_recetas/dereyes_recetas.json');
+      const res = await fetch('scraping_recetas/dereyes_recetas_normalizadas.json');
       const data = await res.json();
       
-      // Adaptar los datos para que funcionen con el diseño de SmartcookIA
-      const mappedResults = data.map(receta => {
-        return {
-          fullyPantryReady: true,
-          pantryMatchPercentage: 100,
-          potentialMatchPercentage: 0,
-          matchedExistingIngredients: receta.ingredientes || [],
-          matchedPotentialIngredients: [],
-          missingIngredients: [],
-          recommendationBadge: '¡Receta de Reyes!',
-          pantryMatchedCount: (receta.ingredientes || []).length,
-          potentialMatchedCount: 0,
-          missingCount: 0,
-          recipe: {
-            id: receta.ID_receta,
-            title: receta.nombre,
-            description: receta.descripcion,
-            imageUrl: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800', // Imagen por defecto
-            sourcePlatform: 'Recetas De Reyes',
-            sourceUrl: '#',
-            totalTimeMinutes: receta.tiempo_receta || 0,
-            difficulty: receta.dificultad || 'Media',
-            rating: '4.9',
-            servings: receta.porciones || 4,
-            ingredients: receta.ingredientes || [],
-            instructions: receta.preparacion || [],
-            category: { displayName: 'Chilena' }
-          }
-        };
-      });
+      let filteredData = data;
+      // Search logic using normalizado
+      if (this.state.existingIngredients && this.state.existingIngredients.length > 0) {
+        const searchTerms = this.state.existingIngredients.map(i => i.toLowerCase().trim());
+        filteredData = data.filter(recipe => {
+            let recipeTerms = [];
+            (recipe.ingredientes || []).forEach(ing => {
+                if (ing.normalizado) {
+                    recipeTerms = recipeTerms.concat(ing.normalizado);
+                }
+            });
+            // Match if all search terms are found in the recipe's normalized terms
+            return searchTerms.every(term => 
+                recipeTerms.some(rt => rt.includes(term) || term.includes(rt))
+            );
+        });
+      }
 
-      this.state.lastOptimizationResults = mappedResults;
-
-      countText.textContent = `${mappedResults.length} recetas cargadas`;
-      this.renderRecipesGrid(mappedResults);
-
+      this.state.lastOptimizationResults = filteredData;
+      countText.textContent = `${filteredData.length} recetas cargadas`;
+      this.renderRecipesGrid(filteredData);
     } catch (err) {
       console.error('Error al cargar recetas:', err);
-      grid.innerHTML = '<p style="color: var(--accent-rose); grid-column: 1/-1;">Error al cargar dereyes_recetas.json.</p>';
+      grid.innerHTML = '<p style="color: var(--accent-rose); grid-column: 1/-1;">Error al cargar dereyes_recetas_normalizadas.json.</p>';
     }
   },
 
@@ -441,71 +425,53 @@ const AppModule = {
       grid.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
           <span style="font-size: 3rem; display: block; margin-bottom: 0.5rem;">🔍</span>
-          <h3>No se encontraron recetas con los filtros seleccionados</h3>
-          <p style="font-size: 0.9rem; margin-top: 0.4rem;">Prueba añadiendo más ingredientes o ajustando el modo de coincidencia a "Todas".</p>
+          <h3>No se encontraron recetas</h3>
+          <p style="font-size: 0.9rem; margin-top: 0.4rem;">Prueba con otros ingredientes.</p>
         </div>
       `;
       return;
     }
 
-    results.forEach(opt => {
-      const r = opt.recipe;
+    results.forEach(recipe => {
       const card = document.createElement('div');
+      card.className = 'recipe-card';
       
-      const isReady100 = opt.fullyPantryReady;
-      card.className = `recipe-card ${isReady100 ? 'ready-100' : ''}`;
+      // Get flattened list of normalized ingredients
+      let normalizedIngs = [];
+      (recipe.ingredientes || []).forEach(ing => {
+          if (ing.normalizado) {
+              normalizedIngs = normalizedIngs.concat(ing.normalizado);
+          }
+      });
+      // Deduplicate
+      normalizedIngs = [...new Set(normalizedIngs)];
 
-      // Determinar clase de match ring
-      let matchClass = 'match-low';
-      if (opt.pantryMatchPercentage >= 75) matchClass = 'match-high';
-      else if (opt.potentialMatchPercentage >= 75) matchClass = 'match-potential';
-
-      // Badges
-      let badgeStyleClass = 'badge-style-potential';
-      if (opt.fullyPantryReady) badgeStyleClass = 'badge-style-ready';
-
-      // Render de chips de ingredientes
-      const matchedExistChips = opt.matchedExistingIngredients.map(i => `<span class="status-chip status-matched">✓ ${i}</span>`).join('');
-      const matchedPotChips = opt.matchedPotentialIngredients.map(i => `<span class="status-chip status-potential">⚡ ${i}</span>`).join('');
-      const missingChips = opt.missingIngredients.map(i => `<span class="status-chip status-missing">✗ ${i}</span>`).join('');
+      // Build chips HTML
+      const chipsHtml = normalizedIngs.map(norm => 
+          `<span class="status-chip status-matched">✓ ${norm}</span>`
+      ).join('');
 
       card.innerHTML = `
-        <div class="recipe-img-wrap">
-          <img src="${r.imageUrl || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800'}" alt="${r.title}" class="recipe-img" loading="lazy">
-          <div class="match-ring-badge ${matchClass}">
-            <span>${opt.pantryMatchPercentage}%</span>
-            <small style="font-size: 0.65rem; opacity: 0.8;">Despensa</small>
-          </div>
-          <div class="recipe-platform-tag">🔗 ${r.sourcePlatform || 'Web'}</div>
-        </div>
-
-        <div class="recipe-card-body">
-          <div class="recipe-recommendation-badge ${badgeStyleClass}">
-            ${opt.recommendationBadge}
+        <div class="recipe-card-body" style="padding: 1.5rem;">
+          <h3 class="recipe-title" style="margin-bottom: 1rem;">${recipe.nombre}</h3>
+          
+          <div class="recipe-meta-row" style="margin-bottom: 1.5rem; justify-content: flex-start; gap: 1rem;">
+            <span class="recipe-meta-item">⏱️ ${recipe.tiempo_receta} min</span>
+            <span class="recipe-meta-item">👥 ${recipe.porciones} porc.</span>
+            <span class="recipe-meta-item">🔥 ${recipe.dificultad}</span>
           </div>
 
-          <h3 class="recipe-title">${r.title}</h3>
-
-          <div class="recipe-meta-row">
-            <span class="recipe-meta-item">⏱️ ${r.totalTimeMinutes} min</span>
-            <span class="recipe-meta-item">📊 ${r.difficulty}</span>
-            <span class="recipe-meta-item">⭐ ${r.rating}</span>
-            <span class="recipe-meta-item">👥 ${r.servings} porc.</span>
-          </div>
-
-          <div class="ingredients-status-section">
-            <div class="ingredient-breakdown-title">
-              Desglose (${opt.pantryMatchedCount} en despensa &bull; ${opt.potentialMatchedCount} potenciales &bull; ${opt.missingCount} faltan):
+          <div class="ingredients-status-section" style="margin-bottom: 1.5rem;">
+            <div class="ingredient-breakdown-title" style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">
+              Desglose:
             </div>
             <div class="ingredient-status-chips">
-              ${matchedExistChips}
-              ${matchedPotChips}
-              ${missingChips}
+              ${chipsHtml}
             </div>
           </div>
 
           <div class="recipe-card-footer">
-            <button class="btn-recipe-details" data-recipe-id="${r.id}">
+            <button class="btn-recipe-details" style="width: 100%;">
               📖 Ver Instrucciones & Pasos
             </button>
           </div>
@@ -513,72 +479,56 @@ const AppModule = {
       `;
 
       card.querySelector('.btn-recipe-details').addEventListener('click', () => {
-        this.openRecipeModal(opt);
+        this.openRecipeModal(recipe);
       });
 
       grid.appendChild(card);
     });
   },
 
-  openRecipeModal(opt) {
-    const r = opt.recipe;
+  openRecipeModal(recipe) {
     const modal = document.getElementById('recipe-modal');
     const title = document.getElementById('modal-recipe-title');
     const body = document.getElementById('recipe-modal-body');
 
-    title.textContent = r.title;
+    title.textContent = recipe.nombre;
 
-    const stepsHtml = (r.instructions || []).map((step, idx) => `
+    const stepsHtml = (recipe.preparacion || []).map((step, idx) => `
       <li style="margin-bottom: 0.8rem; line-height: 1.4;">
-        <strong>Paso ${idx + 1}:</strong> ${step}
+        <strong>${idx + 1}.</strong> ${step}
       </li>
     `).join('');
 
-    const ingredientsHtml = (r.ingredients || []).map(ing => {
-      const isExist = opt.matchedExistingIngredients.includes(ing);
-      const isPot = opt.matchedPotentialIngredients.includes(ing);
-      let tag = '<span style="color: #fb7185;">✗ Falta</span>';
-      if (isExist) tag = '<span style="color: #34d399;">✓ En tu despensa</span>';
-      else if (isPot) tag = '<span style="color: #fbbf24;">⚡ Potencial</span>';
-
-      return `<li style="margin-bottom: 0.4rem; display: flex; justify-content: space-between; font-size: 0.88rem;">
-        <span>• ${ing}</span>
-        <small>${tag}</small>
-      </li>`;
-    }).join('');
+    const ingredientsHtml = (recipe.ingredientes || []).map(ing => `
+      <li style="margin-bottom: 0.4rem; font-size: 0.88rem;">
+        • ${ing.original}
+      </li>
+    `).join('');
 
     body.innerHTML = `
       <div style="margin-bottom: 1.2rem;">
-        <img src="${r.imageUrl}" alt="${r.title}" style="width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 1rem;">
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">${r.description || ''}</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">${recipe.descripcion || ''}</p>
         
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: var(--radius-md);">
-          <div>⏱️ <strong>Tiempo Total:</strong> ${r.totalTimeMinutes} min</div>
-          <div>🍽️ <strong>Porciones:</strong> ${r.servings}</div>
-          <div>🔥 <strong>Dificultad:</strong> ${r.difficulty}</div>
-          <div>🏷️ <strong>Categoría:</strong> ${r.category ? r.category.displayName : ''}</div>
+          <div>⏱️ <strong>Tiempo:</strong> ${recipe.tiempo_receta} min</div>
+          <div>👥 <strong>Porciones:</strong> ${recipe.porciones}</div>
+          <div>🔥 <strong>Dificultad:</strong> ${recipe.dificultad}</div>
         </div>
 
-        <h4 style="margin-bottom: 0.6rem; color: #fff;">📋 Lista de Ingredientes Requeridos:</h4>
+        <h4 style="margin-bottom: 0.6rem; color: #fff;">📋 INGREDIENTES</h4>
         <ul style="list-style: none; margin-bottom: 1.5rem; background: rgba(0,0,0,0.25); padding: 1rem; border-radius: var(--radius-md);">
           ${ingredientsHtml}
         </ul>
 
-        <h4 style="margin-bottom: 0.6rem; color: #fff;">👨‍🍳 Preparación Paso a Paso:</h4>
-        <ol style="padding-left: 1.2rem; color: #e2e8f0;">
+        <h4 style="margin-bottom: 0.6rem; color: #fff;">👨‍🍳 PREPARACIÓN</h4>
+        <ul style="list-style: none; padding-left: 0; color: #e2e8f0; margin-bottom: 1.5rem;">
           ${stepsHtml}
-        </ol>
-
-        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center;">
-          <small style="color: var(--text-dim);">Fuente extraída vía Web Scraping: ${r.sourcePlatform}</small>
-          <a href="${r.sourceUrl}" target="_blank" style="color: #38bdf8; font-size: 0.85rem; text-decoration: none;">🔗 Ver portal original</a>
-        </div>
+        </ul>
       </div>
     `;
 
     modal.classList.add('open');
   },
-
   async autoSaveInventory() {
     if (AuthModule.currentUser && AuthModule.token) {
       try {
