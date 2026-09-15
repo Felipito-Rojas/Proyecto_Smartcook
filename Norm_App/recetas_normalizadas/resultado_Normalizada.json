@@ -1,0 +1,96 @@
+[
+    {
+        "ID_receta": 1,
+        "nombre": "Cazuela de Pollo",
+        "descripcion": "La reina de la mesa chilena en invierno.",
+        "porciones": 6,
+        "tiempo_receta": 80,
+        "dificultad": "Intermedio",
+        "ingredientes": [
+            {
+                "original": "6 presas de pollo con piel (trutro, encuentro, pechuga partida)",
+                "normalizado": [
+                    "pollo"
+                ]
+            },
+            {
+                "original": "2.5 L de agua hirviendo",
+                "normalizado": [
+                    "agua"
+                ]
+            },
+            {
+                "original": "1 cebolla entera + 1 diente de ajo entero + 1 zanahoria + 4 granos pimienta + 1 hoja de laurel",
+                "normalizado": [
+                    "cebolla",
+                    "ajo",
+                    "zanahoria",
+                    "pimienta",
+                    "laurel"
+                ]
+            },
+            {
+                "original": "6 papas medianas peladas enteras",
+                "normalizado": [
+                    "papas"
+                ]
+            },
+            {
+                "original": "600 g de zapallo camote en 6 trozos",
+                "normalizado": [
+                    "zapallo camote"
+                ]
+            },
+            {
+                "original": "2 choclos en 3 rodajas cada uno",
+                "normalizado": [
+                    "choclos"
+                ]
+            },
+            {
+                "original": "150 g de porotos verdes en juliana (opcional, tradicional)",
+                "normalizado": [
+                    "porotos verdes"
+                ]
+            },
+            {
+                "original": "30 ml de aceite vegetal + 1 cdita ají de color + pizca de comino",
+                "normalizado": [
+                    "aceite vegetal",
+                    "aji de color",
+                    "comino"
+                ]
+            },
+            {
+                "original": "Sal y pimienta negra (al final)",
+                "normalizado": [
+                    "sal",
+                    "pimienta"
+                ]
+            },
+            {
+                "original": "Manojo de cilantro fresco picado para servir",
+                "normalizado": [
+                    "cilantro"
+                ]
+            },
+            {
+                "original": "250 g de arroz grado 1 (se cocina aparte y se sirve en bol)",
+                "normalizado": [
+                    "arroz grado"
+                ]
+            }
+        ],
+        "preparacion": [
+            "Lleva el agua a hervor con cebolla, ajo, zanahoria, pimienta y laurel.",
+            "Sumerge las presas y espuma religiosamente los primeros 10 min — sin salar.",
+            "Cocina a hervor suave 30-35 min para soltar colágeno.",
+            "Suma ají de color tibio en aceite (no directo al caldo). Retira cebolla, ajo y zanahoria.",
+            "Agrega las papas. A los 15 min suma el zapallo en trozos grandes.",
+            "Últimos 10 min: choclo en rodajas y porotos verdes.",
+            "Cocina 250 g de arroz APARTE en 500 ml agua, 18 min.",
+            "Apaga, sazona con sal y pimienta al final. Rectifica.",
+            "Sirve en plato hondo: presa, papa, zapallo, choclo, porotos verdes + caldo. Cilantro encima. Arroz en bol aparte."
+        ]
+    }
+]

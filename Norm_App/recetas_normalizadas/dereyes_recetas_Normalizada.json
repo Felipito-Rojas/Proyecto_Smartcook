@@ -64,7 +64,7 @@
             {
                 "original": "1 cucharada de mantequilla para el molde",
                 "normalizado": [
-                    "mantequilla"
+                    "mantequilla para el molde"
                 ]
             }
         ],
@@ -218,7 +218,8 @@
             {
                 "original": "2 cucharadas de Aceite De Reyes o manteca",
                 "normalizado": [
-                    "aceite o manteca"
+                    "aceite",
+                    "manteca"
                 ]
             },
             {
@@ -255,7 +256,8 @@
             {
                 "original": "150 g de manteca o mantequilla fría en cubos",
                 "normalizado": [
-                    "manteca o mantequilla"
+                    "manteca",
+                    "mantequilla"
                 ]
             },
             {
@@ -273,19 +275,20 @@
             {
                 "original": "1 huevo para pincelar",
                 "normalizado": [
-                    "huevo"
+                    "huevo para pincelar"
                 ]
             },
             {
                 "original": "400 g de queso mantecoso o chanco en cubos",
                 "normalizado": [
-                    "queso mantecoso o chanco"
+                    "queso mantecoso",
+                    "queso chanco"
                 ]
             },
             {
                 "original": "Orégano fresco o seco (opcional)",
                 "normalizado": [
-                    "oregano o seco"
+                    "oregano"
                 ]
             }
         ],
@@ -328,13 +331,13 @@
             {
                 "original": "1/2 cebolla morada en pluma fina",
                 "normalizado": [
-                    "cebolla morada en pluma"
+                    "cebolla en pluma"
                 ]
             },
             {
                 "original": "1 pimentón verde en cubitos",
                 "normalizado": [
-                    "pimenton verde en cubitos"
+                    "pimenton"
                 ]
             },
             {
@@ -409,13 +412,13 @@
             {
                 "original": "1 cebolla picada en cubitos",
                 "normalizado": [
-                    "cebolla en cubitos"
+                    "cebolla"
                 ]
             },
             {
                 "original": "1 pimentón rojo en cubitos",
                 "normalizado": [
-                    "pimenton rojo en cubitos"
+                    "pimenton"
                 ]
             },
             {
@@ -542,13 +545,13 @@
             {
                 "original": "1 cebolla grande picada en cubitos",
                 "normalizado": [
-                    "cebolla en cubitos"
+                    "cebolla"
                 ]
             },
             {
                 "original": "2 zanahorias en cubitos pequeños",
                 "normalizado": [
-                    "zanahorias en cubitos"
+                    "zanahorias"
                 ]
             },
             {
@@ -597,7 +600,8 @@
             {
                 "original": "1,5 litros de agua o caldo de verduras",
                 "normalizado": [
-                    "agua o caldo de verduras"
+                    "agua",
+                    "caldo de verduras"
                 ]
             }
         ],
@@ -658,7 +662,7 @@
             {
                 "original": "1 zanahoria en cubitos",
                 "normalizado": [
-                    "zanahoria en cubitos"
+                    "zanahoria"
                 ]
             },
             {
@@ -731,7 +735,7 @@
             {
                 "original": "30 ml aceite vegetal para tostar las cabezas",
                 "normalizado": [
-                    "aceite vegetal"
+                    "aceite vegetal para tostar las cabezas"
                 ]
             },
             {
@@ -749,7 +753,7 @@
             {
                 "original": "300 ml de leche entera para remojar la miga",
                 "normalizado": [
-                    "leche"
+                    "leche para remojar la miga"
                 ]
             },
             {
@@ -776,7 +780,8 @@
                 "original": "50 ml de cognac, pisco o brandy",
                 "normalizado": [
                     "cognac",
-                    "pisco o brandy"
+                    "pisco",
+                    "brandy"
                 ]
             },
             {
@@ -791,13 +796,14 @@
                     "oregano",
                     "nuez moscada",
                     "sal",
-                    "pimienta blanca"
+                    "pimienta"
                 ]
             },
             {
                 "original": "320 g de queso mantecoso o chanco rallado grueso (80 g por paila)",
                 "normalizado": [
-                    "queso mantecoso o chanco"
+                    "queso mantecoso",
+                    "queso chanco"
                 ]
             }
         ],
@@ -830,7 +836,7 @@
             {
                 "original": "1 cebolla grande picada en cubitos finos",
                 "normalizado": [
-                    "cebolla en cubitos"
+                    "cebolla"
                 ]
             },
             {
@@ -843,7 +849,7 @@
                 "original": "1 cdita ají de color + 1 ají verde picado fino",
                 "normalizado": [
                     "aji de color",
-                    "aji verde"
+                    "aji"
                 ]
             },
             {
@@ -863,13 +869,13 @@
                 "normalizado": [
                     "cda azucar",
                     "sal",
-                    "pimienta negra"
+                    "pimienta"
                 ]
             },
             {
                 "original": "Tiras de panca (de las propias hojas) para atar",
                 "normalizado": [
-                    "tiras de panca"
+                    "tiras de panca para atar"
                 ]
             },
             {
@@ -939,7 +945,7 @@
             {
                 "original": "1 L de agua tibia para enjuagar el mote",
                 "normalizado": [
-                    "agua"
+                    "agua para enjuagar el mote"
                 ]
             }
         ],
@@ -971,7 +977,7 @@
             {
                 "original": "250 g de zapallo camote cocido en puré seco",
                 "normalizado": [
-                    "zapallo camote en pure seco"
+                    "zapallo camote en pure"
                 ]
             },
             {
@@ -1001,6 +1007,7 @@
             {
                 "original": "Para almíbar: 250 g chancaca, 500 ml agua, cáscara de 1 naranja, 2 ramas canela, 3 clavos olor",
                 "normalizado": [
+                    "almibar chancaca",
                     "agua",
                     "cascara de naranja",
                     "canela",
@@ -1201,7 +1208,7 @@
             {
                 "original": "600 g de posta negra picada a cuchillo o molida gruesa",
                 "normalizado": [
-                    "posta negra a cuchillo o"
+                    "posta a cuchillo"
                 ]
             },
             {
@@ -1252,7 +1259,8 @@
             {
                 "original": "150 g de manteca de cerdo o margarina fría",
                 "normalizado": [
-                    "manteca de cerdo o margarina"
+                    "manteca de cerdo",
+                    "margarina"
                 ]
             },
             {
@@ -1276,13 +1284,13 @@
             {
                 "original": "2 yemas de huevo para la masa",
                 "normalizado": [
-                    "yemas de huevo"
+                    "yemas de huevo para la masa"
                 ]
             },
             {
                 "original": "12 aceitunas negras con carozo",
                 "normalizado": [
-                    "aceitunas negras con carozo"
+                    "aceitunas con carozo"
                 ]
             },
             {
@@ -1300,7 +1308,7 @@
             {
                 "original": "1 huevo batido con 1 cucharada de leche para pincelar",
                 "normalizado": [
-                    "huevo batido con de leche"
+                    "huevo batido con de leche para pincelar"
                 ]
             }
         ],
@@ -1336,7 +1344,8 @@
             {
                 "original": "600 g de posta negra molida gruesa o picada a cuchillo",
                 "normalizado": [
-                    "posta negra o a cuchillo"
+                    "posta",
+                    "a cuchillo"
                 ]
             },
             {
@@ -1381,7 +1390,7 @@
             {
                 "original": "12 aceitunas negras chilenas con carozo",
                 "normalizado": [
-                    "aceitunas negras chilenas con carozo"
+                    "aceitunas chilenas con carozo"
                 ]
             },
             {
@@ -1393,7 +1402,7 @@
             {
                 "original": "6 huevos crudos para el \"pichón\" (opcional)",
                 "normalizado": [
-                    "huevos"
+                    "huevos para el pichon"
                 ]
             },
             {
@@ -1412,20 +1421,20 @@
             {
                 "original": "15 g de hojas de albahaca fresca",
                 "normalizado": [
-                    "de albahaca"
+                    "albahaca"
                 ]
             },
             {
                 "original": "3 cucharadas de Azúcar De Reyes para gratinar",
                 "normalizado": [
-                    "azucar"
+                    "azucar para gratinar"
                 ]
             },
             {
                 "original": "Sal y pimienta negra a gusto",
                 "normalizado": [
                     "sal",
-                    "pimienta negra"
+                    "pimienta"
                 ]
             }
         ],
@@ -1459,7 +1468,7 @@
             {
                 "original": "2.5 L de agua hirviendo",
                 "normalizado": [
-                    "agua hirviendo"
+                    "agua"
                 ]
             },
             {
@@ -1487,7 +1496,7 @@
             {
                 "original": "2 choclos en 3 rodajas cada uno",
                 "normalizado": [
-                    "choclos en cada"
+                    "choclos"
                 ]
             },
             {
@@ -1508,7 +1517,7 @@
                 "original": "Sal y pimienta negra (al final)",
                 "normalizado": [
                     "sal",
-                    "pimienta negra"
+                    "pimienta"
                 ]
             },
             {
