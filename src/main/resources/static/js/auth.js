@@ -26,15 +26,43 @@ const AuthModule = {
     const btnQuickDemo = document.getElementById('btn-quick-demo-login');
     const btnLogout = document.getElementById('btn-logout');
 
-    // Abrir modal
-    if (btnOpen && modal) {
+    const btnGuest = document.getElementById('btn-guest-login');
+    const btnOpenRegister = document.getElementById('btn-open-register');
+
+    // Botón Entrar como Invitado
+    if (btnGuest) {
+      btnGuest.addEventListener('click', () => {
+        this.loginAsGuest();
+      });
+    }
+
+    // Abrir modal o redirigir a login.html si no hay modal
+    if (btnOpen) {
       btnOpen.addEventListener('click', () => {
-        modal.classList.add('open');
-        // Focus primer campo
-        setTimeout(() => {
-          const first = document.getElementById('auth-username');
-          if (first) first.focus();
-        }, 200);
+        if (modal) {
+          modal.classList.add('open');
+          setTimeout(() => {
+            const first = document.getElementById('auth-username');
+            if (first) first.focus();
+          }, 200);
+        } else {
+          window.location.href = 'login.html';
+        }
+      });
+    }
+
+    if (btnOpenRegister) {
+      btnOpenRegister.addEventListener('click', () => {
+        if (modal && tabRegister) {
+          modal.classList.add('open');
+          tabRegister.click();
+          setTimeout(() => {
+            const first = document.getElementById('auth-username');
+            if (first) first.focus();
+          }, 200);
+        } else {
+          window.location.href = 'login.html?mode=register';
+        }
       });
     }
 
@@ -462,6 +490,14 @@ const AuthModule = {
       if (typeof AppModule !== 'undefined') AppModule.renderAll();
       if (typeof DespensaModule !== 'undefined') DespensaModule.renderAll();
 
+      if (window.location.pathname.includes('login.html')) {
+        setTimeout(() => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect') || 'index.html';
+          window.location.href = redirect;
+        }, 500);
+      }
+
     } catch (err) {
       console.error(err);
       this._shakeForm();
@@ -507,6 +543,14 @@ const AuthModule = {
       // Sincronizar la despensa local actual al servidor para el nuevo usuario
       this._syncInventoryToServer();
 
+      if (window.location.pathname.includes('login.html')) {
+        setTimeout(() => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect') || 'index.html';
+          window.location.href = redirect;
+        }, 500);
+      }
+
     } catch (err) {
       console.error(err);
       this._shakeForm();
@@ -516,8 +560,43 @@ const AuthModule = {
     }
   },
 
+  loginAsGuest() {
+    const guestUser = {
+      username: 'Invitado Gourmet',
+      email: '',
+      isGuest: true,
+      savedExisting: [],
+      savedPotential: []
+    };
+    this.token = 'guest_' + Date.now();
+    this.currentUser = guestUser;
+    localStorage.setItem('smartcook_token', this.token);
+    localStorage.setItem('smartcook_user', JSON.stringify(guestUser));
+    this.updateUiLoggedIn();
+    this.showToast('¡Has ingresado como Invitado! Puedes usar la despensa y recetario.', 'success');
+
+    if (window.location.pathname.includes('login.html')) {
+      setTimeout(() => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect') || 'index.html';
+        window.location.href = redirect;
+      }, 400);
+    }
+  },
+
   async checkSession() {
     if (!this.token) return;
+
+    if (this.token.startsWith('guest_')) {
+      const savedUser = localStorage.getItem('smartcook_user');
+      if (savedUser) {
+        try {
+          this.currentUser = JSON.parse(savedUser);
+          this.updateUiLoggedIn();
+        } catch(e) {}
+      }
+      return;
+    }
 
     const savedUser = localStorage.getItem('smartcook_user');
     if (!savedUser) {

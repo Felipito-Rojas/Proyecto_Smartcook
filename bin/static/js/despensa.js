@@ -231,8 +231,9 @@ const DespensaModule = {
       return;
     }
 
-    // Paginación visual suave
+    // Paginación visual suave con DocumentFragment para cero lag
     const visibleItems = list.slice(0, this.state.pickerLimit);
+    const fragment = document.createDocumentFragment();
 
     visibleItems.forEach(ing => {
       const card = document.createElement('div');
@@ -242,21 +243,25 @@ const DespensaModule = {
       const isExist = this.state.existingIngredients.some(i => i.trim().toLowerCase() === norm || norm.includes(i.trim().toLowerCase()) || i.trim().toLowerCase().includes(norm));
       const isPot = !isExist && this.state.potentialIngredients.some(i => i.trim().toLowerCase() === norm || norm.includes(i.trim().toLowerCase()) || i.trim().toLowerCase().includes(norm));
 
-      let statusBadge = '';
-      if (isExist) statusBadge = '<span class="status-tag tag-matched" style="font-size: 0.7rem; margin-top: 2px;">En Casa ✅</span>';
-      else if (isPot) statusBadge = '<span class="status-tag tag-potential" style="font-size: 0.7rem; margin-top: 2px;">Por Comprar 🛒</span>';
+      if (isExist) card.classList.add('is-selected-exist');
+      else if (isPot) card.classList.add('is-selected-pot');
 
       const icon = ing.icon || '🥬';
 
+      let statusHtml = '';
+      if (isExist) statusHtml = '<span style="font-size: 0.72rem; color: #16502A; font-weight: 800;">✓ En despensa</span>';
+      else if (isPot) statusHtml = '<span style="font-size: 0.72rem; color: #A04A00; font-weight: 800;">🛒 Por obtener</span>';
+
       card.innerHTML = `
         <div class="picker-item-info">
-          <span class="picker-item-name">${icon} ${ing.name}</span>
+          <div class="picker-item-icon">${icon}</div>
+          <span class="picker-item-name">${ing.name}</span>
           <span class="picker-item-category">${ing.category || 'Despensa'}</span>
-          ${statusBadge}
+          ${statusHtml}
         </div>
         <div class="picker-item-actions">
-          <button class="btn-picker-action btn-add-exist" title="Agregar a lo que tienes en casa">🥬 Tengo</button>
-          <button class="btn-picker-action btn-add-pot" title="Agregar a lo que podrías comprar">🛒 Comprar</button>
+          <button class="btn-picker-action btn-add-exist" title="Agregar o mantener en tu despensa">${isExist ? '✓ En despensa' : 'En despensa'}</button>
+          <button class="btn-picker-action btn-add-pot" title="Marcar como por obtener">${isPot ? '✓ Obtener' : 'Obtener'}</button>
         </div>
       `;
 
@@ -270,20 +275,22 @@ const DespensaModule = {
         this.addIngredient(ing.name, 'potential');
       });
 
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
+
+    grid.appendChild(fragment);
 
     // Botón para cargar más si hay más de 48 elementos
     if (list.length > this.state.pickerLimit) {
       const loadMoreContainer = document.createElement('div');
       loadMoreContainer.style.gridColumn = '1/-1';
       loadMoreContainer.style.textAlign = 'center';
-      loadMoreContainer.style.padding = '1rem';
+      loadMoreContainer.style.padding = '1.25rem 0.5rem';
 
       const loadMoreBtn = document.createElement('button');
       loadMoreBtn.className = 'btn-preset-chip';
-      loadMoreBtn.style.padding = '0.6rem 1.25rem';
-      loadMoreBtn.style.fontSize = '0.88rem';
+      loadMoreBtn.style.padding = '0.75rem 1.75rem';
+      loadMoreBtn.style.fontSize = '0.9rem';
       loadMoreBtn.textContent = `📋 Mostrar más ingredientes (+${Math.min(48, list.length - this.state.pickerLimit)} de ${list.length})`;
       loadMoreBtn.addEventListener('click', () => {
         this.state.pickerLimit += 48;
@@ -302,7 +309,7 @@ const DespensaModule = {
 
     if (targetGrid === 'existing') {
       if (this.state.existingIngredients.some(i => i.toLowerCase() === norm)) {
-        this.showToast(`"${clean}" ya está en lo que tienes en casa`, 'warning');
+        this.showToast(`"${clean}" ya está en tu despensa`, 'warning');
         return;
       }
       this.state.potentialIngredients = this.state.potentialIngredients.filter(i => i.toLowerCase() !== norm);
@@ -310,12 +317,12 @@ const DespensaModule = {
       this.showToast(`"${clean}" añadido a tu despensa 🥬`, 'success');
     } else {
       if (this.state.potentialIngredients.some(i => i.toLowerCase() === norm)) {
-        this.showToast(`"${clean}" ya está en tus compras`, 'warning');
+        this.showToast(`"${clean}" ya está en por obtener`, 'warning');
         return;
       }
       this.state.existingIngredients = this.state.existingIngredients.filter(i => i.toLowerCase() !== norm);
       this.state.potentialIngredients.push(clean);
-      this.showToast(`"${clean}" añadido a compras 🛒`, 'success');
+      this.showToast(`"${clean}" añadido a por obtener 🛒`, 'success');
     }
 
     this.renderAll();
@@ -328,7 +335,7 @@ const DespensaModule = {
       this.showToast(`"${removed[0]}" eliminado de tu despensa`, 'warning');
     } else {
       const removed = this.state.potentialIngredients.splice(index, 1);
-      this.showToast(`"${removed[0]}" eliminado de compras`, 'warning');
+      this.showToast(`"${removed[0]}" eliminado de por obtener`, 'warning');
     }
     this.renderAll();
     this.persistLocalState();
@@ -338,7 +345,7 @@ const DespensaModule = {
     if (fromGrid === 'existing') {
       const [item] = this.state.existingIngredients.splice(index, 1);
       this.state.potentialIngredients.push(item);
-      this.showToast(`"${item}" movido a por comprar 🛒`, 'success');
+      this.showToast(`"${item}" movido a por obtener 🛒`, 'success');
     } else {
       const [item] = this.state.potentialIngredients.splice(index, 1);
       this.state.existingIngredients.push(item);
@@ -381,71 +388,80 @@ const DespensaModule = {
     this.persistLocalState();
     this.showToast('¡Despensa guardada! Buscando recetas...', 'success');
     setTimeout(() => {
-      window.location.href = 'index.html?mode=pantry';
+      window.location.href = 'filtros.html?mode=pantry';
     }, 350);
   },
 
   renderAll() {
-    this.renderCuadrillas();
     this.renderCatalogPicker();
+    this.renderSelectionSummary();
+    this.updateDockCounts();
   },
 
-  renderCuadrillas() {
-    // Cuadrilla Izquierda: Existentes
-    const trayExist = document.getElementById('pantry-existing-tray');
-    const badgeExist = document.getElementById('pantry-existing-count');
+  updateDockCounts() {
     const dockExist = document.getElementById('dock-existing-count');
-
-    if (badgeExist) badgeExist.textContent = `${this.state.existingIngredients.length} ingredientes`;
-    if (dockExist) dockExist.textContent = this.state.existingIngredients.length;
-
-    if (trayExist) {
-      if (this.state.existingIngredients.length === 0) {
-        trayExist.innerHTML = '<span class="tray-empty-notice">Aún no has añadido ingredientes. Usa el buscador o pulsa en los ingredientes del catálogo.</span>';
-      } else {
-        trayExist.innerHTML = '';
-        this.state.existingIngredients.forEach((item, idx) => {
-          const pill = document.createElement('div');
-          pill.className = 'inventory-pill pill-existing';
-          pill.innerHTML = `
-            <span>🥬 ${item}</span>
-            <button class="pill-move-btn" title="Mover a Por Comprar">➡️ Comprar</button>
-            <button class="pill-remove-btn" title="Eliminar ingrediente">&times;</button>
-          `;
-          pill.querySelector('.pill-move-btn').addEventListener('click', () => this.moveIngredient(idx, 'existing'));
-          pill.querySelector('.pill-remove-btn').addEventListener('click', () => this.removeIngredient(idx, 'existing'));
-          trayExist.appendChild(pill);
-        });
-      }
-    }
-
-    // Cuadrilla Derecha: Potenciales
-    const trayPot = document.getElementById('pantry-potential-tray');
-    const badgePot = document.getElementById('pantry-potential-count');
     const dockPot = document.getElementById('dock-potential-count');
-
-    if (badgePot) badgePot.textContent = `${this.state.potentialIngredients.length} ingredientes`;
+    if (dockExist) dockExist.textContent = this.state.existingIngredients.length;
     if (dockPot) dockPot.textContent = this.state.potentialIngredients.length;
+  },
 
-    if (trayPot) {
-      if (this.state.potentialIngredients.length === 0) {
-        trayPot.innerHTML = '<span class="tray-empty-notice">No has añadido ingredientes por comprar.</span>';
-      } else {
-        trayPot.innerHTML = '';
-        this.state.potentialIngredients.forEach((item, idx) => {
-          const pill = document.createElement('div');
-          pill.className = 'inventory-pill pill-potential';
-          pill.innerHTML = `
-            <span>🛒 ${item}</span>
-            <button class="pill-move-btn" title="Mover a Tengo en Casa">⬅️ En Casa</button>
-            <button class="pill-remove-btn" title="Eliminar ingrediente">&times;</button>
-          `;
-          pill.querySelector('.pill-move-btn').addEventListener('click', () => this.moveIngredient(idx, 'potential'));
-          pill.querySelector('.pill-remove-btn').addEventListener('click', () => this.removeIngredient(idx, 'potential'));
-          trayPot.appendChild(pill);
-        });
-      }
+  renderSelectionSummary() {
+    const container = document.getElementById('selection-summary-container');
+    if (!container) return;
+
+    const hasExist = this.state.existingIngredients.length > 0;
+    const hasPot = this.state.potentialIngredients.length > 0;
+
+    if (!hasExist && !hasPot) {
+      container.innerHTML = '';
+      return;
     }
+
+    // Build existing pills
+    const existPills = this.state.existingIngredients.map((item, idx) => `
+      <span class="summary-pill summary-pill-exist">
+        🥬 ${item}
+        <button class="pill-remove-x" data-idx="${idx}" data-grid="existing" title="Quitar">&times;</button>
+      </span>
+    `).join('');
+
+    // Build potential pills
+    const potPills = this.state.potentialIngredients.map((item, idx) => `
+      <span class="summary-pill summary-pill-pot">
+        🛒 ${item}
+        <button class="pill-remove-x" data-idx="${idx}" data-grid="potential" title="Quitar">&times;</button>
+      </span>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="selection-summary-panel">
+        <div class="selection-summary-title">📋 Tu Selección Actual</div>
+        <div class="selection-summary-columns">
+          <div class="summary-col summary-col-exist">
+            <div class="summary-col-heading">🥬 En Despensa (${this.state.existingIngredients.length})</div>
+            <div class="summary-pills-wrap">
+              ${hasExist ? existPills : '<span class="summary-empty-hint">Sin ingredientes en despensa</span>'}
+            </div>
+          </div>
+          <div class="summary-col summary-col-pot">
+            <div class="summary-col-heading">🛒 Por Obtener (${this.state.potentialIngredients.length})</div>
+            <div class="summary-pills-wrap">
+              ${hasPot ? potPills : '<span class="summary-empty-hint">Sin ingredientes por obtener</span>'}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Bind remove buttons
+    container.querySelectorAll('.pill-remove-x').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.getAttribute('data-idx'));
+        const grid = btn.getAttribute('data-grid');
+        this.removeIngredient(idx, grid);
+      });
+    });
   },
 
   showToast(message, type = 'success') {

@@ -1,0 +1,97 @@
+package com.smartcookia.service;
+
+import com.smartcookia.model.Category;
+import com.smartcookia.model.OptimizationResult;
+import com.smartcookia.model.Recipe;
+import com.smartcookia.optimizer.RecipeOptimizer;
+import com.smartcookia.repository.RecipeRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Servicio Central de Gestión de Recetas, Catálogo y Optimización Gastronómica.
+ */
+public class RecipeService {
+
+    private static RecipeService instance;
+    private final RecipeRepository repository;
+    private final RecipeOptimizer optimizer;
+
+    private RecipeService() {
+        this.repository = new RecipeRepository();
+        this.optimizer = new RecipeOptimizer();
+    }
+
+    public static synchronized RecipeService getInstance() {
+        if (instance == null) {
+            instance = new RecipeService();
+        }
+        return instance;
+    }
+
+    /**
+     * Retorna todas las recetas activas en el catálogo.
+     */
+    public List<Recipe> getAllRecipes() {
+        return repository.findAll();
+    }
+
+    /**
+     * Busca una receta por su ID.
+     */
+    public Optional<Recipe> getRecipeById(String id) {
+        return repository.findById(id);
+    }
+
+    /**
+     * Agrega una receta al catálogo garantizando no duplicados.
+     */
+    public boolean addRecipe(Recipe recipe) {
+        return repository.addOrUpdate(recipe);
+    }
+
+    /**
+     * Importa recetas en lote desde una cadena JSON (e.g. salida de Scrapy).
+     */
+    public int importRecipesFromJson(String jsonContent) {
+        return repository.importFromJson(jsonContent);
+    }
+
+    /**
+     * Recarga el recetario desde el archivo JSON de datos.
+     */
+    public boolean reloadRecipes() {
+        return repository.reload();
+    }
+
+    /**
+     * Obtiene el repositorio subyacente para operaciones de datos avanzadas.
+     */
+    public RecipeRepository getRepository() {
+        return repository;
+    }
+
+    /**
+     * Ejecuta la optimización y categorización de recetas contra las dos cuadrillas de despensa.
+     */
+    public List<OptimizationResult> optimize(List<String> existingIngredients,
+                                            List<String> potentialIngredients,
+                                            String categoryName,
+                                            String matchMode,
+                                            int maxTimeMinutes,
+                                            String difficulty,
+                                            String sortBy) {
+        Category cat = Category.fromString(categoryName);
+        return optimizer.filterAndOptimize(
+                repository.findAll(),
+                existingIngredients,
+                potentialIngredients,
+                cat,
+                matchMode,
+                maxTimeMinutes,
+                difficulty,
+                sortBy
+        );
+    }
+}

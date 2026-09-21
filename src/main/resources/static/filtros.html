@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorador de Recetas & Filtros Avanzados — SmartcookIA 🍲</title>
+  <meta name="description"
+    content="Filtra más de 7.400 recetas gourmet y caseras por página web de origen (De Reyes, Gourmet, Martita), dificultad de pasos y tiempos exactos.">
+
+  <!-- Tipografía Editorial de Alta Gama -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="top" class="filters-page-body">
+
+  <!-- Cursor interactivo -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Cabecera Editorial de Alta Gama -->
+  <header class="app-header">
+    <div class="header-top-bar">
+      <a href="index.html" class="brand-block" title="SmartcookIA - Inicio">
+        <div class="brand-logo-frame">
+          <img src="images/logo.jpg" alt="SmartcookIA Logo" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Smartcook<span class="accent-gold">IA</span></span>
+          <span class="brand-subtitle">HAUTE CUISINE & RECETARIO INTELIGENTE</span>
+        </div>
+      </a>
+
+      <nav class="header-nav-menu" aria-label="Navegación principal">
+        <a href="index.html" class="nav-item">INICIO</a>
+        <a href="filtros.html" class="nav-item active">FILTROS & RECETAS</a>
+        <a href="despensa.html" class="nav-item">
+          MI DESPENSA <span class="nav-pill-ia">IA</span>
+        </a>
+        <a href="login.html" class="nav-item">MI CUENTA</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Widget de Usuario Logueado -->
+        <div id="user-profile-widget" class="user-profile-widget" style="display: none;">
+          <div class="user-avatar-initial" id="user-avatar-text">C</div>
+          <span class="user-display-name" id="user-display-name">chef_demo</span>
+          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">Salir</button>
+        </div>
+
+        <!-- Botones que dirigen a login.html -->
+        <a href="login.html" class="btn-nav-login" id="btn-open-auth" title="Iniciar sesión">
+          <span>Ingresar</span>
+        </a>
+
+        <a href="login.html?mode=register" class="btn-nav-register" id="btn-open-register" title="Crear tu cuenta">
+          <span>Crear cuenta</span>
+          <span class="btn-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Encabezado de la Página de Filtros -->
+  <section class="filters-page-hero">
+    <div class="filters-page-hero-inner">
+      <div class="hero-eyebrow-line" style="justify-content: center;">
+        <span class="gold-line"></span>
+        <span class="eyebrow-text">CATÁLOGO INDEXADO & SCRAPEADO</span>
+        <span class="gold-line"></span>
+      </div>
+      <h1 class="filters-page-title">Explorador de Recetas & Filtros</h1>
+      <p class="filters-page-subtitle">
+        Filtra entre más de 7.400 recetas por sitio web de origen, dificultad de pasos, tiempos y tu propia despensa.
+      </p>
+
+      <!-- Buscador Primario de Filtros -->
+      <div class="filters-search-bar-wrap">
+        <div class="floating-search-inner" style="box-shadow: 0 10px 30px rgba(45, 30, 20, 0.08);">
+          <div class="search-input-group">
+            <span class="search-ornament-icon">🔍</span>
+            <input type="text" id="recipe-search-input" class="search-editorial-input"
+              placeholder="Busca por nombre o ingrediente: Cazuela, Empanadas, Pastel de Choclo, Torta..."
+              autocomplete="off">
+          </div>
+          <div class="search-meta-group">
+            <span class="cuadrilla-counter-tag" id="results-count-text">Cargando recetas...</span>
+          </div>
+        </div>
+
+        <!-- Tags Rápidos -->
+        <div class="trending-tags-row" style="margin-top: 0.75rem;">
+          <span class="trending-label">🔥 Populares:</span>
+          <button class="trending-tag-pill" data-query="Pastel de Choclo">Pastel de Choclo</button>
+          <button class="trending-tag-pill" data-query="Empanadas">Empanadas de Pino</button>
+          <button class="trending-tag-pill" data-query="Cazuela">Cazuela de Vacuno</button>
+          <button class="trending-tag-pill" data-query="Milhojas">Torta Milhojas</button>
+          <button class="trending-tag-pill" data-query="Pan">Pan Amasado</button>
+          <button class="trending-tag-pill" data-query="Pollo">Pollo al Horno</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal: Panel de Filtros y Cuadrícula -->
+  <main class="main-viewport" style="margin-top: 1.5rem;">
+
+    <!-- Panel de Filtros Culinarios y Despensa (Estructura Modular Editorial) -->
+    <section class="filter-controls-panel">
+      <div class="filters-header-row">
+        <div class="filters-title-wrap">
+          <h2 class="filters-panel-heading">🎯 Configuración de Filtros de Precisión</h2>
+          <p class="filters-panel-sub">Parámetros avanzados para descubrir recetas a la medida de tu despensa y tiempo</p>
+        </div>
+      </div>
+
+      <!-- MODO DE RECETARIO EN CÁPSULA SEGMENTADA -->
+      <div class="filter-segmented-capsule" id="pantry-mode-strip">
+        <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
+          <span>🍽️ Catálogo Completo</span>
+        </button>
+        <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
+          title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
+          <span>🥬 Solo con lo que Tengo en Casa</span>
+        </button>
+        <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
+          title="Mostrar recetas viables con tu despensa y compras planeadas">
+          <span>🛒 Viables con Despensa + Compras</span>
+        </button>
+      </div>
+
+      <!-- CUADRÍCULA DE MÓDULOS AGRUPADOS (CERO BOTONES SUELTOS) -->
+      <div class="filter-modules-grid">
+
+        <!-- MÓDULO 1: FUENTES WEB SCRAPEADAS -->
+        <div class="filter-module-card" id="source-filter-section">
+          <div class="filter-module-header">
+            <span class="filter-module-title">🌐 Fuentes Web de Origen</span>
+            <div class="source-filter-actions">
+              <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">✅ Todas</button>
+              <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">❌ Ninguna</button>
+            </div>
+          </div>
+          <div class="source-chips-container" id="source-chips-container">
+            <div class="source-loading-placeholder">
+              <span>⏳ Cargando fuentes de recetas...</span>
+            </div>
+          </div>
+          <div class="source-summary" id="source-summary">
+            <span id="source-summary-text"></span>
+          </div>
+        </div>
+
+        <!-- MÓDULO 2: DIFICULTAD Y PASOS -->
+        <div class="filter-module-card">
+          <div class="filter-module-header">
+            <span class="filter-module-title">🪜 Dificultad &amp; Pasos</span>
+          </div>
+          
+          <div class="difficulty-button-strip">
+            <button class="btn-difficulty-filter active" data-difficulty="TODAS">
+              <span>🍽️ Todas</span>
+            </button>
+            <button class="btn-difficulty-filter" data-difficulty="Fácil" title="Recetas de 1 a 4 pasos simples">
+              <span>👶 Fácil <small>(1-4)</small></span>
+            </button>
+            <button class="btn-difficulty-filter" data-difficulty="Media" title="Recetas de 5 a 7 pasos">
+              <span>👨‍🍳 Media <small>(5-7)</small></span>
+            </button>
+            <button class="btn-difficulty-filter" data-difficulty="Difícil" title="Recetas complejas de 8 o más pasos">
+              <span>🧑‍🍳 Difícil <small>(8+)</small></span>
+            </button>
+          </div>
+
+          <!-- Slider interactivo para cantidad máxima de pasos -->
+          <div class="slider-control-card">
+            <div class="slider-info-row">
+              <span class="slider-caption">🎚️ Límite de pasos:</span>
+              <span class="slider-active-value" id="steps-range-label">Sin límite</span>
+            </div>
+            <div class="slider-track-wrap">
+              <span class="slider-extreme-hint">1</span>
+              <input type="range" id="steps-range-slider" min="2" max="30" value="30" class="kitchen-range-slider">
+              <span class="slider-extreme-hint">30+</span>
+            </div>
+            <div class="slider-legend-row">
+              <span class="legend-chip">🟢 Rápida</span>
+              <span class="legend-chip">🟡 Media</span>
+              <span class="legend-chip">🔴 Gourmet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MÓDULO 3: TIEMPO DE PREPARACIÓN Y CONSEJO DEL CHEF -->
+        <div class="filter-module-card" style="grid-column: 1 / -1;">
+          <div class="filter-module-header">
+            <span class="filter-module-title">⏱️ Tiempo Máximo de Preparación &amp; Recomendación</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: center;">
+            <div class="filter-time-group">
+              <label for="filter-max-time" class="filter-time-label">Selecciona el tiempo disponible:</label>
+              <select id="filter-max-time" class="select-editorial-dropdown">
+                <option value="0">⏱️ Cualquier tiempo disponible</option>
+                <option value="20">⚡ Hasta 20 minutos (Muy rápida)</option>
+                <option value="35">⏱️ Hasta 35 minutos</option>
+                <option value="50">⏱️ Hasta 50 minutos</option>
+                <option value="75">⏱️ Hasta 1 hora y 15 min</option>
+              </select>
+            </div>
+            <div class="quick-tips-box">
+              💡 <strong>Tip Culinario:</strong> Haz clic sobre cualquier receta para explorar su lista exacta de ingredientes con unidades y los pasos completos de cocción.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CUADRÍCULA DE RECETAS OPTIMIZADA CON LAZY LOADING (CERO LAG) -->
+    <section class="recipes-grid-section">
+      <div class="recipes-output-grid" id="recipes-grid-container">
+        <!-- Renderizado dinámico eficiente desde app.js -->
+      </div>
+
+      <!-- Botón de Paginación Lazy / Cargar Más -->
+      <div class="load-more-wrapper" id="load-more-wrapper" style="display: none;">
+        <button class="btn-load-more" id="btn-load-more">
+          <span>📖 Cargar más recetas deliciosas</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DETALLE DE RECETA -->
+  <div class="modal-screen-backdrop" id="recipe-modal">
+    <div class="modal-window-card modal-recipe-card">
+      <div class="modal-window-header">
+        <div>
+          <h3 class="modal-window-title" id="modal-recipe-title">Título de Receta</h3>
+          <p class="modal-window-subtitle" id="modal-recipe-subtitle">Detalle completo e ingredientes</p>
+        </div>
+        <button class="btn-close-window" id="btn-close-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="recipe-detail-body" id="modal-recipe-body">
+        <!-- Contenido generado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones Toast -->
+  <div class="toast-notifications-rack" id="toast-container"></div>
+
+  <!-- Botón Scroll to Top -->
+  <button class="btn-scroll-top" id="btn-scroll-top" title="Volver arriba">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/editorial-ui.js"></script>
+</body>
+
+</html>

@@ -231,8 +231,9 @@ const DespensaModule = {
       return;
     }
 
-    // Paginación visual suave
+    // Paginación visual suave con DocumentFragment para cero lag
     const visibleItems = list.slice(0, this.state.pickerLimit);
+    const fragment = document.createDocumentFragment();
 
     visibleItems.forEach(ing => {
       const card = document.createElement('div');
@@ -248,19 +249,19 @@ const DespensaModule = {
       const icon = ing.icon || '🥬';
 
       let statusHtml = '';
-      if (isExist) statusHtml = '<span style="font-size: 0.7rem; color: var(--color-pantry); font-weight: 700;">✅ En despensa</span>';
-      else if (isPot) statusHtml = '<span style="font-size: 0.7rem; color: var(--color-potential); font-weight: 700;">🛒 Por obtener</span>';
+      if (isExist) statusHtml = '<span style="font-size: 0.72rem; color: #16502A; font-weight: 800;">✓ En despensa</span>';
+      else if (isPot) statusHtml = '<span style="font-size: 0.72rem; color: #A04A00; font-weight: 800;">🛒 Por obtener</span>';
 
       card.innerHTML = `
         <div class="picker-item-info">
-          <span class="picker-item-icon">${icon}</span>
+          <div class="picker-item-icon">${icon}</div>
           <span class="picker-item-name">${ing.name}</span>
           <span class="picker-item-category">${ing.category || 'Despensa'}</span>
           ${statusHtml}
         </div>
         <div class="picker-item-actions">
-          <button class="btn-picker-action btn-add-exist" title="Agregar a tu despensa">En despensa</button>
-          <button class="btn-picker-action btn-add-pot" title="Marcar como por obtener">Obtener</button>
+          <button class="btn-picker-action btn-add-exist" title="Agregar o mantener en tu despensa">${isExist ? '✓ En despensa' : 'En despensa'}</button>
+          <button class="btn-picker-action btn-add-pot" title="Marcar como por obtener">${isPot ? '✓ Obtener' : 'Obtener'}</button>
         </div>
       `;
 
@@ -274,20 +275,22 @@ const DespensaModule = {
         this.addIngredient(ing.name, 'potential');
       });
 
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
+
+    grid.appendChild(fragment);
 
     // Botón para cargar más si hay más de 48 elementos
     if (list.length > this.state.pickerLimit) {
       const loadMoreContainer = document.createElement('div');
       loadMoreContainer.style.gridColumn = '1/-1';
       loadMoreContainer.style.textAlign = 'center';
-      loadMoreContainer.style.padding = '1rem';
+      loadMoreContainer.style.padding = '1.25rem 0.5rem';
 
       const loadMoreBtn = document.createElement('button');
       loadMoreBtn.className = 'btn-preset-chip';
-      loadMoreBtn.style.padding = '0.6rem 1.25rem';
-      loadMoreBtn.style.fontSize = '0.88rem';
+      loadMoreBtn.style.padding = '0.75rem 1.75rem';
+      loadMoreBtn.style.fontSize = '0.9rem';
       loadMoreBtn.textContent = `📋 Mostrar más ingredientes (+${Math.min(48, list.length - this.state.pickerLimit)} de ${list.length})`;
       loadMoreBtn.addEventListener('click', () => {
         this.state.pickerLimit += 48;
@@ -385,7 +388,7 @@ const DespensaModule = {
     this.persistLocalState();
     this.showToast('¡Despensa guardada! Buscando recetas...', 'success');
     setTimeout(() => {
-      window.location.href = 'index.html?mode=pantry';
+      window.location.href = 'filtros.html?mode=pantry';
     }, 350);
   },
 

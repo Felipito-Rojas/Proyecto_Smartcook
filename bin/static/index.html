@@ -4,343 +4,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartcookIA - Tu Recetario Casero Inteligente 🍲</title>
+  <title>SmartcookIA — Alta Cocina & Recetario Inteligente 👑</title>
   <meta name="description"
-    content="Explora más de 1300 recetas caseras con información detallada, pasos ilustrados, filtros de dificultad por pasos y tiempos de preparación.">
+    content="Descubre más de 7.400 recetas gourmet y caseras con ingredientes reales, filtros dedicados por página web y optimización con inteligencia artificial.">
 
-  <!-- Tipografía moderna y familiar (Plus Jakarta Sans y Outfit) -->
+  <!-- Tipografía Editorial de Alta Gama: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <!-- Hoja de Estilos Cálida, Familiar y Redondeada -->
+  <!-- Hoja de Estilos Editorial y Minimalista de Lujo -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body id="top">
 
   <!-- ========================================================================
-       CABECERA PRINCIPAL
+       CURSOR INTERACTIVO DINÁMICO & MAGNÉTICO
+       ======================================================================== -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ========================================================================
+       CABECERA EDITORIAL DE ALTA GAMA (STICKY CON BLUR)
        ======================================================================== -->
   <header class="app-header">
     <div class="header-top-bar">
-      <a href="index.html" class="brand-block">
-        <div class="brand-symbol">🍲</div>
+
+      <!-- Logotipo de Lujo con Isotipo Heráldico -->
+      <a href="index.html" class="brand-block" title="SmartcookIA - Inicio">
+        <div class="brand-logo-frame">
+          <img src="images/logo.jpg" alt="SmartcookIA Logo" class="brand-logo-img">
+        </div>
         <div class="brand-text">
-          <h1>SmartcookIA</h1>
-          <div class="brand-subtitle">Cocina Casera & Recetario Completo</div>
+          <span class="brand-title">Smartcook<span class="accent-gold">IA</span></span>
+          <span class="brand-subtitle">HAUTE CUISINE & RECETARIO INTELIGENTE</span>
         </div>
       </a>
 
-      <div class="header-actions">
-        <!-- Acceso a Despensa -->
-        <a href="despensa.html" class="btn-pantry-cta" id="btn-menu-pantry-cta"
-          title="Organizar los ingredientes que tienes en casa">
-          <span class="btn-icon">🥗</span>
-          <span>Mi Despensa</span>
+      <!-- Menú de Navegación Central Minimalista -->
+      <nav class="header-nav-menu" aria-label="Navegación principal">
+        <a href="index.html" class="nav-item active">INICIO</a>
+        <a href="filtros.html" class="nav-item">FILTROS & RECETAS</a>
+        <a href="despensa.html" class="nav-item">
+          MI DESPENSA <span class="nav-pill-ia">IA</span>
         </a>
+        <a href="login.html" class="nav-item">MI CUENTA</a>
+      </nav>
 
+      <!-- Acciones de Cabecera (Derecha) -->
+      <div class="header-actions">
         <!-- Widget de Usuario Logueado -->
         <div id="user-profile-widget" class="user-profile-widget" style="display: none;">
           <div class="user-avatar-initial" id="user-avatar-text">C</div>
           <span class="user-display-name" id="user-display-name">chef_demo</span>
-          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">🚪 Salir</button>
+          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">Salir</button>
         </div>
 
-        <button class="btn-header-action" id="btn-open-auth" title="Iniciar sesión o crear tu cuenta">
-          <span>👤 Mi Cuenta</span>
-        </button>
+        <!-- Botón Ingresar → login.html -->
+        <a href="login.html" class="btn-nav-login" id="btn-open-auth" title="Iniciar sesión">
+          <span>Ingresar</span>
+        </a>
 
-        <button class="btn-header-action" id="btn-open-telemetry" title="Ver resumen de tu cocina y recetario">
-          <span>📊 Estado (<span id="total-recipes-count">1349</span>)</span>
-        </button>
+        <!-- Botón Crear Cuenta → login.html?mode=register -->
+        <a href="login.html?mode=register" class="btn-nav-register" id="btn-open-register" title="Crear tu cuenta">
+          <span>Crear cuenta</span>
+          <span class="btn-arrow">→</span>
+        </a>
       </div>
     </div>
   </header>
 
   <!-- ========================================================================
-       HERO FAMILIAR CON BUSCADOR Y RESUMEN
+       HERO SLIDER DE LUJO CON DISIPACIÓN SUAVE (CROSSFADE)
        ======================================================================== -->
-  <section class="kitchen-hero-banner">
-    <div class="hero-content-wrapper">
-      <div class="hero-badge">🥘 Recetario Tradicional & Moderno</div>
-      <h2 class="hero-title">¿Qué te gustaría cocinar hoy?</h2>
-      <p class="hero-subtitle">
-        Descubre cientos de recetas con ingredientes completos, fotos reales y preparación detallada paso a paso.
-      </p>
+  <section class="hero-slider-section" id="hero-slider-section">
+    <div class="hero-slider-viewport" id="hero-slider-container">
 
-      <!-- Buscador Rápido y Amigable -->
-      <div class="hero-search-box">
-        <span class="search-box-icon">🔍</span>
-        <input type="text" id="recipe-search-input" class="search-input-field"
-          placeholder="Busca por nombre: Guiso, Torta, Empanadas, Pollo, Sopa..." autocomplete="off">
+      <!-- SLIDE 1: Cocina Inteligente & Recetas de Autor -->
+      <article class="hero-slide active" data-slide-index="0">
+        <div class="hero-slide-bg" style="background-image: url('images/hero_slide_1.jpg');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-container">
+          <div class="hero-text-content">
+            <div class="hero-eyebrow-line">
+              <span class="gold-line"></span>
+              <span class="eyebrow-text">ARTE CULINARIO & TRADICIÓN</span>
+            </div>
+            <h1 class="hero-headline">
+              Cocina<br>
+              <span class="accent-gold">Inteligente</span>
+            </h1>
+            <p class="hero-description">
+              Accede a más de 7.400 preparaciones con ingredientes reales, tiempos precisos y pasos detallados.
+              Cocina como un maestro con lo que tienes en casa.
+            </p>
+            <div class="hero-buttons-row">
+              <a href="#recetario" class="btn-hero-dark">
+                <span>Explorar Recetas</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="despensa.html" class="btn-hero-outline">
+                <span>Mi Despensa</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual-card">
+            <img src="images/hero_slide_1.jpg" alt="Alta Cocina Tradicional" class="hero-card-img">
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2: De la Web a tu Mesa / De Reyes, Gourmet & Martita -->
+      <article class="hero-slide" data-slide-index="1">
+        <div class="hero-slide-bg" style="background-image: url('images/hero_slide_2.jpg');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-container">
+          <div class="hero-text-content">
+            <div class="hero-eyebrow-line">
+              <span class="gold-line"></span>
+              <span class="eyebrow-text">INGREDIENTES & CALIDAD</span>
+            </div>
+            <h2 class="hero-headline">
+              De la Web<br>
+              <span class="accent-gold">a tu Mesa</span>
+            </h2>
+            <p class="hero-description">
+              Martita, Gourmet y De Reyes reunidas en una experiencia culinaria unificada. Filtra por tus sitios
+              favoritos y descubre nuevas preparaciones cada día.
+            </p>
+            <div class="hero-buttons-row">
+              <a href="#source-filter-section" class="btn-hero-dark">
+                <span>Filtrar por Fuentes</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="#recetario" class="btn-hero-outline">
+                <span>Ver Todas</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual-card">
+            <img src="images/hero_slide_2.jpg" alt="Colección de Despensa Gourmet" class="hero-card-img">
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3: Despensa con Inteligencia Artificial -->
+      <article class="hero-slide" data-slide-index="2">
+        <div class="hero-slide-bg" style="background-image: url('images/hero_slide_3.jpg');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-container">
+          <div class="hero-text-content">
+            <div class="hero-eyebrow-line">
+              <span class="gold-line"></span>
+              <span class="eyebrow-text">CERO DESPERDICIO</span>
+            </div>
+            <h2 class="hero-headline">
+              Despensa<br>
+              <span class="accent-gold">con IA</span>
+            </h2>
+            <p class="hero-description">
+              Descubre qué recetas puedes preparar hoy según lo que ya tienes en tus estantes. Máxima inspiración
+              gourmet, ahorro diario y preparación paso a paso.
+            </p>
+            <div class="hero-buttons-row">
+              <a href="despensa.html" class="btn-hero-dark">
+                <span>Organizar Despensa</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="#recetario" class="btn-hero-outline">
+                <span>Recetas Rápidas</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual-card">
+            <img src="images/hero_slide_3.jpg" alt="Repostería y Panadería de Autor" class="hero-card-img">
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Controles del Slider: Flechas Laterales Minimalistas -->
+    <button class="slider-arrow-btn prev" id="slider-prev-btn" aria-label="Slide anterior">‹</button>
+    <button class="slider-arrow-btn next" id="slider-next-btn" aria-label="Slide siguiente">›</button>
+
+    <!-- Indicadores de Puntos Dorados -->
+    <div class="slider-indicators-row">
+      <button class="slider-dot active" data-slide="0" aria-label="Ir al slide 1"></button>
+      <button class="slider-dot" data-slide="1" aria-label="Ir al slide 2"></button>
+      <button class="slider-dot" data-slide="2" aria-label="Ir al slide 3"></button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       BARRA DE BÚSQUEDA FLOTANTE (POR DELANTE DEL SLIDER CON Z-INDEX)
+       ======================================================================== -->
+  <div class="floating-search-wrapper" id="hero-floating-search-bar">
+    <div class="floating-search-inner">
+      <div class="search-input-group">
+        <span class="search-ornament-icon">🔍</span>
+        <input type="text" id="recipe-search-input" class="search-editorial-input"
+          placeholder="Busca entre más de 7.400 recetas: Cazuela, Empanadas, Pastel de Choclo, Torta, Pollo..."
+          autocomplete="off">
+      </div>
+      <div class="search-meta-group">
+        <span class="search-count-badge" id="search-total-badge">7.400+ Recetas</span>
+        <button class="btn-editorial-search" id="btn-hero-search-action" title="Buscar">
+          <span>Buscar</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Píldoras de Tendencias / Sugerencias Rápidas -->
+    <div class="trending-tags-row">
+      <span class="trending-label">🔥 Populares:</span>
+      <button class="trending-tag-pill" data-query="Pastel de Choclo">Pastel de Choclo</button>
+      <button class="trending-tag-pill" data-query="Empanadas">Empanadas de Pino</button>
+      <button class="trending-tag-pill" data-query="Cazuela">Cazuela de Vacuno</button>
+      <button class="trending-tag-pill" data-query="Milhojas">Torta Milhojas</button>
+      <button class="trending-tag-pill" data-query="Pan">Pan Amasado</button>
+      <button class="trending-tag-pill" data-query="Pollo">Pollo al Horno</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECCIÓN "EXPLORA POR CATEGORÍA" (ESTILO DE LA IMAGEN DE REFERENCIA)
+       ======================================================================== -->
+  <section class="explore-categories-section" id="explore-categories-section">
+    <div class="section-editorial-header">
+      <h3 class="section-editorial-title">Explora por Categoría</h3>
+      <p class="section-editorial-sub">Encuentra la preparación perfecta para tu mesa y tu despensa</p>
+    </div>
+
+    <div class="categories-cards-track">
+      <div class="category-card" data-category-query="sopa" title="Sopas y Cazuelas tradicionales">
+        <div class="category-icon-bubble">🍲</div>
+        <span class="category-title">Sopas y Cazuelas</span>
+      </div>
+
+      <div class="category-card" data-category-query="carne" title="Platos principales y carnes">
+        <div class="category-icon-bubble">🥩</div>
+        <span class="category-title">Platos de Fondo</span>
+      </div>
+
+      <div class="category-card" data-category-query="torta" title="Repostería fina y panadería">
+        <div class="category-icon-bubble">🍰</div>
+        <span class="category-title">Repostería & Panes</span>
+      </div>
+
+      <div class="category-card" data-category-query="ensalada" title="Ensaladas y entradas frescas">
+        <div class="category-icon-bubble">🥗</div>
+        <span class="category-title">Ensaladas & Entradas</span>
+      </div>
+
+      <div class="category-card" data-category-query="empanada" title="Empanadas y masas tradicionales">
+        <div class="category-icon-bubble">🥟</div>
+        <span class="category-title">Empanadas & Masas</span>
+      </div>
+
+      <div class="category-card" data-category-query="rapida" title="Platos rápidos listos en menos de 25 minutos">
+        <div class="category-icon-bubble">⏱️</div>
+        <span class="category-title">Cocina Rápida</span>
+      </div>
+
+      <div class="category-card" data-category-query="vegetariano" title="Opciones 100% vegetarianas y saludables">
+        <div class="category-icon-bubble">🥑</div>
+        <span class="category-title">Vegetariano</span>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       ÁREA PRINCIPAL DE CONTENIDO & FILTROS DE DIFICULTAD POR PASOS
+       CTA EDITORIAL: EXPLORAR EL RECETARIO COMPLETO
        ======================================================================== -->
-  <main class="main-viewport">
-
-    <!-- Panel de Filtros Interactivos -->
-    <section class="filter-controls-panel">
-      <div class="filters-header-row">
-        <div class="filters-title-wrap">
-          <h3 class="filters-panel-heading">🎯 Filtros Culinarios & Despensa</h3>
-          <p class="filters-panel-sub">Explora todas las recetas o filtra según los ingredientes que tienes en casa</p>
-        </div>
-        <span class="cuadrilla-counter-tag" id="results-count-text">Cargando recetas...</span>
+  <section class="cta-recetario-section" id="recetario">
+    <div class="cta-recetario-inner">
+      <div class="hero-eyebrow-line" style="justify-content: center;">
+        <span class="gold-line"></span>
+        <span class="eyebrow-text">MÁS DE 7.400 RECETAS INDEXADAS</span>
+        <span class="gold-line"></span>
+      </div>
+      <h2 class="cta-recetario-title">Explora el Recetario Completo</h2>
+      <p class="cta-recetario-desc">
+        Filtra por sitio web de origen, dificultad, tiempo de preparación y los ingredientes que tienes en casa.
+        Encuentra la receta perfecta para tu mesa con nuestro explorador avanzado.
+      </p>
+      <div class="cta-recetario-buttons">
+        <a href="filtros.html" class="btn-hero-dark">
+          <span>🎯 Explorar Filtros & Recetas</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="despensa.html" class="btn-hero-outline">
+          <span>🥬 Organizar Mi Despensa</span>
+        </a>
       </div>
 
-      <!-- MODO DE RECETARIO: TODAS VS DESPENSA -->
-      <div class="category-filter-strip" id="pantry-mode-strip" style="margin-bottom: 1.25rem; padding-bottom: 0.5rem;">
-        <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
-          <span>🍽️ Todas las Recetas</span>
-        </button>
-        <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
-          title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
-          <span>🥬 Solo con lo que Tengo en Casa</span>
-        </button>
-        <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
-          title="Mostrar recetas viables con tu despensa y compras planeadas">
-          <span>🛒 Viables con Despensa + Compras</span>
-        </button>
-      </div>
-
-      <!-- FILTRO DE DIFICULTAD (Fácil, Media, Difícil según cantidad de pasos) -->
-      <div class="filter-step-difficulty-section">
-        <div class="filter-step-difficulty-header">
-          <label class="filter-step-title">
-            <span>🪜 Dificultad según Pasos de Preparación:</span>
-          </label>
-          <div class="difficulty-button-strip">
-            <button class="btn-difficulty-filter active" data-difficulty="TODAS">
-              <span>🍽️ Todas</span>
-            </button>
-            <button class="btn-difficulty-filter" data-difficulty="Fácil" title="Recetas de 1 a 4 pasos simples">
-              <span>👶 Fácil <small>(1-4 pasos)</small></span>
-            </button>
-            <button class="btn-difficulty-filter" data-difficulty="Media" title="Recetas de 5 a 7 pasos">
-              <span>👨‍🍳 Media <small>(5-7 pasos)</small></span>
-            </button>
-            <button class="btn-difficulty-filter" data-difficulty="Difícil" title="Recetas complejas de 8 o más pasos">
-              <span>🧑‍🍳 Difícil <small>(8+ pasos)</small></span>
-            </button>
-          </div>
+      <div class="cta-stats-row">
+        <div class="cta-stat-card">
+          <span class="cta-stat-icon">👑</span>
+          <span class="cta-stat-number">3</span>
+          <span class="cta-stat-label">Fuentes Web</span>
         </div>
-
-        <!-- Slider interactivo para cantidad máxima de pasos -->
-        <div class="slider-control-card">
-          <div class="slider-info-row">
-            <span class="slider-caption">🎚️ Límite de pasos deseado:</span>
-            <span class="slider-active-value" id="steps-range-label">Sin límite</span>
-          </div>
-          <div class="slider-track-wrap">
-            <span class="slider-extreme-hint">1 paso</span>
-            <input type="range" id="steps-range-slider" min="2" max="30" value="30" class="kitchen-range-slider">
-            <span class="slider-extreme-hint">30+ pasos</span>
-          </div>
-          <div class="slider-legend-row">
-            <span class="legend-chip">🟢 Rápida y directa</span>
-            <span class="legend-chip">🟡 Elaboración media</span>
-            <span class="legend-chip">🔴 Plato gourmet elaborado</span>
-          </div>
+        <div class="cta-stat-card">
+          <span class="cta-stat-icon">📋</span>
+          <span class="cta-stat-number">7.400+</span>
+          <span class="cta-stat-label">Recetas</span>
         </div>
-      </div>
-
-      <!-- Filtros Complementarios: Tiempo de Preparación -->
-      <div class="secondary-filters-bar">
-        <div class="filter-control-unit">
-          <label for="filter-max-time">⏱️ Tiempo máximo de preparación:</label>
-          <select id="filter-max-time" class="select-dropdown">
-            <option value="0">⏱️ Cualquier tiempo</option>
-            <option value="20">⚡ Hasta 20 minutos (Muy rápida)</option>
-            <option value="35">⏱️ Hasta 35 minutos</option>
-            <option value="50">⏱️ Hasta 50 minutos</option>
-            <option value="75">⏱️ Hasta 1 hora y 15 min</option>
-          </select>
+        <div class="cta-stat-card">
+          <span class="cta-stat-icon">🧂</span>
+          <span class="cta-stat-number">2.000+</span>
+          <span class="cta-stat-label">Ingredientes</span>
         </div>
-        <div class="quick-tips-box">
-          💡 <em>Tip: Pasa el cursor sobre cada tarjeta para ver tiempo y título. Haz clic para ver todos los
-            ingredientes y pasos completos.</em>
+        <div class="cta-stat-card">
+          <span class="cta-stat-icon">🤖</span>
+          <span class="cta-stat-number">IA</span>
+          <span class="cta-stat-label">Despensa Inteligente</span>
         </div>
-      </div>
-
-      <!-- FILTRO POR FUENTE/PÁGINA WEB DE ORIGEN -->
-      <div class="source-filter-section" id="source-filter-section">
-        <div class="source-filter-header">
-          <label class="filter-step-title">
-            <span>🌐 Filtrar por Página Web de Origen:</span>
-          </label>
-          <div class="source-filter-actions">
-            <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">✅ Todas</button>
-            <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">❌ Ninguna</button>
-          </div>
-        </div>
-        <div class="source-chips-container" id="source-chips-container">
-          <div class="source-loading-placeholder">
-            <span>⏳ Cargando fuentes de recetas...</span>
-          </div>
-        </div>
-        <div class="source-summary" id="source-summary">
-          <span id="source-summary-text"></span>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ====================================================================
-         CUADRÍCULA DE DIVS PEQUEÑOS (RECETAS COMPACTAS CON HOVER)
-         ==================================================================== -->
-    <section class="recipes-grid-section">
-      <div class="recipes-output-grid" id="recipes-grid-container">
-        <!-- Renderizado dinámico desde app.js -->
-      </div>
-
-      <!-- Botón de Paginación Lazy / Cargar Más -->
-      <div class="load-more-wrapper" id="load-more-wrapper" style="display: none;">
-        <button class="btn-load-more" id="btn-load-more">
-          📖 Cargar más recetas deliciosas
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ========================================================================
-       FOOTER ELEGANTE Y CÁLIDO
-       ======================================================================== -->
-  <footer class="app-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-icon">🍲</div>
-        <div class="footer-brand-text">
-          SmartcookIA
-          <span>v2.0</span>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html" class="footer-link">🏠 Recetario Completo</a>
-        <a href="despensa.html" class="footer-link">🥗 Mi Despensa</a>
-      </div>
-      <div class="footer-tagline">
-        Hecho con ❤️ para cocineros caseros — Toda la información de tus recetas favoritas en un solo lugar.
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- ========================================================================
-       MODAL DE DETALLE COMPLETO (AL HACER CLIC EN LA RECETA)
-       ======================================================================== -->
-  <div class="modal-screen-backdrop" id="recipe-modal">
-    <div class="modal-window-card recipe-details-card" style="max-width: 720px;">
-      <div class="modal-window-header">
-        <div>
-          <h3 class="modal-window-title" id="modal-recipe-title">Detalle de la Receta</h3>
-          <p class="modal-window-subtitle" id="modal-recipe-subtitle">Guía de cocina e instrucciones paso a paso</p>
-        </div>
-        <button class="btn-close-window" id="btn-close-recipe" aria-label="Cerrar">&times;</button>
-      </div>
-      <div id="recipe-modal-body">
-        <!-- Inyectado dinámicamente por app.js -->
-      </div>
-    </div>
-  </div>
 
-  <!-- ========================================================================
-       MODAL DE ACCESO / CUENTA
-       ======================================================================== -->
-  <div class="modal-screen-backdrop" id="auth-modal">
-    <div class="modal-window-card">
-      <div class="modal-window-header">
-        <div>
-          <div class="auth-welcome-illustration">👨‍🍳</div>
-          <h3 class="modal-window-title" id="auth-modal-title">¡Hola Cocinero!</h3>
-          <p class="modal-window-subtitle">Inicia sesión para guardar tu despensa y recetas favoritas</p>
-        </div>
-        <button class="btn-close-window" id="btn-close-auth" aria-label="Cerrar">&times;</button>
-      </div>
 
-      <div class="auth-mode-tabs">
-        <button class="auth-mode-tab-btn active" id="tab-login">Iniciar Sesión</button>
-        <button class="auth-mode-tab-btn" id="tab-register">Crear Cuenta</button>
-      </div>
 
-      <form id="auth-form">
-        <!-- Nombre de Usuario -->
-        <div class="form-field-unit">
-          <label for="auth-username">Nombre de Usuario</label>
-          <div class="form-input-wrapper">
-            <span class="form-input-icon">👤</span>
-            <input type="text" id="auth-username" class="form-input-control" placeholder="Ej. chef_casa" required
-              autocomplete="username">
-          </div>
-          <div class="field-validation-msg" id="validation-username"></div>
-        </div>
-
-        <!-- Correo Electrónico (solo registro) -->
-        <div class="form-field-unit" id="group-email" style="display: none;">
-          <label for="auth-email">Correo Electrónico (opcional)</label>
-          <div class="form-input-wrapper">
-            <span class="form-input-icon">✉️</span>
-            <input type="email" id="auth-email" class="form-input-control" placeholder="tu@correo.com"
-              autocomplete="email">
-          </div>
-          <div class="field-validation-msg" id="validation-email"></div>
-        </div>
-
-        <!-- Contraseña -->
-        <div class="form-field-unit">
-          <label for="auth-password">Contraseña</label>
-          <div class="form-input-wrapper">
-            <span class="form-input-icon">🔒</span>
-            <input type="password" id="auth-password" class="form-input-control" placeholder="Tu contraseña segura"
-              required autocomplete="current-password">
-            <button type="button" class="btn-toggle-password" data-target="auth-password"
-              title="Mostrar/ocultar contraseña">👁️</button>
-          </div>
-          <div class="field-validation-msg" id="validation-password"></div>
-          <div id="password-strength-wrapper" style="display: none;">
-            <div class="password-strength-bar">
-              <div class="password-strength-fill" id="strength-fill"></div>
-            </div>
-            <div class="password-strength-label" id="strength-label"></div>
-          </div>
-        </div>
-
-        <!-- Confirmar Contraseña (solo registro) -->
-        <div class="form-field-unit" id="group-password-confirm" style="display: none;">
-          <label for="auth-password-confirm">Confirmar Contraseña</label>
-          <div class="form-input-wrapper">
-            <span class="form-input-icon">🔒</span>
-            <input type="password" id="auth-password-confirm" class="form-input-control"
-              placeholder="Repite tu contraseña" autocomplete="new-password">
-            <button type="button" class="btn-toggle-password" data-target="auth-password-confirm"
-              title="Mostrar/ocultar contraseña">👁️</button>
-          </div>
-          <div class="field-validation-msg" id="validation-password-confirm"></div>
-        </div>
-
-        <div class="friendly-security-note">
-          <span>🔒 Tus datos y despensa se guardan de forma segura y protegida</span>
-        </div>
-
-        <button type="submit" class="btn-form-submit" id="btn-auth-submit">
-          <span class="btn-spinner"></span>
-          <span class="btn-label">Entrar a mi Cocina</span>
-        </button>
-      </form>
-
-      <div class="auth-divider">o también</div>
-
-      <button class="btn-demo-access" id="btn-quick-demo-login">
-        ✨ Entrar rápido con Usuario Demo (chef_demo)
-      </button>
-    </div>
-  </div>
 
   <!-- ========================================================================
        MODAL DE ESTADÍSTICAS DEL RECETARIO
@@ -366,9 +356,9 @@
   <!-- Botón Scroll to Top -->
   <button class="btn-scroll-top" id="btn-scroll-top" title="Volver arriba">↑</button>
 
-  <!-- Scripts -->
+  <!-- Scripts del Sistema -->
   <script src="js/auth.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/editorial-ui.js"></script>
 </body>
 
 </html>

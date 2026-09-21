@@ -44,8 +44,10 @@ const AppModule = {
     this.checkUrlParams();
     this.bindEvents();
     this.initScrollToTop();
-    await this.loadRecipesCatalog();
-    await this.loadSourceFilter();
+    await Promise.all([
+      this.loadRecipesCatalog(),
+      this.loadSourceFilter()
+    ]);
   },
 
   loadUserInventory() {
@@ -65,6 +67,10 @@ const AppModule = {
     const mode = params.get('mode');
     if (mode === 'pantry') {
       this.state.pantryMode = 'ONLY_READY';
+    }
+    const sourceParam = params.get('source');
+    if (sourceParam) {
+      this.state.selectedSources = new Set([sourceParam.trim().toLowerCase()]);
     }
   },
 
@@ -456,8 +462,8 @@ const AppModule = {
     // 6. Filtro por fuente/página web
     if (this.state.selectedSources !== null && this.state.selectedSources.size > 0) {
       results = results.filter(r => {
-        const recipeDomain = this.extractDomainFromUrl(r.sourceUrl);
-        return this.state.selectedSources.has(recipeDomain);
+        const recipeDomain = this.extractDomainFromRecipe(r);
+        return this.state.selectedSources.has(recipeDomain.toLowerCase());
       });
     } else if (this.state.selectedSources !== null && this.state.selectedSources.size === 0) {
       results = []; // ninguna fuente seleccionada = sin resultados
@@ -494,14 +500,34 @@ const AppModule = {
     const grid = document.getElementById('recipes-grid-container');
     if (!grid) return;
 
+    // Event delegation: bind once on grid for recipe card clicks (cero listeners duplicados)
+    if (!grid._delegated) {
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.recipe-card-compact');
+        if (card) {
+          const idx = parseInt(card.getAttribute('data-recipe-idx'), 10);
+          if (!isNaN(idx) && this.state.filteredRecipes[idx]) {
+            this.openRecipeModal(this.state.filteredRecipes[idx]);
+          }
+        }
+      });
+      grid._delegated = true;
+    }
+
     const start = this.state.displayedCount;
     const end = Math.min(start + this.state.pageSize, this.state.filteredRecipes.length);
     const slice = this.state.filteredRecipes.slice(start, end);
 
-    slice.forEach((recipe, idx) => {
+    // Batch DOM: build all cards in a DocumentFragment for a single reflow
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < slice.length; i++) {
+      const recipe = slice[i];
+      const globalIdx = start + i;
       const card = document.createElement('div');
       card.className = 'recipe-card-compact';
-      card.style.animationDelay = `${(idx % 12) * 0.03}s`;
+      card.setAttribute('data-recipe-idx', globalIdx);
+      card.style.animationDelay = `${(i % 12) * 0.03}s`;
 
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : 'Casera';
@@ -555,9 +581,11 @@ const AppModule = {
         </div>
       `;
 
-      card.addEventListener('click', () => this.openRecipeModal(recipe));
-      grid.appendChild(card);
-    });
+      fragment.appendChild(card);
+    }
+
+    // Single DOM operation: append entire fragment at once
+    grid.appendChild(fragment);
 
     this.state.displayedCount = end;
 
@@ -792,12 +820,23 @@ const AppModule = {
   extractDomainFromUrl(url) {
     if (!url) return 'Sin fuente';
     try {
-      const clean = url.replace('https://', '').replace('http://', '').replace('www.', '');
+      const clean = url.trim().replace('https://', '').replace('http://', '').replace('www.', '');
       const slashIdx = clean.indexOf('/');
-      return slashIdx > 0 ? clean.substring(0, slashIdx) : clean;
+      return (slashIdx > 0 ? clean.substring(0, slashIdx) : clean).toLowerCase();
     } catch(e) {
       return 'Sin fuente';
     }
+  },
+
+  extractDomainFromRecipe(recipe) {
+    if (!recipe) return 'Sin fuente';
+    if (recipe.sourceUrl && recipe.sourceUrl.trim().length > 0) {
+      return this.extractDomainFromUrl(recipe.sourceUrl);
+    }
+    if (recipe.sourcePlatform && recipe.sourcePlatform.trim().length > 0) {
+      return recipe.sourcePlatform.trim().toLowerCase();
+    }
+    return 'Sin fuente';
   },
 
   async loadSourceFilter() {
@@ -812,7 +851,7 @@ const AppModule = {
       // Fallback: extract sources from loaded recipes client-side
       const domainMap = {};
       for (const r of this.state.allRecipes) {
-        const domain = this.extractDomainFromUrl(r.sourceUrl);
+        const domain = this.extractDomainFromRecipe(r);
         domainMap[domain] = (domainMap[domain] || 0) + 1;
       }
       this.state.sourcesData = Object.entries(domainMap)
@@ -869,18 +908,19 @@ const AppModule = {
   },
 
   toggleSourceFilter(domain) {
+    const cleanDomain = (domain || '').trim().toLowerCase();
     // If currently showing all, switch to showing only clicked domain
     if (this.state.selectedSources === null) {
-      this.state.selectedSources = new Set([domain]);
+      this.state.selectedSources = new Set([cleanDomain]);
     } else {
-      if (this.state.selectedSources.has(domain)) {
-        this.state.selectedSources.delete(domain);
+      if (this.state.selectedSources.has(cleanDomain)) {
+        this.state.selectedSources.delete(cleanDomain);
         // If none selected, revert to all
         if (this.state.selectedSources.size === 0) {
           this.state.selectedSources = null;
         }
       } else {
-        this.state.selectedSources.add(domain);
+        this.state.selectedSources.add(cleanDomain);
         // If all are now selected, revert to null (= all)
         if (this.state.selectedSources.size === this.state.sourcesData.length) {
           this.state.selectedSources = null;
