@@ -53,9 +53,41 @@ public class Recipe {
         this.instructions = instructions != null ? instructions : new ArrayList<>();
         this.tags = tags != null ? tags : new ArrayList<>();
         this.normalizedIngredients = new ArrayList<>();
-        for (String ing : this.ingredients) {
-            this.normalizedIngredients.add(Ingredient.normalize(ing));
+        if (this.ingredients != null) {
+            for (String ing : this.ingredients) {
+                this.normalizedIngredients.add(Ingredient.normalize(ing));
+            }
         }
+    }
+
+    public Recipe(String id, String title, String description, String sourceUrl, String sourcePlatform,
+                  String imageUrl, int prepTimeMinutes, int cookTimeMinutes, String difficulty,
+                  Category category, int servings, double rating, List<String> ingredients,
+                  List<String> normalizedIngredients, List<String> instructions, List<String> tags) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.sourceUrl = sourceUrl;
+        this.sourcePlatform = sourcePlatform;
+        this.imageUrl = imageUrl;
+        this.prepTimeMinutes = prepTimeMinutes;
+        this.cookTimeMinutes = cookTimeMinutes;
+        this.totalTimeMinutes = prepTimeMinutes + cookTimeMinutes;
+        this.difficulty = difficulty;
+        this.category = category;
+        this.servings = servings;
+        this.rating = rating;
+        this.ingredients = ingredients != null ? ingredients : new ArrayList<>();
+        this.normalizedIngredients = normalizedIngredients != null && !normalizedIngredients.isEmpty()
+                ? normalizedIngredients
+                : new ArrayList<>();
+        if (this.normalizedIngredients.isEmpty() && this.ingredients != null) {
+            for (String ing : this.ingredients) {
+                this.normalizedIngredients.add(Ingredient.normalize(ing));
+            }
+        }
+        this.instructions = instructions != null ? instructions : new ArrayList<>();
+        this.tags = tags != null ? tags : new ArrayList<>();
     }
 
     public String getId() { return id; }

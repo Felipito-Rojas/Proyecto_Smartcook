@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartcookIA - Mi Despensa e Ingredientes 🥗</title>
+  <meta name="description" content="Organiza lo que tienes en tu refrigerador y despensa para descubrir al instante recetas deliciosas.">
+  
+  <!-- Tipografía moderna y familiar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Hoja de Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABECERA PRINCIPAL
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="brand-symbol">🥗</div>
+        <div class="brand-text">
+          <h1>SmartcookIA</h1>
+          <div class="brand-subtitle">Mi Despensa & Ingredientes</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-header-action btn-return-home" title="Volver al recetario para ver recetas sugeridas">
+          <span>&larr; Volver al Recetario</span>
+        </a>
+
+        <div id="user-profile-widget" class="user-profile-widget" style="display: none;">
+          <div class="user-avatar-initial" id="user-avatar-text">C</div>
+          <span class="user-display-name" id="user-display-name">chef_demo</span>
+          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">🚪 Salir</button>
+        </div>
+
+        <button class="btn-header-action" id="btn-open-auth" title="Iniciar sesión o crear tu cuenta">
+          <span>👤 Mi Cuenta</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ÁREA DE TRABAJO DE LA DESPENSA
+       ======================================================================== -->
+  <main class="main-viewport">
+
+    <!-- Encabezado de la página de Despensa -->
+    <div class="section-header-bar" style="margin-bottom: 1.5rem;">
+      <div class="section-title-group">
+        <h2 style="font-size: 1.4rem;">🛒 ¿Qué tienes en tu cocina hoy?</h2>
+        <p>Añade a la izquierda los ingredientes que tienes a mano y a la derecha los que podrías comprar o conseguir.</p>
+      </div>
+
+      <div class="preset-button-group">
+        <button class="btn-preset-chip" id="preset-pantry-basic">🥖 Básicos del Hogar</button>
+        <button class="btn-preset-chip" id="preset-mediterranean">🍅 Mediterránea</button>
+        <button class="btn-preset-chip" id="preset-fitness">💪 Menú Proteico</button>
+        <button class="btn-preset-chip chip-clear" id="preset-clear-all">✨ Limpiar Selección</button>
+      </div>
+    </div>
+
+    <!-- Buscador y Selector Rápido de Ingredientes -->
+    <div class="filter-controls-panel" style="margin-bottom: 1.75rem; padding: 1.25rem;">
+      <div class="pantry-search-row">
+        <input type="text" id="pantry-search-input" class="pantry-search-field" placeholder="Buscar ingrediente (ej. Pechuga de Pollo, Tomates, Arroz, Huevos)..." list="ingredients-datalist" autocomplete="off">
+        <button class="btn-quick-add-existing" id="btn-quick-add-existing" title="Agregar a tu despensa (lo que tienes en casa)">🥬 Tengo en Casa</button>
+        <button class="btn-quick-add-potential" id="btn-quick-add-potential" title="Agregar a tu lista de compras">🛒 Por Comprar</button>
+      </div>
+
+      <!-- Filtros por Categoría de Ingredientes -->
+      <div class="category-filter-strip" id="ingredient-category-filter-bar" style="margin-bottom: 1rem; padding-bottom: 0.5rem;">
+        <button class="btn-category-tab active" data-cat="TODAS">✨ Todos los Ingredientes</button>
+        <button class="btn-category-tab" data-cat="Verduras">🥬 Verduras y Hortalizas</button>
+        <button class="btn-category-tab" data-cat="Proteínas">🥩 Carnes y Proteínas</button>
+        <button class="btn-category-tab" data-cat="Lácteos">🧀 Lácteos y Huevos</button>
+        <button class="btn-category-tab" data-cat="Despensa">🌾 Despensa y Granos</button>
+        <button class="btn-category-tab" data-cat="Condimentos">🌿 Especias y Hierbas</button>
+        <button class="btn-category-tab" data-cat="Frutas">🍎 Frutas y Dulces</button>
+      </div>
+
+      <!-- Cuadrícula interactiva de selección de ingredientes del catálogo -->
+      <div class="pantry-catalog-picker-grid" id="pantry-catalog-picker-grid">
+        <!-- Renderizado por JS -->
+      </div>
+    </div>
+
+    <!-- Datalist Autocomplete -->
+    <datalist id="ingredients-datalist"></datalist>
+
+    <!-- ====================================================================
+         RESUMEN DINÁMICO DE SELECCIÓN (aparece tras seleccionar ingredientes)
+         ==================================================================== -->
+    <div id="selection-summary-container">
+      <!-- Renderizado por JS: muestra ingredientes seleccionados (despensa + obtener) -->
+    </div>
+
+    <!-- ====================================================================
+         BARRA DE CONFIRMACIÓN Y RETORNO AL RECETARIO
+         ==================================================================== -->
+    <div class="pantry-confirmation-dock">
+      <div class="confirmation-summary-text">
+        <span>Resumen de tu Cocina: </span>
+        <strong id="dock-existing-count">0</strong> en despensa &bull; 
+        <strong id="dock-potential-count">0</strong> por obtener
+      </div>
+
+      <button class="btn-confirm-selection" id="btn-confirm-and-optimize">
+        <span>✨ Ver Qué Puedo Cocinar &rarr;</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER ELEGANTE
+       ======================================================================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-icon">🍲</div>
+        <div class="footer-brand-text">
+          SmartcookIA
+          <span>v2.0</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">🏠 Recetario</a>
+        <a href="despensa.html" class="footer-link">🥗 Mi Despensa</a>
+      </div>
+      <div class="footer-tagline">
+        Hecho con ❤️ para cocineros caseros — Cocina fácil, rico y sin desperdicios.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DE AUTENTICACIÓN — IDÉNTICO AL DE INDEX
+       ======================================================================== -->
+  <div class="modal-screen-backdrop" id="auth-modal">
+    <div class="modal-window-card">
+      <div class="modal-window-header">
+        <div>
+          <div class="auth-welcome-illustration">👨‍🍳</div>
+          <h3 class="modal-window-title">¡Hola Cocinero!</h3>
+          <p class="modal-window-subtitle">Guarda tu despensa para no tener que cargarla de nuevo</p>
+        </div>
+        <button class="btn-close-window" id="btn-close-auth" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="auth-mode-tabs">
+        <button class="auth-mode-tab-btn active" id="tab-login">Iniciar Sesión</button>
+        <button class="auth-mode-tab-btn" id="tab-register">Crear Cuenta</button>
+      </div>
+
+      <form id="auth-form">
+        <!-- Nombre de Usuario -->
+        <div class="form-field-unit">
+          <label for="auth-username">Nombre de Usuario</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">👤</span>
+            <input type="text" id="auth-username" class="form-input-control" placeholder="Ej. chef_casa" required autocomplete="username">
+          </div>
+          <div class="field-validation-msg" id="validation-username"></div>
+        </div>
+
+        <!-- Correo Electrónico (solo registro) -->
+        <div class="form-field-unit" id="group-email" style="display: none;">
+          <label for="auth-email">Correo Electrónico (opcional)</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">✉️</span>
+            <input type="email" id="auth-email" class="form-input-control" placeholder="tu@correo.com" autocomplete="email">
+          </div>
+          <div class="field-validation-msg" id="validation-email"></div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-field-unit">
+          <label for="auth-password">Contraseña</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🔒</span>
+            <input type="password" id="auth-password" class="form-input-control" placeholder="Tu contraseña segura" required autocomplete="current-password">
+            <button type="button" class="btn-toggle-password" data-target="auth-password" title="Mostrar/ocultar contraseña">👁️</button>
+          </div>
+          <div class="field-validation-msg" id="validation-password"></div>
+          <div id="password-strength-wrapper" style="display: none;">
+            <div class="password-strength-bar">
+              <div class="password-strength-fill" id="strength-fill"></div>
+            </div>
+            <div class="password-strength-label" id="strength-label"></div>
+          </div>
+        </div>
+
+        <!-- Confirmar Contraseña (solo registro) -->
+        <div class="form-field-unit" id="group-password-confirm" style="display: none;">
+          <label for="auth-password-confirm">Confirmar Contraseña</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🔒</span>
+            <input type="password" id="auth-password-confirm" class="form-input-control" placeholder="Repite tu contraseña" autocomplete="new-password">
+            <button type="button" class="btn-toggle-password" data-target="auth-password-confirm" title="Mostrar/ocultar contraseña">👁️</button>
+          </div>
+          <div class="field-validation-msg" id="validation-password-confirm"></div>
+        </div>
+
+        <div class="friendly-security-note">
+          <span>🔒 Tus datos y despensa se guardan de forma segura y protegida</span>
+        </div>
+
+        <button type="submit" class="btn-form-submit" id="btn-auth-submit">
+          <span class="btn-spinner"></span>
+          <span class="btn-label">Entrar a mi Cocina</span>
+        </button>
+      </form>
+
+      <div class="auth-divider">o también</div>
+
+      <button class="btn-demo-access" id="btn-quick-demo-login">
+        ✨ Entrar rápido con Usuario Demo (chef_demo)
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-notifications-rack" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/despensa.js"></script>
+</body>
+</html>

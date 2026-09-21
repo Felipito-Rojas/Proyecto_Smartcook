@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartcookIA - Tu Recetario Casero Inteligente 🍲</title>
-  <meta name="description" content="Explora más de 1300 recetas caseras con información detallada, pasos ilustrados, filtros de dificultad por pasos y tiempos de preparación.">
-  
+  <meta name="description"
+    content="Explora más de 1300 recetas caseras con información detallada, pasos ilustrados, filtros de dificultad por pasos y tiempos de preparación.">
+
   <!-- Tipografía moderna y familiar (Plus Jakarta Sans y Outfit) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Hoja de Estilos Cálida, Familiar y Redondeada -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
   <!-- ========================================================================
@@ -31,7 +36,8 @@
 
       <div class="header-actions">
         <!-- Acceso a Despensa -->
-        <a href="despensa.html" class="btn-pantry-cta" id="btn-menu-pantry-cta" title="Organizar los ingredientes que tienes en casa">
+        <a href="despensa.html" class="btn-pantry-cta" id="btn-menu-pantry-cta"
+          title="Organizar los ingredientes que tienes en casa">
           <span class="btn-icon">🥗</span>
           <span>Mi Despensa</span>
         </a>
@@ -68,9 +74,8 @@
       <!-- Buscador Rápido y Amigable -->
       <div class="hero-search-box">
         <span class="search-box-icon">🔍</span>
-        <input type="text" id="recipe-search-input" class="search-input-field" 
-               placeholder="Busca por nombre: Guiso, Torta, Empanadas, Pollo, Sopa..." 
-               autocomplete="off">
+        <input type="text" id="recipe-search-input" class="search-input-field"
+          placeholder="Busca por nombre: Guiso, Torta, Empanadas, Pollo, Sopa..." autocomplete="off">
       </div>
     </div>
   </section>
@@ -84,10 +89,25 @@
     <section class="filter-controls-panel">
       <div class="filters-header-row">
         <div class="filters-title-wrap">
-          <h3 class="filters-panel-heading">🎯 Filtros Culinarios</h3>
-          <p class="filters-panel-sub">Personaliza tu búsqueda por complejidad de pasos y tiempo</p>
+          <h3 class="filters-panel-heading">🎯 Filtros Culinarios & Despensa</h3>
+          <p class="filters-panel-sub">Explora todas las recetas o filtra según los ingredientes que tienes en casa</p>
         </div>
         <span class="cuadrilla-counter-tag" id="results-count-text">Cargando recetas...</span>
+      </div>
+
+      <!-- MODO DE RECETARIO: TODAS VS DESPENSA -->
+      <div class="category-filter-strip" id="pantry-mode-strip" style="margin-bottom: 1.25rem; padding-bottom: 0.5rem;">
+        <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
+          <span>🍽️ Todas las Recetas</span>
+        </button>
+        <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
+          title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
+          <span>🥬 Solo con lo que Tengo en Casa</span>
+        </button>
+        <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
+          title="Mostrar recetas viables con tu despensa y compras planeadas">
+          <span>🛒 Viables con Despensa + Compras</span>
+        </button>
       </div>
 
       <!-- FILTRO DE DIFICULTAD (Fácil, Media, Difícil según cantidad de pasos) -->
@@ -144,9 +164,32 @@
           </select>
         </div>
         <div class="quick-tips-box">
-          💡 <em>Tip: Pasa el cursor sobre cada tarjeta para ver tiempo y título. Haz clic para ver todos los ingredientes y pasos completos.</em>
+          💡 <em>Tip: Pasa el cursor sobre cada tarjeta para ver tiempo y título. Haz clic para ver todos los
+            ingredientes y pasos completos.</em>
         </div>
       </div>
+
+      <!-- FILTRO POR FUENTE/PÁGINA WEB DE ORIGEN -->
+      <div class="source-filter-section" id="source-filter-section">
+        <div class="source-filter-header">
+          <label class="filter-step-title">
+            <span>🌐 Filtrar por Página Web de Origen:</span>
+          </label>
+          <div class="source-filter-actions">
+            <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">✅ Todas</button>
+            <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">❌ Ninguna</button>
+          </div>
+        </div>
+        <div class="source-chips-container" id="source-chips-container">
+          <div class="source-loading-placeholder">
+            <span>⏳ Cargando fuentes de recetas...</span>
+          </div>
+        </div>
+        <div class="source-summary" id="source-summary">
+          <span id="source-summary-text"></span>
+        </div>
+      </div>
+
     </section>
 
     <!-- ====================================================================
@@ -232,7 +275,8 @@
           <label for="auth-username">Nombre de Usuario</label>
           <div class="form-input-wrapper">
             <span class="form-input-icon">👤</span>
-            <input type="text" id="auth-username" class="form-input-control" placeholder="Ej. chef_casa" required autocomplete="username">
+            <input type="text" id="auth-username" class="form-input-control" placeholder="Ej. chef_casa" required
+              autocomplete="username">
           </div>
           <div class="field-validation-msg" id="validation-username"></div>
         </div>
@@ -242,7 +286,8 @@
           <label for="auth-email">Correo Electrónico (opcional)</label>
           <div class="form-input-wrapper">
             <span class="form-input-icon">✉️</span>
-            <input type="email" id="auth-email" class="form-input-control" placeholder="tu@correo.com" autocomplete="email">
+            <input type="email" id="auth-email" class="form-input-control" placeholder="tu@correo.com"
+              autocomplete="email">
           </div>
           <div class="field-validation-msg" id="validation-email"></div>
         </div>
@@ -252,8 +297,10 @@
           <label for="auth-password">Contraseña</label>
           <div class="form-input-wrapper">
             <span class="form-input-icon">🔒</span>
-            <input type="password" id="auth-password" class="form-input-control" placeholder="Tu contraseña segura" required autocomplete="current-password">
-            <button type="button" class="btn-toggle-password" data-target="auth-password" title="Mostrar/ocultar contraseña">👁️</button>
+            <input type="password" id="auth-password" class="form-input-control" placeholder="Tu contraseña segura"
+              required autocomplete="current-password">
+            <button type="button" class="btn-toggle-password" data-target="auth-password"
+              title="Mostrar/ocultar contraseña">👁️</button>
           </div>
           <div class="field-validation-msg" id="validation-password"></div>
           <div id="password-strength-wrapper" style="display: none;">
@@ -269,8 +316,10 @@
           <label for="auth-password-confirm">Confirmar Contraseña</label>
           <div class="form-input-wrapper">
             <span class="form-input-icon">🔒</span>
-            <input type="password" id="auth-password-confirm" class="form-input-control" placeholder="Repite tu contraseña" autocomplete="new-password">
-            <button type="button" class="btn-toggle-password" data-target="auth-password-confirm" title="Mostrar/ocultar contraseña">👁️</button>
+            <input type="password" id="auth-password-confirm" class="form-input-control"
+              placeholder="Repite tu contraseña" autocomplete="new-password">
+            <button type="button" class="btn-toggle-password" data-target="auth-password-confirm"
+              title="Mostrar/ocultar contraseña">👁️</button>
           </div>
           <div class="field-validation-msg" id="validation-password-confirm"></div>
         </div>
@@ -321,4 +370,5 @@
   <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>

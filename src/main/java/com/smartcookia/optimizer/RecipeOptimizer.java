@@ -10,14 +10,12 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
- * =========================================================================
- * MOTOR DE OPTIMIZACIÓN Y CATEGORIZACIÓN INTELIGENTE DE RECETAS
- * =========================================================================
- * Analiza el inventario del usuario (Ingredientes Existentes vs. Ingredientes Potenciales)
- * y emite recetas optimizadas, categorizadas y ordenadas por viabilidad.
+ * Motor de Optimización y Cruce Gastronómico de SmartcookIA.
+ * 
+ * Compara las dos listas de despensa (Tengo en Casa vs Por Comprar)
+ * contra los ingredientes normalizados y requeridos de cada receta.
  */
 public class RecipeOptimizer {
 
@@ -26,9 +24,20 @@ public class RecipeOptimizer {
      */
     public OptimizationResult evaluateRecipe(Recipe recipe, List<String> existingIngredients, List<String> potentialIngredients) {
         OptimizationResult result = new OptimizationResult(recipe);
-        List<String> recipeIngredients = recipe.getIngredients();
+        List<String> rawIngredients = recipe.getIngredients();
+        List<String> normIngredients = recipe.getNormalizedIngredients();
 
-        if (recipeIngredients == null || recipeIngredients.isEmpty()) {
+        // Si la lista de ingredientes normalizados está vacía, usar raw normalizado
+        if (normIngredients == null || normIngredients.isEmpty()) {
+            normIngredients = new ArrayList<>();
+            if (rawIngredients != null) {
+                for (String r : rawIngredients) {
+                    normIngredients.add(Ingredient.normalize(r));
+                }
+            }
+        }
+
+        if (normIngredients.isEmpty()) {
             result.setPantryMatchPercentage(100.0);
             result.setPotentialMatchPercentage(100.0);
             result.setFullyPantryReady(true);
@@ -43,19 +52,21 @@ public class RecipeOptimizer {
         List<String> matchedPotential = new ArrayList<>();
         List<String> missing = new ArrayList<>();
 
-        for (String rawIngredient : recipeIngredients) {
-            String norm = Ingredient.normalize(rawIngredient);
-            
+        int total = normIngredients.size();
+
+        for (int i = 0; i < total; i++) {
+            String norm = normIngredients.get(i);
+            String display = (rawIngredients != null && i < rawIngredients.size()) ? rawIngredients.get(i) : norm;
+
             if (matchesAny(norm, normalizedExisting)) {
-                matchedExisting.add(rawIngredient);
+                matchedExisting.add(display);
             } else if (matchesAny(norm, normalizedPotential)) {
-                matchedPotential.add(rawIngredient);
+                matchedPotential.add(display);
             } else {
-                missing.add(rawIngredient);
+                missing.add(display);
             }
         }
 
-        int total = recipeIngredients.size();
         int existingCount = matchedExisting.size();
         int potentialCount = matchedPotential.size();
         int missingCount = missing.size();
@@ -77,8 +88,8 @@ public class RecipeOptimizer {
         result.setFullyPantryReady(isFullPantry);
         result.setFullyPotentialReady(isFullPotential);
 
-        // Algoritmo de Scoring: pondera despensa (65%), potenciales (25%), tiempo y rating
-        double score = (pantryMatchPercent * 0.65) + (potentialMatchPercent * 0.25);
+        // Algoritmo de Scoring
+        double score = (pantryMatchPercent * 0.70) + (potentialMatchPercent * 0.20);
         if (recipe.getTotalTimeMinutes() > 0 && recipe.getTotalTimeMinutes() <= 30) {
             score += 5.0; // Bonus por rapidez
         }
@@ -87,35 +98,35 @@ public class RecipeOptimizer {
         }
         result.setOptimizationScore(Math.round(score * 10.0) / 10.0);
 
-        // Asignación de Badge Profesional
+        // Badge de disponibilidad
         if (isFullPantry) {
-            result.setRecommendationBadge("100% Despensa Disponible");
+            result.setRecommendationBadge("⭐ 100% Despensa Lista");
         } else if (isFullPotential) {
-            result.setRecommendationBadge("100% con Ingredientes Potenciales");
+            result.setRecommendationBadge("🛒 100% con Compras");
         } else if (missingCount == 1) {
-            result.setRecommendationBadge("Requiere 1 Ingrediente Adicional");
-        } else if (pantryMatchPercent >= 70.0) {
-            result.setRecommendationBadge("Alta Viabilidad (" + (int) pantryMatchPercent + "%)");
+            result.setRecommendationBadge("⚡ Falta 1 Ingrediente");
+        } else if (pantryMatchPercent >= 60.0) {
+            result.setRecommendationBadge("🥗 " + (int) pantryMatchPercent + "% en Despensa");
         } else if (potentialMatchPercent >= 70.0) {
-            result.setRecommendationBadge("Viable con Adquisiciones (" + (int) potentialMatchPercent + "%)");
+            result.setRecommendationBadge("🛍️ Viable con Compras (" + (int) potentialMatchPercent + "%)");
         } else {
-            result.setRecommendationBadge(Math.round(pantryMatchPercent) + "% Coincidencia Despensa");
+            result.setRecommendationBadge((int) pantryMatchPercent + "% Despensa");
         }
 
         return result;
     }
 
     /**
-     * Filtra y ordena una lista completa de recetas con base en criterios aplicados.
+     * Filtra y ordena recetas según la despensa y criterios aplicados.
      */
     public List<OptimizationResult> filterAndOptimize(List<Recipe> allRecipes,
                                                      List<String> existingIngredients,
                                                      List<String> potentialIngredients,
                                                      Category categoryFilter,
-                                                     String matchMode, // "ALL", "ONLY_READY" (100%), "POTENTIAL_READY" (>=75%), "CUSTOM"
+                                                     String matchMode, // "ALL", "ONLY_READY", "POTENTIAL_READY", "WITH_INGREDIENTS"
                                                      int maxTotalMinutes,
                                                      String difficultyFilter,
-                                                     String sortBy) { // "BEST_MATCH", "FASTEST", "HIGHEST_RATING", "LEAST_MISSING"
+                                                     String sortBy) {
 
         List<OptimizationResult> evaluated = new ArrayList<>();
 
@@ -165,7 +176,7 @@ public class RecipeOptimizer {
             comparator = Comparator.comparingInt(OptimizationResult::getMissingCount)
                     .thenComparing(Comparator.comparingDouble(OptimizationResult::getPantryMatchPercentage).reversed());
         } else {
-            // BEST_MATCH por defecto (Mayor match en despensa, luego mayor potencial, luego score)
+            // BEST_MATCH por defecto
             comparator = Comparator.comparingDouble(OptimizationResult::getPantryMatchPercentage).reversed()
                     .thenComparing(Comparator.comparingDouble(OptimizationResult::getPotentialMatchPercentage).reversed())
                     .thenComparing(Comparator.comparingDouble(OptimizationResult::getOptimizationScore).reversed());
@@ -189,11 +200,23 @@ public class RecipeOptimizer {
 
     private boolean matchesAny(String targetNorm, Set<String> inventory) {
         if (targetNorm == null || targetNorm.isEmpty()) return false;
+        String t = targetNorm.trim();
+
         for (String item : inventory) {
             if (item.isEmpty()) continue;
-            // Coincidencia exacta o cruzada de subcadena (e.g. "tomate" empareja con "tomates cherry" o "pasta" con "pasta espagueti")
-            if (targetNorm.equals(item) || targetNorm.contains(item) || item.contains(targetNorm)) {
+            String cleanItem = item.trim();
+
+            // Coincidencia directa o cruzada por subcadena o token
+            if (t.equals(cleanItem) || t.contains(cleanItem) || cleanItem.contains(t)) {
                 return true;
+            }
+
+            // Coincidencia por palabra clave principal (ej. "durazno" coincide con "duraznos en almibar")
+            String[] tokens = t.split("\\s+");
+            for (String tok : tokens) {
+                if (tok.length() > 3 && (cleanItem.contains(tok) || tok.contains(cleanItem))) {
+                    return true;
+                }
             }
         }
         return false;

@@ -83,6 +83,7 @@
         <button class="btn-category-tab" data-cat="Lácteos">🧀 Lácteos y Huevos</button>
         <button class="btn-category-tab" data-cat="Despensa">🌾 Despensa y Granos</button>
         <button class="btn-category-tab" data-cat="Condimentos">🌿 Especias y Hierbas</button>
+        <button class="btn-category-tab" data-cat="Frutas">🍎 Frutas y Dulces</button>
       </div>
 
       <!-- Cuadrícula interactiva de selección de ingredientes del catálogo -->
@@ -95,42 +96,10 @@
     <datalist id="ingredients-datalist"></datalist>
 
     <!-- ====================================================================
-         LAS DOS CUADRÍCULAS PRINCIPALES (IZQUIERDA: TIENE | DERECHA: POTENCIALES)
+         RESUMEN DINÁMICO DE SELECCIÓN (aparece tras seleccionar ingredientes)
          ==================================================================== -->
-    <div class="dual-grid-layout" style="margin-bottom: 2rem;">
-      
-      <!-- CUADRILLA IZQUIERDA: INGREDIENTES QUE TIENE -->
-      <div class="cuadrilla-panel cuadrilla-existing">
-        <div class="cuadrilla-top">
-          <div class="cuadrilla-heading">🥬 Tengo en Casa (En mi Despensa / Refri)</div>
-          <span class="cuadrilla-counter-tag" id="pantry-existing-count">0 ingredientes</span>
-        </div>
-        
-        <p class="cuadrilla-description">
-          Ingredientes listos en tu cocina. Con estos podrás preparar recetas <strong>100% listas para cocinar</strong>.
-        </p>
-
-        <div class="active-items-tray" id="pantry-existing-tray" style="min-height: 180px;">
-          <span class="tray-empty-notice">Aún no has añadido ingredientes. Usa el buscador o pulsa en los ingredientes sugeridos.</span>
-        </div>
-      </div>
-
-      <!-- CUADRILLA DERECHA: INGREDIENTES QUE PODRÍA COMPRAR -->
-      <div class="cuadrilla-panel cuadrilla-potential">
-        <div class="cuadrilla-top">
-          <div class="cuadrilla-heading">🛒 Podría Comprar (Ingredientes por Adquirir)</div>
-          <span class="cuadrilla-counter-tag" id="pantry-potential-count">0 ingredientes</span>
-        </div>
-
-        <p class="cuadrilla-description">
-          Ingredientes que comprarías o sustitutos fáciles para desbloquear muchas más recetas deliciosas.
-        </p>
-
-        <div class="active-items-tray" id="pantry-potential-tray" style="min-height: 180px;">
-          <span class="tray-empty-notice">No has añadido ingredientes potenciales.</span>
-        </div>
-      </div>
-
+    <div id="selection-summary-container">
+      <!-- Renderizado por JS: muestra ingredientes seleccionados (despensa + obtener) -->
     </div>
 
     <!-- ====================================================================
@@ -140,7 +109,7 @@
       <div class="confirmation-summary-text">
         <span>Resumen de tu Cocina: </span>
         <strong id="dock-existing-count">0</strong> en despensa &bull; 
-        <strong id="dock-potential-count">0</strong> por comprar
+        <strong id="dock-potential-count">0</strong> por obtener
       </div>
 
       <button class="btn-confirm-selection" id="btn-confirm-and-optimize">

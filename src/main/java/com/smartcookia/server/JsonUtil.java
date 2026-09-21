@@ -59,6 +59,7 @@ public class JsonUtil {
                     "\"servings\":" + r.getServings() + "," +
                     "\"rating\":" + r.getRating() + "," +
                     "\"ingredients\":" + toJson(r.getIngredients()) + "," +
+                    "\"normalizedIngredients\":" + toJson(r.getNormalizedIngredients()) + "," +
                     "\"instructions\":" + toJson(r.getInstructions()) + "," +
                     "\"tags\":" + toJson(r.getTags()) +
                     "}";

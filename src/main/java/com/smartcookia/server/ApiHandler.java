@@ -242,6 +242,25 @@ public class ApiHandler implements HttpHandler {
             resp.put("message", "Se importaron e indexaron " + count + " recetas correctamente");
             sendJson(exchange, 200, JsonUtil.toJson(resp));
 
+        } else if (path.equals("/api/recipes/sources") && "GET".equalsIgnoreCase(method)) {
+            // Endpoint para obtener las fuentes/dominios de todas las recetas cargadas
+            Map<String, Integer> sourceStats = recipeService.getRepository().getSourceStats();
+            List<Map<String, Object>> sourceList = new ArrayList<>();
+            for (Map.Entry<String, Integer> entry : sourceStats.entrySet()) {
+                Map<String, Object> item = new HashMap<>();
+                item.put("domain", entry.getKey());
+                item.put("count", entry.getValue());
+                sourceList.add(item);
+            }
+            // Sort by count descending
+            sourceList.sort((a, b) -> ((Integer) b.get("count")).compareTo((Integer) a.get("count")));
+
+            Map<String, Object> resp = new HashMap<>();
+            resp.put("sources", sourceList);
+            resp.put("totalSources", sourceList.size());
+            resp.put("totalRecipes", recipeService.getAllRecipes().size());
+            sendJson(exchange, 200, JsonUtil.toJson(resp));
+
         } else if (path.equals("/api/recipes/reload") && "POST".equalsIgnoreCase(method)) {
             boolean ok = recipeService.reloadRecipes();
             Map<String, Object> resp = new HashMap<>();

@@ -1,9 +1,9 @@
 /**
  * =========================================================================
- * SMARTCOOKIA 2.0 - RECETARIO COMPLETO (1349 RECETAS SCRAPEADAS)
- * Carga ultrarrápida, búsqueda tolerante a tildes, filtro de dificultad
- * por cantidad de pasos con slider interactivo, tarjetas compactas,
- * previsualización en hover y modal con preparación paso a paso.
+ * SMARTCOOKIA 2.0 - RECETARIO COMPLETO & FILTRO DE DESPENSA INTELIGENTE
+ * Soporta múltiples archivos JSON (De Reyes, Gourmet, etc.), búsqueda tolerante
+ * a tildes, filtro por dificultad/pasos con slider interactivo, cruce directo
+ * con la despensa del usuario, tarjetas compactas con hover preliminar y modal.
  * =========================================================================
  */
 
@@ -19,29 +19,75 @@ function normalizeText(str) {
 
 const AppModule = {
   state: {
-    allRecipes: [],       // Catálogo total de recetas (1349)
-    filteredRecipes: [],  // Recetas filtradas activas
-    displayedCount: 0,    // Recetas visibles actualmente
-    pageSize: 36,         // Recetas por bloque
+    allRecipes: [],           // Catálogo total de recetas cargadas desde los JSON
+    filteredRecipes: [],      // Recetas filtradas activas
+    displayedCount: 0,        // Recetas visibles actualmente
+    pageSize: 36,             // Recetas por bloque de renderizado
     totalOnServer: 0,
     searchQuery: '',
     difficultyFilter: 'TODAS', // 'TODAS' | 'Facil' | 'Media' | 'Dificil'
-    maxSteps: 30,         // Slider: límite máximo de pasos (30 = sin límite)
-    timeFilter: 0,        // Minutos máximos (0 = sin filtro)
-    isLoading: false
+    maxSteps: 30,             // Slider: límite máximo de pasos (30 = sin límite)
+    timeFilter: 0,            // Minutos máximos (0 = sin filtro)
+    pantryMode: 'ALL',        // 'ALL' | 'ONLY_READY' | 'POTENTIAL_READY'
+    userExisting: [],         // Ingredientes en despensa (desde localStorage)
+    userPotential: [],        // Ingredientes potenciales/por comprar
+    isLoading: false,
+    sourcesData: [],          // [{domain, count}] fuentes disponibles
+    selectedSources: null,    // Set<string> de fuentes seleccionadas (null = todas)
   },
 
   async init() {
     if (typeof AuthModule !== 'undefined') {
       AuthModule.init();
     }
+    this.loadUserInventory();
+    this.checkUrlParams();
     this.bindEvents();
     this.initScrollToTop();
     await this.loadRecipesCatalog();
+    await this.loadSourceFilter();
+  },
+
+  loadUserInventory() {
+    const savedExist = localStorage.getItem('smartcook_existing');
+    const savedPot = localStorage.getItem('smartcook_potential');
+    try {
+      this.state.userExisting = savedExist ? JSON.parse(savedExist) : [];
+    } catch(e) { this.state.userExisting = []; }
+
+    try {
+      this.state.userPotential = savedPot ? JSON.parse(savedPot) : [];
+    } catch(e) { this.state.userPotential = []; }
+  },
+
+  checkUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+    if (mode === 'pantry') {
+      this.state.pantryMode = 'ONLY_READY';
+    }
   },
 
   bindEvents() {
-    // 1. Buscador en tiempo real con debounce
+    // 1. Pestañas de modo de recetario (Todas vs Despensa)
+    const modeButtons = document.querySelectorAll('#pantry-mode-strip .btn-category-tab');
+    modeButtons.forEach(btn => {
+      const mode = btn.getAttribute('data-mode');
+      if (mode === this.state.pantryMode) {
+        modeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      btn.addEventListener('click', () => {
+        modeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.state.pantryMode = btn.getAttribute('data-mode');
+        this.loadUserInventory();
+        this.applyFilters();
+      });
+    });
+
+    // 2. Buscador en tiempo real con debounce
     const searchInput = document.getElementById('recipe-search-input');
     if (searchInput) {
       let debounceTimer;
@@ -54,7 +100,7 @@ const AppModule = {
       });
     }
 
-    // 2. Filtro de dificultad por botones (Fácil / Media / Difícil)
+    // 3. Filtro de dificultad por botones (Fácil / Media / Difícil)
     const diffBtns = document.querySelectorAll('.btn-difficulty-filter');
     diffBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -62,7 +108,6 @@ const AppModule = {
         btn.classList.add('active');
         this.state.difficultyFilter = btn.getAttribute('data-difficulty');
 
-        // Sincronizar suavemente el slider según el botón pulsado
         const stepsSlider = document.getElementById('steps-range-slider');
         const stepsLabel = document.getElementById('steps-range-label');
         if (this.state.difficultyFilter === 'Fácil' && stepsSlider) {
@@ -83,7 +128,7 @@ const AppModule = {
       });
     });
 
-    // 3. Slider interactivo de pasos máximos
+    // 4. Slider interactivo de pasos máximos
     const stepsSlider = document.getElementById('steps-range-slider');
     const stepsLabel = document.getElementById('steps-range-label');
     if (stepsSlider) {
@@ -103,7 +148,6 @@ const AppModule = {
           }
         }
 
-        // Si el usuario mueve el slider manualmente, resetear botón activo a TODAS
         if (val < 30) {
           diffBtns.forEach(b => b.classList.remove('active'));
           const btnTodas = document.querySelector('.btn-difficulty-filter[data-difficulty="TODAS"]');
@@ -115,7 +159,7 @@ const AppModule = {
       });
     }
 
-    // 4. Filtro por tiempo de preparación
+    // 5. Filtro por tiempo de preparación
     const timeFilter = document.getElementById('filter-max-time');
     if (timeFilter) {
       timeFilter.addEventListener('change', (e) => {
@@ -124,7 +168,7 @@ const AppModule = {
       });
     }
 
-    // 5. Botón Cargar Más
+    // 6. Botón Cargar Más
     const loadMoreBtn = document.getElementById('btn-load-more');
     if (loadMoreBtn) {
       loadMoreBtn.addEventListener('click', () => {
@@ -132,7 +176,25 @@ const AppModule = {
       });
     }
 
-    // 6. Modal de Detalle de Receta
+    // 6b. Filtro por fuente/página web
+    const btnSelectAll = document.getElementById('btn-source-select-all');
+    const btnDeselectAll = document.getElementById('btn-source-deselect-all');
+    if (btnSelectAll) {
+      btnSelectAll.addEventListener('click', () => {
+        this.state.selectedSources = null; // null = todas seleccionadas
+        this.renderSourceChips();
+        this.applyFilters();
+      });
+    }
+    if (btnDeselectAll) {
+      btnDeselectAll.addEventListener('click', () => {
+        this.state.selectedSources = new Set();
+        this.renderSourceChips();
+        this.applyFilters();
+      });
+    }
+
+    // 7. Modal de Detalle de Receta
     const recipeModal = document.getElementById('recipe-modal');
     const btnCloseRecipe = document.getElementById('btn-close-recipe');
     if (btnCloseRecipe && recipeModal) {
@@ -151,7 +213,7 @@ const AppModule = {
       }
     });
 
-    // 7. Modal de Estadísticas
+    // 8. Modal de Estadísticas
     const telemetryModal = document.getElementById('telemetry-modal');
     const btnOpenTelemetry = document.getElementById('btn-open-telemetry');
     const btnCloseTelemetry = document.getElementById('btn-close-telemetry');
@@ -181,7 +243,7 @@ const AppModule = {
   },
 
   // =========================================================================
-  // CARGA DE RECETAS (RÁPIDA Y CONFIABLE)
+  // CARGA DE RECETAS (RÁPIDA Y CONFIABLE DESDE EL SERVIDOR)
   // =========================================================================
 
   async loadRecipesCatalog() {
@@ -189,7 +251,6 @@ const AppModule = {
     this.showLoadingState();
 
     try {
-      // Intentar primero traer el catálogo completo en una sola petición ultrarrápida (300-400ms)
       const res = await fetch('/api/recipes');
       if (res.ok) {
         const data = await res.json();
@@ -203,7 +264,7 @@ const AppModule = {
         }
       }
 
-      // Fallback si /api/recipes no responde: usar browse
+      // Fallback a browse si fuera necesario
       const browseRes = await fetch('/api/recipes/browse?offset=0&limit=100');
       const browseData = await browseRes.json();
       this.state.allRecipes = browseData.recipes || [];
@@ -211,7 +272,6 @@ const AppModule = {
       this.updateTotalCounter(this.state.totalOnServer);
       this.applyFilters();
 
-      // Cargar el resto en background sin bloquear la interfaz
       if (browseData.hasMore) {
         this.fetchRemainingInBackground(100);
       }
@@ -252,8 +312,7 @@ const AppModule = {
 
         this.updateTotalCounter(this.state.allRecipes.length);
 
-        // Si el usuario no tiene búsqueda activa, refrescar conteo
-        if (!this.state.searchQuery && this.state.difficultyFilter === 'TODAS' && this.state.maxSteps >= 30) {
+        if (!this.state.searchQuery && this.state.difficultyFilter === 'TODAS' && this.state.maxSteps >= 30 && this.state.pantryMode === 'ALL') {
           this.state.filteredRecipes = [...this.state.allRecipes];
           const countText = document.getElementById('results-count-text');
           if (countText) countText.textContent = `${this.state.allRecipes.length} recetas listas`;
@@ -270,39 +329,118 @@ const AppModule = {
   },
 
   // =========================================================================
-  // SISTEMA DE FILTRADO Y BÚSQUEDA TOLERANTE
+  // CRUCE Y COINCIDENCIA CON DESPENSA
+  // =========================================================================
+
+  matchIngredientInList(ingToken, inventoryList) {
+    if (!ingToken || !inventoryList || inventoryList.length === 0) return false;
+    const clean = normalizeText(ingToken);
+    for (const item of inventoryList) {
+      const cleanItem = normalizeText(item);
+      if (clean === cleanItem || clean.includes(cleanItem) || cleanItem.includes(clean)) {
+        return true;
+      }
+      // Palabras clave
+      const words = clean.split(' ');
+      for (const w of words) {
+        if (w.length > 3 && (cleanItem.includes(w) || w.includes(cleanItem))) {
+          return true;
+        }
+      }
+    }
+    return false;
+  },
+
+  calculatePantryMatch(recipe) {
+    const ingList = recipe.ingredients || [];
+    const normList = (recipe.normalizedIngredients && recipe.normalizedIngredients.length > 0)
+      ? recipe.normalizedIngredients
+      : ingList;
+
+    if (normList.length === 0) {
+      return { matchPercent: 100, potentialPercent: 100, matchedCount: 0, total: 0, isFull: true, isPotentialFull: true };
+    }
+
+    let matched = 0;
+    let potential = 0;
+
+    for (let i = 0; i < normList.length; i++) {
+      const norm = normList[i];
+      const raw = ingList[i] || norm;
+
+      if (this.matchIngredientInList(norm, this.state.userExisting) || this.matchIngredientInList(raw, this.state.userExisting)) {
+        matched++;
+      } else if (this.matchIngredientInList(norm, this.state.userPotential) || this.matchIngredientInList(raw, this.state.userPotential)) {
+        potential++;
+      }
+    }
+
+    const total = normList.length;
+    const matchPercent = Math.round((matched / total) * 100);
+    const potentialPercent = Math.round(((matched + potential) / total) * 100);
+
+    return {
+      matchPercent,
+      potentialPercent,
+      matchedCount: matched,
+      potentialCount: potential,
+      missingCount: total - (matched + potential),
+      total,
+      isFull: matched === total,
+      isPotentialFull: (matched + potential) === total
+    };
+  },
+
+  // =========================================================================
+  // SISTEMA DE FILTRADO Y BÚSQUEDA
   // =========================================================================
 
   applyFilters() {
     let results = [...this.state.allRecipes];
     const query = this.state.searchQuery;
 
-    // 1. Búsqueda por texto (tolerante a tildes y mayúsculas, en título, ingredientes y origen)
+    // 1. Filtro de Despensa
+    if (this.state.pantryMode === 'ONLY_READY') {
+      // Filtrar recetas que tengan alta coincidencia en despensa
+      if (this.state.userExisting.length > 0) {
+        results = results.map(r => ({ recipe: r, match: this.calculatePantryMatch(r) }))
+          .filter(item => item.match.matchPercent >= 60 || item.match.isFull || (item.match.matchedCount >= 3 && item.match.missingCount <= 2))
+          .sort((a, b) => b.match.matchPercent - a.match.matchPercent)
+          .map(item => item.recipe);
+      }
+    } else if (this.state.pantryMode === 'POTENTIAL_READY') {
+      if (this.state.userExisting.length > 0 || this.state.userPotential.length > 0) {
+        results = results.map(r => ({ recipe: r, match: this.calculatePantryMatch(r) }))
+          .filter(item => item.match.potentialPercent >= 60 || item.match.isPotentialFull)
+          .sort((a, b) => (b.match.matchPercent * 0.7 + b.match.potentialPercent * 0.3) - (a.match.matchPercent * 0.7 + a.match.potentialPercent * 0.3))
+          .map(item => item.recipe);
+      }
+    }
+
+    // 2. Búsqueda por texto (título, ingredientes, plataforma)
     if (query) {
       results = results.filter(r => {
         const titleNorm = normalizeText(r.title);
         if (titleNorm.includes(query)) return true;
 
-        // Buscar en ingredientes
         if (r.ingredients && Array.isArray(r.ingredients)) {
           const ingMatch = r.ingredients.some(ing => normalizeText(ing).includes(query));
           if (ingMatch) return true;
         }
 
-        // Buscar en plataforma
         if (r.sourcePlatform && normalizeText(r.sourcePlatform).includes(query)) return true;
 
         return false;
       });
     }
 
-    // 2. Filtro de dificultad (normalizado)
+    // 3. Filtro de dificultad
     if (this.state.difficultyFilter && this.state.difficultyFilter !== 'TODAS') {
       const targetDiff = normalizeText(this.state.difficultyFilter);
       results = results.filter(r => normalizeText(r.difficulty) === targetDiff);
     }
 
-    // 3. Filtro por cantidad de pasos con slider
+    // 4. Filtro por cantidad de pasos con slider
     if (this.state.maxSteps < 30) {
       results = results.filter(r => {
         const steps = (r.instructions || []).length;
@@ -310,21 +448,29 @@ const AppModule = {
       });
     }
 
-    // 4. Filtro por tiempo de preparación
+    // 5. Filtro por tiempo de preparación
     if (this.state.timeFilter > 0) {
       results = results.filter(r => r.totalTimeMinutes > 0 && r.totalTimeMinutes <= this.state.timeFilter);
+    }
+
+    // 6. Filtro por fuente/página web
+    if (this.state.selectedSources !== null && this.state.selectedSources.size > 0) {
+      results = results.filter(r => {
+        const recipeDomain = this.extractDomainFromUrl(r.sourceUrl);
+        return this.state.selectedSources.has(recipeDomain);
+      });
+    } else if (this.state.selectedSources !== null && this.state.selectedSources.size === 0) {
+      results = []; // ninguna fuente seleccionada = sin resultados
     }
 
     this.state.filteredRecipes = results;
     this.state.displayedCount = 0;
 
-    // Actualizar indicador de resultados
     const countText = document.getElementById('results-count-text');
     if (countText) {
       countText.textContent = `${results.length} receta${results.length === 1 ? '' : 's'} encontrada${results.length === 1 ? '' : 's'}`;
     }
 
-    // Renderizar la primera página
     const grid = document.getElementById('recipes-grid-container');
     if (grid) grid.innerHTML = '';
 
@@ -335,8 +481,8 @@ const AppModule = {
     }
   },
 
-  // Alias para compatibilidad con AuthModule u otros módulos
   renderAll() {
+    this.loadUserInventory();
     this.applyFilters();
   },
 
@@ -360,7 +506,6 @@ const AppModule = {
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : 'Casera';
 
-      // Badge de dificultad con emoji
       let diffEmoji = '👶';
       let diffClass = 'diff-easy';
       const normDiff = normalizeText(recipe.difficulty);
@@ -370,6 +515,19 @@ const AppModule = {
       } else if (normDiff === 'dificil') {
         diffEmoji = '🧑‍🍳';
         diffClass = 'diff-hard';
+      }
+
+      // Cruce con despensa para badge opcional
+      let pantryBadgeHtml = '';
+      if (this.state.userExisting.length > 0) {
+        const pMatch = this.calculatePantryMatch(recipe);
+        if (pMatch.isFull) {
+          pantryBadgeHtml = '<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">⭐ 100% Despensa</span>';
+        } else if (pMatch.matchPercent >= 60) {
+          pantryBadgeHtml = `<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">🥬 ${pMatch.matchedCount}/${pMatch.total} en casa</span>`;
+        } else if (pMatch.potentialPercent >= 75) {
+          pantryBadgeHtml = `<span class="status-tag tag-potential" style="font-size: 0.72rem; padding: 2px 8px;">🛒 Viable con compras</span>`;
+        }
       }
 
       card.innerHTML = `
@@ -384,7 +542,7 @@ const AppModule = {
             </div>
             <span class="hover-cta">👆 Ver receta completa</span>
           </div>
-          <span class="card-source-badge">${recipe.sourcePlatform || 'Gourmet'}</span>
+          <span class="card-source-badge">${recipe.sourcePlatform || 'Cocina'}</span>
         </div>
         <div class="card-bottom">
           <h3 class="card-title">${recipe.title}</h3>
@@ -393,6 +551,7 @@ const AppModule = {
             <span class="card-meta-pill card-time-pill">⏱️ ${timeDisplay}</span>
             <span class="card-meta-pill card-steps-pill">📝 ${stepsCount} pasos</span>
           </div>
+          ${pantryBadgeHtml ? `<div style="margin-top: 6px;">${pantryBadgeHtml}</div>` : ''}
         </div>
       `;
 
@@ -402,7 +561,6 @@ const AppModule = {
 
     this.state.displayedCount = end;
 
-    // Control del botón "Cargar más"
     const loadMoreBtn = document.getElementById('btn-load-more');
     const loadMoreWrap = document.getElementById('load-more-wrapper');
     if (loadMoreWrap) {
@@ -425,10 +583,10 @@ const AppModule = {
     grid.innerHTML = `
       <div class="empty-results-box">
         <div class="empty-icon">🍳</div>
-        <h3>No encontramos recetas que coincidan</h3>
-        <p>Prueba con otra palabra clave en el buscador o amplía el límite de pasos permitidos.</p>
+        <h3>No encontramos recetas con los filtros actuales</h3>
+        <p>Prueba buscando otra palabra clave, agregando más ingredientes a tu despensa o ampliando la cantidad de pasos.</p>
         <button class="btn-reset-filters" id="btn-reset-all-filters">
-          <span>🔄 Restablecer todos los filtros</span>
+          <span>🔄 Ver todas las recetas</span>
         </button>
       </div>
     `;
@@ -449,6 +607,12 @@ const AppModule = {
     if (searchInput) searchInput.value = '';
     this.state.searchQuery = '';
 
+    const modeButtons = document.querySelectorAll('#pantry-mode-strip .btn-category-tab');
+    modeButtons.forEach(b => b.classList.remove('active'));
+    const btnAll = document.getElementById('btn-mode-all');
+    if (btnAll) btnAll.classList.add('active');
+    this.state.pantryMode = 'ALL';
+
     const diffBtns = document.querySelectorAll('.btn-difficulty-filter');
     diffBtns.forEach(b => b.classList.remove('active'));
     const btnTodas = document.querySelector('.btn-difficulty-filter[data-difficulty="TODAS"]');
@@ -465,6 +629,10 @@ const AppModule = {
     if (timeFilter) timeFilter.value = '0';
     this.state.timeFilter = 0;
 
+    // Reset source filter
+    this.state.selectedSources = null;
+    this.renderSourceChips();
+
     this.applyFilters();
   },
 
@@ -474,15 +642,15 @@ const AppModule = {
       grid.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 3.5rem 1.5rem;">
           <div class="loading-spinner-large"></div>
-          <p style="margin-top: 1rem; color: #7A6C63; font-weight: 700; font-size: 1.05rem;">Cargando recetario familiar completo...</p>
-          <span style="font-size: 0.82rem; color: #A3968F;">Indexando ingredientes y pasos de preparación</span>
+          <p style="margin-top: 1rem; color: #7A6C63; font-weight: 700; font-size: 1.05rem;">Cargando recetario completo...</p>
+          <span style="font-size: 0.82rem; color: #A3968F;">Indexando ingredientes de todos los recetarios</span>
         </div>
       `;
     }
   },
 
   // =========================================================================
-  // MODAL DE DETALLE COMPLETO (AL HACER CLIC)
+  // MODAL DE DETALLE COMPLETO CON DETECCIÓN DE INGREDIENTES EN CASA
   // =========================================================================
 
   openRecipeModal(recipe) {
@@ -500,7 +668,6 @@ const AppModule = {
       subtitle.textContent = `${recipe.difficulty || 'Fácil'} · ${timeDisplay} · ${stepsCount} pasos de cocina`;
     }
 
-    // Pasos ordenados y formateados
     const stepsHtml = (recipe.instructions || []).map((step, idx) => `
       <li class="step-item">
         <span class="step-number">${idx + 1}</span>
@@ -508,13 +675,33 @@ const AppModule = {
       </li>
     `).join('');
 
-    // Ingredientes completos con viñetas
-    const ingredientsHtml = (recipe.ingredients || []).map(ing => `
-      <li class="ingredient-item">
-        <span class="ingredient-dot">•</span>
-        <span>${ing}</span>
-      </li>
-    `).join('');
+    // Ingredientes con indicador de despensa
+    const ingList = recipe.ingredients || [];
+    const normList = recipe.normalizedIngredients || [];
+
+    const ingredientsHtml = ingList.map((ing, idx) => {
+      const norm = normList[idx] || ing;
+      let statusIcon = '•';
+      let statusClass = '';
+      let statusHint = '';
+
+      if (this.state.userExisting.length > 0 && (this.matchIngredientInList(norm, this.state.userExisting) || this.matchIngredientInList(ing, this.state.userExisting))) {
+        statusIcon = '✅';
+        statusClass = 'ing-in-pantry';
+        statusHint = ' <small style="color: var(--color-pantry); font-weight: 600;">(En tu despensa)</small>';
+      } else if (this.state.userPotential.length > 0 && (this.matchIngredientInList(norm, this.state.userPotential) || this.matchIngredientInList(ing, this.state.userPotential))) {
+        statusIcon = '🛒';
+        statusClass = 'ing-in-potential';
+        statusHint = ' <small style="color: var(--color-potential); font-weight: 600;">(Por comprar)</small>';
+      }
+
+      return `
+        <li class="ingredient-item ${statusClass}">
+          <span class="ingredient-dot">${statusIcon}</span>
+          <span>${ing}${statusHint}</span>
+        </li>
+      `;
+    }).join('');
 
     let diffEmoji = '👶';
     const normDiff = normalizeText(recipe.difficulty);
@@ -535,7 +722,7 @@ const AppModule = {
         </div>
 
         <div class="modal-section">
-          <h4 class="modal-section-title">📋 Ingredientes Necesarios (${(recipe.ingredients || []).length})</h4>
+          <h4 class="modal-section-title">📋 Ingredientes Necesarios (${ingList.length})</h4>
           <ul class="ingredients-list">
             ${ingredientsHtml || '<li class="ingredient-item">Ingredientes disponibles en la fuente original.</li>'}
           </ul>
@@ -549,7 +736,7 @@ const AppModule = {
         </div>
 
         <div class="modal-recipe-footer">
-          <span>Fuente: <strong>${recipe.sourcePlatform || 'Gourmet.cl'}</strong></span>
+          <span>Fuente: <strong>${recipe.sourcePlatform || 'Cocina'}</strong></span>
           ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="source-link">Ver receta original en la web →</a>` : ''}
         </div>
       `;
@@ -571,10 +758,10 @@ const AppModule = {
       body.innerHTML = `
         <div style="background-color: #FAF7F2; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-warm); margin-bottom: 1.25rem;">
           <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
-            <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Estado de la Cocina:</td><td style="color: var(--color-pantry); font-weight: 800;">${data.serverStatus}</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Estado del Recetario:</td><td style="color: var(--color-pantry); font-weight: 800;">${data.serverStatus}</td></tr>
             <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Recetas Cargadas en Memoria:</td><td><strong>${this.state.allRecipes.length}</strong> recetas</td></tr>
-            <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Total en Archivo JSON:</td><td><strong>${data.recipesCount}</strong> recetas (recetas_completas.json)</td></tr>
-            <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Catálogo de Ingredientes:</td><td>${data.ingredientsCatalogSize} ingredientes</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Total Indexado en JSON:</td><td><strong>${data.recipesCount}</strong> recetas</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-light);"><td style="padding: 8px 0; font-weight: 600;">Catálogo de Ingredientes Únicos:</td><td>${data.ingredientsCatalogSize} ingredientes</td></tr>
             <tr><td style="padding: 8px 0; font-weight: 600;">Versión de la App:</td><td>${data.engineVersion}</td></tr>
           </table>
         </div>
@@ -599,8 +786,121 @@ const AppModule = {
   },
 
   // =========================================================================
-  // NOTIFICACIONES TOAST
+  // FILTRO POR FUENTE/PÁGINA WEB DE ORIGEN
   // =========================================================================
+
+  extractDomainFromUrl(url) {
+    if (!url) return 'Sin fuente';
+    try {
+      const clean = url.replace('https://', '').replace('http://', '').replace('www.', '');
+      const slashIdx = clean.indexOf('/');
+      return slashIdx > 0 ? clean.substring(0, slashIdx) : clean;
+    } catch(e) {
+      return 'Sin fuente';
+    }
+  },
+
+  async loadSourceFilter() {
+    try {
+      const res = await fetch('/api/recipes/sources');
+      if (!res.ok) throw new Error('Error fetching sources');
+      const data = await res.json();
+      this.state.sourcesData = data.sources || [];
+      this.renderSourceChips();
+    } catch(err) {
+      console.warn('No se pudieron cargar las fuentes:', err);
+      // Fallback: extract sources from loaded recipes client-side
+      const domainMap = {};
+      for (const r of this.state.allRecipes) {
+        const domain = this.extractDomainFromUrl(r.sourceUrl);
+        domainMap[domain] = (domainMap[domain] || 0) + 1;
+      }
+      this.state.sourcesData = Object.entries(domainMap)
+        .map(([domain, count]) => ({ domain, count }))
+        .sort((a, b) => b.count - a.count);
+      this.renderSourceChips();
+    }
+  },
+
+  renderSourceChips() {
+    const container = document.getElementById('source-chips-container');
+    const summaryText = document.getElementById('source-summary-text');
+    if (!container) return;
+
+    if (this.state.sourcesData.length === 0) {
+      container.innerHTML = '<div class="source-loading-placeholder"><span>No se encontraron fuentes de recetas.</span></div>';
+      return;
+    }
+
+    const allSelected = this.state.selectedSources === null;
+
+    container.innerHTML = this.state.sourcesData.map(src => {
+      const isActive = allSelected || (this.state.selectedSources && this.state.selectedSources.has(src.domain));
+      const emoji = this.getSourceEmoji(src.domain);
+      return `
+        <button class="source-chip ${isActive ? 'active' : ''}" data-domain="${src.domain}" title="${src.count} recetas de ${src.domain}">
+          <span>${emoji} ${src.domain}</span>
+          <span class="source-chip-count">${src.count}</span>
+        </button>
+      `;
+    }).join('');
+
+    // Bind click events
+    container.querySelectorAll('.source-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const domain = chip.getAttribute('data-domain');
+        this.toggleSourceFilter(domain);
+      });
+    });
+
+    // Update summary
+    if (summaryText) {
+      if (allSelected) {
+        const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
+        summaryText.innerHTML = `🌐 Mostrando recetas de <strong>todas las ${this.state.sourcesData.length} fuentes</strong> (${total} recetas en total)`;
+      } else {
+        const selectedCount = this.state.selectedSources ? this.state.selectedSources.size : 0;
+        const selectedRecipes = this.state.sourcesData
+          .filter(s => this.state.selectedSources && this.state.selectedSources.has(s.domain))
+          .reduce((sum, s) => sum + s.count, 0);
+        summaryText.innerHTML = `🔍 Filtrando por <strong>${selectedCount} de ${this.state.sourcesData.length}</strong> fuentes (${selectedRecipes} recetas seleccionadas)`;
+      }
+    }
+  },
+
+  toggleSourceFilter(domain) {
+    // If currently showing all, switch to showing only clicked domain
+    if (this.state.selectedSources === null) {
+      this.state.selectedSources = new Set([domain]);
+    } else {
+      if (this.state.selectedSources.has(domain)) {
+        this.state.selectedSources.delete(domain);
+        // If none selected, revert to all
+        if (this.state.selectedSources.size === 0) {
+          this.state.selectedSources = null;
+        }
+      } else {
+        this.state.selectedSources.add(domain);
+        // If all are now selected, revert to null (= all)
+        if (this.state.selectedSources.size === this.state.sourcesData.length) {
+          this.state.selectedSources = null;
+        }
+      }
+    }
+    this.renderSourceChips();
+    this.applyFilters();
+  },
+
+  getSourceEmoji(domain) {
+    const d = domain.toLowerCase();
+    if (d.includes('gourmet')) return '👨‍🍳';
+    if (d.includes('dereyes')) return '👑';
+    if (d.includes('martita')) return '🧑‍🍳';
+    if (d.includes('seriouseats') || d.includes('serious')) return '🍔';
+    if (d.includes('cookpad')) return '📓';
+    if (d.includes('allrecipes')) return '📋';
+    return '🌐';
+  },
 
   showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
