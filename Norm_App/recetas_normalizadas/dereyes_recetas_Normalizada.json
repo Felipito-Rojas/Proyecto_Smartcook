@@ -102,7 +102,7 @@
             {
                 "original": "2 cucharadas de levadura seca",
                 "normalizado": [
-                    "levadura seca"
+                    "levadura"
                 ]
             },
             {
@@ -200,7 +200,7 @@
             {
                 "original": "1 cucharada de levadura seca instantánea",
                 "normalizado": [
-                    "levadura seca instantanea"
+                    "levadura instantanea"
                 ]
             },
             {
@@ -331,19 +331,19 @@
             {
                 "original": "1/2 cebolla morada en pluma fina",
                 "normalizado": [
-                    "cebolla en pluma"
+                    "cebolla morada"
                 ]
             },
             {
                 "original": "1 pimentón verde en cubitos",
                 "normalizado": [
-                    "pimenton"
+                    "pimenton verde"
                 ]
             },
             {
                 "original": "1 pepino en medias lunas",
                 "normalizado": [
-                    "pepino en medias lunas"
+                    "pepino en lunas"
                 ]
             },
             {
@@ -400,7 +400,7 @@
             {
                 "original": "2 tazas de Arroz De Reyes grado 1",
                 "normalizado": [
-                    "arroz grado"
+                    "arroz"
                 ]
             },
             {
@@ -418,7 +418,7 @@
             {
                 "original": "1 pimentón rojo en cubitos",
                 "normalizado": [
-                    "pimenton"
+                    "pimenton rojo"
                 ]
             },
             {
@@ -485,7 +485,7 @@
             {
                 "original": "1 taza de Arroz De Reyes grado 1",
                 "normalizado": [
-                    "arroz grado"
+                    "arroz"
                 ]
             },
             {
@@ -497,7 +497,7 @@
             {
                 "original": "2 plátanos bien maduros (idealmente con manchas en la cáscara)",
                 "normalizado": [
-                    "platanos bien"
+                    "platanos"
                 ]
             },
             {
@@ -747,7 +747,7 @@
             {
                 "original": "200 g de miga de marraqueta dura desmenuzada",
                 "normalizado": [
-                    "miga de marraqueta desmenuzada"
+                    "miga de marraqueta"
                 ]
             },
             {
@@ -772,7 +772,7 @@
             {
                 "original": "1 cda de ají de color + 1 cdita de merkén ahumado",
                 "normalizado": [
-                    "cda de aji de color",
+                    "aji de color",
                     "merken ahumado"
                 ]
             },
@@ -796,7 +796,7 @@
                     "oregano",
                     "nuez moscada",
                     "sal",
-                    "pimienta"
+                    "pimienta blanca"
                 ]
             },
             {
@@ -849,7 +849,7 @@
                 "original": "1 cdita ají de color + 1 ají verde picado fino",
                 "normalizado": [
                     "aji de color",
-                    "aji"
+                    "aji verde"
                 ]
             },
             {
@@ -867,9 +867,9 @@
             {
                 "original": "1 cda azúcar + 10 g sal fina + pimienta negra",
                 "normalizado": [
-                    "cda azucar",
+                    "azucar",
                     "sal",
-                    "pimienta"
+                    "pimienta negra"
                 ]
             },
             {
@@ -925,7 +925,7 @@
             {
                 "original": "2 ramas de canela ceylán + 4 clavos de olor",
                 "normalizado": [
-                    "canela ceylan",
+                    "canela",
                     "clavos de olor"
                 ]
             },
@@ -1036,7 +1036,7 @@
             {
                 "original": "400 g de carne molida (antiguamente se usaba charqui desmenuzado)",
                 "normalizado": [
-                    "carne"
+                    "carne molida"
                 ]
             },
             {
@@ -1208,7 +1208,7 @@
             {
                 "original": "600 g de posta negra picada a cuchillo o molida gruesa",
                 "normalizado": [
-                    "posta a cuchillo"
+                    "posta negra a cuchillo"
                 ]
             },
             {
@@ -1260,7 +1260,7 @@
                 "original": "150 g de manteca de cerdo o margarina fría",
                 "normalizado": [
                     "manteca de cerdo",
-                    "margarina"
+                    "manteca de margarina"
                 ]
             },
             {
@@ -1290,13 +1290,13 @@
             {
                 "original": "12 aceitunas negras con carozo",
                 "normalizado": [
-                    "aceitunas con carozo"
+                    "aceitunas negras con carozo"
                 ]
             },
             {
                 "original": "3 huevos duros en gajos",
                 "normalizado": [
-                    "huevos en gajos"
+                    "huevos"
                 ]
             },
             {
@@ -1308,7 +1308,7 @@
             {
                 "original": "1 huevo batido con 1 cucharada de leche para pincelar",
                 "normalizado": [
-                    "huevo batido con de leche para pincelar"
+                    "huevo con de leche para pincelar"
                 ]
             }
         ],
@@ -1344,7 +1344,7 @@
             {
                 "original": "600 g de posta negra molida gruesa o picada a cuchillo",
                 "normalizado": [
-                    "posta",
+                    "posta negra",
                     "a cuchillo"
                 ]
             },
@@ -1390,7 +1390,7 @@
             {
                 "original": "12 aceitunas negras chilenas con carozo",
                 "normalizado": [
-                    "aceitunas chilenas con carozo"
+                    "aceitunas negras chilenas con carozo"
                 ]
             },
             {
@@ -1434,7 +1434,7 @@
                 "original": "Sal y pimienta negra a gusto",
                 "normalizado": [
                     "sal",
-                    "pimienta"
+                    "pimienta negra"
                 ]
             }
         ],
@@ -1517,7 +1517,7 @@
                 "original": "Sal y pimienta negra (al final)",
                 "normalizado": [
                     "sal",
-                    "pimienta"
+                    "pimienta negra"
                 ]
             },
             {
@@ -1529,7 +1529,7 @@
             {
                 "original": "250 g de arroz grado 1 (se cocina aparte y se sirve en bol)",
                 "normalizado": [
-                    "arroz grado"
+                    "arroz"
                 ]
             }
         ],

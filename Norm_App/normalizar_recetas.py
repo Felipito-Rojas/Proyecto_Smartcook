@@ -8,7 +8,7 @@ import glob
 from limpieza_texto import limpiar_basico
 from cantidades_unidades import remover_cantidades_unidades
 from separador_ingredientes import separar_ingredientes
-from extractor_ingrediente import extraer_nombre_principal
+from extractor_ingrediente import extraer_contexto, extraer_adjetivos
 from reglas_normalizacion import aplicar_reglas_generales
 from validacion_normalizacion import validar_resultados
 
@@ -16,16 +16,22 @@ def procesar_texto_individual(original: str) -> list:
     """Procesa un único string de ingrediente y devuelve una lista de términos normalizados."""
     s = limpiar_basico(original)
     
-    fragmentos = separar_ingredientes(s)
+    # 1. Eliminar cantidades y unidades (ej. "40g")
+    s_sin_cant = remover_cantidades_unidades(s)
+    
+    # 2. Eliminar contexto y presentación (ej. "en cubitos")
+    s_contexto = extraer_contexto(s_sin_cant)
+    
+    # 3. Eliminar adjetivos y colores ("fresco", "rojo")
+    s_adjetivos = extraer_adjetivos(s_contexto)
+    
+    # 4. Separar ingredientes (",", "y", "o")
+    fragmentos = separar_ingredientes(s_adjetivos)
     
     resultados = []
     for frag in fragmentos:
-        # Primero extraemos el núcleo (elimina presentación, preparación, etc.)
-        frag_nucleo = extraer_nombre_principal(frag)
-        # Luego eliminamos cantidades y unidades (ej. "40g", "1 taza")
-        frag_sin_cant = remover_cantidades_unidades(frag_nucleo)
-        # Finalmente aplicamos limpieza residual
-        frag_final = aplicar_reglas_generales(frag_sin_cant)
+        # 5. Limpieza final de puntuación y conectores expuestos
+        frag_final = aplicar_reglas_generales(frag)
         
         if frag_final and frag_final not in resultados:
             resultados.append(frag_final)

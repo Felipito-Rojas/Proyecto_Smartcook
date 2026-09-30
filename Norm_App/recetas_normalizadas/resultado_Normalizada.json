@@ -65,7 +65,7 @@
                 "original": "Sal y pimienta negra (al final)",
                 "normalizado": [
                     "sal",
-                    "pimienta"
+                    "pimienta negra"
                 ]
             },
             {
@@ -77,7 +77,7 @@
             {
                 "original": "250 g de arroz grado 1 (se cocina aparte y se sirve en bol)",
                 "normalizado": [
-                    "arroz grado"
+                    "arroz"
                 ]
             }
         ],

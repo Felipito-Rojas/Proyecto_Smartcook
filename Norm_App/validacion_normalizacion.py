@@ -2,7 +2,7 @@
 validacion_normalizacion.py
 Se encarga de revisar que los resultados producidos tengan sentido.
 """
-from config_normalizacion import PALABRAS_SOSPECHOSAS
+from config_normalizacion import PALABRAS_SOSPECHOSAS, ADJETIVOS_PREPARACION, PHRASES_CONTEXTO
 import re
 
 def es_resultado_sospechoso(resultado: str) -> bool:
@@ -25,7 +25,13 @@ def es_resultado_sospechoso(resultado: str) -> bool:
         return True
         
     # Verificar si contiene tamaños (cm, mm aislados o pegados)
-    if re.search(r'\b(?:cm|mm)\b', s):
+    if re.search(r'\b(?:cm|mm|centimetro|centimetros|milimetro|milimetros)\b', s):
+        return True
+        
+    # Verificar si contiene palabras de preparación que debieron eliminarse.
+    # Como los adjetivos y contexto pueden ser parte de un compuesto legítimo, 
+    # solo alertamos si es exactamente un adjetivo de preparación o contexto solo.
+    if s in ADJETIVOS_PREPARACION or s in PHRASES_CONTEXTO:
         return True
         
     # Verificar si es excesivamente largo (más de 6 palabras)

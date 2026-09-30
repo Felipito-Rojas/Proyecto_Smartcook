@@ -12,19 +12,6 @@ def remove_accents(input_str: str) -> str:
     nfkd_form = unicodedata.normalize('NFKD', input_str)
     return u"".join([c for c in nfkd_form if not unicodedata.combining(c)])
 
-def preprocesar_alternativas(texto: str) -> str:
-    """
-    Resuelve casos como 'queso mantecoso o chanco' -> 'queso mantecoso o queso chanco'
-    o 'de aceite o manteca' -> 'de aceite o de manteca'
-    
-    Distribuye la palabra o frase inicial hacia la segunda opción si 
-    son letras, para facilitar la normalización separada.
-    """
-    # X Y o Z -> X Y o X Z 
-    # Exigimos al menos 2 letras para evitar expandir '1 taza o 2' erróneamente
-    texto = re.sub(r'\b([a-z]{2,})\s+([a-z]{2,})\s+o\s+([a-z]{2,})\b', r'\1 \2 o \1 \3', texto)
-    return texto
-
 def proteger_compuestos(texto: str) -> str:
     """Sustituye espacios en nombres compuestos por guiones bajos."""
     s = texto
@@ -37,14 +24,18 @@ def restaurar_compuestos(texto: str) -> str:
     """Restaura los espacios en nombres compuestos protegidos."""
     return texto.replace('_', ' ')
 
+def limpieza_fracciones(texto: str) -> str:
+    s = texto
+    s = s.replace('½', '1/2')
+    s = s.replace('¼', '1/4')
+    s = s.replace('¾', '3/4')
+    return s
+
 def limpiar_basico(texto: str) -> str:
     """Convierte a minúsculas, quita acentos, protege compuestos y elimina paréntesis."""
-    s = texto.lower()
+    s = limpieza_fracciones(texto)
+    s = s.lower()
     s = remove_accents(s)
-    
-    # Preprocesar alternativas antes de proteger compuestos,
-    # porque "queso mantecoso o chanco" necesita los espacios.
-    s = preprocesar_alternativas(s)
     
     # Proteger compuestos antes de eliminar paréntesis o otras cosas
     s = proteger_compuestos(s)

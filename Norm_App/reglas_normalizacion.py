@@ -16,18 +16,20 @@ def aplicar_reglas_generales(texto: str) -> str:
     s = limpiar_puntuacion(s)
     s = normalizar_espacios(s)
     
+    conectores = CONECTORES_ELIMINAR + ["y", "o"]
+    
     # Limpieza de conectores al inicio
-    for conector in CONECTORES_ELIMINAR:
-        s = re.sub(rf'^{conector}\s+', '', s)
+    for conector in conectores:
+        s = re.sub(rf'^{conector}\b\s*', '', s)
         
     # Limpieza de conectores al final
-    for conector in CONECTORES_ELIMINAR:
-        s = re.sub(rf'\s+{conector}$', '', s)
+    for conector in conectores:
+        s = re.sub(rf'\s*\b{conector}$', '', s)
         
     # Repetir proceso por si al eliminar conectores quedaron más conectores expuestos 
-    for conector in CONECTORES_ELIMINAR:
-        s = re.sub(rf'^{conector}\s+', '', s)
-        s = re.sub(rf'\s+{conector}$', '', s)
+    for conector in conectores:
+        s = re.sub(rf'^{conector}\b\s*', '', s)
+        s = re.sub(rf'\s*\b{conector}$', '', s)
 
     s = normalizar_espacios(s)
     s = restaurar_compuestos(s)
