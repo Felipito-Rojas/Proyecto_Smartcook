@@ -40,6 +40,7 @@
       <nav class="header-nav-menu" aria-label="Navegación principal">
         <a href="index.html" class="nav-item">INICIO</a>
         <a href="filtros.html" class="nav-item active">FILTROS & RECETAS</a>
+        <a href="internacional.html" class="nav-item">COCINA INTERNACIONAL</a>
         <a href="despensa.html" class="nav-item">
           MI DESPENSA <span class="nav-pill-ia">IA</span>
         </a>
@@ -93,119 +94,99 @@
             <span class="cuadrilla-counter-tag" id="results-count-text">Cargando recetas...</span>
           </div>
         </div>
-
-        <!-- Tags Rápidos -->
-        <div class="trending-tags-row" style="margin-top: 0.75rem;">
-          <span class="trending-label">🔥 Populares:</span>
-          <button class="trending-tag-pill" data-query="Pastel de Choclo">Pastel de Choclo</button>
-          <button class="trending-tag-pill" data-query="Empanadas">Empanadas de Pino</button>
-          <button class="trending-tag-pill" data-query="Cazuela">Cazuela de Vacuno</button>
-          <button class="trending-tag-pill" data-query="Milhojas">Torta Milhojas</button>
-          <button class="trending-tag-pill" data-query="Pan">Pan Amasado</button>
-          <button class="trending-tag-pill" data-query="Pollo">Pollo al Horno</button>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Contenido Principal: Panel de Filtros y Cuadrícula -->
-  <main class="main-viewport" style="margin-top: 1.5rem;">
+  <!-- Contenido Principal: Diseño Split Cero-Lag (3 Columnas de Recetas a la Izquierda + Sidebar de Filtros a la Derecha) -->
+  <main class="main-viewport-intl">
+    <div class="intl-split-layout">
 
-    <!-- Panel de Filtros Culinarios y Despensa (Estructura Modular Editorial) -->
-    <section class="filter-controls-panel">
-      <div class="filters-header-row">
-        <div class="filters-title-wrap">
-          <h2 class="filters-panel-heading">🎯 Configuración de Filtros de Precisión</h2>
-          <p class="filters-panel-sub">Parámetros avanzados para descubrir recetas a la medida de tu despensa y tiempo</p>
-        </div>
-      </div>
-
-      <!-- MODO DE RECETARIO EN CÁPSULA SEGMENTADA -->
-      <div class="filter-segmented-capsule" id="pantry-mode-strip">
-        <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
-          <span>🍽️ Catálogo Completo</span>
-        </button>
-        <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
-          title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
-          <span>🥬 Solo con lo que Tengo en Casa</span>
-        </button>
-        <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
-          title="Mostrar recetas viables con tu despensa y compras planeadas">
-          <span>🛒 Viables con Despensa + Compras</span>
-        </button>
-      </div>
-
-      <!-- CUADRÍCULA DE MÓDULOS AGRUPADOS (CERO BOTONES SUELTOS) -->
-      <div class="filter-modules-grid">
-
-        <!-- MÓDULO 1: FUENTES WEB SCRAPEADAS -->
-        <div class="filter-module-card" id="source-filter-section">
-          <div class="filter-module-header">
-            <span class="filter-module-title">🌐 Fuentes Web de Origen</span>
-            <div class="source-filter-actions">
-              <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">✅ Todas</button>
-              <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">❌ Ninguna</button>
-            </div>
+      <!-- ====================================================================
+           COLUMNA IZQUIERDA: CUADRÍCULA DE 3 RECETAS POR FILA
+           ==================================================================== -->
+      <section class="intl-recipes-main-column">
+        <!-- Barra Superior de Estado y Conteo -->
+        <div class="intl-column-toolbar">
+          <div class="intl-toolbar-info">
+            <span class="cuadrilla-counter-tag" id="results-count-text-toolbar">Cargando catálogo...</span>
+            <span class="intl-tag-pill-subtle">CATÁLOGO CHILENO & HISPANO &bull; VISTA 3 COLUMNAS</span>
           </div>
-          <div class="source-chips-container" id="source-chips-container">
-            <div class="source-loading-placeholder">
-              <span>⏳ Cargando fuentes de recetas...</span>
-            </div>
-          </div>
-          <div class="source-summary" id="source-summary">
-            <span id="source-summary-text"></span>
-          </div>
+          <button class="btn-intl-reset-quick" id="btn-reset-filters-quick" title="Restablecer todos los filtros">
+            <span>🔄 Reset Filtros</span>
+          </button>
         </div>
 
-        <!-- MÓDULO 2: DIFICULTAD Y PASOS -->
-        <div class="filter-module-card">
-          <div class="filter-module-header">
-            <span class="filter-module-title">🪜 Dificultad &amp; Pasos</span>
-          </div>
-          
-          <div class="difficulty-button-strip">
-            <button class="btn-difficulty-filter active" data-difficulty="TODAS">
-              <span>🍽️ Todas</span>
-            </button>
-            <button class="btn-difficulty-filter" data-difficulty="Fácil" title="Recetas de 1 a 4 pasos simples">
-              <span>👶 Fácil <small>(1-4)</small></span>
-            </button>
-            <button class="btn-difficulty-filter" data-difficulty="Media" title="Recetas de 5 a 7 pasos">
-              <span>👨‍🍳 Media <small>(5-7)</small></span>
-            </button>
-            <button class="btn-difficulty-filter" data-difficulty="Difícil" title="Recetas complejas de 8 o más pasos">
-              <span>🧑‍🍳 Difícil <small>(8+)</small></span>
-            </button>
-          </div>
-
-          <!-- Slider interactivo para cantidad máxima de pasos -->
-          <div class="slider-control-card">
-            <div class="slider-info-row">
-              <span class="slider-caption">🎚️ Límite de pasos:</span>
-              <span class="slider-active-value" id="steps-range-label">Sin límite</span>
-            </div>
-            <div class="slider-track-wrap">
-              <span class="slider-extreme-hint">1</span>
-              <input type="range" id="steps-range-slider" min="2" max="30" value="30" class="kitchen-range-slider">
-              <span class="slider-extreme-hint">30+</span>
-            </div>
-            <div class="slider-legend-row">
-              <span class="legend-chip">🟢 Rápida</span>
-              <span class="legend-chip">🟡 Media</span>
-              <span class="legend-chip">🔴 Gourmet</span>
-            </div>
-          </div>
+        <!-- Cuadrícula Fija de 3 Columnas para las Recetas -->
+        <div class="intl-recipes-grid" id="recipes-grid-container">
+          <!-- Renderizado dinámico eficiente desde app.js -->
         </div>
 
-        <!-- MÓDULO 3: TIEMPO DE PREPARACIÓN Y CONSEJO DEL CHEF -->
-        <div class="filter-module-card" style="grid-column: 1 / -1;">
-          <div class="filter-module-header">
-            <span class="filter-module-title">⏱️ Tiempo Máximo de Preparación &amp; Recomendación</span>
+        <!-- Botón de Paginación Lazy / Cargar Más -->
+        <div class="load-more-wrapper" id="load-more-wrapper" style="display: none; margin-top: 2rem;">
+          <button class="btn-load-more" id="btn-load-more">
+            <span>📖 Cargar más recetas deliciosas</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           COLUMNA DERECHA: SIDEBAR CON LOS 2 PANELES IDÉNTICOS A INTERNACIONAL
+           ==================================================================== -->
+      <aside class="intl-filters-sidebar">
+
+        <!-- PANEL SUPERIOR: DIFICULTAD & PASOS -->
+        <div class="intl-panel-card" id="card-difficulty-steps">
+          <div class="intl-panel-header">
+            <div class="intl-panel-badge-row">
+              <span class="intl-panel-badge">TÉCNICA &amp; PREPARACIÓN</span>
+            </div>
+            <h2 class="intl-panel-title">Dificultad &amp; Pasos</h2>
+            <p class="intl-panel-subtitle">Ajusta el nivel de complejidad, pasos máximos y tiempo</p>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: center;">
-            <div class="filter-time-group">
-              <label for="filter-max-time" class="filter-time-label">Selecciona el tiempo disponible:</label>
-              <select id="filter-max-time" class="select-editorial-dropdown">
+
+          <div class="intl-panel-body">
+            <!-- Nivel de Dificultad -->
+            <div class="intl-control-group">
+              <label class="intl-control-label">Nivel de Dificultad</label>
+              <div class="difficulty-button-strip">
+                <button class="btn-difficulty-filter active" data-difficulty="TODAS">
+                  <span>🍽️ Todas</span>
+                </button>
+                <button class="btn-difficulty-filter" data-difficulty="Fácil" title="Recetas de 1 a 4 pasos simples">
+                  <span>👶 Fácil <small>(1-4)</small></span>
+                </button>
+                <button class="btn-difficulty-filter" data-difficulty="Media" title="Recetas de 5 a 7 pasos">
+                  <span>👨‍🍳 Media <small>(5-7)</small></span>
+                </button>
+                <button class="btn-difficulty-filter" data-difficulty="Difícil" title="Recetas complejas de 8 o más pasos">
+                  <span>🧑‍🍳 Difícil <small>(8+)</small></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slider interactivo para cantidad máxima de pasos (scroll side de los pasos) -->
+            <div class="slider-control-card" style="margin-top: 0.85rem;">
+              <div class="slider-info-row">
+                <span class="slider-caption">🎚️ Límite de pasos:</span>
+                <span class="slider-active-value" id="steps-range-label">Sin límite</span>
+              </div>
+              <div class="slider-track-wrap">
+                <span class="slider-extreme-hint">1</span>
+                <input type="range" id="steps-range-slider" min="2" max="30" value="30" class="kitchen-range-slider">
+                <span class="slider-extreme-hint">30+</span>
+              </div>
+              <div class="slider-legend-row">
+                <span class="legend-chip">🟢 Rápida</span>
+                <span class="legend-chip">🟡 Media</span>
+                <span class="legend-chip">🔴 Gourmet</span>
+              </div>
+            </div>
+
+            <!-- Selector de Tiempo Máximo de Preparación -->
+            <div class="intl-control-group" style="margin-top: 0.85rem;">
+              <label for="filter-max-time" class="intl-control-label">⏱️ Tiempo Máximo de Preparación</label>
+              <select id="filter-max-time" class="select-editorial-dropdown" style="width: 100%;">
                 <option value="0">⏱️ Cualquier tiempo disponible</option>
                 <option value="20">⚡ Hasta 20 minutos (Muy rápida)</option>
                 <option value="35">⏱️ Hasta 35 minutos</option>
@@ -213,28 +194,68 @@
                 <option value="75">⏱️ Hasta 1 hora y 15 min</option>
               </select>
             </div>
-            <div class="quick-tips-box">
-              💡 <strong>Tip Culinario:</strong> Haz clic sobre cualquier receta para explorar su lista exacta de ingredientes con unidades y los pasos completos de cocción.
-            </div>
           </div>
         </div>
 
-      </div>
-    </section>
+        <!-- PANEL INFERIOR: DESPENSA & FUENTES WEB -->
+        <div class="intl-panel-card" id="card-pantry-sources">
+          <div class="intl-panel-header">
+            <div class="intl-panel-badge-row">
+              <span class="intl-panel-badge">DESPENSA &amp; ORIGEN</span>
+            </div>
+            <h2 class="intl-panel-title">Despensa &amp; Fuentes Web</h2>
+            <p class="intl-panel-subtitle">Filtra por disponibilidad de ingredientes y portal web</p>
+          </div>
 
-    <!-- CUADRÍCULA DE RECETAS OPTIMIZADA CON LAZY LOADING (CERO LAG) -->
-    <section class="recipes-grid-section">
-      <div class="recipes-output-grid" id="recipes-grid-container">
-        <!-- Renderizado dinámico eficiente desde app.js -->
-      </div>
+          <div class="intl-panel-body">
+            <!-- Modo de Recetario en Cápsula Vertical -->
+            <div class="intl-control-group">
+              <label class="intl-control-label">Modo de Exploración</label>
+              <div class="filter-segmented-capsule" id="pantry-mode-strip">
+                <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
+                  <span>🍽️ Catálogo Completo</span>
+                </button>
+                <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
+                  title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
+                  <span>🥬 Solo con lo que Tengo en Casa</span>
+                </button>
+                <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
+                  title="Mostrar recetas viables con tu despensa y compras planeadas">
+                  <span>🛒 Viables con Despensa + Compras</span>
+                </button>
+              </div>
+            </div>
 
-      <!-- Botón de Paginación Lazy / Cargar Más -->
-      <div class="load-more-wrapper" id="load-more-wrapper" style="display: none;">
-        <button class="btn-load-more" id="btn-load-more">
-          <span>📖 Cargar más recetas deliciosas</span>
-        </button>
-      </div>
-    </section>
+            <!-- Fuentes Web de Origen -->
+            <div class="intl-control-group" id="source-filter-section" style="margin-top: 0.35rem;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                <label class="intl-control-label">🌐 Portales Web</label>
+                <div class="source-filter-actions">
+                  <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">✅ Todas</button>
+                  <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">❌ Ninguna</button>
+                </div>
+              </div>
+              <div class="source-chips-container" id="source-chips-container">
+                <div class="source-loading-placeholder">
+                  <span>⏳ Cargando fuentes de recetas...</span>
+                </div>
+              </div>
+              <div class="source-summary" id="source-summary" style="margin-top: 0.35rem;">
+                <span id="source-summary-text" style="font-size: 0.78rem; color: #7A6C63;"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="intl-panel-footer">
+            <button class="btn-reset-filters" id="btn-reset-all-filters" style="width: 100%; justify-content: center;">
+              <span>🔄 Restablecer Filtros</span>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
   </main>
 
   <!-- MODAL DE DETALLE DE RECETA -->

@@ -38,6 +38,20 @@ public class RecipeService {
     }
 
     /**
+     * Retorna únicamente las recetas del catálogo en español.
+     */
+    public List<Recipe> getSpanishRecipes() {
+        return repository.findSpanish();
+    }
+
+    /**
+     * Retorna únicamente las recetas internacionales (Serious Eats).
+     */
+    public List<Recipe> getInternationalRecipes() {
+        return repository.findInternational();
+    }
+
+    /**
      * Busca una receta por su ID.
      */
     public Optional<Recipe> getRecipeById(String id) {

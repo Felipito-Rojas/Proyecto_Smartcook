@@ -48,6 +48,7 @@
       <nav class="header-nav-menu" aria-label="Navegación principal">
         <a href="index.html" class="nav-item active">INICIO</a>
         <a href="filtros.html" class="nav-item">FILTROS & RECETAS</a>
+        <a href="internacional.html" class="nav-item">COCINA INTERNACIONAL</a>
         <a href="despensa.html" class="nav-item">
           MI DESPENSA <span class="nav-pill-ia">IA</span>
         </a>
@@ -200,133 +201,251 @@
   </section>
 
   <!-- ========================================================================
-       BARRA DE BÚSQUEDA FLOTANTE (POR DELANTE DEL SLIDER CON Z-INDEX)
+       CENTRO DE EXPERIENCIA: PORTAL DE NAVEGACIÓN Y MENÚS DESPLEGABLES A LA DERECHA
        ======================================================================== -->
-  <div class="floating-search-wrapper" id="hero-floating-search-bar">
-    <div class="floating-search-inner">
-      <div class="search-input-group">
-        <span class="search-ornament-icon">🔍</span>
-        <input type="text" id="recipe-search-input" class="search-editorial-input"
-          placeholder="Busca entre más de 7.400 recetas: Cazuela, Empanadas, Pastel de Choclo, Torta, Pollo..."
-          autocomplete="off">
-      </div>
-      <div class="search-meta-group">
-        <span class="search-count-badge" id="search-total-badge">7.400+ Recetas</span>
-        <button class="btn-editorial-search" id="btn-hero-search-action" title="Buscar">
-          <span>Buscar</span>
-          <span class="btn-arrow">→</span>
-        </button>
-      </div>
-    </div>
+  <section class="platform-guide-section" id="portal-guia">
+    <div class="guide-layout-split">
 
-    <!-- Píldoras de Tendencias / Sugerencias Rápidas -->
-    <div class="trending-tags-row">
-      <span class="trending-label">🔥 Populares:</span>
-      <button class="trending-tag-pill" data-query="Pastel de Choclo">Pastel de Choclo</button>
-      <button class="trending-tag-pill" data-query="Empanadas">Empanadas de Pino</button>
-      <button class="trending-tag-pill" data-query="Cazuela">Cazuela de Vacuno</button>
-      <button class="trending-tag-pill" data-query="Milhojas">Torta Milhojas</button>
-      <button class="trending-tag-pill" data-query="Pan">Pan Amasado</button>
-      <button class="trending-tag-pill" data-query="Pollo">Pollo al Horno</button>
-    </div>
-  </div>
+      <!-- Columna Izquierda: Presentación Editorial & Métricas del Sistema -->
+      <div class="guide-lead-content">
+        <div class="guide-eyebrow-row">
+          <span class="gold-line"></span>
+          <span class="guide-eyebrow-badge">CENTRO DE EXPERIENCIA &amp; GUÍA CLAVE</span>
+        </div>
+        <h2 class="guide-lead-title">
+          Tu Asistente<br>
+          <span class="accent-gold">Gastronómico Integral</span>
+        </h2>
+        <p class="guide-lead-desc">
+          SmartcookIA une la cocina tradicional chilena con más de 7.000 recetas de alta técnica internacional
+          y un motor de despensa inteligente. Explora cada módulo especializado diseñado para que cocines
+          con excelencia y aproveches cada ingrediente.
+        </p>
 
-  <!-- ========================================================================
-       SECCIÓN "EXPLORA POR CATEGORÍA" (ESTILO DE LA IMAGEN DE REFERENCIA)
-       ======================================================================== -->
-  <section class="explore-categories-section" id="explore-categories-section">
-    <div class="section-editorial-header">
-      <h3 class="section-editorial-title">Explora por Categoría</h3>
-      <p class="section-editorial-sub">Encuentra la preparación perfecta para tu mesa y tu despensa</p>
-    </div>
+        <div class="guide-metrics-rack">
+          <div class="guide-metric-badge">
+            <span class="guide-metric-icon">🇨🇱</span>
+            <div class="guide-metric-text">
+              <strong>7.400+ Recetas</strong>
+              <span>Martita, Gourmet y De Reyes</span>
+            </div>
+          </div>
+          <div class="guide-metric-badge">
+            <span class="guide-metric-icon">🌐</span>
+            <div class="guide-metric-text">
+              <strong>7.000+ Globales</strong>
+              <span>Técnicas de Serious Eats</span>
+            </div>
+          </div>
+          <div class="guide-metric-badge">
+            <span class="guide-metric-icon">🥬</span>
+            <div class="guide-metric-text">
+              <strong>Despensa IA</strong>
+              <span>Cero desperdicio en casa</span>
+            </div>
+          </div>
+          <div class="guide-metric-badge">
+            <span class="guide-metric-icon">👨‍🍳</span>
+            <div class="guide-metric-text">
+              <strong>Perfil de Chef</strong>
+              <span>Sesión e historial guardado</span>
+            </div>
+          </div>
+        </div>
 
-    <div class="categories-cards-track">
-      <div class="category-card" data-category-query="sopa" title="Sopas y Cazuelas tradicionales">
-        <div class="category-icon-bubble">🍲</div>
-        <span class="category-title">Sopas y Cazuelas</span>
-      </div>
-
-      <div class="category-card" data-category-query="carne" title="Platos principales y carnes">
-        <div class="category-icon-bubble">🥩</div>
-        <span class="category-title">Platos de Fondo</span>
-      </div>
-
-      <div class="category-card" data-category-query="torta" title="Repostería fina y panadería">
-        <div class="category-icon-bubble">🍰</div>
-        <span class="category-title">Repostería & Panes</span>
-      </div>
-
-      <div class="category-card" data-category-query="ensalada" title="Ensaladas y entradas frescas">
-        <div class="category-icon-bubble">🥗</div>
-        <span class="category-title">Ensaladas & Entradas</span>
+        <div class="guide-callout-box">
+          👉 <strong>Menús Interactivos:</strong> Haz clic en los módulos desplegables de la derecha para descubrir qué ofrece cada apartado de la plataforma y acceder directamente a él.
+        </div>
       </div>
 
-      <div class="category-card" data-category-query="empanada" title="Empanadas y masas tradicionales">
-        <div class="category-icon-bubble">🥟</div>
-        <span class="category-title">Empanadas & Masas</span>
+      <!-- Columna Derecha: Menús Descendentes Desplegables con Información Clave -->
+      <div class="accordion-guide-rack" id="accordion-guide-rack">
+
+        <!-- DESPLEGABLE 1: FILTROS Y RECETAS -->
+        <div class="accordion-guide-item open">
+          <div class="accordion-guide-header">
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon-bubble">🎯</div>
+              <div class="accordion-texts">
+                <h3 class="accordion-guide-title">Filtros y Recetas</h3>
+                <span class="accordion-guide-hint">Toca para desplegar información</span>
+              </div>
+            </div>
+            <div class="accordion-right-meta">
+              <span class="accordion-guide-tag">CATÁLOGO CHILENO</span>
+              <span class="accordion-chevron">▼</span>
+            </div>
+          </div>
+          <div class="accordion-guide-body">
+            <p class="accordion-desc-text">
+              Acá es para filtrar y buscar entre recetas según tus ingredientes en la despensa, dificultad de pasos, tiempos de preparación y seleccionar portales web de origen como Martita, Gourmet y De Reyes. Encuentra la preparación perfecta con lo que ya tienes a mano.
+            </p>
+            <a href="filtros.html" class="btn-guide-action">
+              <span>🎯 Ir a Filtros &amp; Recetas</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- DESPLEGABLE 2: COCINA INTERNACIONAL -->
+        <div class="accordion-guide-item">
+          <div class="accordion-guide-header">
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon-bubble">🌐</div>
+              <div class="accordion-texts">
+                <h3 class="accordion-guide-title">Cocina Internacional</h3>
+                <span class="accordion-guide-hint">Toca para desplegar información</span>
+              </div>
+            </div>
+            <div class="accordion-right-meta">
+              <span class="accordion-guide-tag">SERIOUS EATS</span>
+              <span class="accordion-chevron">▼</span>
+            </div>
+          </div>
+          <div class="accordion-guide-body">
+            <p class="accordion-desc-text">
+              "¿Quieres explorar el mundo?" Esta es la sección de comida internacional con más de 7.000 técnicas de alta gastronomía de Serious Eats en inglés, ajena al filtro de despensa para evitar redundancias y con su propio buscador especializado de ingredientes y cortes globales.
+            </p>
+            <a href="internacional.html" class="btn-guide-action">
+              <span>🌐 Explorar Cocina Internacional</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- DESPLEGABLE 3: MI DESPENSA -->
+        <div class="accordion-guide-item">
+          <div class="accordion-guide-header">
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon-bubble">🥬</div>
+              <div class="accordion-texts">
+                <h3 class="accordion-guide-title">Mi Despensa</h3>
+                <span class="accordion-guide-hint">Toca para desplegar información</span>
+              </div>
+            </div>
+            <div class="accordion-right-meta">
+              <span class="accordion-guide-tag">OPTIMIZACIÓN IA</span>
+              <span class="accordion-chevron">▼</span>
+            </div>
+          </div>
+          <div class="accordion-guide-body">
+            <p class="accordion-desc-text">
+              Acá puedes modificar lo que ya tienes como inscrito en tu despensa: puedes agregar y quitar ingredientes a gusto, clasificar entre lo que ya tienes en casa y lo que planeas obtener, y la página te ayudará a filtrar y descubrir qué recetas puedes cocinar hoy al 100%.
+            </p>
+            <a href="despensa.html" class="btn-guide-action">
+              <span>🥬 Abrir Mi Despensa</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- DESPLEGABLE 4: MI CUENTA -->
+        <div class="accordion-guide-item">
+          <div class="accordion-guide-header">
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon-bubble">👤</div>
+              <div class="accordion-texts">
+                <h3 class="accordion-guide-title">Mi Cuenta</h3>
+                <span class="accordion-guide-hint">Toca para desplegar información</span>
+              </div>
+            </div>
+            <div class="accordion-right-meta">
+              <span class="accordion-guide-tag">PERFIL &amp; ACCESO</span>
+              <span class="accordion-chevron">▼</span>
+            </div>
+          </div>
+          <div class="accordion-guide-body">
+            <p class="accordion-desc-text">
+              Poder ver tu cuenta y detalles: gestiona tu perfil de chef, inicia sesión como usuario o continúa como invitado, sincroniza el estado de tu despensa en la nube y personaliza tus preferencias gastronómicas.
+            </p>
+            <a href="login.html" class="btn-guide-action">
+              <span>👤 Ver Mi Cuenta</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
       </div>
 
-      <div class="category-card" data-category-query="rapida" title="Platos rápidos listos en menos de 25 minutos">
-        <div class="category-icon-bubble">⏱️</div>
-        <span class="category-title">Cocina Rápida</span>
-      </div>
-
-      <div class="category-card" data-category-query="vegetariano" title="Opciones 100% vegetarianas y saludables">
-        <div class="category-icon-bubble">🥑</div>
-        <span class="category-title">Vegetariano</span>
-      </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       CTA EDITORIAL: EXPLORAR EL RECETARIO COMPLETO
+       FOOTER EDITORIAL CON DERECHOS DE DESARROLLO (UPLA)
        ======================================================================== -->
-  <section class="cta-recetario-section" id="recetario">
-    <div class="cta-recetario-inner">
-      <div class="hero-eyebrow-line" style="justify-content: center;">
-        <span class="gold-line"></span>
-        <span class="eyebrow-text">MÁS DE 7.400 RECETAS INDEXADAS</span>
-        <span class="gold-line"></span>
-      </div>
-      <h2 class="cta-recetario-title">Explora el Recetario Completo</h2>
-      <p class="cta-recetario-desc">
-        Filtra por sitio web de origen, dificultad, tiempo de preparación y los ingredientes que tienes en casa.
-        Encuentra la receta perfecta para tu mesa con nuestro explorador avanzado.
-      </p>
-      <div class="cta-recetario-buttons">
-        <a href="filtros.html" class="btn-hero-dark">
-          <span>🎯 Explorar Filtros & Recetas</span>
-          <span class="btn-arrow">→</span>
-        </a>
-        <a href="despensa.html" class="btn-hero-outline">
-          <span>🥬 Organizar Mi Despensa</span>
-        </a>
+  <footer class="app-footer platform-footer">
+    <div class="footer-inner-wrap">
+      <div class="footer-top-row">
+        <div class="footer-brand-box">
+          <div class="footer-brand-logo">
+            <span class="footer-brand-icon">🍲</span>
+            <span class="footer-brand-name">Smartcook IA</span>
+          </div>
+          <p class="footer-brand-tagline">
+            Plataforma de alta gastronomía, scraping de recetas y optimización de despensa con Inteligencia Artificial.
+          </p>
+        </div>
+
+        <div class="footer-nav-columns">
+          <div>
+            <div class="footer-nav-col-title">Exploración</div>
+            <ul class="footer-nav-links">
+              <li><a href="index.html">🏠 Inicio</a></li>
+              <li><a href="filtros.html">🎯 Filtros &amp; Recetas</a></li>
+              <li><a href="internacional.html">🌐 Cocina Internacional</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-nav-col-title">Inteligencia</div>
+            <ul class="footer-nav-links">
+              <li><a href="despensa.html">🥬 Mi Despensa IA</a></li>
+              <li><a href="login.html">👤 Mi Cuenta</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-nav-col-title">Portales Web</div>
+            <ul class="footer-nav-links">
+              <li><a href="https://www.martita.cl" target="_blank" rel="noopener">Martita.cl</a></li>
+              <li><a href="https://www.gourmet.cl" target="_blank" rel="noopener">Gourmet.cl</a></li>
+              <li><a href="https://www.dereyes.cl" target="_blank" rel="noopener">De Reyes</a></li>
+              <li><a href="https://www.seriouseats.com" target="_blank" rel="noopener">Serious Eats</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <div class="cta-stats-row">
-        <div class="cta-stat-card">
-          <span class="cta-stat-icon">👑</span>
-          <span class="cta-stat-number">3</span>
-          <span class="cta-stat-label">Fuentes Web</span>
+      <!-- SECCIÓN DE CRÉDITOS Y DERECHOS DE DESARROLLO -->
+      <div class="footer-credits-section">
+        <div class="credits-badge">INGENIERÍA &amp; DESARROLLO</div>
+        <h4 class="credits-title">Proyecto Desarrollado por</h4>
+        <div class="credits-authors-row">
+          <div class="author-card">
+            <span class="author-avatar">👨‍💻</span>
+            <div class="author-details">
+              <strong class="author-name">Benjamín Fuentes</strong>
+              <span class="author-role">Desarrollador de Software &bull; Inteligencia Artificial</span>
+            </div>
+          </div>
+          <div class="author-card">
+            <span class="author-avatar">👨‍💻</span>
+            <div class="author-details">
+              <strong class="author-name">Felipe Rojas</strong>
+              <span class="author-role">Desarrollador de Software &bull; Web Scraping &amp; Datos</span>
+            </div>
+          </div>
         </div>
-        <div class="cta-stat-card">
-          <span class="cta-stat-icon">📋</span>
-          <span class="cta-stat-number">7.400+</span>
-          <span class="cta-stat-label">Recetas</span>
-        </div>
-        <div class="cta-stat-card">
-          <span class="cta-stat-icon">🧂</span>
-          <span class="cta-stat-number">2.000+</span>
-          <span class="cta-stat-label">Ingredientes</span>
-        </div>
-        <div class="cta-stat-card">
-          <span class="cta-stat-icon">🤖</span>
-          <span class="cta-stat-number">IA</span>
-          <span class="cta-stat-label">Despensa Inteligente</span>
-        </div>
+        <p class="credits-university-text">
+          Estudiantes de <strong>Ingeniería Civil Informática</strong><br>
+          <strong>Universidad de Playa Ancha</strong> (UPLA) &bull; Valparaíso, Chile
+        </p>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 Smartcook IA &bull; Todos los derechos reservados.</span>
+        <span>Versión 2.6 &bull; Universidad de Playa Ancha</span>
       </div>
     </div>
-  </section>
+  </footer>
 
 
 

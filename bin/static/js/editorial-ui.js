@@ -18,6 +18,7 @@ const EditorialUI = {
     this.initFloatingSearch();
     this.initCategoryCards();
     this.initCardSpotlight();
+    this.initAccordionGuide();
   },
 
   /* =========================================================================
@@ -93,7 +94,7 @@ const EditorialUI = {
   },
 
   /* =========================================================================
-     2. CURSOR PERSONALIZADO INTERACTIVO (DELEGACIÓN PASIVA = CERO LAG)
+     2. CURSOR PERSONALIZADO INTERACTIVO (CERO LATENCIA & CERO RUIDO VISUAL)
      ========================================================================= */
   initCustomCursor() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
@@ -102,10 +103,10 @@ const EditorialUI = {
     const follower = document.getElementById('cursor-follower');
     if (!dot || !follower) return;
 
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let followerX = mouseX;
-    let followerY = mouseY;
+    let mouseX = -100;
+    let mouseY = -100;
+    let followerX = -100;
+    let followerY = -100;
     let isVisible = false;
 
     window.addEventListener('mousemove', (e) => {
@@ -114,6 +115,8 @@ const EditorialUI = {
       if (!isVisible) {
         dot.style.opacity = '1';
         follower.style.opacity = '1';
+        followerX = mouseX;
+        followerY = mouseY;
         isVisible = true;
       }
       dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
@@ -127,25 +130,34 @@ const EditorialUI = {
 
     // Animación suave de seguimiento con rAF
     const renderCursor = () => {
-      followerX += (mouseX - followerX) * 0.22;
-      followerY += (mouseY - followerY) * 0.22;
-      follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0)`;
+      if (isVisible) {
+        followerX += (mouseX - followerX) * 0.25;
+        followerY += (mouseY - followerY) * 0.25;
+        follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0)`;
+      }
       requestAnimationFrame(renderCursor);
     };
     requestAnimationFrame(renderCursor);
 
-    // Delegación de eventos a nivel global: CERO listeners duplicados, CERO lag
+    // Delegación limpia sin flicker entre subelementos dentro de tarjetas de recetas
+    let activeInteractive = null;
     document.addEventListener('mouseover', (e) => {
-      const interactive = e.target.closest('a, button, input, select, .category-card, .recipe-compact-card, .source-chip, .pantry-card, .trending-tag-pill');
-      if (interactive) {
-        follower.classList.add('cursor-hover');
-        dot.classList.add('dot-hover');
+      const interactive = e.target.closest('a, button, input, select, .category-card, .recipe-card-compact, .source-chip, .pantry-card, .trending-tag-pill, .btn-close-window, .btn-pill, .meta-card, .btn-source-link, .btn-close-modal-footer');
+      if (interactive !== activeInteractive) {
+        activeInteractive = interactive;
+        if (interactive) {
+          follower.classList.add('cursor-hover');
+          dot.classList.add('dot-hover');
+        } else {
+          follower.classList.remove('cursor-hover');
+          dot.classList.remove('dot-hover');
+        }
       }
     }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
-      const interactive = e.target.closest('a, button, input, select, .category-card, .recipe-compact-card, .source-chip, .pantry-card, .trending-tag-pill');
-      if (interactive) {
+      if (e.relatedTarget === null || !document.contains(e.relatedTarget)) {
+        activeInteractive = null;
         follower.classList.remove('cursor-hover');
         dot.classList.remove('dot-hover');
       }
@@ -218,17 +230,43 @@ const EditorialUI = {
   },
 
   /* =========================================================================
-     5. SPOTLIGHT EN TARJETAS DE RECETAS & CATEGORÍAS
+     5. SPOTLIGHT EN TARJETAS DE RECETAS & CATEGORÍAS (OPTIMIZADO VÍA CSS PURO)
      ========================================================================= */
   initCardSpotlight() {
-    document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.category-card, .recipe-compact-card, .source-chip');
-      if (card) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    // Optimizado: Las tarjetas usan transiciones CSS puras aceleradas por GPU,
+    // eliminando layout reflows innecesarios en mousemove.
+  },
+
+  /* =========================================================================
+     6. MENÚS DESCENDENTES DESPLEGABLES A LA DERECHA (ACORDEÓN GUÍA INDEX.HTML)
+     ========================================================================= */
+  initAccordionGuide() {
+    const accordionItems = document.querySelectorAll('.accordion-guide-item');
+    if (accordionItems.length === 0) return;
+
+    accordionItems.forEach((item, index) => {
+      const header = item.querySelector('.accordion-guide-header');
+      if (!header) return;
+
+      header.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+
+        // Cerrar los otros paneles para comportamiento elegante de acordeón
+        accordionItems.forEach(other => {
+          if (other !== item) {
+            other.classList.remove('open');
+          }
+        });
+
+        // Alternar estado del clickeado
+        item.classList.toggle('open', !isOpen);
+      });
+
+      // El primer desplegable (Filtros y Recetas) inicia abierto para ilustrar la interacción
+      if (index === 0) {
+        item.classList.add('open');
       }
-    }, { passive: true });
+    });
   }
 };
 

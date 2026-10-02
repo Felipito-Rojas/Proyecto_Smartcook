@@ -191,13 +191,34 @@ public class ApiHandler implements HttpHandler {
     // =========================================================================
 
     private void handleRecipes(HttpExchange exchange, String path, String method) throws IOException {
-        if (path.equals("/api/recipes") && "GET".equalsIgnoreCase(method)) {
-            List<Recipe> recipes = recipeService.getAllRecipes();
+        String query = exchange.getRequestURI().getQuery();
+        String catalogParam = null;
+        if (query != null) {
+            for (String param : query.split("&")) {
+                String[] kv = param.split("=", 2);
+                if (kv.length == 2 && "catalog".equalsIgnoreCase(kv[0])) {
+                    catalogParam = kv[1];
+                }
+            }
+        }
+
+        if ((path.equals("/api/recipes") || path.equals("/api/recipes/spanish") || path.equals("/api/recipes/international")) && "GET".equalsIgnoreCase(method)) {
+            String catalog = catalogParam;
+            if (path.equals("/api/recipes/spanish")) catalog = "es";
+            else if (path.equals("/api/recipes/international")) catalog = "international";
+
+            List<Recipe> recipes;
+            if ("es".equalsIgnoreCase(catalog) || "spanish".equalsIgnoreCase(catalog)) {
+                recipes = recipeService.getSpanishRecipes();
+            } else if ("international".equalsIgnoreCase(catalog) || "seriouseats".equalsIgnoreCase(catalog)) {
+                recipes = recipeService.getInternationalRecipes();
+            } else {
+                recipes = recipeService.getAllRecipes();
+            }
             sendJson(exchange, 200, JsonUtil.toJson(recipes));
 
         } else if (path.equals("/api/recipes/browse") && "GET".equalsIgnoreCase(method)) {
             // Endpoint paginado para navegar recetas con offset y limit
-            String query = exchange.getRequestURI().getQuery();
             int offset = 0;
             int limit = 40;
             if (query != null) {
@@ -213,10 +234,18 @@ public class ApiHandler implements HttpHandler {
                 }
             }
 
-            List<Recipe> all = recipeService.getAllRecipes();
-            int total = all.size();
+            List<Recipe> baseList;
+            if ("es".equalsIgnoreCase(catalogParam) || "spanish".equalsIgnoreCase(catalogParam)) {
+                baseList = recipeService.getSpanishRecipes();
+            } else if ("international".equalsIgnoreCase(catalogParam) || "seriouseats".equalsIgnoreCase(catalogParam)) {
+                baseList = recipeService.getInternationalRecipes();
+            } else {
+                baseList = recipeService.getAllRecipes();
+            }
+
+            int total = baseList.size();
             int end = Math.min(offset + limit, total);
-            List<Recipe> page = (offset < total) ? all.subList(offset, end) : new ArrayList<>();
+            List<Recipe> page = (offset < total) ? baseList.subList(offset, end) : new ArrayList<>();
 
             Map<String, Object> resp = new HashMap<>();
             resp.put("recipes", page);
@@ -243,8 +272,8 @@ public class ApiHandler implements HttpHandler {
             sendJson(exchange, 200, JsonUtil.toJson(resp));
 
         } else if (path.equals("/api/recipes/sources") && "GET".equalsIgnoreCase(method)) {
-            // Endpoint para obtener las fuentes/dominios de todas las recetas cargadas
-            Map<String, Integer> sourceStats = recipeService.getRepository().getSourceStats();
+            // Endpoint para obtener las fuentes/dominios según catálogo (es, international, all)
+            Map<String, Integer> sourceStats = recipeService.getRepository().getSourceStats(catalogParam != null ? catalogParam : "all");
             List<Map<String, Object>> sourceList = new ArrayList<>();
             for (Map.Entry<String, Integer> entry : sourceStats.entrySet()) {
                 Map<String, Object> item = new HashMap<>();
@@ -255,10 +284,19 @@ public class ApiHandler implements HttpHandler {
             // Sort by count descending
             sourceList.sort((a, b) -> ((Integer) b.get("count")).compareTo((Integer) a.get("count")));
 
+            int totalInCatalog;
+            if ("es".equalsIgnoreCase(catalogParam) || "spanish".equalsIgnoreCase(catalogParam)) {
+                totalInCatalog = recipeService.getSpanishRecipes().size();
+            } else if ("international".equalsIgnoreCase(catalogParam) || "seriouseats".equalsIgnoreCase(catalogParam)) {
+                totalInCatalog = recipeService.getInternationalRecipes().size();
+            } else {
+                totalInCatalog = recipeService.getAllRecipes().size();
+            }
+
             Map<String, Object> resp = new HashMap<>();
             resp.put("sources", sourceList);
             resp.put("totalSources", sourceList.size());
-            resp.put("totalRecipes", recipeService.getAllRecipes().size());
+            resp.put("totalRecipes", totalInCatalog);
             sendJson(exchange, 200, JsonUtil.toJson(resp));
 
         } else if (path.equals("/api/recipes/reload") && "POST".equalsIgnoreCase(method)) {

@@ -77,10 +77,13 @@ public class RecipeRepository {
             }
         }
 
-        // Actualizar el catálogo maestro de ingredientes con todos los ingredientes presentes
-        IngredientCatalog.populateFromRecipes(memoryStore);
+        // Actualizar el catálogo maestro de ingredientes exclusivamente con recetas en español
+        // para evitar redundancia de datos, idiomas mezclados y garantizar pureza en el filtro de despensa
+        List<Recipe> spanishOnly = memoryStore.stream().filter(r -> !isInternational(r)).toList();
+        IngredientCatalog.populateFromRecipes(spanishOnly.isEmpty() ? memoryStore : spanishOnly);
 
-        System.out.println("🍲 Repositorio de Recetas Listo: " + memoryStore.size() + " recetas indexadas desde "
+        System.out.println("🍲 Repositorio de Recetas Listo: " + memoryStore.size() + " recetas indexadas ("
+                + spanishOnly.size() + " en español, " + (memoryStore.size() - spanishOnly.size()) + " internacionales) desde "
                 + loadedJsonFiles.size() + " archivo(s) JSON en " + DATA_DIR_PATH + "/");
     }
 
@@ -121,6 +124,40 @@ public class RecipeRepository {
      */
     public List<Recipe> findAll() {
         return Collections.unmodifiableList(memoryStore);
+    }
+
+    /**
+     * Retorna únicamente las recetas en español (De Reyes, Gourmet, Martita, etc.)
+     */
+    public List<Recipe> findSpanish() {
+        return memoryStore.stream().filter(r -> !isInternational(r)).toList();
+    }
+
+    /**
+     * Retorna únicamente las recetas internacionales en inglés (Serious Eats).
+     */
+    public List<Recipe> findInternational() {
+        return memoryStore.stream().filter(RecipeRepository::isInternational).toList();
+    }
+
+    /**
+     * Identifica si una receta pertenece al catálogo internacional (Serious Eats).
+     */
+    public static boolean isInternational(Recipe r) {
+        if (r == null) return false;
+        String platform = r.getSourcePlatform();
+        if (platform != null && (platform.equalsIgnoreCase("Serious Eats") || platform.toLowerCase().contains("seriouseats"))) {
+            return true;
+        }
+        String url = r.getSourceUrl();
+        if (url != null && url.toLowerCase().contains("seriouseats.com")) {
+            return true;
+        }
+        String id = r.getId();
+        if (id != null && id.toLowerCase().contains("seriouseats")) {
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -280,8 +317,21 @@ public class RecipeRepository {
      * Cada entrada contiene: nombre del dominio -> cantidad de recetas.
      */
     public Map<String, Integer> getSourceStats() {
+        return getSourceStats("all");
+    }
+
+    /**
+     * Retorna estadísticas de recetas agrupadas por dominio de origen filtradas por catálogo ("es", "international", "all").
+     */
+    public Map<String, Integer> getSourceStats(String catalog) {
         Map<String, Integer> stats = new LinkedHashMap<>();
+        boolean onlySpanish = "es".equalsIgnoreCase(catalog) || "spanish".equalsIgnoreCase(catalog);
+        boolean onlyInternational = "international".equalsIgnoreCase(catalog) || "seriouseats".equalsIgnoreCase(catalog);
+
         for (Recipe r : memoryStore) {
+            if (onlySpanish && isInternational(r)) continue;
+            if (onlyInternational && !isInternational(r)) continue;
+
             String domain = "Sin fuente";
             if (r.getSourceUrl() != null && !r.getSourceUrl().isEmpty()) {
                 domain = extractDomain(r.getSourceUrl());
@@ -974,9 +1024,12 @@ public class RecipeRepository {
         if (v instanceof Number) return ((Number) v).intValue();
         if (v instanceof String) {
             try {
-                String clean = ((String) v).replaceAll("[^0-9]", "");
-                if (!clean.isEmpty()) return Integer.parseInt(clean);
-            } catch (NumberFormatException e) {}
+                String str = (String) v;
+                Matcher m = Pattern.compile("(\\d+)").matcher(str);
+                if (m.find()) {
+                    return Integer.parseInt(m.group(1));
+                }
+            } catch (Exception e) {}
         }
         return defaultVal;
     }

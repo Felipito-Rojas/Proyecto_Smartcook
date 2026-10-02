@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cocina Internacional — Serious Eats Repertoire | SmartcookIA 🌐</title>
+  <meta name="description"
+    content="Explora más de 7.000 recetas internacionales de alta cocina de Serious Eats. Técnicas culinarias probadas en laboratorio, buscador en inglés y pasos detallados.">
+
+  <!-- Tipografía Editorial de Alta Gama -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="top" class="filters-page-body international-page-body">
+
+  <!-- Cursor interactivo -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Cabecera Editorial de Alta Gama -->
+  <header class="app-header">
+    <div class="header-top-bar">
+      <a href="index.html" class="brand-block" title="SmartcookIA - Inicio">
+        <div class="brand-logo-frame">
+          <img src="images/logo.jpg" alt="SmartcookIA Logo" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Smartcook<span class="accent-gold">IA</span></span>
+          <span class="brand-subtitle">HAUTE CUISINE & RECETARIO INTELIGENTE</span>
+        </div>
+      </a>
+
+      <nav class="header-nav-menu" aria-label="Navegación principal">
+        <a href="index.html" class="nav-item">INICIO</a>
+        <a href="filtros.html" class="nav-item">FILTROS & RECETAS</a>
+        <a href="internacional.html" class="nav-item active">COCINA INTERNACIONAL</a>
+        <a href="despensa.html" class="nav-item">
+          MI DESPENSA <span class="nav-pill-ia">IA</span>
+        </a>
+        <a href="login.html" class="nav-item">MI CUENTA</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Widget de Usuario Logueado -->
+        <div id="user-profile-widget" class="user-profile-widget" style="display: none;">
+          <div class="user-avatar-initial" id="user-avatar-text">C</div>
+          <span class="user-display-name" id="user-display-name">chef_demo</span>
+          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">Salir</button>
+        </div>
+
+        <!-- Botones que dirigen a login.html -->
+        <a href="login.html" class="btn-nav-login" id="btn-open-auth" title="Iniciar sesión">
+          <span>Ingresar</span>
+        </a>
+
+        <a href="login.html?mode=register" class="btn-nav-register" id="btn-open-register" title="Crear tu cuenta">
+          <span>Crear cuenta</span>
+          <span class="btn-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Encabezado de la Página Internacional -->
+  <section class="filters-page-hero international-hero-banner">
+    <div class="filters-page-hero-inner">
+      <div class="hero-eyebrow-line" style="justify-content: center;">
+        <span class="gold-line"></span>
+        <span class="eyebrow-text">🌐 SERIOUS EATS REPERTOIRE · HAUTE CUISINE WORLDWIDE</span>
+        <span class="gold-line"></span>
+      </div>
+      <h1 class="filters-page-title">Cocina Internacional &amp; Serious Eats</h1>
+      <p class="filters-page-subtitle">
+        Biblioteca exclusiva con más de 7.000 recetas internacionales en inglés: formulaciones probadas en laboratorio culinario, técnicas profesionales paso a paso y medidas exactas sin mezclas de idioma.
+      </p>
+
+      <!-- Píldoras informativas del catálogo internacional -->
+      <div class="international-stats-rack">
+        <span class="intl-badge-stat">🌟 +7.000 Recetas de Serious Eats</span>
+        <span class="intl-badge-stat">🔍 Buscador Exclusivo en Inglés</span>
+        <span class="intl-badge-stat">⚡ Libre del Filtro de Despensa Local</span>
+        <span class="intl-badge-stat">📖 Pasos y Enlace Original Verificado</span>
+      </div>
+
+      <!-- Buscador Primario Dedicado en Inglés -->
+      <div class="filters-search-bar-wrap" style="margin-top: 1.5rem;">
+        <div class="floating-search-inner" style="box-shadow: 0 10px 30px rgba(45, 30, 20, 0.08);">
+          <div class="search-input-group">
+            <span class="search-ornament-icon">🌐</span>
+            <input type="text" id="intl-search-input" class="search-editorial-input"
+              placeholder="Search by title or ingredient (e.g. Crispy Chicken, Carbonara, Chili, Garlic, Lemon Pie)..."
+              autocomplete="off">
+          </div>
+          <div class="search-meta-group">
+            <span class="cuadrilla-counter-tag" id="intl-results-count-text">Loading recipes...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal: Diseño Split Cero-Lag (3 Columnas de Recetas a la Izquierda + Sidebar de Filtros a la Derecha) -->
+  <main class="main-viewport-intl">
+    <div class="intl-split-layout">
+
+      <!-- ====================================================================
+           COLUMNA IZQUIERDA: CUADRÍCULA DE 3 RECETAS POR FILA
+           ==================================================================== -->
+      <section class="intl-recipes-main-column">
+        <!-- Barra Superior de Estado y Conteo -->
+        <div class="intl-column-toolbar">
+          <div class="intl-toolbar-info">
+            <span class="cuadrilla-counter-tag" id="intl-results-count-text-toolbar">Loading recipes...</span>
+            <span class="intl-tag-pill-subtle">SERIOUS EATS &bull; 3 COLUMNS VIEW</span>
+          </div>
+          <button class="btn-intl-reset-quick" id="btn-intl-reset-filters-quick" title="Clear all active filters">
+            <span>🔄 Reset Filters</span>
+          </button>
+        </div>
+
+        <!-- Cuadrícula Fija de 3 Columnas para las Recetas -->
+        <div class="intl-recipes-grid" id="intl-recipes-grid-container">
+          <!-- Renderizado dinámico eficiente desde internacional.js -->
+        </div>
+
+        <!-- Botón de Paginación Lazy / Cargar Más -->
+        <div class="load-more-wrapper" id="intl-load-more-wrapper" style="display: none; margin-top: 2rem;">
+          <button class="btn-load-more" id="intl-btn-load-more">
+            <span>📖 Load more international recipes</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           COLUMNA DERECHA: SIDEBAR CON LOS 2 PANELES EXACTOS DEL DIAGRAMA
+           ==================================================================== -->
+      <aside class="intl-filters-sidebar">
+
+        <!-- PANEL SUPERIOR: CULINARY DIFFICULTY & STEPS -->
+        <div class="intl-panel-card" id="card-culinary-difficulty-steps">
+          <div class="intl-panel-header">
+            <div class="intl-panel-badge-row">
+              <span class="intl-panel-badge">TECHNIQUE &amp; EFFORT</span>
+            </div>
+            <h2 class="intl-panel-title">Culinary Difficulty &amp; Steps</h2>
+            <p class="intl-panel-subtitle">Filter by culinary complexity, steps &amp; cooking duration</p>
+          </div>
+
+          <div class="intl-panel-body">
+            <!-- Nivel de Dificultad -->
+            <div class="intl-control-group">
+              <label class="intl-control-label">Difficulty Level</label>
+              <div class="difficulty-button-strip">
+                <button class="btn-intl-diff active" data-difficulty="TODAS">
+                  <span>🍽️ All</span>
+                </button>
+                <button class="btn-intl-diff" data-difficulty="Fácil" title="Simple recipes (1 to 4 steps)">
+                  <span>👶 Easy <small>(1-4)</small></span>
+                </button>
+                <button class="btn-intl-diff" data-difficulty="Media" title="Intermediate recipes (5 to 7 steps)">
+                  <span>👨‍🍳 Medium <small>(5-7)</small></span>
+                </button>
+                <button class="btn-intl-diff" data-difficulty="Difícil" title="Chef-level recipes (8+ steps)">
+                  <span>🧑‍🍳 Advanced <small>(8+)</small></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slider interactivo para cantidad máxima de pasos (scroll side de los pasos) -->
+            <div class="slider-control-card" style="margin-top: 0.85rem;">
+              <div class="slider-info-row">
+                <span class="slider-caption">🎚️ Maximum Recipe Steps:</span>
+                <span class="slider-active-value" id="intl-steps-range-label">Sin límite</span>
+              </div>
+              <div class="slider-track-wrap">
+                <span class="slider-extreme-hint">1</span>
+                <input type="range" id="intl-steps-range-slider" min="2" max="30" value="30" class="kitchen-range-slider">
+                <span class="slider-extreme-hint">30+</span>
+              </div>
+              <div class="slider-legend-row">
+                <span class="legend-chip">🟢 Fast Track</span>
+                <span class="legend-chip">🟡 Standard</span>
+                <span class="legend-chip">🔴 Haute Technique</span>
+              </div>
+            </div>
+
+            <!-- Selector de Tiempo Máximo de Cocción -->
+            <div class="intl-control-group" style="margin-top: 0.85rem;">
+              <label for="intl-filter-max-time" class="intl-control-label">⏱️ Cooking Time Limit</label>
+              <select id="intl-filter-max-time" class="select-editorial-dropdown" style="width: 100%;">
+                <option value="0">⏱️ Any duration available</option>
+                <option value="25">⚡ Under 25 minutes (Fast &amp; Quick)</option>
+                <option value="45">⏱️ Under 45 minutes</option>
+                <option value="60">⏱️ Under 1 hour</option>
+                <option value="90">⏱️ Up to 1.5 hours</option>
+                <option value="150">🥘 Over 2 hours (Slow-Cook &amp; Braised)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL INFERIOR: COURSE & CATEGORY -->
+        <div class="intl-panel-card" id="card-course-category">
+          <div class="intl-panel-header">
+            <div class="intl-panel-badge-row">
+              <span class="intl-panel-badge">GASTRONOMY</span>
+            </div>
+            <h2 class="intl-panel-title">Course &amp; Category</h2>
+            <p class="intl-panel-subtitle">Explore by course, protein, bakery, desserts or dietary style</p>
+          </div>
+
+          <div class="intl-panel-body">
+            <div class="intl-category-strip-vertical" id="intl-category-strip">
+              <button class="btn-intl-cat active" data-cat="ALL">
+                <span class="cat-icon">🍽️</span>
+                <span class="cat-text">All Categories</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="bakery, bread, pastry, dough, baking, flour, biscuit, muffin, croissant">
+                <span class="cat-icon">🥖</span>
+                <span class="cat-text">Bakery &amp; Breads</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="meat, beef, steak, pork, chicken, poultry, sausage, lamb, rib, bacon">
+                <span class="cat-icon">🥩</span>
+                <span class="cat-text">Meat &amp; Poultry</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="seafood, fish, salmon, shrimp, lobster, tuna, crab, scallop">
+                <span class="cat-icon">🐟</span>
+                <span class="cat-text">Seafood &amp; Fish</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="dessert, cake, pastry, sweet, cookie, pie, chocolate, pudding, tart">
+                <span class="cat-icon">🍰</span>
+                <span class="cat-text">Desserts &amp; Pastry</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="pasta, noodle, spaghetti, lasagna, ramen, mac and cheese">
+                <span class="cat-icon">🍝</span>
+                <span class="cat-text">Pasta &amp; Noodles</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="soup, stew, chili, chowder, broth, bisque">
+                <span class="cat-icon">🍲</span>
+                <span class="cat-text">Soups, Stews &amp; Chili</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="salad, vegetarian, vegan, vegetable, sides, greens">
+                <span class="cat-icon">🥗</span>
+                <span class="cat-text">Salads &amp; Veggies</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="quick, easy, 30-minute, 15-minute, fast, snack">
+                <span class="cat-icon">⚡</span>
+                <span class="cat-text">Quick &amp; Easy</span>
+              </button>
+              <button class="btn-intl-cat" data-cat="sauce, condiment, dip, dressing, vinaigrette">
+                <span class="cat-icon">🥫</span>
+                <span class="cat-text">Sauces &amp; Dips</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="intl-panel-footer">
+            <button class="btn-reset-filters" id="btn-intl-reset-filters" style="width: 100%; justify-content: center;">
+              <span>🔄 Reset All Filters</span>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MODAL DE DETALLE DE RECETA INTERNACIONAL -->
+  <div class="modal-screen-backdrop" id="recipe-modal">
+    <div class="modal-window-card modal-recipe-card">
+      <div class="modal-window-header">
+        <div>
+          <h3 class="modal-window-title" id="modal-recipe-title">Recipe Title</h3>
+          <p class="modal-window-subtitle" id="modal-recipe-subtitle">Complete culinary details and ingredients</p>
+        </div>
+        <button class="btn-close-window" id="btn-close-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="recipe-detail-body" id="modal-recipe-body">
+        <!-- Contenido generado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones Toast -->
+  <div class="toast-notifications-rack" id="toast-container"></div>
+
+  <!-- Botón Scroll to Top -->
+  <button class="btn-scroll-top" id="btn-scroll-top" title="Volver arriba">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/editorial-ui.js"></script>
+  <script src="js/internacional.js"></script>
+</body>
+
+</html>

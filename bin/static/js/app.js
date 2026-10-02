@@ -17,6 +17,16 @@ function normalizeText(str) {
     .trim();
 }
 
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 const AppModule = {
   state: {
     allRecipes: [],           // Catálogo total de recetas cargadas desde los JSON
@@ -200,15 +210,37 @@ const AppModule = {
       });
     }
 
+    // 6c. Botones de reseteo de filtros
+    const resetMainBtn = document.getElementById('btn-reset-all-filters');
+    if (resetMainBtn) {
+      resetMainBtn.addEventListener('click', () => {
+        this.resetAllFilters();
+      });
+    }
+    const resetQuickBtn = document.getElementById('btn-reset-filters-quick');
+    if (resetQuickBtn) {
+      resetQuickBtn.addEventListener('click', () => {
+        this.resetAllFilters();
+      });
+    }
+
     // 7. Modal de Detalle de Receta
     const recipeModal = document.getElementById('recipe-modal');
+    const closeRecipeModal = () => {
+      if (recipeModal) recipeModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    };
+
+    const btnCloseModal = document.getElementById('btn-close-modal');
     const btnCloseRecipe = document.getElementById('btn-close-recipe');
-    if (btnCloseRecipe && recipeModal) {
-      btnCloseRecipe.addEventListener('click', () => recipeModal.classList.remove('open'));
-    }
+    if (btnCloseModal) btnCloseModal.addEventListener('click', closeRecipeModal);
+    if (btnCloseRecipe) btnCloseRecipe.addEventListener('click', closeRecipeModal);
+
     if (recipeModal) {
       recipeModal.addEventListener('click', (e) => {
-        if (e.target === recipeModal) recipeModal.classList.remove('open');
+        if (e.target === recipeModal || e.target.closest('#btn-close-modal') || e.target.closest('#btn-close-recipe') || e.target.closest('.btn-close-window') || e.target.closest('[data-close-modal]')) {
+          closeRecipeModal();
+        }
       });
     }
 
@@ -216,6 +248,7 @@ const AppModule = {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-screen-backdrop.open').forEach(m => m.classList.remove('open'));
+        document.body.classList.remove('modal-open');
       }
     });
 
@@ -257,7 +290,7 @@ const AppModule = {
     this.showLoadingState();
 
     try {
-      const res = await fetch('/api/recipes');
+      const res = await fetch('/api/recipes?catalog=es');
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
@@ -271,7 +304,7 @@ const AppModule = {
       }
 
       // Fallback a browse si fuera necesario
-      const browseRes = await fetch('/api/recipes/browse?offset=0&limit=100');
+      const browseRes = await fetch('/api/recipes/browse?catalog=es&offset=0&limit=100');
       const browseData = await browseRes.json();
       this.state.allRecipes = browseData.recipes || [];
       this.state.totalOnServer = browseData.total || this.state.allRecipes.length;
@@ -307,7 +340,7 @@ const AppModule = {
 
     while (hasMore) {
       try {
-        const res = await fetch(`/api/recipes/browse?offset=${offset}&limit=${limit}`);
+        const res = await fetch(`/api/recipes/browse?catalog=es&offset=${offset}&limit=${limit}`);
         const data = await res.json();
         const batch = data.recipes || [];
         if (batch.length === 0) break;
@@ -475,6 +508,10 @@ const AppModule = {
     const countText = document.getElementById('results-count-text');
     if (countText) {
       countText.textContent = `${results.length} receta${results.length === 1 ? '' : 's'} encontrada${results.length === 1 ? '' : 's'}`;
+    }
+    const countToolbar = document.getElementById('results-count-text-toolbar');
+    if (countToolbar) {
+      countToolbar.textContent = `${results.length} receta${results.length === 1 ? '' : 's'} encontrada${results.length === 1 ? '' : 's'}`;
     }
 
     const grid = document.getElementById('recipes-grid-container');
@@ -682,28 +719,47 @@ const AppModule = {
   // =========================================================================
 
   openRecipeModal(recipe) {
+    if (!recipe) return;
+
     const modal = document.getElementById('recipe-modal');
     const title = document.getElementById('modal-recipe-title');
     const subtitle = document.getElementById('modal-recipe-subtitle');
-    const body = document.getElementById('recipe-modal-body');
+    const body = document.getElementById('modal-recipe-body') || document.getElementById('recipe-modal-body');
 
-    if (title) title.textContent = recipe.title;
+    if (!modal || !body) return;
 
-    const stepsCount = (recipe.instructions || []).length;
-    const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} minutos` : 'Preparación casera';
+    const recipeTitle = recipe.title || 'Receta sin título';
+    if (title) title.textContent = recipeTitle;
+
+    const steps = recipe.instructions || [];
+    const stepsCount = steps.length;
+    const prepTime = recipe.prepTimeMinutes || 0;
+    const cookTime = recipe.cookTimeMinutes || 0;
+    const totalTime = recipe.totalTimeMinutes || (prepTime + cookTime);
+    const timeDisplay = totalTime > 0 ? `${totalTime} min` : 'Preparación casera';
+    const categoryName = (recipe.category && (recipe.category.displayName || recipe.category.name)) 
+      ? (recipe.category.displayName || recipe.category.name) 
+      : 'Receta Gastronómica';
+    const sourcePlatform = recipe.sourcePlatform || 'Cocina';
+
+    let diffEmoji = '👶';
+    const normDiff = normalizeText(recipe.difficulty);
+    if (normDiff === 'media') diffEmoji = '👨‍🍳';
+    else if (normDiff === 'dificil') diffEmoji = '🧑‍🍳';
 
     if (subtitle) {
-      subtitle.textContent = `${recipe.difficulty || 'Fácil'} · ${timeDisplay} · ${stepsCount} pasos de cocina`;
+      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${diffEmoji} ${recipe.difficulty || 'Fácil'} · ⏱️ ${timeDisplay}`;
     }
 
-    const stepsHtml = (recipe.instructions || []).map((step, idx) => `
+    // Pasos Paso a Paso
+    const stepsHtml = steps.map((step, idx) => `
       <li class="step-item">
         <span class="step-number">${idx + 1}</span>
-        <div class="step-text">${step}</div>
+        <div class="step-text">${escapeHtml(step)}</div>
       </li>
     `).join('');
 
-    // Ingredientes con indicador de despensa
+    // Ingredientes con detección de despensa (En despensa / Por comprar / Requerido)
     const ingList = recipe.ingredients || [];
     const normList = recipe.normalizedIngredients || [];
 
@@ -711,66 +767,127 @@ const AppModule = {
       const norm = normList[idx] || ing;
       let statusIcon = '•';
       let statusClass = '';
-      let statusHint = '';
+      let statusBadge = '';
 
       if (this.state.userExisting.length > 0 && (this.matchIngredientInList(norm, this.state.userExisting) || this.matchIngredientInList(ing, this.state.userExisting))) {
         statusIcon = '✅';
         statusClass = 'ing-in-pantry';
-        statusHint = ' <small style="color: var(--color-pantry); font-weight: 600;">(En tu despensa)</small>';
+        statusBadge = '<span class="ing-badge ing-badge-pantry">En despensa</span>';
       } else if (this.state.userPotential.length > 0 && (this.matchIngredientInList(norm, this.state.userPotential) || this.matchIngredientInList(ing, this.state.userPotential))) {
         statusIcon = '🛒';
         statusClass = 'ing-in-potential';
-        statusHint = ' <small style="color: var(--color-potential); font-weight: 600;">(Por comprar)</small>';
+        statusBadge = '<span class="ing-badge ing-badge-potential">Por comprar</span>';
+      } else {
+        statusBadge = '<span class="ing-badge ing-badge-missing">Requerido</span>';
       }
 
       return `
         <li class="ingredient-item ${statusClass}">
-          <span class="ingredient-dot">${statusIcon}</span>
-          <span>${ing}${statusHint}</span>
+          <div class="ingredient-item-left">
+            <span class="ingredient-dot">${statusIcon}</span>
+            <span class="ingredient-name">${escapeHtml(ing)}</span>
+          </div>
+          ${statusBadge}
         </li>
       `;
     }).join('');
 
-    let diffEmoji = '👶';
-    const normDiff = normalizeText(recipe.difficulty);
-    if (normDiff === 'media') diffEmoji = '👨‍🍳';
-    else if (normDiff === 'dificil') diffEmoji = '🧑‍🍳';
+    // Tags culinarios
+    const tagsList = recipe.tags || [];
+    const tagsHtml = tagsList.length > 0 ? `
+      <div class="modal-recipe-tags">
+        ${tagsList.map(tag => `<span class="modal-tag-pill">#${escapeHtml(tag)}</span>`).join('')}
+      </div>
+    ` : '';
 
-    if (body) {
-      body.innerHTML = `
-        <img src="${recipe.imageUrl || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800'}" 
-             alt="${recipe.title}" class="modal-recipe-image"
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
+    // Descripción / Reseña
+    const descText = (recipe.description || '').trim();
+    const descriptionHtml = descText ? `
+      <div class="modal-recipe-description">
+        <p>“${escapeHtml(descText)}”</p>
+      </div>
+    ` : '';
 
-        <div class="modal-recipe-meta-bar">
-          <div class="meta-item">⏱️ <strong>${timeDisplay}</strong></div>
-          <div class="meta-item">${diffEmoji} <strong>${recipe.difficulty || 'Fácil'}</strong></div>
-          <div class="meta-item">📝 <strong>${stepsCount} pasos</strong></div>
-          <div class="meta-item">🍽️ <strong>${recipe.servings || 4} porciones</strong></div>
-        </div>
-
-        <div class="modal-section">
-          <h4 class="modal-section-title">📋 Ingredientes Necesarios (${ingList.length})</h4>
-          <ul class="ingredients-list">
-            ${ingredientsHtml || '<li class="ingredient-item">Ingredientes disponibles en la fuente original.</li>'}
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h4 class="modal-section-title">👩‍🍳 Preparación Paso a Paso</h4>
-          <ol class="steps-list">
-            ${stepsHtml || '<li class="step-item"><div class="step-text">Revisa las instrucciones en la fuente original.</div></li>'}
-          </ol>
-        </div>
-
-        <div class="modal-recipe-footer">
-          <span>Fuente: <strong>${recipe.sourcePlatform || 'Cocina'}</strong></span>
-          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="source-link">Ver receta original en la web →</a>` : ''}
-        </div>
-      `;
+    // Fallback de imagen inteligente si es genérica o vacía
+    let finalImageUrl = recipe.imageUrl;
+    if (!finalImageUrl || finalImageUrl.includes('defaultImage.png') || finalImageUrl.includes('placeholder')) {
+      finalImageUrl = 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';
     }
 
-    if (modal) modal.classList.add('open');
+    body.innerHTML = `
+      <div class="modal-recipe-hero">
+        <img src="${finalImageUrl}" 
+             alt="${escapeHtml(recipeTitle)}" class="modal-recipe-image"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
+        <div class="modal-hero-badge-row">
+          <span class="modal-source-badge">🌐 ${escapeHtml(sourcePlatform)}</span>
+          <span class="modal-cat-badge">📂 ${escapeHtml(categoryName)}</span>
+        </div>
+      </div>
+
+      ${descriptionHtml}
+      ${tagsHtml}
+
+      <div class="modal-recipe-meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">⏱️ Tiempo Total</span>
+          <strong class="meta-val">${timeDisplay}</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">🔪 Preparación</span>
+          <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '15 min'}</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">🔥 Cocción</span>
+          <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '0 min'}</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">🍽️ Porciones</span>
+          <strong class="meta-val">${recipe.servings || 4} porciones</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">📊 Dificultad</span>
+          <strong class="meta-val">${diffEmoji} ${recipe.difficulty || 'Fácil'}</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">⭐ Valoración</span>
+          <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-header">
+          <h4 class="modal-section-title">📋 Ingredientes Necesarios (${ingList.length})</h4>
+          <span class="modal-section-hint">Marcado automático según tu despensa</span>
+        </div>
+        <ul class="ingredients-list">
+          ${ingredientsHtml || '<li class="ingredient-item"><span>Ingredientes detallados en la fuente original.</span></li>'}
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-header">
+          <h4 class="modal-section-title">👩‍🍳 Instrucciones Paso a Paso (${stepsCount} pasos)</h4>
+          <span class="modal-section-hint">Secuencia completa de cocina</span>
+        </div>
+        <ol class="steps-list">
+          ${stepsHtml || '<li class="step-item"><div class="step-text">Revisa las instrucciones completas en la fuente original de la receta.</div></li>'}
+        </ol>
+      </div>
+
+      <div class="modal-recipe-footer">
+        <div class="footer-source-info">
+          <span>Fuente Original: <strong>${escapeHtml(sourcePlatform)}</strong></span>
+        </div>
+        <div class="footer-actions">
+          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">🌐 Ver receta en ${escapeHtml(sourcePlatform)} →</a>` : ''}
+          <button type="button" class="btn-close-modal-footer" data-close-modal>Cerrar ventana</button>
+        </div>
+      </div>
+    `;
+
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
   },
 
   // =========================================================================
@@ -841,7 +958,7 @@ const AppModule = {
 
   async loadSourceFilter() {
     try {
-      const res = await fetch('/api/recipes/sources');
+      const res = await fetch('/api/recipes/sources?catalog=es');
       if (!res.ok) throw new Error('Error fetching sources');
       const data = await res.json();
       this.state.sourcesData = data.sources || [];
