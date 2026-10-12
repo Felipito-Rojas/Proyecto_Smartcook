@@ -40,7 +40,7 @@ const InternacionalModule = {
     categoryFilter: 'ALL',    // Categoría culinaria seleccionada
     sourceFilter: 'ALL',      // Compatibilidad
     sourcesData: [],          // Datos dinámicos de fuentes internacionales
-    selectedSources: null,    // null = todas, o Set de dominios/plataformas en minúsculas
+    selectedSources: new Set(), // Set de libros seleccionados (vacío = todos desmarcados por defecto)
     isLoading: false,
   },
 
@@ -141,12 +141,76 @@ const InternacionalModule = {
       });
     }
 
-    // 6. Selector de tiempo máximo
+    // Chips de pasos internacionales
+    document.querySelectorAll('[data-intl-steps-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-intl-steps-target'), 10);
+        if (stepsSlider) {
+          stepsSlider.value = target;
+          this.state.maxSteps = target;
+          if (stepsLabel) {
+            stepsLabel.textContent = target >= 30 ? 'Sin límite' : `≤ ${target} pasos`;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // 6. Slider simétrico de tiempo de preparación
+    const timeSlider = document.getElementById('intl-time-range-slider');
+    const timeLabel = document.getElementById('intl-time-range-label');
+    if (timeSlider) {
+      timeSlider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (val >= 180) {
+          if (timeLabel) timeLabel.textContent = 'Sin límite';
+          this.state.timeFilter = 0;
+        } else {
+          if (timeLabel) timeLabel.textContent = `${val} min`;
+          this.state.timeFilter = val;
+        }
+        this.applyFilters();
+      });
+    }
+
+    // Chips de tiempo internacional
+    document.querySelectorAll('[data-intl-time-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-intl-time-target'), 10);
+        if (timeSlider) {
+          timeSlider.value = target;
+          if (target >= 180) {
+            if (timeLabel) timeLabel.textContent = 'Sin límite';
+            this.state.timeFilter = 0;
+          } else {
+            if (timeLabel) timeLabel.textContent = `${target} min`;
+            this.state.timeFilter = target;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // Fallback legado para select de tiempo
     const timeSelect = document.getElementById('intl-filter-max-time');
     if (timeSelect) {
       timeSelect.addEventListener('change', (e) => {
         this.state.timeFilter = parseInt(e.target.value, 10) || 0;
         this.applyFilters();
+      });
+    }
+
+    // Acciones de libros de recetas
+    const btnSelectAll = document.getElementById('btn-intl-source-select-all');
+    const btnDeselectAll = document.getElementById('btn-intl-source-deselect-all');
+    if (btnSelectAll) {
+      btnSelectAll.addEventListener('click', () => {
+        this.selectAllSources();
+      });
+    }
+    if (btnDeselectAll) {
+      btnDeselectAll.addEventListener('click', () => {
+        this.deselectAllSources();
       });
     }
 
@@ -216,7 +280,7 @@ const InternacionalModule = {
     this.state.timeFilter = 0;
     this.state.categoryFilter = 'ALL';
     this.state.sourceFilter = 'ALL';
-    this.state.selectedSources = null;
+    this.state.selectedSources = new Set();
 
     const searchInput = document.getElementById('intl-search-input');
     if (searchInput) searchInput.value = '';
@@ -226,14 +290,15 @@ const InternacionalModule = {
     if (stepsSlider) stepsSlider.value = 30;
     if (stepsLabel) stepsLabel.textContent = 'Sin límite';
 
+    const timeSlider = document.getElementById('intl-time-range-slider');
+    const timeLabel = document.getElementById('intl-time-range-label');
+    if (timeSlider) timeSlider.value = 180;
+    if (timeLabel) timeLabel.textContent = 'Sin límite';
+
     const timeSelect = document.getElementById('intl-filter-max-time');
     if (timeSelect) timeSelect.value = '0';
 
     document.querySelectorAll('#intl-category-strip .btn-intl-cat').forEach((b, idx) => {
-      b.classList.toggle('active', idx === 0);
-    });
-
-    document.querySelectorAll('.difficulty-button-strip .btn-intl-diff').forEach((b, idx) => {
       b.classList.toggle('active', idx === 0);
     });
 
@@ -343,11 +408,15 @@ const InternacionalModule = {
       });
     }
 
-    // 1b. Filtro por fuentes seleccionadas (Allrecipes, BBC Good Food, Serious Eats, Tasty)
-    if (this.state.selectedSources !== null) {
+    // 1b. Filtro por libros de receta internacionales (desmarcados por defecto)
+    if (this.state.selectedSources && this.state.selectedSources.size > 0) {
       results = results.filter(r => {
         const p = (r.sourcePlatform || '').trim().toLowerCase();
-        return this.state.selectedSources.has(p);
+        const urlDomain = (r.sourceUrl || '').toLowerCase();
+        return Array.from(this.state.selectedSources).some(sel => {
+          const s = sel.toLowerCase();
+          return p.includes(s) || s.includes(p) || urlDomain.includes(s) || s.includes(urlDomain);
+        });
       });
     }
 
@@ -716,72 +785,137 @@ const InternacionalModule = {
     }
   },
 
+  getBookMeta(domain) {
+    const d = (domain || '').trim().toLowerCase();
+    if (d.includes('allrecipes')) {
+      return {
+        title: 'Libro Allrecipes',
+        author: 'Allrecipes Kitchen',
+        themeClass: 'cookbook-theme-allrecipes',
+        badge: 'Classic'
+      };
+    }
+    if (d.includes('bbc')) {
+      return {
+        title: 'Libro BBC Good Food',
+        author: 'BBC Culinary Press',
+        themeClass: 'cookbook-theme-bbc',
+        badge: 'British'
+      };
+    }
+    if (d.includes('serious')) {
+      return {
+        title: 'Libro Serious Eats',
+        author: 'Serious Eats Lab',
+        themeClass: 'cookbook-theme-seriouseats',
+        badge: 'Science'
+      };
+    }
+    if (d.includes('tasty')) {
+      return {
+        title: 'Libro Tasty',
+        author: 'Tasty BuzzFeed',
+        themeClass: 'cookbook-theme-tasty',
+        badge: 'Viral'
+      };
+    }
+    return {
+      title: `Libro ${domain}`,
+      author: 'Global Culinary Press',
+      themeClass: '',
+      badge: 'Portal'
+    };
+  },
+
   renderSourceChips() {
     const container = document.getElementById('intl-source-chips-container');
     const summaryText = document.getElementById('intl-source-summary-text');
     if (!container) return;
 
     if (this.state.sourcesData.length === 0) {
-      container.innerHTML = '<div class="source-loading-placeholder"><span>No culinary sources found.</span></div>';
+      container.innerHTML = '<div class="source-loading-placeholder"><span>No international cookbooks found.</span></div>';
       return;
     }
 
-    const allSelected = this.state.selectedSources === null;
-
     container.innerHTML = this.state.sourcesData.map(src => {
-      const isActive = allSelected || (this.state.selectedSources && this.state.selectedSources.has(src.domain.toLowerCase()));
+      const cleanDomain = (src.domain || '').trim().toLowerCase();
+      const isSelected = this.state.selectedSources && this.state.selectedSources.has(cleanDomain);
+      const meta = this.getBookMeta(src.domain);
+
       return `
-        <button class="source-chip ${isActive ? 'active' : ''}" data-domain="${src.domain}" title="${src.count.toLocaleString()} recipes from ${src.domain}">
-          <span class="source-chip-label">${src.domain}</span>
-          <span class="source-chip-count">${src.count.toLocaleString()}</span>
-        </button>
+        <div class="cookbook-card ${meta.themeClass} ${isSelected ? 'selected' : ''}" 
+             data-domain="${src.domain}" 
+             role="button"
+             tabindex="0"
+             aria-pressed="${isSelected ? 'true' : 'false'}"
+             title="${isSelected ? 'Deselect' : 'Select'} ${meta.title} (${src.count.toLocaleString()} recipes)">
+          <div class="cookbook-ribbon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="cookbook-header">
+              <span class="cookbook-tag-mini">${meta.badge}</span>
+              <div class="cookbook-check-circle">
+                ${isSelected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </div>
+            </div>
+            <h4 class="cookbook-title">${meta.title}</h4>
+            <p class="cookbook-author">${meta.author}</p>
+          </div>
+          <div class="cookbook-footer">
+            <span class="cookbook-count-badge">${src.count.toLocaleString()} recipes</span>
+            <span class="cookbook-status-badge">${isSelected ? 'Selected' : 'Unselected'}</span>
+          </div>
+        </div>
       `;
     }).join('');
 
-    container.querySelectorAll('.source-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const domain = chip.getAttribute('data-domain');
+    container.querySelectorAll('.cookbook-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const domain = card.getAttribute('data-domain');
         this.toggleSourceFilter(domain);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const domain = card.getAttribute('data-domain');
+          this.toggleSourceFilter(domain);
+        }
       });
     });
 
     if (summaryText) {
-      if (allSelected) {
+      if (!this.state.selectedSources || this.state.selectedSources.size === 0) {
         const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
-        summaryText.innerHTML = `Showing recipes from <strong>all ${this.state.sourcesData.length} sources</strong> (${total.toLocaleString()} total)`;
+        summaryText.innerHTML = `All books unselected (showing entire catalog of <strong>${total.toLocaleString()} recipes</strong>). Click books to filter.`;
       } else {
-        const selectedCount = this.state.selectedSources ? this.state.selectedSources.size : 0;
+        const count = this.state.selectedSources.size;
         const selectedRecipes = this.state.sourcesData
-          .filter(s => this.state.selectedSources && this.state.selectedSources.has(s.domain.toLowerCase()))
+          .filter(s => this.state.selectedSources.has(s.domain.trim().toLowerCase()))
           .reduce((sum, s) => sum + s.count, 0);
-        summaryText.innerHTML = `Filtering <strong>${selectedCount} of ${this.state.sourcesData.length}</strong> sources (${selectedRecipes.toLocaleString()} recipes selected)`;
+        summaryText.innerHTML = `Showing recipes from <strong>${count} book${count === 1 ? '' : 's'}</strong> (${selectedRecipes.toLocaleString()} recipes).`;
       }
     }
   },
 
   toggleSourceFilter(domain) {
     const cleanDomain = (domain || '').trim().toLowerCase();
-    if (this.state.selectedSources === null) {
-      this.state.selectedSources = new Set([cleanDomain]);
+    if (!this.state.selectedSources) {
+      this.state.selectedSources = new Set();
+    }
+    if (this.state.selectedSources.has(cleanDomain)) {
+      this.state.selectedSources.delete(cleanDomain);
     } else {
-      if (this.state.selectedSources.has(cleanDomain)) {
-        this.state.selectedSources.delete(cleanDomain);
-        if (this.state.selectedSources.size === 0) {
-          this.state.selectedSources = null;
-        }
-      } else {
-        this.state.selectedSources.add(cleanDomain);
-        if (this.state.selectedSources.size === this.state.sourcesData.length) {
-          this.state.selectedSources = null;
-        }
-      }
+      this.state.selectedSources.add(cleanDomain);
     }
     this.renderSourceChips();
     this.applyFilters();
   },
 
   selectAllSources() {
-    this.state.selectedSources = null;
+    this.state.selectedSources = new Set(this.state.sourcesData.map(s => s.domain.trim().toLowerCase()));
     this.renderSourceChips();
     this.applyFilters();
   },

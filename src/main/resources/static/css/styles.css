@@ -1508,6 +1508,16 @@ h1, h2, h3, h4 {
   font-size: 0.72rem;
   color: #7D6F67;
   font-weight: 600;
+  cursor: pointer;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.legend-chip:hover {
+  color: var(--color-primary, #E05A47);
+  background-color: #FFF1EE;
 }
 
 /* Controles de Tiempo y Tips */
@@ -5496,6 +5506,220 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ==========================================================================
+   ESTANTERÍA DE LIBROS DE RECETAS (PORTALES WEB) - ESTILO EDITORIAL 3D
+   ========================================================================== */
+.cookbooks-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
 
+.cookbook-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 0.65rem 0.65rem 0.6rem 1.05rem; /* Extra padding left for 3D spine */
+  border-radius: 4px 9px 9px 4px;
+  background: #3A2923;
+  color: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 2px 4px 10px rgba(35, 20, 15, 0.16), inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              border-color 0.22s ease, 
+              filter 0.22s ease,
+              opacity 0.22s ease;
+  user-select: none;
+  overflow: hidden;
+}
 
+/* Lomo del libro con efecto 3D */
+.cookbook-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(255,255,255,0.2) 50%, rgba(0,0,0,0.4) 100%);
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,0.18);
+  pointer-events: none;
+}
 
+/* Costura / relieve vertical del libro */
+.cookbook-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 11px;
+  width: 1px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.cookbook-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 3px 8px 18px rgba(35, 20, 15, 0.24);
+  filter: brightness(1.06);
+}
+
+/* Estado DESMARCADO por defecto (todas desmarcadas) */
+.cookbook-card:not(.selected) {
+  opacity: 0.82;
+  filter: saturate(0.85);
+}
+
+/* Estado SELECCIONADO (cuando el usuario hace clic) */
+.cookbook-card.selected {
+  opacity: 1;
+  filter: saturate(1.1);
+  transform: translateY(-4px);
+  border: 1.5px solid #E05A47;
+  box-shadow: 0 0 0 2px rgba(224, 90, 71, 0.35), 3px 10px 22px rgba(224, 90, 71, 0.3);
+}
+
+/* Cinta marcapáginas activa en la esquina superior */
+.cookbook-ribbon {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  width: 14px;
+  height: 20px;
+  background: #E05A47;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 2px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.cookbook-card.selected .cookbook-ribbon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cookbook-ribbon svg {
+  width: 8px;
+  height: 8px;
+  stroke: #FFFFFF;
+}
+
+/* Cabecera del libro */
+.cookbook-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.cookbook-tag-mini {
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+.cookbook-check-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cookbook-card.selected .cookbook-check-circle {
+  background: #E05A47;
+  border-color: #E05A47;
+}
+
+/* Título de libro estilo encuadernación editorial */
+.cookbook-title {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFDF9;
+  margin: 0 0 0.12rem 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+
+.cookbook-author {
+  font-size: 0.63rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Pie del libro: contador de recetas */
+.cookbook-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.cookbook-count-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #F7D6B8;
+}
+
+.cookbook-status-badge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cookbook-card.selected .cookbook-status-badge {
+  color: #FFD480;
+  font-weight: 700;
+}
+
+/* Temas cromáticos auténticos para libros culinarios */
+.cookbook-theme-reyes {
+  background: linear-gradient(135deg, #7A531A, #462D08);
+}
+.cookbook-theme-martita {
+  background: linear-gradient(135deg, #9C4B2E, #5E2613);
+}
+.cookbook-theme-directo {
+  background: linear-gradient(135deg, #6E1F24, #3B0E11);
+}
+.cookbook-theme-gourmet {
+  background: linear-gradient(135deg, #24543C, #122B1E);
+}
+.cookbook-theme-allrecipes {
+  background: linear-gradient(135deg, #8A2A20, #4A120C);
+}
+.cookbook-theme-bbc {
+  background: linear-gradient(135deg, #1C4D4F, #0C2829);
+}
+.cookbook-theme-seriouseats {
+  background: linear-gradient(135deg, #3A2F2B, #1F1714);
+}
+.cookbook-theme-tasty {
+  background: linear-gradient(135deg, #996A19, #593C08);
+}

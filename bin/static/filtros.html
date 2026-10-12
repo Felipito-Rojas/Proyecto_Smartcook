@@ -132,39 +132,19 @@
            COLUMNA DERECHA: SIDEBAR CON LOS 2 PANELES IDÉNTICOS A INTERNACIONAL
            ==================================================================== -->
       <aside class="intl-filters-sidebar">
-
-        <!-- PANEL SUPERIOR: DIFICULTAD & PASOS -->
-        <div class="intl-panel-card" id="card-difficulty-steps">
+        <!-- PANEL 1: LÍMITE DE PASOS (Dificultad removida según instrucción) -->
+        <div class="intl-panel-card" id="card-steps-limit">
           <div class="intl-panel-header">
             <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">TÉCNICA &amp; PREPARACIÓN</span>
+              <span class="intl-panel-badge">TÉCNICA &amp; COMPLEJIDAD</span>
             </div>
-            <h2 class="intl-panel-title">Dificultad &amp; Pasos</h2>
-            <p class="intl-panel-subtitle">Ajusta el nivel de complejidad, pasos máximos y tiempo</p>
+            <h2 class="intl-panel-title">Límite de pasos</h2>
+            <p class="intl-panel-subtitle">Ajusta la cantidad máxima de pasos de preparación</p>
           </div>
 
           <div class="intl-panel-body">
-            <!-- Nivel de Dificultad -->
-            <div class="intl-control-group">
-              <label class="intl-control-label">Nivel de Dificultad</label>
-              <div class="difficulty-button-strip">
-                <button class="btn-difficulty-filter active" data-difficulty="TODAS">
-                  <span>Todas</span>
-                </button>
-                <button class="btn-difficulty-filter" data-difficulty="Fácil" title="Recetas de 1 a 4 pasos simples">
-                  <span>Fácil <small>(1-4)</small></span>
-                </button>
-                <button class="btn-difficulty-filter" data-difficulty="Media" title="Recetas de 5 a 7 pasos">
-                  <span>Media <small>(5-7)</small></span>
-                </button>
-                <button class="btn-difficulty-filter" data-difficulty="Difícil" title="Recetas complejas de 8 o más pasos">
-                  <span>Difícil <small>(8+)</small></span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Slider interactivo para cantidad máxima de pasos (scroll side de los pasos) -->
-            <div class="slider-control-card" style="margin-top: 0.85rem;">
+            <!-- Slider interactivo para cantidad máxima de pasos -->
+            <div class="slider-control-card">
               <div class="slider-info-row">
                 <span class="slider-caption">Límite de pasos:</span>
                 <span class="slider-active-value" id="steps-range-label">Sin límite</span>
@@ -175,82 +155,100 @@
                 <span class="slider-extreme-hint">30+</span>
               </div>
               <div class="slider-legend-row">
-                <span class="legend-chip">Rápida</span>
-                <span class="legend-chip">Media</span>
-                <span class="legend-chip">Gourmet</span>
+                <span class="legend-chip" data-steps-target="4">Rápida (1-4)</span>
+                <span class="legend-chip" data-steps-target="7">Media (5-7)</span>
+                <span class="legend-chip" data-steps-target="30">Gourmet (8+)</span>
               </div>
-            </div>
-
-            <!-- Selector de Tiempo Máximo de Preparación -->
-            <div class="intl-control-group" style="margin-top: 0.85rem;">
-              <label for="filter-max-time" class="intl-control-label">Tiempo Máximo de Preparación</label>
-              <select id="filter-max-time" class="select-editorial-dropdown" style="width: 100%;">
-                <option value="0">Cualquier tiempo disponible</option>
-                <option value="20">Hasta 20 minutos (Muy rápida)</option>
-                <option value="35">Hasta 35 minutos</option>
-                <option value="50">Hasta 50 minutos</option>
-                <option value="75">Hasta 1 hora y 15 min</option>
-              </select>
             </div>
           </div>
         </div>
 
-        <!-- PANEL INFERIOR: DESPENSA & FUENTES WEB -->
-        <div class="intl-panel-card" id="card-pantry-sources">
+        <!-- PANEL 2: TIEMPO DE PREPARACIÓN (Barra simétrica al slider de pasos) -->
+        <div class="intl-panel-card" id="card-preparation-time">
           <div class="intl-panel-header">
             <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">DESPENSA &amp; ORIGEN</span>
+              <span class="intl-panel-badge">DURACIÓN &amp; COCCIÓN</span>
             </div>
-            <h2 class="intl-panel-title">Despensa &amp; Fuentes Web</h2>
-            <p class="intl-panel-subtitle">Filtra por disponibilidad de ingredientes y portal web</p>
+            <h2 class="intl-panel-title">Tiempo de preparación</h2>
+            <p class="intl-panel-subtitle">Ajusta el tiempo máximo total de cocina</p>
           </div>
 
           <div class="intl-panel-body">
-            <!-- Modo de Recetario en Cápsula Vertical -->
-            <div class="intl-control-group">
-              <label class="intl-control-label">Modo de Exploración</label>
-              <div class="filter-segmented-capsule" id="pantry-mode-strip">
-                <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
-                  <span>Catálogo Completo</span>
-                </button>
-                <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
-                  title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
-                  <span>Solo con Despensa</span>
-                </button>
-                <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
-                  title="Mostrar recetas viables con tu despensa y compras planeadas">
-                  <span>Despensa + Compras</span>
-                </button>
+            <!-- Slider simétrico para tiempo de preparación -->
+            <div class="slider-control-card">
+              <div class="slider-info-row">
+                <span class="slider-caption">Límite de tiempo:</span>
+                <span class="slider-active-value" id="time-range-label">Sin límite</span>
               </div>
-            </div>
-
-            <!-- Fuentes Web de Origen -->
-            <div class="intl-control-group" id="source-filter-section" style="margin-top: 0.35rem;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
-                <label class="intl-control-label">Portales Web</label>
-                <div class="source-filter-actions">
-                  <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">Todas</button>
-                  <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">Ninguna</button>
-                </div>
+              <div class="slider-track-wrap">
+                <span class="slider-extreme-hint">10m</span>
+                <input type="range" id="time-range-slider" min="10" max="180" step="5" value="180" class="kitchen-range-slider">
+                <span class="slider-extreme-hint">180m+</span>
               </div>
-              <div class="source-chips-container" id="source-chips-container">
-                <div class="source-loading-placeholder">
-                  <span>Cargando fuentes de recetas...</span>
-                </div>
-              </div>
-              <div class="source-summary" id="source-summary" style="margin-top: 0.35rem;">
-                <span id="source-summary-text" style="font-size: 0.78rem; color: #7A6C63;"></span>
+              <div class="slider-legend-row">
+                <span class="legend-chip" data-time-target="20">Exprés (&le;20m)</span>
+                <span class="legend-chip" data-time-target="45">Estándar (45m)</span>
+                <span class="legend-chip" data-time-target="180">Sin límite</span>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="intl-panel-footer">
+        <!-- PANEL 3: PORTALES WEB / LIBROS DE RECETA -->
+        <div class="intl-panel-card" id="card-cookbooks-portals">
+          <div class="intl-panel-header">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.15rem;">
+              <span class="intl-panel-badge">BIBLIOTECA &amp; PORTALES</span>
+              <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todos los libros" style="font-size: 0.72rem; padding: 0.15rem 0.55rem; background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); border-radius: 999px; cursor: pointer; color: #5E4E45;">Limpiar</button>
+            </div>
+            <h2 class="intl-panel-title">Portales web</h2>
+            <p class="intl-panel-subtitle">Selecciona libros de receta para filtrar (desmarcados por defecto)</p>
+          </div>
+
+          <div class="intl-panel-body">
+            <div class="cookbooks-shelf-grid" id="source-chips-container">
+              <div class="source-loading-placeholder">
+                <span>Cargando libros de recetas...</span>
+              </div>
+            </div>
+            <div class="source-summary" id="source-summary" style="margin-top: 0.35rem;">
+              <span id="source-summary-text" style="font-size: 0.76rem; color: #7A6C63; line-height: 1.3;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: DESPENSA & MODO DE EXPLORACIÓN -->
+        <div class="intl-panel-card" id="card-pantry-mode">
+          <div class="intl-panel-header">
+            <div class="intl-panel-badge-row">
+              <span class="intl-panel-badge">DESPENSA &amp; MODO</span>
+            </div>
+            <h2 class="intl-panel-title">Modo de Exploración</h2>
+            <p class="intl-panel-subtitle">Filtra por disponibilidad de ingredientes en tu cocina</p>
+          </div>
+
+          <div class="intl-panel-body">
+            <div class="filter-segmented-capsule" id="pantry-mode-strip">
+              <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
+                <span>Catálogo Completo</span>
+              </button>
+              <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
+                title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
+                <span>Solo con Despensa</span>
+              </button>
+              <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
+                title="Mostrar recetas viables con tu despensa y compras planeadas">
+                <span>Despensa + Compras</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="intl-panel-footer" style="margin-top: 0.35rem; padding-top: 0.4rem; border-top: 1px solid rgba(229, 220, 208, 0.6);">
             <button class="btn-reset-filters" id="btn-reset-all-filters" style="width: 100%; justify-content: center;">
               <span>Restablecer Filtros</span>
             </button>
           </div>
         </div>
-
       </aside>
 
     </div>

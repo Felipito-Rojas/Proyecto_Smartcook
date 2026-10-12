@@ -43,7 +43,7 @@ const AppModule = {
     userPotential: [],        // Ingredientes potenciales/por comprar
     isLoading: false,
     sourcesData: [],          // [{domain, count}] fuentes disponibles
-    selectedSources: null,    // Set<string> de fuentes seleccionadas (null = todas)
+    selectedSources: new Set(), // Set<string> de fuentes seleccionadas (vacío = todas desmarcadas, muestra todo el catálogo)
   },
 
   async init() {
@@ -175,7 +175,57 @@ const AppModule = {
       });
     }
 
-    // 5. Filtro por tiempo de preparación
+    // 5. Filtro por tiempo de preparación (slider simétrico)
+    const timeSlider = document.getElementById('time-range-slider');
+    const timeLabel = document.getElementById('time-range-label');
+    if (timeSlider) {
+      timeSlider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (val >= 180) {
+          if (timeLabel) timeLabel.textContent = 'Sin límite';
+          this.state.timeFilter = 0;
+        } else {
+          if (timeLabel) timeLabel.textContent = `${val} min`;
+          this.state.timeFilter = val;
+        }
+        this.applyFilters();
+      });
+    }
+
+    // Chips de atajo para tiempo
+    document.querySelectorAll('[data-time-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-time-target'), 10);
+        if (timeSlider) {
+          timeSlider.value = target;
+          if (target >= 180) {
+            if (timeLabel) timeLabel.textContent = 'Sin límite';
+            this.state.timeFilter = 0;
+          } else {
+            if (timeLabel) timeLabel.textContent = `${target} min`;
+            this.state.timeFilter = target;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // Chips de atajo para pasos
+    document.querySelectorAll('[data-steps-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-steps-target'), 10);
+        if (stepsSlider) {
+          stepsSlider.value = target;
+          this.state.maxSteps = target;
+          if (stepsLabel) {
+            stepsLabel.textContent = target >= 30 ? 'Sin límite' : `Hasta ${target} pasos`;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // Fallback legado para select de tiempo si existiese
     const timeFilter = document.getElementById('filter-max-time');
     if (timeFilter) {
       timeFilter.addEventListener('change', (e) => {
@@ -192,21 +242,19 @@ const AppModule = {
       });
     }
 
-    // 6b. Filtro por fuente/página web
+    // 6b. Filtro por libros de receta (portales web)
     const btnSelectAll = document.getElementById('btn-source-select-all');
     const btnDeselectAll = document.getElementById('btn-source-deselect-all');
     if (btnSelectAll) {
       btnSelectAll.addEventListener('click', () => {
-        this.state.selectedSources = null; // null = todas seleccionadas
+        this.state.selectedSources = new Set(this.state.sourcesData.map(s => s.domain.trim().toLowerCase()));
         this.renderSourceChips();
         this.applyFilters();
       });
     }
     if (btnDeselectAll) {
       btnDeselectAll.addEventListener('click', () => {
-        this.state.selectedSources = new Set();
-        this.renderSourceChips();
-        this.applyFilters();
+        this.clearSourceFilter();
       });
     }
 
@@ -492,15 +540,18 @@ const AppModule = {
       results = results.filter(r => r.totalTimeMinutes > 0 && r.totalTimeMinutes <= this.state.timeFilter);
     }
 
-    // 6. Filtro por fuente/página web
-    if (this.state.selectedSources !== null && this.state.selectedSources.size > 0) {
+    // 6. Filtro por libros de receta seleccionados (desmarcados por defecto)
+    if (this.state.selectedSources && this.state.selectedSources.size > 0) {
       results = results.filter(r => {
-        const recipeDomain = this.extractDomainFromRecipe(r);
-        return this.state.selectedSources.has(recipeDomain.toLowerCase());
+        const platform = (r.sourcePlatform || '').trim().toLowerCase();
+        const urlDomain = this.extractDomainFromUrl(r.sourceUrl || '').toLowerCase();
+        return Array.from(this.state.selectedSources).some(sel => {
+          const s = sel.toLowerCase();
+          return platform.includes(s) || s.includes(platform) || urlDomain.includes(s) || s.includes(urlDomain);
+        });
       });
-    } else if (this.state.selectedSources !== null && this.state.selectedSources.size === 0) {
-      results = []; // ninguna fuente seleccionada = sin resultados
     }
+    // Cuando no hay ningún libro marcado (selectedSources.size === 0), se muestran todas las recetas del catálogo general
 
     this.state.filteredRecipes = results;
     this.state.displayedCount = 0;
@@ -687,12 +738,16 @@ const AppModule = {
     this.state.maxSteps = 30;
     if (stepsLabel) stepsLabel.textContent = 'Sin límite';
 
+    const timeSlider = document.getElementById('time-range-slider');
+    const timeLabel = document.getElementById('time-range-label');
+    if (timeSlider) timeSlider.value = 180;
+    if (timeLabel) timeLabel.textContent = 'Sin límite';
     const timeFilter = document.getElementById('filter-max-time');
     if (timeFilter) timeFilter.value = '0';
     this.state.timeFilter = 0;
 
-    // Reset source filter
-    this.state.selectedSources = null;
+    // Reset source filter (todos desmarcados por defecto)
+    this.state.selectedSources = new Set();
     this.renderSourceChips();
 
     this.applyFilters();
@@ -1000,71 +1055,139 @@ const AppModule = {
     }
   },
 
+  getBookMeta(domain) {
+    const d = (domain || '').trim().toLowerCase();
+    if (d.includes('reyes')) {
+      return {
+        title: 'Libro de Reyes',
+        author: 'Colección De Reyes',
+        themeClass: 'cookbook-theme-reyes',
+        badge: 'Gourmet'
+      };
+    }
+    if (d.includes('martita')) {
+      return {
+        title: 'Libro de Martita',
+        author: 'Martita Serani',
+        themeClass: 'cookbook-theme-martita',
+        badge: 'Hogar'
+      };
+    }
+    if (d.includes('paladar')) {
+      return {
+        title: 'Libro Directo al Paladar',
+        author: 'DAP Gastronomía',
+        themeClass: 'cookbook-theme-directo',
+        badge: 'Técnica'
+      };
+    }
+    if (d.includes('gourmet')) {
+      return {
+        title: 'Libro Gourmet',
+        author: 'Recetario Gourmet',
+        themeClass: 'cookbook-theme-gourmet',
+        badge: 'Chef'
+      };
+    }
+    return {
+      title: `Libro ${domain}`,
+      author: 'Recetario Tradicional',
+      themeClass: '',
+      badge: 'Recetas'
+    };
+  },
+
   renderSourceChips() {
     const container = document.getElementById('source-chips-container');
     const summaryText = document.getElementById('source-summary-text');
     if (!container) return;
 
     if (this.state.sourcesData.length === 0) {
-      container.innerHTML = '<div class="source-loading-placeholder"><span>No se encontraron fuentes de recetas.</span></div>';
+      container.innerHTML = '<div class="source-loading-placeholder"><span>No se encontraron libros de recetas.</span></div>';
       return;
     }
 
-    const allSelected = this.state.selectedSources === null;
-
     container.innerHTML = this.state.sourcesData.map(src => {
-      const isActive = allSelected || (this.state.selectedSources && this.state.selectedSources.has(src.domain));
+      const cleanDomain = (src.domain || '').trim().toLowerCase();
+      const isSelected = this.state.selectedSources && this.state.selectedSources.has(cleanDomain);
+      const meta = this.getBookMeta(src.domain);
+
       return `
-        <button class="source-chip ${isActive ? 'active' : ''}" data-domain="${src.domain}" title="${src.count} recetas de ${src.domain}">
-          <span class="source-chip-label">${src.domain}</span>
-          <span class="source-chip-count">${src.count}</span>
-        </button>
+        <div class="cookbook-card ${meta.themeClass} ${isSelected ? 'selected' : ''}" 
+             data-domain="${src.domain}" 
+             role="button"
+             tabindex="0"
+             aria-pressed="${isSelected ? 'true' : 'false'}"
+             title="${isSelected ? 'Quitar filtro de' : 'Seleccionar'} ${meta.title} (${src.count.toLocaleString()} recetas)">
+          <div class="cookbook-ribbon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="cookbook-header">
+              <span class="cookbook-tag-mini">${meta.badge}</span>
+              <div class="cookbook-check-circle">
+                ${isSelected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </div>
+            </div>
+            <h4 class="cookbook-title">${meta.title}</h4>
+            <p class="cookbook-author">${meta.author}</p>
+          </div>
+          <div class="cookbook-footer">
+            <span class="cookbook-count-badge">${src.count.toLocaleString()} recetas</span>
+            <span class="cookbook-status-badge">${isSelected ? 'Marcado' : 'Desmarcado'}</span>
+          </div>
+        </div>
       `;
     }).join('');
 
     // Bind click events
-    container.querySelectorAll('.source-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const domain = chip.getAttribute('data-domain');
+    container.querySelectorAll('.cookbook-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const domain = card.getAttribute('data-domain');
         this.toggleSourceFilter(domain);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const domain = card.getAttribute('data-domain');
+          this.toggleSourceFilter(domain);
+        }
       });
     });
 
-    // Update summary
+    // Update summary text
     if (summaryText) {
-      if (allSelected) {
+      if (!this.state.selectedSources || this.state.selectedSources.size === 0) {
         const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
-        summaryText.innerHTML = `Mostrando recetas de <strong>todas las ${this.state.sourcesData.length} fuentes</strong> (${total} recetas en total)`;
+        summaryText.innerHTML = `Todos los libros desmarcados (mostrando <strong>${total.toLocaleString()} recetas</strong>). Toca uno o varios para filtrar.`;
       } else {
-        const selectedCount = this.state.selectedSources ? this.state.selectedSources.size : 0;
+        const count = this.state.selectedSources.size;
         const selectedRecipes = this.state.sourcesData
-          .filter(s => this.state.selectedSources && this.state.selectedSources.has(s.domain))
+          .filter(s => this.state.selectedSources.has(s.domain.trim().toLowerCase()))
           .reduce((sum, s) => sum + s.count, 0);
-        summaryText.innerHTML = `Filtrando por <strong>${selectedCount} de ${this.state.sourcesData.length}</strong> fuentes (${selectedRecipes} recetas seleccionadas)`;
+        summaryText.innerHTML = `Mostrando recetas de <strong>${count} libro${count === 1 ? '' : 's'} marcado${count === 1 ? '' : 's'}</strong> (${selectedRecipes.toLocaleString()} recetas).`;
       }
     }
   },
 
   toggleSourceFilter(domain) {
     const cleanDomain = (domain || '').trim().toLowerCase();
-    // If currently showing all, switch to showing only clicked domain
-    if (this.state.selectedSources === null) {
-      this.state.selectedSources = new Set([cleanDomain]);
-    } else {
-      if (this.state.selectedSources.has(cleanDomain)) {
-        this.state.selectedSources.delete(cleanDomain);
-        // If none selected, revert to all
-        if (this.state.selectedSources.size === 0) {
-          this.state.selectedSources = null;
-        }
-      } else {
-        this.state.selectedSources.add(cleanDomain);
-        // If all are now selected, revert to null (= all)
-        if (this.state.selectedSources.size === this.state.sourcesData.length) {
-          this.state.selectedSources = null;
-        }
-      }
+    if (!this.state.selectedSources) {
+      this.state.selectedSources = new Set();
     }
+    if (this.state.selectedSources.has(cleanDomain)) {
+      this.state.selectedSources.delete(cleanDomain);
+    } else {
+      this.state.selectedSources.add(cleanDomain);
+    }
+    this.renderSourceChips();
+    this.applyFilters();
+  },
+
+  clearSourceFilter() {
+    this.state.selectedSources = new Set();
     this.renderSourceChips();
     this.applyFilters();
   },

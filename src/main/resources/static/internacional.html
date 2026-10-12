@@ -140,39 +140,19 @@
            COLUMNA DERECHA: SIDEBAR CON LOS PANELES DE FILTRADO
            ==================================================================== -->
       <aside class="intl-filters-sidebar">
-
-        <!-- PANEL SUPERIOR: CULINARY DIFFICULTY & STEPS -->
-        <div class="intl-panel-card" id="card-culinary-difficulty-steps">
+        <!-- PANEL 1: LÍMITE DE PASOS (Dificultad removida) -->
+        <div class="intl-panel-card" id="card-steps-limit">
           <div class="intl-panel-header">
             <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">TECHNIQUE &amp; EFFORT</span>
+              <span class="intl-panel-badge">TECHNIQUE &amp; STEPS</span>
             </div>
-            <h2 class="intl-panel-title">Culinary Difficulty &amp; Steps</h2>
-            <p class="intl-panel-subtitle">Filter by culinary complexity, steps &amp; cooking duration</p>
+            <h2 class="intl-panel-title">Límite de pasos</h2>
+            <p class="intl-panel-subtitle">Filter by maximum recipe preparation steps</p>
           </div>
 
           <div class="intl-panel-body">
-            <!-- Nivel de Dificultad -->
-            <div class="intl-control-group">
-              <label class="intl-control-label">Difficulty Level</label>
-              <div class="difficulty-button-strip">
-                <button class="btn-intl-diff active" data-difficulty="TODAS">
-                  <span>All</span>
-                </button>
-                <button class="btn-intl-diff" data-difficulty="Fácil" title="Simple recipes (1 to 4 steps)">
-                  <span>Easy <small>(1-4)</small></span>
-                </button>
-                <button class="btn-intl-diff" data-difficulty="Media" title="Intermediate recipes (5 to 7 steps)">
-                  <span>Medium <small>(5-7)</small></span>
-                </button>
-                <button class="btn-intl-diff" data-difficulty="Difícil" title="Chef-level recipes (8+ steps)">
-                  <span>Advanced <small>(8+)</small></span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Slider interactivo para cantidad máxima de pasos (scroll side de los pasos) -->
-            <div class="slider-control-card" style="margin-top: 0.85rem;">
+            <!-- Slider interactivo para cantidad máxima de pasos -->
+            <div class="slider-control-card">
               <div class="slider-info-row">
                 <span class="slider-caption">Maximum Recipe Steps:</span>
                 <span class="slider-active-value" id="intl-steps-range-label">Sin límite</span>
@@ -183,56 +163,79 @@
                 <span class="slider-extreme-hint">30+</span>
               </div>
               <div class="slider-legend-row">
-                <span class="legend-chip">Fast Track</span>
-                <span class="legend-chip">Standard</span>
-                <span class="legend-chip">Haute Technique</span>
+                <span class="legend-chip" data-intl-steps-target="4">Fast Track (1-4)</span>
+                <span class="legend-chip" data-intl-steps-target="7">Standard (5-7)</span>
+                <span class="legend-chip" data-intl-steps-target="30">Haute Technique (8+)</span>
               </div>
-            </div>
-
-            <!-- Selector de Tiempo Máximo de Cocción -->
-            <div class="intl-control-group" style="margin-top: 0.85rem;">
-              <label for="intl-filter-max-time" class="intl-control-label">Cooking Time Limit</label>
-              <select id="intl-filter-max-time" class="select-editorial-dropdown" style="width: 100%;">
-                <option value="0">Any duration available</option>
-                <option value="25">Under 25 minutes (Fast &amp; Quick)</option>
-                <option value="45">Under 45 minutes</option>
-                <option value="60">Under 1 hour</option>
-                <option value="90">Up to 1.5 hours</option>
-                <option value="150">Over 2 hours (Slow-Cook &amp; Braised)</option>
-              </select>
             </div>
           </div>
         </div>
 
-        <!-- PANEL INFERIOR: PORTALES WEB / SOURCES & CATEGORY -->
-        <div class="intl-panel-card" id="card-course-category">
+        <!-- PANEL 2: TIEMPO DE PREPARACIÓN (Barra simétrica al slider de pasos) -->
+        <div class="intl-panel-card" id="card-preparation-time">
           <div class="intl-panel-header">
             <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">PORTALES &amp; GASTRONOMÍA</span>
+              <span class="intl-panel-badge">COOKING TIME</span>
             </div>
-            <h2 class="intl-panel-title">Portales Web &amp; Categorías</h2>
-            <p class="intl-panel-subtitle">Filtra por portal de origen (Allrecipes, BBC, Serious Eats, Tasty) o categoría</p>
+            <h2 class="intl-panel-title">Tiempo de preparación</h2>
+            <p class="intl-panel-subtitle">Adjust maximum cooking and preparation duration</p>
           </div>
 
           <div class="intl-panel-body">
-            <!-- Portales Web Internacionales -->
-            <div class="intl-control-group" id="intl-source-filter-section" style="margin-top: 0.25rem;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
-                <label class="intl-control-label">Portales Web / Sources</label>
-                <div class="source-filter-actions">
-                  <button class="btn-source-action" id="btn-intl-source-select-all" title="Select all portals">Todas</button>
-                  <button class="btn-source-action" id="btn-intl-source-deselect-all" title="Deselect all portals">Ninguna</button>
-                </div>
+            <!-- Slider simétrico para tiempo de preparación -->
+            <div class="slider-control-card">
+              <div class="slider-info-row">
+                <span class="slider-caption">Cooking Time Limit:</span>
+                <span class="slider-active-value" id="intl-time-range-label">Sin límite</span>
               </div>
-              <div class="source-chips-container" id="intl-source-chips-container">
-                <div class="source-loading-placeholder">
-                  <span>Loading culinary sources...</span>
-                </div>
+              <div class="slider-track-wrap">
+                <span class="slider-extreme-hint">10m</span>
+                <input type="range" id="intl-time-range-slider" min="10" max="180" step="5" value="180" class="kitchen-range-slider">
+                <span class="slider-extreme-hint">180m+</span>
               </div>
-              <div class="source-summary" id="intl-source-summary" style="margin-top: 0.35rem;">
-                <span id="intl-source-summary-text" style="font-size: 0.78rem; color: #7A6C63;"></span>
+              <div class="slider-legend-row">
+                <span class="legend-chip" data-intl-time-target="25">Quick (&le;25m)</span>
+                <span class="legend-chip" data-intl-time-target="45">Standard (45m)</span>
+                <span class="legend-chip" data-intl-time-target="180">Sin límite</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: PORTALES WEB / LIBROS DE RECETAS INTERNACIONALES -->
+        <div class="intl-panel-card" id="card-cookbooks-portals">
+          <div class="intl-panel-header">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.15rem;">
+              <span class="intl-panel-badge">GLOBAL PORTALS</span>
+              <button class="btn-source-action" id="btn-intl-source-deselect-all" title="Deselect all portals" style="font-size: 0.72rem; padding: 0.15rem 0.55rem; background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); border-radius: 999px; cursor: pointer; color: #5E4E45;">Limpiar</button>
+            </div>
+            <h2 class="intl-panel-title">Portales web</h2>
+            <p class="intl-panel-subtitle">Select recipe books to filter (all unselected by default)</p>
+          </div>
+
+          <div class="intl-panel-body">
+            <div class="cookbooks-shelf-grid" id="intl-source-chips-container">
+              <div class="source-loading-placeholder">
+                <span>Loading international culinary books...</span>
+              </div>
+            </div>
+            <div class="source-summary" id="intl-source-summary" style="margin-top: 0.35rem;">
+              <span id="intl-source-summary-text" style="font-size: 0.76rem; color: #7A6C63; line-height: 1.3;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: CATEGORÍAS CULINARIAS -->
+        <div class="intl-panel-card" id="card-course-category">
+          <div class="intl-panel-header">
+            <div class="intl-panel-badge-row">
+              <span class="intl-panel-badge">GASTRONOMÍA</span>
+            </div>
+            <h2 class="intl-panel-title">Categorías Culinarias</h2>
+            <p class="intl-panel-subtitle">Filter by culinary course or key preparation type</p>
+          </div>
+
+          <div class="intl-panel-body">
 
             <!-- Categorías Gastronómicas -->
             <div class="intl-control-group" style="margin-top: 0.85rem;">
