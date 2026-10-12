@@ -1501,24 +1501,24 @@ h1, h2, h3, h4 {
 
 .recipe-card-compact {
   background-color: #FFFFFF;
-  border: 1.5px solid var(--border-warm);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 3px 12px rgba(78, 54, 38, 0.05);
+  box-shadow: 0 2px 8px rgba(24, 26, 29, 0.04);
   cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
   position: relative;
   opacity: 1;
-  animation: cardFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cardFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform;
 }
 
 .recipe-card-compact:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(78, 54, 38, 0.12);
-  border-color: #D9CBBF;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(24, 26, 29, 0.08);
+  border-color: rgba(197, 155, 39, 0.45);
 }
 
 /* Estado Vacío cuando no hay coincidencias */
@@ -1594,18 +1594,22 @@ h1, h2, h3, h4 {
   transform: scale(1.05);
 }
 
-/* Fuente de Receta */
 .card-source-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  background-color: rgba(35, 27, 22, 0.75);
-  backdrop-filter: blur(4px);
-  color: #FFFFFF;
-  font-size: 0.68rem;
+  top: 9px;
+  right: 9px;
+  background-color: rgba(24, 26, 29, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FAF7F2;
+  font-size: 0.65rem;
   font-weight: 700;
-  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   z-index: 2;
   pointer-events: none;
 }
@@ -1671,15 +1675,17 @@ h1, h2, h3, h4 {
 }
 
 .card-title {
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #2D231E;
-  line-height: 1.3;
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #181A1D;
+  line-height: 1.35;
   margin-bottom: 0.65rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  letter-spacing: -0.01em;
 }
 
 .card-meta-row {
@@ -1691,40 +1697,41 @@ h1, h2, h3, h4 {
 }
 
 .card-meta-pill {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.2rem 0.55rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
   border-radius: var(--radius-pill);
+  letter-spacing: 0.01em;
 }
 
 .diff-easy {
-  background-color: #EBF5EE;
-  color: #1F6B38;
-  border: 1px solid #C9E8D1;
+  background-color: #EDF7F0;
+  color: #1B6533;
+  border: 1px solid #D0EBD8;
 }
 
 .diff-medium {
   background-color: #FEF7E8;
-  color: #9C600B;
-  border: 1px solid #FBE6B6;
+  color: #945B0A;
+  border: 1px solid #F9E2A8;
 }
 
 .diff-hard {
   background-color: #FDF0EE;
-  color: #A93826;
-  border: 1px solid #F8CCC5;
+  color: #9E3221;
+  border: 1px solid #F6C5BD;
 }
 
 .card-time-pill {
-  background-color: #F4EFEA;
-  color: #5B4F47;
-  border: 1px solid var(--border-warm);
+  background-color: #FAF7F2;
+  color: #4A4039;
+  border: 1px solid #EAE3D8;
 }
 
 .card-steps-pill {
-  background-color: #F8F3ED;
-  color: #6C5B52;
-  border: 1px solid var(--border-warm);
+  background-color: #F6F2EC;
+  color: #594D44;
+  border: 1px solid #E6DDD0;
 }
 
 /* Botón de Cargar Más Recetas */

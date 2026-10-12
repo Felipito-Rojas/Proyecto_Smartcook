@@ -33,5 +33,7 @@ Cada archivo contiene obligatoriamente:
 | **2026-10-02** | [`2026-10-02_unificacion_layout_filtros_y_limpieza_buscadores.md`](./2026-10-02_unificacion_layout_filtros_y_limpieza_buscadores.md) | Unificación de Layout en Filtros & Recetas (3 Columnas + Sidebar Lateral) y Limpieza de Secciones Inferiores de Búsqueda | ✅ Aplicado |
 | **2026-10-02** | [`2026-10-02_rediseño_index_menus_desplegables_y_footer_autores.md`](./2026-10-02_rediseño_index_menus_desplegables_y_footer_autores.md) | Rediseño de Inicio (Index.html): Menús Descendentes Desplegables a la Derecha, Base en Slider y Footer de Derechos (UPLA) | ✅ Aplicado |
 | **2026-10-02** | [`2026-10-02_optimizacion_scroll_fijo_sidebar_filtros.md`](./2026-10-02_optimizacion_scroll_fijo_sidebar_filtros.md) | Optimización de Navegación y Scroll: Sidebar Estático Visible en Viewport y Scroll Independiente en Recetas | ✅ Aplicado |
+| **2026-10-12** | [`2026-10-12_instalacion_garden_skills.md`](./2026-10-12_instalacion_garden_skills.md) | Creación de Directorio de Skills e Instalación de Colección `garden-skills` en SmartcookIA | ✅ Aplicado |
+| **2026-10-12** | [`2026-10-12_rediseño_minimalista_frontend_integral.md`](./2026-10-12_rediseño_minimalista_frontend_integral.md) | Rediseño Minimalista Integral del Frontend: Tarjetas Editoriales, Limpieza de Copys y Enlaces, y Unificación Institucional | ✅ Aplicado |
 
 ---
