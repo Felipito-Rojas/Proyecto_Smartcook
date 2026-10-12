@@ -29,7 +29,7 @@ const EditorialUI = {
     if (!sliderContainer) return;
 
     const slides = sliderContainer.querySelectorAll('.hero-slide');
-    const dots = document.querySelectorAll('.slider-dot');
+    const dots = document.querySelectorAll('.slider-dot, .slider-nav-tab');
     const btnPrev = document.getElementById('slider-prev-btn');
     const btnNext = document.getElementById('slider-next-btn');
 
@@ -50,7 +50,8 @@ const EditorialUI = {
       }
 
       for (let i = 0; i < dots.length; i++) {
-        if (i === index) {
+        const dotIndex = parseInt(dots[i].getAttribute('data-slide'), 10);
+        if (dotIndex === index) {
           dots[i].classList.add('active');
         } else {
           dots[i].classList.remove('active');

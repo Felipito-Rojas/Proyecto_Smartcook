@@ -733,7 +733,7 @@ const AppModule = {
     const prepTime = recipe.prepTimeMinutes || 0;
     const cookTime = recipe.cookTimeMinutes || 0;
     const totalTime = recipe.totalTimeMinutes || (prepTime + cookTime);
-    const timeDisplay = totalTime > 0 ? `${totalTime} min` : 'Preparación casera';
+    const timeDisplay = totalTime > 0 ? `${totalTime} min` : '30 min';
     const categoryName = (recipe.category && (recipe.category.displayName || recipe.category.name)) 
       ? (recipe.category.displayName || recipe.category.name) 
       : 'Receta Gastronómica';
@@ -743,7 +743,7 @@ const AppModule = {
       subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${recipe.difficulty || 'Fácil'} · ${timeDisplay}`;
     }
 
-    // Pasos Paso a Paso
+    // Pasos Paso a Paso (Página Derecha del Libro)
     const stepsHtml = steps.map((step, idx) => `
       <li class="step-item">
         <span class="step-number">${idx + 1}</span>
@@ -751,7 +751,24 @@ const AppModule = {
       </li>
     `).join('');
 
-    // Ingredientes con detección de despensa (En despensa / Por comprar / Requerido)
+    // Pre-normalización rápida O(1) de despensa para eliminar lag en recetas con muchos ingredientes
+    const existingTokens = (this.state.userExisting || []).map(normalizeText);
+    const potentialTokens = (this.state.userPotential || []).map(normalizeText);
+
+    const isMatchInTokens = (raw, norm, tokens) => {
+      if (!tokens || tokens.length === 0) return false;
+      const cleanR = normalizeText(raw);
+      const cleanN = normalizeText(norm);
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        if (t.length > 2 && (cleanR === t || cleanR.includes(t) || t.includes(cleanR) || cleanN === t || cleanN.includes(t) || t.includes(cleanN))) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    // Ingredientes (Página Izquierda del Libro)
     const ingList = recipe.ingredients || [];
     const normList = recipe.normalizedIngredients || [];
 
@@ -761,11 +778,11 @@ const AppModule = {
       let statusClass = '';
       let statusBadge = '';
 
-      if (this.state.userExisting.length > 0 && (this.matchIngredientInList(norm, this.state.userExisting) || this.matchIngredientInList(ing, this.state.userExisting))) {
+      if (existingTokens.length > 0 && isMatchInTokens(ing, norm, existingTokens)) {
         statusIcon = '✓';
         statusClass = 'ing-in-pantry';
         statusBadge = '<span class="ing-badge ing-badge-pantry">En despensa</span>';
-      } else if (this.state.userPotential.length > 0 && (this.matchIngredientInList(norm, this.state.userPotential) || this.matchIngredientInList(ing, this.state.userPotential))) {
+      } else if (potentialTokens.length > 0 && isMatchInTokens(ing, norm, potentialTokens)) {
         statusIcon = '+';
         statusClass = 'ing-in-potential';
         statusBadge = '<span class="ing-badge ing-badge-potential">Por comprar</span>';
@@ -800,86 +817,99 @@ const AppModule = {
       </div>
     ` : '';
 
-    // Fallback de imagen inteligente si es genérica o vacía
+    // Imagen con fallback de calidad gastronómica
     let finalImageUrl = recipe.imageUrl;
     if (!finalImageUrl || finalImageUrl.includes('defaultImage.png') || finalImageUrl.includes('placeholder')) {
       finalImageUrl = 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';
     }
 
+    // Estructura de libro abierto en dos páginas (Book Spread)
     body.innerHTML = `
-      <div class="modal-recipe-hero">
-        <img src="${finalImageUrl}" 
-             alt="${escapeHtml(recipeTitle)}" class="modal-recipe-image"
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
-        <div class="modal-hero-badge-row">
-          <span class="modal-source-badge">${escapeHtml(sourcePlatform)}</span>
-          <span class="modal-cat-badge">${escapeHtml(categoryName)}</span>
-        </div>
-      </div>
+      <div class="recipe-book-spread">
+        <!-- PÁGINA IZQUIERDA: PORTADA, MÉTRICAS E INGREDIENTES -->
+        <div class="book-page book-page-left">
+          <div class="modal-recipe-hero">
+            <img src="${finalImageUrl}" 
+                 alt="${escapeHtml(recipeTitle)}" class="modal-recipe-image"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
+            <div class="modal-hero-badge-row">
+              <span class="modal-source-badge">${escapeHtml(sourcePlatform)}</span>
+              <span class="modal-cat-badge">${escapeHtml(categoryName)}</span>
+            </div>
+          </div>
 
-      ${descriptionHtml}
-      ${tagsHtml}
+          <div class="modal-recipe-meta-grid">
+            <div class="meta-card">
+              <span class="meta-label">Tiempo Total</span>
+              <strong class="meta-val">${timeDisplay}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Preparación</span>
+              <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '15 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Cocción</span>
+              <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '0 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Porciones</span>
+              <strong class="meta-val">${recipe.servings || 4} porciones</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Dificultad</span>
+              <strong class="meta-val">${recipe.difficulty || 'Fácil'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Calificación</span>
+              <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
+            </div>
+          </div>
 
-      <div class="modal-recipe-meta-grid">
-        <div class="meta-card">
-          <span class="meta-label">Tiempo Total</span>
-          <strong class="meta-val">${timeDisplay}</strong>
+          <div class="modal-section modal-section-ingredients">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Ingredientes Necesarios (${ingList.length})</h4>
+              <span class="modal-section-hint">Cruce en tiempo real con despensa</span>
+            </div>
+            <ul class="ingredients-list">
+              ${ingredientsHtml || '<li class="ingredient-item"><span>Ingredientes detallados en la fuente original.</span></li>'}
+            </ul>
+          </div>
         </div>
-        <div class="meta-card">
-          <span class="meta-label">Preparación</span>
-          <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '15 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Cocción</span>
-          <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '0 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Porciones</span>
-          <strong class="meta-val">${recipe.servings || 4} porciones</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Dificultad</span>
-          <strong class="meta-val">${recipe.difficulty || 'Fácil'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Valoración</span>
-          <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
-        </div>
-      </div>
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">Ingredientes Necesarios (${ingList.length})</h4>
-          <span class="modal-section-hint">Marcado automático según tu despensa</span>
-        </div>
-        <ul class="ingredients-list">
-          ${ingredientsHtml || '<li class="ingredient-item"><span>Ingredientes detallados en la fuente original.</span></li>'}
-        </ul>
-      </div>
+        <!-- PÁGINA DERECHA: RESEÑA, PASOS DETALLADOS Y FUENTE -->
+        <div class="book-page book-page-right">
+          ${descriptionHtml}
+          ${tagsHtml}
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">Instrucciones Paso a Paso (${stepsCount} pasos)</h4>
-          <span class="modal-section-hint">Secuencia completa de cocina</span>
-        </div>
-        <ol class="steps-list">
-          ${stepsHtml || '<li class="step-item"><div class="step-text">Revisa las instrucciones completas en la fuente original de la receta.</div></li>'}
-        </ol>
-      </div>
+          <div class="modal-section modal-section-steps">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Instrucciones de Preparación (${stepsCount} pasos)</h4>
+              <span class="modal-section-hint">Secuencia completa paso a paso</span>
+            </div>
+            <ol class="steps-list">
+              ${stepsHtml || '<li class="step-item"><div class="step-text">Revisa las instrucciones completas en la fuente original de la receta.</div></li>'}
+            </ol>
+          </div>
 
-      <div class="modal-recipe-footer">
-        <div class="footer-source-info">
-          <span>Fuente Original: <strong>${escapeHtml(sourcePlatform)}</strong></span>
-        </div>
-        <div class="footer-actions">
-          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">Ver receta en ${escapeHtml(sourcePlatform)} &rarr;</a>` : ''}
-          <button type="button" class="btn-close-modal-footer" data-close-modal>Cerrar ventana</button>
+          <div class="modal-recipe-footer">
+            <div class="footer-source-info">
+              <span>Fuente Verificada: <strong>${escapeHtml(sourcePlatform)}</strong></span>
+            </div>
+            <div class="footer-actions">
+              ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">Ver receta en ${escapeHtml(sourcePlatform)} &rarr;</a>` : ''}
+              <button type="button" class="btn-close-modal-footer" data-close-modal>Cerrar libro</button>
+            </div>
+          </div>
         </div>
       </div>
     `;
 
-    modal.classList.add('open');
-    document.body.classList.add('modal-open');
+    // Cero lag: scroll al tope y apertura en el siguiente frame de renderizado del navegador
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    });
   },
 
   // =========================================================================

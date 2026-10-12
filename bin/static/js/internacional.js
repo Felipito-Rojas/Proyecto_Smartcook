@@ -561,7 +561,7 @@ const InternacionalModule = {
       subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${recipe.difficulty || 'Easy'} · ${timeDisplay}`;
     }
 
-    // Pasos HTML
+    // Pasos HTML (Página Derecha del Libro)
     const stepsHtml = steps.map((step, idx) => `
       <li class="step-item">
         <span class="step-number">${idx + 1}</span>
@@ -569,7 +569,7 @@ const InternacionalModule = {
       </li>
     `).join('');
 
-    // Ingredientes en inglés
+    // Ingredientes en inglés (Página Izquierda del Libro)
     const ingList = recipe.ingredients || [];
     const ingredientsHtml = ingList.map(ing => `
       <li class="ingredient-item">
@@ -601,80 +601,93 @@ const InternacionalModule = {
       finalImageUrl = 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800';
     }
 
+    // Estructura de libro de recetas abierto en dos páginas (Book Spread)
     body.innerHTML = `
-      <div class="modal-recipe-hero">
-        <img src="${finalImageUrl}" 
-             alt="${escapeHtmlIntl(recipeTitle)}" class="modal-recipe-image"
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=800';">
-        <div class="modal-hero-badge-row">
-          <span class="modal-source-badge">${escapeHtmlIntl(sourcePlatform)}</span>
-          <span class="modal-cat-badge">${escapeHtmlIntl(categoryName)}</span>
-        </div>
-      </div>
+      <div class="recipe-book-spread">
+        <!-- PÁGINA IZQUIERDA: PORTADA, MÉTRICAS E INGREDIENTES -->
+        <div class="book-page book-page-left">
+          <div class="modal-recipe-hero">
+            <img src="${finalImageUrl}" 
+                 alt="${escapeHtmlIntl(recipeTitle)}" class="modal-recipe-image"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=800';">
+            <div class="modal-hero-badge-row">
+              <span class="modal-source-badge">${escapeHtmlIntl(sourcePlatform)}</span>
+              <span class="modal-cat-badge">${escapeHtmlIntl(categoryName)}</span>
+            </div>
+          </div>
 
-      ${descriptionHtml}
-      ${tagsHtml}
+          <div class="modal-recipe-meta-grid">
+            <div class="meta-card">
+              <span class="meta-label">Total Time</span>
+              <strong class="meta-val">${timeDisplay}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Active Prep</span>
+              <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '20 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Cook Time</span>
+              <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '25 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Yield / Servings</span>
+              <strong class="meta-val">${recipe.servings || 4} servings</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Difficulty</span>
+              <strong class="meta-val">${recipe.difficulty || 'Easy'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Tested Rating</span>
+              <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.9'} / 5.0</strong>
+            </div>
+          </div>
 
-      <div class="modal-recipe-meta-grid">
-        <div class="meta-card">
-          <span class="meta-label">Total Time</span>
-          <strong class="meta-val">${timeDisplay}</strong>
+          <div class="modal-section modal-section-ingredients">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Ingredients &amp; Measurements (${ingList.length})</h4>
+              <span class="modal-section-hint">Tested ingredients and ratios</span>
+            </div>
+            <ul class="ingredients-list">
+              ${ingredientsHtml || '<li class="ingredient-item"><span>Full ingredients available on the original web article.</span></li>'}
+            </ul>
+          </div>
         </div>
-        <div class="meta-card">
-          <span class="meta-label">Active Prep</span>
-          <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '20 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Cook Time</span>
-          <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '25 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Yield / Servings</span>
-          <strong class="meta-val">${recipe.servings || 4} servings</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Difficulty</span>
-          <strong class="meta-val">${recipe.difficulty || 'Easy'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Tested Rating</span>
-          <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.9'} / 5.0</strong>
-        </div>
-      </div>
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">Ingredients &amp; Quantities (${ingList.length})</h4>
-          <span class="modal-section-hint">Tested measurements and ratios</span>
-        </div>
-        <ul class="ingredients-list">
-          ${ingredientsHtml || '<li class="ingredient-item"><span>Full ingredients available on the original web article.</span></li>'}
-        </ul>
-      </div>
+        <!-- PÁGINA DERECHA: RESEÑA, PASOS Y ENLACES -->
+        <div class="book-page book-page-right">
+          ${descriptionHtml}
+          ${tagsHtml}
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">Step-by-Step Directions (${stepsCount} steps)</h4>
-          <span class="modal-section-hint">Detailed culinary technique sequence</span>
-        </div>
-        <ol class="steps-list">
-          ${stepsHtml || '<li class="step-item"><div class="step-text">See complete directions and culinary techniques on the original article.</div></li>'}
-        </ol>
-      </div>
+          <div class="modal-section modal-section-steps">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Step-by-Step Directions (${stepsCount} steps)</h4>
+              <span class="modal-section-hint">Culinary technique and directions sequence</span>
+            </div>
+            <ol class="steps-list">
+              ${stepsHtml || '<li class="step-item"><div class="step-text">See complete directions and culinary techniques on the original article.</div></li>'}
+            </ol>
+          </div>
 
-      <div class="modal-recipe-footer">
-        <div class="footer-source-info">
-          <span>Official Source: <strong>${escapeHtmlIntl(sourcePlatform)}</strong></span>
-        </div>
-        <div class="footer-actions">
-          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">View recipe on ${escapeHtmlIntl(sourcePlatform)} &rarr;</a>` : ''}
-          <button type="button" class="btn-close-modal-footer" data-close-modal>Close window</button>
+          <div class="modal-recipe-footer">
+            <div class="footer-source-info">
+              <span>Official Publisher: <strong>${escapeHtmlIntl(sourcePlatform)}</strong></span>
+            </div>
+            <div class="footer-actions">
+              ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">View recipe on ${escapeHtmlIntl(sourcePlatform)} &rarr;</a>` : ''}
+              <button type="button" class="btn-close-modal-footer" data-close-modal>Close culinary book</button>
+            </div>
+          </div>
         </div>
       </div>
     `;
 
-    modal.classList.add('open');
-    document.body.classList.add('modal-open');
+    // Cero lag: scroll al tope y apertura en el siguiente frame de animación
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    });
   },
 
   // =========================================================================

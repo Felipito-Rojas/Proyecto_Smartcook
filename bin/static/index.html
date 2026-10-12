@@ -95,6 +95,11 @@
             <p class="hero-description">
               Explora 16.819 preparaciones en español indexadas desde Directo al Paladar, Martita Serani, Gourmet y De Reyes, con tiempos de preparación precisos, técnicas explicadas y disponibilidad en tu despensa.
             </p>
+            <div class="hero-feature-badges">
+              <span class="hero-feature-pill">16.819 Recetas</span>
+              <span class="hero-feature-pill">4 Portales Verificados</span>
+              <span class="hero-feature-pill">100% en Español</span>
+            </div>
             <div class="hero-buttons-row">
               <a href="filtros.html" class="btn-hero-dark">
                 <span>Explorar Catálogo Nacional</span>
@@ -105,8 +110,15 @@
               </a>
             </div>
           </div>
-          <div class="hero-visual-card">
-            <img src="images/hero_slide_1.jpg" alt="Alta Cocina Tradicional" class="hero-card-img">
+          <div class="hero-visual-composition">
+            <div class="hero-visual-frame">
+              <img src="images/hero_slide_1.jpg" alt="Alta Cocina Tradicional" class="hero-card-img">
+              <div class="hero-visual-tag top-left">REPERTORIO HISPANO</div>
+              <div class="hero-floating-card">
+                <div class="floating-card-title">Portales Verificados</div>
+                <div class="floating-card-desc">Directo al Paladar &bull; Gourmet &bull; Martita &bull; De Reyes</div>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -128,6 +140,11 @@
             <p class="hero-description">
               Accede a 47.903 recetas en inglés de Allrecipes, BBC Good Food, Serious Eats y Tasty. Métodos culinarios profesionales, cortes precisos y buscador especializado libre de filtros de despensa.
             </p>
+            <div class="hero-feature-badges">
+              <span class="hero-feature-pill">47.903 Recetas Globales</span>
+              <span class="hero-feature-pill">Técnicas Profesionales</span>
+              <span class="hero-feature-pill">Scraping Internacional</span>
+            </div>
             <div class="hero-buttons-row">
               <a href="internacional.html" class="btn-hero-dark">
                 <span>Explorar Cocina Internacional</span>
@@ -138,8 +155,15 @@
               </a>
             </div>
           </div>
-          <div class="hero-visual-card">
-            <img src="images/hero_slide_2.jpg" alt="Colección de Cocina Internacional" class="hero-card-img">
+          <div class="hero-visual-composition">
+            <div class="hero-visual-frame">
+              <img src="images/hero_slide_2.jpg" alt="Colección de Cocina Internacional" class="hero-card-img">
+              <div class="hero-visual-tag top-left">HAUTE CUISINE</div>
+              <div class="hero-floating-card">
+                <div class="floating-card-title">Red Culinaria Global</div>
+                <div class="floating-card-desc">Allrecipes &bull; BBC Good Food &bull; Serious Eats &bull; Tasty</div>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -161,6 +185,11 @@
             <p class="hero-description">
               Optimiza tu refrigerador cruzando más de 16.000 ingredientes indexados con el recetario. Descubre preparaciones al 100% listas para cocinar y minimiza compras innecesarias sin desperdicio.
             </p>
+            <div class="hero-feature-badges">
+              <span class="hero-feature-pill">16.025 Ingredientes</span>
+              <span class="hero-feature-pill">Cruce Algorítmico</span>
+              <span class="hero-feature-pill">Cero Desperdicio</span>
+            </div>
             <div class="hero-buttons-row">
               <a href="despensa.html" class="btn-hero-dark">
                 <span>Configurar Mi Despensa</span>
@@ -171,8 +200,15 @@
               </a>
             </div>
           </div>
-          <div class="hero-visual-card">
-            <img src="images/hero_slide_3.jpg" alt="Gestor de Ingredientes y Despensa" class="hero-card-img">
+          <div class="hero-visual-composition">
+            <div class="hero-visual-frame">
+              <img src="images/hero_slide_3.jpg" alt="Gestor de Ingredientes y Despensa" class="hero-card-img">
+              <div class="hero-visual-tag top-left">OPTIMIZACIÓN INTELIGENTE</div>
+              <div class="hero-floating-card">
+                <div class="floating-card-title">Ahorro &bull; Despensa Residuo Cero</div>
+                <div class="floating-card-desc">Cálculo de coincidencia en despensa en tiempo real</div>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -183,11 +219,29 @@
     <button class="slider-arrow-btn prev" id="slider-prev-btn" aria-label="Slide anterior">&lsaquo;</button>
     <button class="slider-arrow-btn next" id="slider-next-btn" aria-label="Slide siguiente">&rsaquo;</button>
 
-    <!-- Indicadores de Puntos Dorados -->
-    <div class="slider-indicators-row">
-      <button class="slider-dot active" data-slide="0" aria-label="Ir al slide 1"></button>
-      <button class="slider-dot" data-slide="1" aria-label="Ir al slide 2"></button>
-      <button class="slider-dot" data-slide="2" aria-label="Ir al slide 3"></button>
+    <!-- Barra de Navegación Editorial del Slider -->
+    <div class="hero-slider-nav-deck">
+      <button class="slider-nav-tab active" data-slide="0" aria-label="Slide 1: Catálogo Nacional">
+        <span class="nav-tab-badge">01</span>
+        <div class="nav-tab-content">
+          <strong class="nav-tab-title">Recetario Nacional</strong>
+          <span class="nav-tab-desc">16.819 recetas</span>
+        </div>
+      </button>
+      <button class="slider-nav-tab" data-slide="1" aria-label="Slide 2: Cocina Internacional">
+        <span class="nav-tab-badge">02</span>
+        <div class="nav-tab-content">
+          <strong class="nav-tab-title">Cocina Internacional</strong>
+          <span class="nav-tab-desc">47.903 recetas</span>
+        </div>
+      </button>
+      <button class="slider-nav-tab" data-slide="2" aria-label="Slide 3: Despensa Inteligente">
+        <span class="nav-tab-badge">03</span>
+        <div class="nav-tab-content">
+          <strong class="nav-tab-title">Despensa Inteligente</strong>
+          <span class="nav-tab-desc">16.025 ingredientes</span>
+        </div>
+      </button>
     </div>
   </section>
 

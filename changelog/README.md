@@ -38,5 +38,6 @@ Cada archivo contiene obligatoriamente:
 | **2026-10-12** | [`2026-10-12_incorporacion_nuevos_datasets_y_clasificacion_bilingue.md`](./2026-10-12_incorporacion_nuevos_datasets_y_clasificacion_bilingue.md) | Incorporación de Nuevos Datasets JSON, Clasificación Bilingüe (Inglés/Español) y Optimización Hash O(1) | ✅ Aplicado |
 | **2026-10-12** | [`2026-10-12_estilo_minimalista_sin_emojis_slider_y_filtro_portales_internacionales.md`](./2026-10-12_estilo_minimalista_sin_emojis_slider_y_filtro_portales_internacionales.md) | Estilo Minimalista Libre de Emojis, Slider Editorial y Filtrado por Portales Internacionales | ✅ Aplicado |
 | **2026-10-12** | [`2026-10-12_instalacion_jakubkrehel_skills.md`](./2026-10-12_instalacion_jakubkrehel_skills.md) | Instalación e Integración de la Suite de Skills `jakubkrehel/skills` en SmartcookIA | ✅ Aplicado |
+| **2026-10-12** | [`2026-10-12_diseno_editorial_libro_recetas_y_slider.md`](./2026-10-12_diseno_editorial_libro_recetas_y_slider.md) | Apertura de Libro Culinario en 3D sin Lag, Expansión de Sidebar de Filtros y Rediseño No Genérico del Slider | ✅ Aplicado |
 
 ---
