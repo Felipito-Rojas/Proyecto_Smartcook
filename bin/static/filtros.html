@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explorador de Recetas & Filtros Avanzados — SmartcookIA 🍲</title>
+  <title>Explorador de Recetas &amp; Filtros Avanzados — SmartcookIA</title>
   <meta name="description"
-    content="Filtra más de 7.400 recetas gourmet y caseras por página web de origen (De Reyes, Gourmet, Martita), dificultad de pasos y tiempos exactos.">
+    content="Filtra más de 16.800 recetas en español por portal de origen (Directo al Paladar, Martita, Gourmet, De Reyes), técnica y tiempos de preparación.">
 
   <!-- Tipografía Editorial de Alta Gama -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,10 +19,6 @@
 </head>
 
 <body id="top" class="filters-page-body">
-
-  <!-- Cursor interactivo -->
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
 
   <!-- Cabecera Editorial de Alta Gama -->
   <header class="app-header">
@@ -85,7 +81,9 @@
       <div class="filters-search-bar-wrap">
         <div class="floating-search-inner" style="box-shadow: 0 10px 30px rgba(45, 30, 20, 0.08);">
           <div class="search-input-group">
-            <span class="search-ornament-icon">🔍</span>
+            <span class="search-ornament-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
             <input type="text" id="recipe-search-input" class="search-editorial-input"
               placeholder="Busca por nombre o ingrediente: Cazuela, Empanadas, Pastel de Choclo, Torta..."
               autocomplete="off">
@@ -113,7 +111,7 @@
             <span class="intl-tag-pill-subtle">CATÁLOGO CHILENO & HISPANO &bull; VISTA 3 COLUMNAS</span>
           </div>
           <button class="btn-intl-reset-quick" id="btn-reset-filters-quick" title="Restablecer todos los filtros">
-            <span>🔄 Reset Filtros</span>
+            <span>Restablecer Filtros</span>
           </button>
         </div>
 
@@ -125,7 +123,7 @@
         <!-- Botón de Paginación Lazy / Cargar Más -->
         <div class="load-more-wrapper" id="load-more-wrapper" style="display: none; margin-top: 2rem;">
           <button class="btn-load-more" id="btn-load-more">
-            <span>📖 Cargar más recetas deliciosas</span>
+            <span>Cargar más recetas</span>
           </button>
         </div>
       </section>
@@ -151,16 +149,16 @@
               <label class="intl-control-label">Nivel de Dificultad</label>
               <div class="difficulty-button-strip">
                 <button class="btn-difficulty-filter active" data-difficulty="TODAS">
-                  <span>🍽️ Todas</span>
+                  <span>Todas</span>
                 </button>
                 <button class="btn-difficulty-filter" data-difficulty="Fácil" title="Recetas de 1 a 4 pasos simples">
-                  <span>👶 Fácil <small>(1-4)</small></span>
+                  <span>Fácil <small>(1-4)</small></span>
                 </button>
                 <button class="btn-difficulty-filter" data-difficulty="Media" title="Recetas de 5 a 7 pasos">
-                  <span>👨‍🍳 Media <small>(5-7)</small></span>
+                  <span>Media <small>(5-7)</small></span>
                 </button>
                 <button class="btn-difficulty-filter" data-difficulty="Difícil" title="Recetas complejas de 8 o más pasos">
-                  <span>🧑‍🍳 Difícil <small>(8+)</small></span>
+                  <span>Difícil <small>(8+)</small></span>
                 </button>
               </div>
             </div>
@@ -168,7 +166,7 @@
             <!-- Slider interactivo para cantidad máxima de pasos (scroll side de los pasos) -->
             <div class="slider-control-card" style="margin-top: 0.85rem;">
               <div class="slider-info-row">
-                <span class="slider-caption">🎚️ Límite de pasos:</span>
+                <span class="slider-caption">Límite de pasos:</span>
                 <span class="slider-active-value" id="steps-range-label">Sin límite</span>
               </div>
               <div class="slider-track-wrap">
@@ -177,21 +175,21 @@
                 <span class="slider-extreme-hint">30+</span>
               </div>
               <div class="slider-legend-row">
-                <span class="legend-chip">🟢 Rápida</span>
-                <span class="legend-chip">🟡 Media</span>
-                <span class="legend-chip">🔴 Gourmet</span>
+                <span class="legend-chip">Rápida</span>
+                <span class="legend-chip">Media</span>
+                <span class="legend-chip">Gourmet</span>
               </div>
             </div>
 
             <!-- Selector de Tiempo Máximo de Preparación -->
             <div class="intl-control-group" style="margin-top: 0.85rem;">
-              <label for="filter-max-time" class="intl-control-label">⏱️ Tiempo Máximo de Preparación</label>
+              <label for="filter-max-time" class="intl-control-label">Tiempo Máximo de Preparación</label>
               <select id="filter-max-time" class="select-editorial-dropdown" style="width: 100%;">
-                <option value="0">⏱️ Cualquier tiempo disponible</option>
-                <option value="20">⚡ Hasta 20 minutos (Muy rápida)</option>
-                <option value="35">⏱️ Hasta 35 minutos</option>
-                <option value="50">⏱️ Hasta 50 minutos</option>
-                <option value="75">⏱️ Hasta 1 hora y 15 min</option>
+                <option value="0">Cualquier tiempo disponible</option>
+                <option value="20">Hasta 20 minutos (Muy rápida)</option>
+                <option value="35">Hasta 35 minutos</option>
+                <option value="50">Hasta 50 minutos</option>
+                <option value="75">Hasta 1 hora y 15 min</option>
               </select>
             </div>
           </div>
@@ -213,15 +211,15 @@
               <label class="intl-control-label">Modo de Exploración</label>
               <div class="filter-segmented-capsule" id="pantry-mode-strip">
                 <button class="btn-category-tab active" data-mode="ALL" id="btn-mode-all">
-                  <span>🍽️ Catálogo Completo</span>
+                  <span>Catálogo Completo</span>
                 </button>
                 <button class="btn-category-tab" data-mode="ONLY_READY" id="btn-mode-pantry-ready"
                   title="Mostrar recetas que puedes preparar 100% con lo que tienes en casa">
-                  <span>🥬 Solo con lo que Tengo en Casa</span>
+                  <span>Solo con Despensa</span>
                 </button>
                 <button class="btn-category-tab" data-mode="POTENTIAL_READY" id="btn-mode-potential"
                   title="Mostrar recetas viables con tu despensa y compras planeadas">
-                  <span>🛒 Viables con Despensa + Compras</span>
+                  <span>Despensa + Compras</span>
                 </button>
               </div>
             </div>
@@ -229,15 +227,15 @@
             <!-- Fuentes Web de Origen -->
             <div class="intl-control-group" id="source-filter-section" style="margin-top: 0.35rem;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
-                <label class="intl-control-label">🌐 Portales Web</label>
+                <label class="intl-control-label">Portales Web</label>
                 <div class="source-filter-actions">
-                  <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">✅ Todas</button>
-                  <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">❌ Ninguna</button>
+                  <button class="btn-source-action" id="btn-source-select-all" title="Seleccionar todas las fuentes">Todas</button>
+                  <button class="btn-source-action" id="btn-source-deselect-all" title="Deseleccionar todas las fuentes">Ninguna</button>
                 </div>
               </div>
               <div class="source-chips-container" id="source-chips-container">
                 <div class="source-loading-placeholder">
-                  <span>⏳ Cargando fuentes de recetas...</span>
+                  <span>Cargando fuentes de recetas...</span>
                 </div>
               </div>
               <div class="source-summary" id="source-summary" style="margin-top: 0.35rem;">
@@ -248,7 +246,7 @@
 
           <div class="intl-panel-footer">
             <button class="btn-reset-filters" id="btn-reset-all-filters" style="width: 100%; justify-content: center;">
-              <span>🔄 Restablecer Filtros</span>
+              <span>Restablecer Filtros</span>
             </button>
           </div>
         </div>

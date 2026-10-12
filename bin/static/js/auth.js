@@ -117,7 +117,7 @@ const AuthModule = {
         if (input) {
           const isPassword = input.type === 'password';
           input.type = isPassword ? 'text' : 'password';
-          btn.textContent = isPassword ? '🙈' : '👁️';
+          btn.textContent = isPassword ? 'Ocultar' : 'Ver';
         }
       });
     });
@@ -404,7 +404,7 @@ const AuthModule = {
       label.style.color = '#3B82F6';
     } else {
       fill.classList.add('strength-strong');
-      label.textContent = 'Fuerte 💪';
+      label.textContent = 'Fuerte';
       label.style.color = '#22C55E';
     }
   },
@@ -485,7 +485,7 @@ const AuthModule = {
       const btn = document.getElementById('btn-auth-submit');
       if (btn) btn.classList.add('success-pulse');
 
-      this.showToast(`¡Bienvenido de nuevo, ${data.username}! 👨‍🍳`, 'success');
+      this.showToast(`¡Bienvenido de nuevo, ${data.username}!`, 'success');
 
       if (typeof AppModule !== 'undefined') AppModule.renderAll();
       if (typeof DespensaModule !== 'undefined') DespensaModule.renderAll();
@@ -538,7 +538,7 @@ const AuthModule = {
       this.updateUiLoggedIn();
       const modal = document.getElementById('auth-modal');
       if (modal) modal.classList.remove('open');
-      this.showToast(`¡Cuenta creada con éxito! Bienvenido, ${data.username} 🍲`, 'success');
+      this.showToast(`¡Cuenta creada con éxito! Bienvenido, ${data.username}`, 'success');
 
       // Sincronizar la despensa local actual al servidor para el nuevo usuario
       this._syncInventoryToServer();
@@ -681,7 +681,7 @@ const AuthModule = {
     if (widget) widget.style.display = 'none';
 
     if (!silent) {
-      this.showToast('Has cerrado sesión correctamente 👋', 'success');
+      this.showToast('Has cerrado sesión correctamente', 'success');
     }
   },
 

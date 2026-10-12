@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartcookIA - Mi Despensa e Ingredientes 🥗</title>
-  <meta name="description" content="Organiza lo que tienes en tu refrigerador y despensa para descubrir al instante recetas deliciosas.">
+  <title>SmartcookIA — Mi Despensa &amp; Gestor de Ingredientes</title>
+  <meta name="description" content="Organiza los ingredientes disponibles en tu cocina para filtrar recetas 100% compatibles sin desperdicio.">
   
   <!-- Tipografía Editorial de Alta Gama: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,10 +17,6 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
-  <!-- Cursor interactivo dinámico -->
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
 
   <!-- ========================================================================
        CABECERA EDITORIAL CONSISTENTE
@@ -81,10 +77,10 @@
 
       <!-- Presets de Menú Rápido -->
       <div class="preset-button-group" style="justify-content: center; margin-top: 1.25rem;">
-        <button class="btn-preset-chip" id="preset-pantry-basic">🥖 Básicos del Hogar</button>
-        <button class="btn-preset-chip" id="preset-mediterranean">🍅 Mediterránea</button>
-        <button class="btn-preset-chip" id="preset-fitness">💪 Menú Proteico</button>
-        <button class="btn-preset-chip chip-clear" id="preset-clear-all">✨ Limpiar Selección</button>
+        <button class="btn-preset-chip" id="preset-pantry-basic">Básicos del Hogar</button>
+        <button class="btn-preset-chip" id="preset-mediterranean">Mediterránea</button>
+        <button class="btn-preset-chip" id="preset-fitness">Menú Proteico</button>
+        <button class="btn-preset-chip chip-clear" id="preset-clear-all">Limpiar Selección</button>
       </div>
     </div>
   </section>
@@ -98,26 +94,26 @@
     <div class="filter-controls-panel">
       <div class="filters-header-row">
         <div class="filters-title-wrap">
-          <h2 class="filters-panel-heading">🛒 Explorador del Catálogo de Ingredientes</h2>
+          <h2 class="filters-panel-heading">Explorador del Catálogo de Ingredientes</h2>
           <p class="filters-panel-sub">Busca por nombre o filtra por categorías para armar tu despensa</p>
         </div>
       </div>
 
       <div class="pantry-search-row">
         <input type="text" id="pantry-search-input" class="pantry-search-field" placeholder="Escribe un ingrediente (ej. Pechuga de Pollo, Tomates, Arroz, Huevos)..." list="ingredients-datalist" autocomplete="off">
-        <button class="btn-quick-add-existing" id="btn-quick-add-existing" title="Agregar a tu despensa (lo que tienes en casa)">🥬 Tengo en Casa</button>
-        <button class="btn-quick-add-potential" id="btn-quick-add-potential" title="Agregar a tu lista de compras">🛒 Por Comprar</button>
+        <button class="btn-quick-add-existing" id="btn-quick-add-existing" title="Agregar a tu despensa (lo que tienes en casa)">Tengo en Casa</button>
+        <button class="btn-quick-add-potential" id="btn-quick-add-potential" title="Agregar a tu lista de compras">Por Comprar</button>
       </div>
 
       <!-- Filtros por Categoría de Ingredientes en Cápsula Segmentada -->
       <div class="filter-segmented-capsule" id="ingredient-category-filter-bar">
-        <button class="btn-category-tab active" data-cat="TODAS">✨ Todas</button>
-        <button class="btn-category-tab" data-cat="Verduras">🥬 Verduras</button>
-        <button class="btn-category-tab" data-cat="Proteínas">🥩 Proteínas</button>
-        <button class="btn-category-tab" data-cat="Lácteos">🧀 Lácteos</button>
-        <button class="btn-category-tab" data-cat="Despensa">🌾 Granos</button>
-        <button class="btn-category-tab" data-cat="Condimentos">🌿 Especias</button>
-        <button class="btn-category-tab" data-cat="Frutas">🍎 Frutas</button>
+        <button class="btn-category-tab active" data-cat="TODAS">Todas</button>
+        <button class="btn-category-tab" data-cat="Verduras">Verduras</button>
+        <button class="btn-category-tab" data-cat="Proteínas">Proteínas</button>
+        <button class="btn-category-tab" data-cat="Lácteos">Lácteos</button>
+        <button class="btn-category-tab" data-cat="Despensa">Granos</button>
+        <button class="btn-category-tab" data-cat="Condimentos">Especias</button>
+        <button class="btn-category-tab" data-cat="Frutas">Frutas</button>
       </div>
 
       <!-- Cuadrícula interactiva de selección de ingredientes del catálogo -->
@@ -147,15 +143,12 @@
       </div>
 
       <button class="btn-confirm-selection" id="btn-confirm-and-optimize">
-        <span>✨ Ver Qué Puedo Cocinar &rarr;</span>
+        <span>Ver Recetas Compatibles &rarr;</span>
       </button>
     </div>
 
   </main>
 
-  <!-- ========================================================================
-       FOOTER ELEGANTE
-       ======================================================================== -->
   <!-- ========================================================================
        FOOTER EDITORIAL CON DERECHOS DE DESARROLLO (UPLA)
        ======================================================================== -->
@@ -164,7 +157,7 @@
       <div class="footer-top-row">
         <div class="footer-brand-box">
           <div class="footer-brand-logo">
-            <span class="footer-brand-icon">🍲</span>
+            <span class="footer-brand-monogram">SC</span>
             <span class="footer-brand-name">Smartcook IA</span>
           </div>
           <p class="footer-brand-tagline">
@@ -176,16 +169,16 @@
           <div>
             <div class="footer-nav-col-title">Exploración</div>
             <ul class="footer-nav-links">
-              <li><a href="index.html">🏠 Inicio</a></li>
-              <li><a href="filtros.html">🎯 Filtros &amp; Recetas</a></li>
-              <li><a href="internacional.html">🌐 Cocina Internacional</a></li>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="filtros.html">Filtros &amp; Recetas</a></li>
+              <li><a href="internacional.html">Cocina Internacional</a></li>
             </ul>
           </div>
           <div>
             <div class="footer-nav-col-title">Inteligencia</div>
             <ul class="footer-nav-links">
-              <li><a href="despensa.html">🥬 Mi Despensa IA</a></li>
-              <li><a href="login.html">👤 Mi Cuenta</a></li>
+              <li><a href="despensa.html">Mi Despensa IA</a></li>
+              <li><a href="login.html">Mi Cuenta</a></li>
             </ul>
           </div>
           <div>
@@ -206,14 +199,14 @@
         <h4 class="credits-title">Proyecto Desarrollado por</h4>
         <div class="credits-authors-row">
           <div class="author-card">
-            <span class="author-avatar">👨‍💻</span>
+            <span class="author-monogram">BF</span>
             <div class="author-details">
               <strong class="author-name">Benjamín Fuentes</strong>
               <span class="author-role">Desarrollador de Software &bull; Inteligencia Artificial</span>
             </div>
           </div>
           <div class="author-card">
-            <span class="author-avatar">👨‍💻</span>
+            <span class="author-monogram">FR</span>
             <div class="author-details">
               <strong class="author-name">Felipe Rojas</strong>
               <span class="author-role">Desarrollador de Software &bull; Web Scraping &amp; Datos</span>

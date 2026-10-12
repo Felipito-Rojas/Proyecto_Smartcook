@@ -14,7 +14,7 @@ const EditorialUI = {
 
   init() {
     this.initHeroSlider();
-    this.initCustomCursor();
+    // Cursor personalizado desactivado para preservar cursor nativo minimalista
     this.initFloatingSearch();
     this.initCategoryCards();
     this.initCardSpotlight();

@@ -156,11 +156,11 @@ const AppModule = {
           if (val >= 30) {
             stepsLabel.textContent = 'Sin límite';
           } else if (val <= 4) {
-            stepsLabel.textContent = `Hasta ${val} pasos (Fácil 👶)`;
+            stepsLabel.textContent = `Hasta ${val} pasos (Fácil)`;
           } else if (val <= 7) {
-            stepsLabel.textContent = `Hasta ${val} pasos (Media 👨‍🍳)`;
+            stepsLabel.textContent = `Hasta ${val} pasos (Media)`;
           } else {
-            stepsLabel.textContent = `Hasta ${val} pasos (Elaborada 🧑‍🍳)`;
+            stepsLabel.textContent = `Hasta ${val} pasos (Elaborada)`;
           }
         }
 
@@ -321,10 +321,10 @@ const AppModule = {
       if (grid) {
         grid.innerHTML = `
           <div class="empty-results-box">
-            <div class="empty-icon">⚠️</div>
+            <div class="empty-icon">—</div>
             <h3>No se pudo cargar el recetario</h3>
             <p>Verifica que el servidor esté activo en el puerto 8080.</p>
-            <button class="btn-reset-filters" onclick="AppModule.loadRecipesCatalog()">🔄 Reintentar conexión</button>
+            <button class="btn-reset-filters" onclick="AppModule.loadRecipesCatalog()">Reintentar conexión</button>
           </div>
         `;
       }
@@ -569,14 +569,11 @@ const AppModule = {
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : 'Casera';
 
-      let diffEmoji = '👶';
       let diffClass = 'diff-easy';
       const normDiff = normalizeText(recipe.difficulty);
       if (normDiff === 'media') {
-        diffEmoji = '👨‍🍳';
         diffClass = 'diff-medium';
       } else if (normDiff === 'dificil') {
-        diffEmoji = '🧑‍🍳';
         diffClass = 'diff-hard';
       }
 
@@ -585,11 +582,11 @@ const AppModule = {
       if (this.state.userExisting.length > 0) {
         const pMatch = this.calculatePantryMatch(recipe);
         if (pMatch.isFull) {
-          pantryBadgeHtml = '<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">⭐ 100% Despensa</span>';
+          pantryBadgeHtml = '<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">100% Despensa</span>';
         } else if (pMatch.matchPercent >= 60) {
-          pantryBadgeHtml = `<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">🥬 ${pMatch.matchedCount}/${pMatch.total} en casa</span>`;
+          pantryBadgeHtml = `<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">${pMatch.matchedCount}/${pMatch.total} en casa</span>`;
         } else if (pMatch.potentialPercent >= 75) {
-          pantryBadgeHtml = `<span class="status-tag tag-potential" style="font-size: 0.72rem; padding: 2px 8px;">🛒 Viable con compras</span>`;
+          pantryBadgeHtml = `<span class="status-tag tag-potential" style="font-size: 0.72rem; padding: 2px 8px;">Viable con compras</span>`;
         }
       }
 
@@ -600,19 +597,19 @@ const AppModule = {
                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400';">
           <div class="card-hover-overlay">
             <div class="hover-info">
-              <span class="hover-time">⏱️ ${timeDisplay}</span>
-              <span class="hover-diff">${diffEmoji} ${recipe.difficulty || 'Fácil'} (${stepsCount} pasos)</span>
+              <span class="hover-time">${timeDisplay}</span>
+              <span class="hover-diff">${recipe.difficulty || 'Fácil'} (${stepsCount} pasos)</span>
             </div>
-            <span class="hover-cta">👆 Ver receta completa</span>
+            <span class="hover-cta">Ver receta completa &rarr;</span>
           </div>
           <span class="card-source-badge">${recipe.sourcePlatform || 'Cocina'}</span>
         </div>
         <div class="card-bottom">
           <h3 class="card-title">${recipe.title}</h3>
           <div class="card-meta-row">
-            <span class="card-meta-pill ${diffClass}">${diffEmoji} ${recipe.difficulty || 'Fácil'}</span>
-            <span class="card-meta-pill card-time-pill">⏱️ ${timeDisplay}</span>
-            <span class="card-meta-pill card-steps-pill">📝 ${stepsCount} pasos</span>
+            <span class="card-meta-pill ${diffClass}">${recipe.difficulty || 'Fácil'}</span>
+            <span class="card-meta-pill card-time-pill">${timeDisplay}</span>
+            <span class="card-meta-pill card-steps-pill">${stepsCount} pasos</span>
           </div>
           ${pantryBadgeHtml ? `<div style="margin-top: 6px;">${pantryBadgeHtml}</div>` : ''}
         </div>
@@ -633,7 +630,7 @@ const AppModule = {
         loadMoreWrap.style.display = 'block';
         if (loadMoreBtn) {
           const remaining = this.state.filteredRecipes.length - this.state.displayedCount;
-          loadMoreBtn.textContent = `📖 Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining} restantes)`;
+          loadMoreBtn.textContent = `Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining} restantes)`;
         }
       } else {
         loadMoreWrap.style.display = 'none';
@@ -647,11 +644,11 @@ const AppModule = {
 
     grid.innerHTML = `
       <div class="empty-results-box">
-        <div class="empty-icon">🍳</div>
+        <div class="empty-icon">—</div>
         <h3>No encontramos recetas con los filtros actuales</h3>
         <p>Prueba buscando otra palabra clave, agregando más ingredientes a tu despensa o ampliando la cantidad de pasos.</p>
         <button class="btn-reset-filters" id="btn-reset-all-filters">
-          <span>🔄 Ver todas las recetas</span>
+          <span>Ver todas las recetas</span>
         </button>
       </div>
     `;
@@ -742,13 +739,8 @@ const AppModule = {
       : 'Receta Gastronómica';
     const sourcePlatform = recipe.sourcePlatform || 'Cocina';
 
-    let diffEmoji = '👶';
-    const normDiff = normalizeText(recipe.difficulty);
-    if (normDiff === 'media') diffEmoji = '👨‍🍳';
-    else if (normDiff === 'dificil') diffEmoji = '🧑‍🍳';
-
     if (subtitle) {
-      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${diffEmoji} ${recipe.difficulty || 'Fácil'} · ⏱️ ${timeDisplay}`;
+      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${recipe.difficulty || 'Fácil'} · ${timeDisplay}`;
     }
 
     // Pasos Paso a Paso
@@ -770,11 +762,11 @@ const AppModule = {
       let statusBadge = '';
 
       if (this.state.userExisting.length > 0 && (this.matchIngredientInList(norm, this.state.userExisting) || this.matchIngredientInList(ing, this.state.userExisting))) {
-        statusIcon = '✅';
+        statusIcon = '✓';
         statusClass = 'ing-in-pantry';
         statusBadge = '<span class="ing-badge ing-badge-pantry">En despensa</span>';
       } else if (this.state.userPotential.length > 0 && (this.matchIngredientInList(norm, this.state.userPotential) || this.matchIngredientInList(ing, this.state.userPotential))) {
-        statusIcon = '🛒';
+        statusIcon = '+';
         statusClass = 'ing-in-potential';
         statusBadge = '<span class="ing-badge ing-badge-potential">Por comprar</span>';
       } else {
@@ -820,8 +812,8 @@ const AppModule = {
              alt="${escapeHtml(recipeTitle)}" class="modal-recipe-image"
              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
         <div class="modal-hero-badge-row">
-          <span class="modal-source-badge">🌐 ${escapeHtml(sourcePlatform)}</span>
-          <span class="modal-cat-badge">📂 ${escapeHtml(categoryName)}</span>
+          <span class="modal-source-badge">${escapeHtml(sourcePlatform)}</span>
+          <span class="modal-cat-badge">${escapeHtml(categoryName)}</span>
         </div>
       </div>
 
@@ -830,34 +822,34 @@ const AppModule = {
 
       <div class="modal-recipe-meta-grid">
         <div class="meta-card">
-          <span class="meta-label">⏱️ Tiempo Total</span>
+          <span class="meta-label">Tiempo Total</span>
           <strong class="meta-val">${timeDisplay}</strong>
         </div>
         <div class="meta-card">
-          <span class="meta-label">🔪 Preparación</span>
+          <span class="meta-label">Preparación</span>
           <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '15 min'}</strong>
         </div>
         <div class="meta-card">
-          <span class="meta-label">🔥 Cocción</span>
+          <span class="meta-label">Cocción</span>
           <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '0 min'}</strong>
         </div>
         <div class="meta-card">
-          <span class="meta-label">🍽️ Porciones</span>
+          <span class="meta-label">Porciones</span>
           <strong class="meta-val">${recipe.servings || 4} porciones</strong>
         </div>
         <div class="meta-card">
-          <span class="meta-label">📊 Dificultad</span>
-          <strong class="meta-val">${diffEmoji} ${recipe.difficulty || 'Fácil'}</strong>
+          <span class="meta-label">Dificultad</span>
+          <strong class="meta-val">${recipe.difficulty || 'Fácil'}</strong>
         </div>
         <div class="meta-card">
-          <span class="meta-label">⭐ Valoración</span>
+          <span class="meta-label">Valoración</span>
           <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
         </div>
       </div>
 
       <div class="modal-section">
         <div class="modal-section-header">
-          <h4 class="modal-section-title">📋 Ingredientes Necesarios (${ingList.length})</h4>
+          <h4 class="modal-section-title">Ingredientes Necesarios (${ingList.length})</h4>
           <span class="modal-section-hint">Marcado automático según tu despensa</span>
         </div>
         <ul class="ingredients-list">
@@ -867,7 +859,7 @@ const AppModule = {
 
       <div class="modal-section">
         <div class="modal-section-header">
-          <h4 class="modal-section-title">👩‍🍳 Instrucciones Paso a Paso (${stepsCount} pasos)</h4>
+          <h4 class="modal-section-title">Instrucciones Paso a Paso (${stepsCount} pasos)</h4>
           <span class="modal-section-hint">Secuencia completa de cocina</span>
         </div>
         <ol class="steps-list">
@@ -880,7 +872,7 @@ const AppModule = {
           <span>Fuente Original: <strong>${escapeHtml(sourcePlatform)}</strong></span>
         </div>
         <div class="footer-actions">
-          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">🌐 Ver receta en ${escapeHtml(sourcePlatform)} →</a>` : ''}
+          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">Ver receta en ${escapeHtml(sourcePlatform)} &rarr;</a>` : ''}
           <button type="button" class="btn-close-modal-footer" data-close-modal>Cerrar ventana</button>
         </div>
       </div>
@@ -912,7 +904,7 @@ const AppModule = {
         </div>
 
         <button class="btn-form-submit" id="btn-reload-json" style="margin-bottom: 0;">
-          <span class="btn-label">🔄 Recargar Recetas desde JSON</span>
+          <span class="btn-label">Recargar Recetas desde JSON</span>
         </button>
       `;
 
@@ -992,10 +984,9 @@ const AppModule = {
 
     container.innerHTML = this.state.sourcesData.map(src => {
       const isActive = allSelected || (this.state.selectedSources && this.state.selectedSources.has(src.domain));
-      const emoji = this.getSourceEmoji(src.domain);
       return `
         <button class="source-chip ${isActive ? 'active' : ''}" data-domain="${src.domain}" title="${src.count} recetas de ${src.domain}">
-          <span>${emoji} ${src.domain}</span>
+          <span class="source-chip-label">${src.domain}</span>
           <span class="source-chip-count">${src.count}</span>
         </button>
       `;
@@ -1013,13 +1004,13 @@ const AppModule = {
     if (summaryText) {
       if (allSelected) {
         const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
-        summaryText.innerHTML = `🌐 Mostrando recetas de <strong>todas las ${this.state.sourcesData.length} fuentes</strong> (${total} recetas en total)`;
+        summaryText.innerHTML = `Mostrando recetas de <strong>todas las ${this.state.sourcesData.length} fuentes</strong> (${total} recetas en total)`;
       } else {
         const selectedCount = this.state.selectedSources ? this.state.selectedSources.size : 0;
         const selectedRecipes = this.state.sourcesData
           .filter(s => this.state.selectedSources && this.state.selectedSources.has(s.domain))
           .reduce((sum, s) => sum + s.count, 0);
-        summaryText.innerHTML = `🔍 Filtrando por <strong>${selectedCount} de ${this.state.sourcesData.length}</strong> fuentes (${selectedRecipes} recetas seleccionadas)`;
+        summaryText.innerHTML = `Filtrando por <strong>${selectedCount} de ${this.state.sourcesData.length}</strong> fuentes (${selectedRecipes} recetas seleccionadas)`;
       }
     }
   },
@@ -1049,14 +1040,7 @@ const AppModule = {
   },
 
   getSourceEmoji(domain) {
-    const d = domain.toLowerCase();
-    if (d.includes('gourmet')) return '👨‍🍳';
-    if (d.includes('dereyes')) return '👑';
-    if (d.includes('martita')) return '🧑‍🍳';
-    if (d.includes('seriouseats') || d.includes('serious')) return '🍔';
-    if (d.includes('cookpad')) return '📓';
-    if (d.includes('allrecipes')) return '📋';
-    return '🌐';
+    return '';
   },
 
   showToast(message, type = 'success') {
@@ -1064,10 +1048,10 @@ const AppModule = {
     if (!container) return;
     const toast = document.createElement('div');
     toast.className = `toast-item toast-${type}`;
-    let icon = '✅';
-    if (type === 'warning') icon = '⚠️';
-    if (type === 'error') icon = '❌';
-    toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+    let icon = '✓';
+    if (type === 'warning') icon = '!';
+    if (type === 'error') icon = '×';
+    toast.innerHTML = `<span class="toast-symbol">${icon}</span> <span>${message}</span>`;
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';

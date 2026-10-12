@@ -36,5 +36,6 @@ Cada archivo contiene obligatoriamente:
 | **2026-10-12** | [`2026-10-12_instalacion_garden_skills.md`](./2026-10-12_instalacion_garden_skills.md) | Creación de Directorio de Skills e Instalación de Colección `garden-skills` en SmartcookIA | ✅ Aplicado |
 | **2026-10-12** | [`2026-10-12_rediseño_minimalista_frontend_integral.md`](./2026-10-12_rediseño_minimalista_frontend_integral.md) | Rediseño Minimalista Integral del Frontend: Tarjetas Editoriales, Limpieza de Copys y Enlaces, y Unificación Institucional | ✅ Aplicado |
 | **2026-10-12** | [`2026-10-12_incorporacion_nuevos_datasets_y_clasificacion_bilingue.md`](./2026-10-12_incorporacion_nuevos_datasets_y_clasificacion_bilingue.md) | Incorporación de Nuevos Datasets JSON, Clasificación Bilingüe (Inglés/Español) y Optimización Hash O(1) | ✅ Aplicado |
+| **2026-10-12** | [`2026-10-12_estilo_minimalista_sin_emojis_slider_y_filtro_portales_internacionales.md`](./2026-10-12_estilo_minimalista_sin_emojis_slider_y_filtro_portales_internacionales.md) | Estilo Minimalista Libre de Emojis, Slider Editorial y Filtrado por Portales Internacionales | ✅ Aplicado |
 
 ---

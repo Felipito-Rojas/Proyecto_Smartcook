@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cocina Internacional — Serious Eats Repertoire | SmartcookIA 🌐</title>
+  <title>Cocina Internacional — Catálogo Global | SmartcookIA</title>
   <meta name="description"
-    content="Explora más de 7.000 recetas internacionales de alta cocina de Serious Eats. Técnicas culinarias probadas en laboratorio, buscador en inglés y pasos detallados.">
+    content="Explora más de 47.900 recetas internacionales en inglés: Allrecipes, BBC Good Food, Serious Eats y Tasty. Buscador culinario independiente y técnicas profesionales.">
 
   <!-- Tipografía Editorial de Alta Gama -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,10 +19,6 @@
 </head>
 
 <body id="top" class="filters-page-body international-page-body">
-
-  <!-- Cursor interactivo -->
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
 
   <!-- Cabecera Editorial de Alta Gama -->
   <header class="app-header">
@@ -73,7 +69,7 @@
     <div class="filters-page-hero-inner">
       <div class="hero-eyebrow-line" style="justify-content: center;">
         <span class="gold-line"></span>
-        <span class="eyebrow-text">🌐 GLOBAL CULINARY REPERTOIRE &bull; ALLRECIPES, BBC GOOD FOOD, SERIOUS EATS &amp; TASTY</span>
+        <span class="eyebrow-text">GLOBAL CULINARY REPERTOIRE &bull; ALLRECIPES, BBC GOOD FOOD, SERIOUS EATS &amp; TASTY</span>
         <span class="gold-line"></span>
       </div>
       <h1 class="filters-page-title">Cocina Internacional &amp; Catálogo Global</h1>
@@ -83,17 +79,19 @@
 
       <!-- Píldoras informativas del catálogo internacional -->
       <div class="international-stats-rack">
-        <span class="intl-badge-stat">🌟 +47.900 Recetas Globales</span>
-        <span class="intl-badge-stat">🏛️ Allrecipes, BBC Good Food, Serious Eats &amp; Tasty</span>
-        <span class="intl-badge-stat">🔍 Buscador Exclusivo en Inglés</span>
-        <span class="intl-badge-stat">⚡ Catálogo Independiente de Despensa</span>
+        <span class="intl-badge-stat">+47.900 Recetas Globales</span>
+        <span class="intl-badge-stat">Allrecipes, BBC Good Food, Serious Eats &amp; Tasty</span>
+        <span class="intl-badge-stat">Buscador Exclusivo en Inglés</span>
+        <span class="intl-badge-stat">Catálogo Independiente de Despensa</span>
       </div>
 
       <!-- Buscador Primario Dedicado en Inglés -->
       <div class="filters-search-bar-wrap" style="margin-top: 1.5rem;">
         <div class="floating-search-inner" style="box-shadow: 0 10px 30px rgba(45, 30, 20, 0.08);">
           <div class="search-input-group">
-            <span class="search-ornament-icon">🌐</span>
+            <span class="search-ornament-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
             <input type="text" id="intl-search-input" class="search-editorial-input"
               placeholder="Search by title or ingredient (e.g. Crispy Chicken, Carbonara, Chili, Garlic, Lemon Pie)..."
               autocomplete="off">
@@ -118,10 +116,10 @@
         <div class="intl-column-toolbar">
           <div class="intl-toolbar-info">
             <span class="cuadrilla-counter-tag" id="intl-results-count-text-toolbar">Loading recipes...</span>
-            <span class="intl-tag-pill-subtle">SERIOUS EATS &bull; 3 COLUMNS VIEW</span>
+            <span class="intl-tag-pill-subtle">CATÁLOGO INTERNACIONAL &bull; VISTA 3 COLUMNAS</span>
           </div>
           <button class="btn-intl-reset-quick" id="btn-intl-reset-filters-quick" title="Clear all active filters">
-            <span>🔄 Reset Filters</span>
+            <span>Reset Filters</span>
           </button>
         </div>
 
@@ -133,13 +131,13 @@
         <!-- Botón de Paginación Lazy / Cargar Más -->
         <div class="load-more-wrapper" id="intl-load-more-wrapper" style="display: none; margin-top: 2rem;">
           <button class="btn-load-more" id="intl-btn-load-more">
-            <span>📖 Load more international recipes</span>
+            <span>Load more recipes</span>
           </button>
         </div>
       </section>
 
       <!-- ====================================================================
-           COLUMNA DERECHA: SIDEBAR CON LOS 2 PANELES EXACTOS DEL DIAGRAMA
+           COLUMNA DERECHA: SIDEBAR CON LOS PANELES DE FILTRADO
            ==================================================================== -->
       <aside class="intl-filters-sidebar">
 
@@ -154,43 +152,21 @@
           </div>
 
           <div class="intl-panel-body">
-            <!-- Portal Internacional / Fuente -->
-            <div class="intl-control-group">
-              <label class="intl-control-label">🌐 Culinary Portal / Source</label>
-              <div class="difficulty-button-strip" id="intl-source-button-strip" style="flex-wrap: wrap;">
-                <button class="btn-intl-diff active" data-source="ALL">
-                  <span>🍽️ All</span>
-                </button>
-                <button class="btn-intl-diff" data-source="Allrecipes" title="Allrecipes Portal">
-                  <span>Allrecipes</span>
-                </button>
-                <button class="btn-intl-diff" data-source="BBC Good Food" title="BBC Good Food Portal">
-                  <span>BBC Food</span>
-                </button>
-                <button class="btn-intl-diff" data-source="Serious Eats" title="Serious Eats Portal">
-                  <span>Serious Eats</span>
-                </button>
-                <button class="btn-intl-diff" data-source="Tasty" title="Tasty Portal">
-                  <span>Tasty</span>
-                </button>
-              </div>
-            </div>
-
             <!-- Nivel de Dificultad -->
-            <div class="intl-control-group" style="margin-top: 0.5rem;">
+            <div class="intl-control-group">
               <label class="intl-control-label">Difficulty Level</label>
               <div class="difficulty-button-strip">
                 <button class="btn-intl-diff active" data-difficulty="TODAS">
-                  <span>🍽️ All</span>
+                  <span>All</span>
                 </button>
                 <button class="btn-intl-diff" data-difficulty="Fácil" title="Simple recipes (1 to 4 steps)">
-                  <span>👶 Easy <small>(1-4)</small></span>
+                  <span>Easy <small>(1-4)</small></span>
                 </button>
                 <button class="btn-intl-diff" data-difficulty="Media" title="Intermediate recipes (5 to 7 steps)">
-                  <span>👨‍🍳 Medium <small>(5-7)</small></span>
+                  <span>Medium <small>(5-7)</small></span>
                 </button>
                 <button class="btn-intl-diff" data-difficulty="Difícil" title="Chef-level recipes (8+ steps)">
-                  <span>🧑‍🍳 Advanced <small>(8+)</small></span>
+                  <span>Advanced <small>(8+)</small></span>
                 </button>
               </div>
             </div>
@@ -198,7 +174,7 @@
             <!-- Slider interactivo para cantidad máxima de pasos (scroll side de los pasos) -->
             <div class="slider-control-card" style="margin-top: 0.85rem;">
               <div class="slider-info-row">
-                <span class="slider-caption">🎚️ Maximum Recipe Steps:</span>
+                <span class="slider-caption">Maximum Recipe Steps:</span>
                 <span class="slider-active-value" id="intl-steps-range-label">Sin límite</span>
               </div>
               <div class="slider-track-wrap">
@@ -207,85 +183,98 @@
                 <span class="slider-extreme-hint">30+</span>
               </div>
               <div class="slider-legend-row">
-                <span class="legend-chip">🟢 Fast Track</span>
-                <span class="legend-chip">🟡 Standard</span>
-                <span class="legend-chip">🔴 Haute Technique</span>
+                <span class="legend-chip">Fast Track</span>
+                <span class="legend-chip">Standard</span>
+                <span class="legend-chip">Haute Technique</span>
               </div>
             </div>
 
             <!-- Selector de Tiempo Máximo de Cocción -->
             <div class="intl-control-group" style="margin-top: 0.85rem;">
-              <label for="intl-filter-max-time" class="intl-control-label">⏱️ Cooking Time Limit</label>
+              <label for="intl-filter-max-time" class="intl-control-label">Cooking Time Limit</label>
               <select id="intl-filter-max-time" class="select-editorial-dropdown" style="width: 100%;">
-                <option value="0">⏱️ Any duration available</option>
-                <option value="25">⚡ Under 25 minutes (Fast &amp; Quick)</option>
-                <option value="45">⏱️ Under 45 minutes</option>
-                <option value="60">⏱️ Under 1 hour</option>
-                <option value="90">⏱️ Up to 1.5 hours</option>
-                <option value="150">🥘 Over 2 hours (Slow-Cook &amp; Braised)</option>
+                <option value="0">Any duration available</option>
+                <option value="25">Under 25 minutes (Fast &amp; Quick)</option>
+                <option value="45">Under 45 minutes</option>
+                <option value="60">Under 1 hour</option>
+                <option value="90">Up to 1.5 hours</option>
+                <option value="150">Over 2 hours (Slow-Cook &amp; Braised)</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- PANEL INFERIOR: COURSE & CATEGORY -->
+        <!-- PANEL INFERIOR: PORTALES WEB / SOURCES & CATEGORY -->
         <div class="intl-panel-card" id="card-course-category">
           <div class="intl-panel-header">
             <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">GASTRONOMY</span>
+              <span class="intl-panel-badge">PORTALES &amp; GASTRONOMÍA</span>
             </div>
-            <h2 class="intl-panel-title">Course &amp; Category</h2>
-            <p class="intl-panel-subtitle">Explore by course, protein, bakery, desserts or dietary style</p>
+            <h2 class="intl-panel-title">Portales Web &amp; Categorías</h2>
+            <p class="intl-panel-subtitle">Filtra por portal de origen (Allrecipes, BBC, Serious Eats, Tasty) o categoría</p>
           </div>
 
           <div class="intl-panel-body">
-            <div class="intl-category-strip-vertical" id="intl-category-strip">
-              <button class="btn-intl-cat active" data-cat="ALL">
-                <span class="cat-icon">🍽️</span>
-                <span class="cat-text">All Categories</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="bakery, bread, pastry, dough, baking, flour, biscuit, muffin, croissant">
-                <span class="cat-icon">🥖</span>
-                <span class="cat-text">Bakery &amp; Breads</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="meat, beef, steak, pork, chicken, poultry, sausage, lamb, rib, bacon">
-                <span class="cat-icon">🥩</span>
-                <span class="cat-text">Meat &amp; Poultry</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="seafood, fish, salmon, shrimp, lobster, tuna, crab, scallop">
-                <span class="cat-icon">🐟</span>
-                <span class="cat-text">Seafood &amp; Fish</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="dessert, cake, pastry, sweet, cookie, pie, chocolate, pudding, tart">
-                <span class="cat-icon">🍰</span>
-                <span class="cat-text">Desserts &amp; Pastry</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="pasta, noodle, spaghetti, lasagna, ramen, mac and cheese">
-                <span class="cat-icon">🍝</span>
-                <span class="cat-text">Pasta &amp; Noodles</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="soup, stew, chili, chowder, broth, bisque">
-                <span class="cat-icon">🍲</span>
-                <span class="cat-text">Soups, Stews &amp; Chili</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="salad, vegetarian, vegan, vegetable, sides, greens">
-                <span class="cat-icon">🥗</span>
-                <span class="cat-text">Salads &amp; Veggies</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="quick, easy, 30-minute, 15-minute, fast, snack">
-                <span class="cat-icon">⚡</span>
-                <span class="cat-text">Quick &amp; Easy</span>
-              </button>
-              <button class="btn-intl-cat" data-cat="sauce, condiment, dip, dressing, vinaigrette">
-                <span class="cat-icon">🥫</span>
-                <span class="cat-text">Sauces &amp; Dips</span>
-              </button>
+            <!-- Portales Web Internacionales -->
+            <div class="intl-control-group" id="intl-source-filter-section" style="margin-top: 0.25rem;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                <label class="intl-control-label">Portales Web / Sources</label>
+                <div class="source-filter-actions">
+                  <button class="btn-source-action" id="btn-intl-source-select-all" title="Select all portals">Todas</button>
+                  <button class="btn-source-action" id="btn-intl-source-deselect-all" title="Deselect all portals">Ninguna</button>
+                </div>
+              </div>
+              <div class="source-chips-container" id="intl-source-chips-container">
+                <div class="source-loading-placeholder">
+                  <span>Loading culinary sources...</span>
+                </div>
+              </div>
+              <div class="source-summary" id="intl-source-summary" style="margin-top: 0.35rem;">
+                <span id="intl-source-summary-text" style="font-size: 0.78rem; color: #7A6C63;"></span>
+              </div>
+            </div>
+
+            <!-- Categorías Gastronómicas -->
+            <div class="intl-control-group" style="margin-top: 0.85rem;">
+              <label class="intl-control-label">Categorías Culinarias</label>
+              <div class="intl-category-strip-vertical" id="intl-category-strip">
+                <button class="btn-intl-cat active" data-cat="ALL">
+                  <span class="cat-text">All Categories</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="bakery, bread, pastry, dough, baking, flour, biscuit, muffin, croissant">
+                  <span class="cat-text">Bakery &amp; Breads</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="meat, beef, steak, pork, chicken, poultry, sausage, lamb, rib, bacon">
+                  <span class="cat-text">Meat &amp; Poultry</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="seafood, fish, salmon, shrimp, lobster, tuna, crab, scallop">
+                  <span class="cat-text">Seafood &amp; Fish</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="dessert, cake, pastry, sweet, cookie, pie, chocolate, pudding, tart">
+                  <span class="cat-text">Desserts &amp; Pastry</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="pasta, noodle, spaghetti, lasagna, ramen, mac and cheese">
+                  <span class="cat-text">Pasta &amp; Noodles</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="soup, stew, chili, chowder, broth, bisque">
+                  <span class="cat-text">Soups, Stews &amp; Chili</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="salad, vegetarian, vegan, vegetable, sides, greens">
+                  <span class="cat-text">Salads &amp; Veggies</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="quick, easy, 30-minute, 15-minute, fast, snack">
+                  <span class="cat-text">Quick &amp; Easy</span>
+                </button>
+                <button class="btn-intl-cat" data-cat="sauce, condiment, dip, dressing, vinaigrette">
+                  <span class="cat-text">Sauces &amp; Dips</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <div class="intl-panel-footer">
             <button class="btn-reset-filters" id="btn-intl-reset-filters" style="width: 100%; justify-content: center;">
-              <span>🔄 Reset All Filters</span>
+              <span>Reset All Filters</span>
             </button>
           </div>
         </div>

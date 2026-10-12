@@ -246,15 +246,12 @@ const DespensaModule = {
       if (isExist) card.classList.add('is-selected-exist');
       else if (isPot) card.classList.add('is-selected-pot');
 
-      const icon = ing.icon || '🥬';
-
       let statusHtml = '';
       if (isExist) statusHtml = '<span style="font-size: 0.72rem; color: #16502A; font-weight: 800;">✓ En despensa</span>';
-      else if (isPot) statusHtml = '<span style="font-size: 0.72rem; color: #A04A00; font-weight: 800;">🛒 Por obtener</span>';
+      else if (isPot) statusHtml = '<span style="font-size: 0.72rem; color: #A04A00; font-weight: 800;">+ Por obtener</span>';
 
       card.innerHTML = `
         <div class="picker-item-info">
-          <div class="picker-item-icon">${icon}</div>
           <span class="picker-item-name">${ing.name}</span>
           <span class="picker-item-category">${ing.category || 'Despensa'}</span>
           ${statusHtml}
@@ -291,7 +288,7 @@ const DespensaModule = {
       loadMoreBtn.className = 'btn-preset-chip';
       loadMoreBtn.style.padding = '0.75rem 1.75rem';
       loadMoreBtn.style.fontSize = '0.9rem';
-      loadMoreBtn.textContent = `📋 Mostrar más ingredientes (+${Math.min(48, list.length - this.state.pickerLimit)} de ${list.length})`;
+      loadMoreBtn.textContent = `Mostrar más ingredientes (+${Math.min(48, list.length - this.state.pickerLimit)} de ${list.length})`;
       loadMoreBtn.addEventListener('click', () => {
         this.state.pickerLimit += 48;
         this.renderCatalogPicker();
@@ -314,7 +311,7 @@ const DespensaModule = {
       }
       this.state.potentialIngredients = this.state.potentialIngredients.filter(i => i.toLowerCase() !== norm);
       this.state.existingIngredients.push(clean);
-      this.showToast(`"${clean}" añadido a tu despensa 🥬`, 'success');
+      this.showToast(`"${clean}" añadido a tu despensa`, 'success');
     } else {
       if (this.state.potentialIngredients.some(i => i.toLowerCase() === norm)) {
         this.showToast(`"${clean}" ya está en por obtener`, 'warning');
@@ -322,7 +319,7 @@ const DespensaModule = {
       }
       this.state.existingIngredients = this.state.existingIngredients.filter(i => i.toLowerCase() !== norm);
       this.state.potentialIngredients.push(clean);
-      this.showToast(`"${clean}" añadido a por obtener 🛒`, 'success');
+      this.showToast(`"${clean}" añadido a por obtener`, 'success');
     }
 
     this.renderAll();
@@ -345,11 +342,11 @@ const DespensaModule = {
     if (fromGrid === 'existing') {
       const [item] = this.state.existingIngredients.splice(index, 1);
       this.state.potentialIngredients.push(item);
-      this.showToast(`"${item}" movido a por obtener 🛒`, 'success');
+      this.showToast(`"${item}" movido a por obtener`, 'success');
     } else {
       const [item] = this.state.potentialIngredients.splice(index, 1);
       this.state.existingIngredients.push(item);
-      this.showToast(`"${item}" movido a tu despensa 🥬`, 'success');
+      this.showToast(`"${item}" movido a tu despensa`, 'success');
     }
     this.renderAll();
     this.persistLocalState();
@@ -420,7 +417,7 @@ const DespensaModule = {
     // Build existing pills
     const existPills = this.state.existingIngredients.map((item, idx) => `
       <span class="summary-pill summary-pill-exist">
-        🥬 ${item}
+        ${item}
         <button class="pill-remove-x" data-idx="${idx}" data-grid="existing" title="Quitar">&times;</button>
       </span>
     `).join('');
@@ -428,23 +425,23 @@ const DespensaModule = {
     // Build potential pills
     const potPills = this.state.potentialIngredients.map((item, idx) => `
       <span class="summary-pill summary-pill-pot">
-        🛒 ${item}
+        ${item}
         <button class="pill-remove-x" data-idx="${idx}" data-grid="potential" title="Quitar">&times;</button>
       </span>
     `).join('');
 
     container.innerHTML = `
       <div class="selection-summary-panel">
-        <div class="selection-summary-title">📋 Tu Selección Actual</div>
+        <div class="selection-summary-title">Tu Selección Actual</div>
         <div class="selection-summary-columns">
           <div class="summary-col summary-col-exist">
-            <div class="summary-col-heading">🥬 En Despensa (${this.state.existingIngredients.length})</div>
+            <div class="summary-col-heading">En Despensa (${this.state.existingIngredients.length})</div>
             <div class="summary-pills-wrap">
               ${hasExist ? existPills : '<span class="summary-empty-hint">Sin ingredientes en despensa</span>'}
             </div>
           </div>
           <div class="summary-col summary-col-pot">
-            <div class="summary-col-heading">🛒 Por Obtener (${this.state.potentialIngredients.length})</div>
+            <div class="summary-col-heading">Por Obtener (${this.state.potentialIngredients.length})</div>
             <div class="summary-pills-wrap">
               ${hasPot ? potPills : '<span class="summary-empty-hint">Sin ingredientes por obtener</span>'}
             </div>
@@ -470,9 +467,9 @@ const DespensaModule = {
     const toast = document.createElement('div');
     toast.className = `toast-item toast-${type}`;
     
-    let icon = '✅';
-    if (type === 'warning') icon = '⚠️';
-    if (type === 'error') icon = '❌';
+    let icon = '✓';
+    if (type === 'warning') icon = '!';
+    if (type === 'error') icon = '×';
 
     toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
     container.appendChild(toast);
