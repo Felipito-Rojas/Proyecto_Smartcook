@@ -35,5 +35,6 @@ Cada archivo contiene obligatoriamente:
 | **2026-10-02** | [`2026-10-02_optimizacion_scroll_fijo_sidebar_filtros.md`](./2026-10-02_optimizacion_scroll_fijo_sidebar_filtros.md) | Optimización de Navegación y Scroll: Sidebar Estático Visible en Viewport y Scroll Independiente en Recetas | ✅ Aplicado |
 | **2026-10-12** | [`2026-10-12_instalacion_garden_skills.md`](./2026-10-12_instalacion_garden_skills.md) | Creación de Directorio de Skills e Instalación de Colección `garden-skills` en SmartcookIA | ✅ Aplicado |
 | **2026-10-12** | [`2026-10-12_rediseño_minimalista_frontend_integral.md`](./2026-10-12_rediseño_minimalista_frontend_integral.md) | Rediseño Minimalista Integral del Frontend: Tarjetas Editoriales, Limpieza de Copys y Enlaces, y Unificación Institucional | ✅ Aplicado |
+| **2026-10-12** | [`2026-10-12_incorporacion_nuevos_datasets_y_clasificacion_bilingue.md`](./2026-10-12_incorporacion_nuevos_datasets_y_clasificacion_bilingue.md) | Incorporación de Nuevos Datasets JSON, Clasificación Bilingüe (Inglés/Español) y Optimización Hash O(1) | ✅ Aplicado |
 
 ---

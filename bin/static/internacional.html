@@ -73,20 +73,20 @@
     <div class="filters-page-hero-inner">
       <div class="hero-eyebrow-line" style="justify-content: center;">
         <span class="gold-line"></span>
-        <span class="eyebrow-text">🌐 SERIOUS EATS REPERTOIRE · HAUTE CUISINE WORLDWIDE</span>
+        <span class="eyebrow-text">🌐 GLOBAL CULINARY REPERTOIRE &bull; ALLRECIPES, BBC GOOD FOOD, SERIOUS EATS &amp; TASTY</span>
         <span class="gold-line"></span>
       </div>
-      <h1 class="filters-page-title">Cocina Internacional &amp; Serious Eats</h1>
+      <h1 class="filters-page-title">Cocina Internacional &amp; Catálogo Global</h1>
       <p class="filters-page-subtitle">
-        Biblioteca exclusiva con más de 7.000 recetas internacionales en inglés: formulaciones probadas en laboratorio culinario, técnicas profesionales paso a paso y medidas exactas sin mezclas de idioma.
+        Biblioteca gastronómica en inglés con más de 47.900 recetas globales: Allrecipes, BBC Good Food, Serious Eats y Tasty, con formulaciones probadas, técnicas profesionales y búsqueda especializada ajena al filtro de despensa local.
       </p>
 
       <!-- Píldoras informativas del catálogo internacional -->
       <div class="international-stats-rack">
-        <span class="intl-badge-stat">🌟 +7.000 Recetas de Serious Eats</span>
+        <span class="intl-badge-stat">🌟 +47.900 Recetas Globales</span>
+        <span class="intl-badge-stat">🏛️ Allrecipes, BBC Good Food, Serious Eats &amp; Tasty</span>
         <span class="intl-badge-stat">🔍 Buscador Exclusivo en Inglés</span>
-        <span class="intl-badge-stat">⚡ Libre del Filtro de Despensa Local</span>
-        <span class="intl-badge-stat">📖 Pasos y Enlace Original Verificado</span>
+        <span class="intl-badge-stat">⚡ Catálogo Independiente de Despensa</span>
       </div>
 
       <!-- Buscador Primario Dedicado en Inglés -->
@@ -154,8 +154,30 @@
           </div>
 
           <div class="intl-panel-body">
-            <!-- Nivel de Dificultad -->
+            <!-- Portal Internacional / Fuente -->
             <div class="intl-control-group">
+              <label class="intl-control-label">🌐 Culinary Portal / Source</label>
+              <div class="difficulty-button-strip" id="intl-source-button-strip" style="flex-wrap: wrap;">
+                <button class="btn-intl-diff active" data-source="ALL">
+                  <span>🍽️ All</span>
+                </button>
+                <button class="btn-intl-diff" data-source="Allrecipes" title="Allrecipes Portal">
+                  <span>Allrecipes</span>
+                </button>
+                <button class="btn-intl-diff" data-source="BBC Good Food" title="BBC Good Food Portal">
+                  <span>BBC Food</span>
+                </button>
+                <button class="btn-intl-diff" data-source="Serious Eats" title="Serious Eats Portal">
+                  <span>Serious Eats</span>
+                </button>
+                <button class="btn-intl-diff" data-source="Tasty" title="Tasty Portal">
+                  <span>Tasty</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Nivel de Dificultad -->
+            <div class="intl-control-group" style="margin-top: 0.5rem;">
               <label class="intl-control-label">Difficulty Level</label>
               <div class="difficulty-button-strip">
                 <button class="btn-intl-diff active" data-difficulty="TODAS">

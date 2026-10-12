@@ -38,6 +38,7 @@ const InternacionalModule = {
     maxSteps: 30,             // Slider de pasos máximos (30 = sin límite)
     timeFilter: 0,            // Minutos máximos de cocción (0 = cualquiera)
     categoryFilter: 'ALL',    // Categoría culinaria seleccionada
+    sourceFilter: 'ALL',      // Portal internacional ('ALL' | 'Allrecipes' | 'BBC Good Food' | 'Serious Eats' | 'Tasty')
     isLoading: false,
   },
 
@@ -99,8 +100,19 @@ const InternacionalModule = {
       });
     });
 
+    // 3b. Selector de portal culinario internacional (Allrecipes, BBC Food, Serious Eats, Tasty)
+    const sourceButtons = document.querySelectorAll('#intl-source-button-strip .btn-intl-diff');
+    sourceButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sourceButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.state.sourceFilter = btn.getAttribute('data-source') || 'ALL';
+        this.applyFilters();
+      });
+    });
+
     // 4. Selector de dificultad
-    const diffButtons = document.querySelectorAll('.btn-intl-diff');
+    const diffButtons = document.querySelectorAll('.btn-intl-diff[data-difficulty]');
     diffButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         diffButtons.forEach(b => b.classList.remove('active'));
@@ -196,6 +208,7 @@ const InternacionalModule = {
     this.state.maxSteps = 30;
     this.state.timeFilter = 0;
     this.state.categoryFilter = 'ALL';
+    this.state.sourceFilter = 'ALL';
 
     const searchInput = document.getElementById('intl-search-input');
     if (searchInput) searchInput.value = '';
@@ -212,7 +225,11 @@ const InternacionalModule = {
       b.classList.toggle('active', idx === 0);
     });
 
-    document.querySelectorAll('.btn-intl-diff').forEach((b, idx) => {
+    document.querySelectorAll('#intl-source-button-strip .btn-intl-diff').forEach((b, idx) => {
+      b.classList.toggle('active', idx === 0);
+    });
+
+    document.querySelectorAll('.difficulty-button-strip:not(#intl-source-button-strip) .btn-intl-diff').forEach((b, idx) => {
       b.classList.toggle('active', idx === 0);
     });
 
@@ -318,6 +335,15 @@ const InternacionalModule = {
         }
 
         return false;
+      });
+    }
+
+    // 1b. Filtro por portal culinario internacional (Allrecipes, BBC Good Food, Serious Eats, Tasty)
+    if (this.state.sourceFilter && this.state.sourceFilter !== 'ALL') {
+      const targetSrc = normalizeTextIntl(this.state.sourceFilter);
+      results = results.filter(r => {
+        const p = normalizeTextIntl(r.sourcePlatform || '');
+        return p.includes(targetSrc);
       });
     }
 
