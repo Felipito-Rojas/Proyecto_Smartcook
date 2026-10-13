@@ -51,8 +51,10 @@ const InternacionalModule = {
     this.checkUrlParams();
     this.bindEvents();
     this.initScrollToTop();
-    await this.loadRecipesCatalog();
-    await this.loadSourceFilter();
+    await Promise.all([
+      this.loadRecipesCatalog(),
+      this.loadSourceFilter()
+    ]);
   },
 
   checkUrlParams() {
@@ -103,31 +105,6 @@ const InternacionalModule = {
       });
     });
 
-    // 3b. Botones de selección de fuentes internacionales
-    const btnSelectAll = document.getElementById('btn-intl-source-select-all');
-    if (btnSelectAll) {
-      btnSelectAll.addEventListener('click', () => {
-        this.selectAllSources();
-      });
-    }
-
-    const btnDeselectAll = document.getElementById('btn-intl-source-deselect-all');
-    if (btnDeselectAll) {
-      btnDeselectAll.addEventListener('click', () => {
-        this.deselectAllSources();
-      });
-    }
-
-    // 4. Selector de dificultad
-    const diffButtons = document.querySelectorAll('.btn-intl-diff[data-difficulty]');
-    diffButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        diffButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.state.difficultyFilter = btn.getAttribute('data-difficulty');
-        this.applyFilters();
-      });
-    });
 
     // 5. Slider de pasos máximos
     const stepsSlider = document.getElementById('intl-steps-range-slider');
