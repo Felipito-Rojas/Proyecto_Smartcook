@@ -1,0 +1,12 @@
+Para ejecutar la carga sin errores:
+
+1-Configurar tu contraseña:
+
+Abre "db_config.ini" y coloca la contraseña de tu usuario postgres en la línea password = ....
+(Si tu base de datos fue creada con el nombre SMARTCOOKIA en lugar de DB_SMARTCOOKIA, el script lo detectará e intentará automáticamente).
+
+2-Ejecutar el cargador:
+Haz doble clic en cargar_db.bat o corre en consola: 
+	python cargar_base_datos.py
+Si deseas procesar un archivo específico de prueba primero:
+	python cargar_base_datos.py --file dereyes_recetas.json

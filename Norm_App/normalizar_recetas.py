@@ -101,9 +101,18 @@ def main():
                 print(f"Advertencia: El archivo {filename} no tiene la estructura de lista esperada.")
                 continue
 
-            out_data = []
+            name_without_ext = os.path.splitext(filename)[0]
+            new_filename = f"{name_without_ext}_Normalizada.json"
+            out_filepath = os.path.join(output_dir, new_filename)
             
-            for item in data:
+            if os.path.exists(out_filepath):
+                print(f"Omitiendo {new_filename} (ya existe)")
+                continue
+
+            out_data = []
+            for idx, item in enumerate(data, 1):
+                if idx % 1000 == 0 or idx == len(data):
+                    print(f"  Progreso en {filename}: {idx}/{len(data)} recetas normalizadas...")
                 recipe = item.copy()
                 total_recetas += 1
                 
@@ -123,10 +132,6 @@ def main():
                     })
                     
                 out_data.append(recipe)
-                
-            name_without_ext = os.path.splitext(filename)[0]
-            new_filename = f"{name_without_ext}_Normalizada.json"
-            out_filepath = os.path.join(output_dir, new_filename)
             
             with open(out_filepath, 'w', encoding='utf-8') as f:
                 json.dump(out_data, f, ensure_ascii=False, indent=4)

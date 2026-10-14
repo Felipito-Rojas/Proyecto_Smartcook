@@ -45,10 +45,12 @@ class ValidationPipeline:
             self.recetas_error += 1
             error_msg = f"URL: {url} | Nombre: {nombre} | Error: " + ", ".join(errores_item)
             self.errores.append(error_msg)
-            print(f"[{self.recetas_procesadas}/{spider.recetas_encontradas}] {nombre} ........ ERROR")
+            if spider.recetas_encontradas <= 100 or self.recetas_procesadas % 500 == 0:
+                print(f"[{self.recetas_procesadas}/{spider.recetas_encontradas}] {nombre} ........ ERROR")
         else:
             self.recetas_correctas += 1
-            print(f"[{self.recetas_procesadas}/{spider.recetas_encontradas}] {nombre} ........ OK")
+            if spider.recetas_encontradas <= 100 or self.recetas_procesadas % 500 == 0 or self.recetas_procesadas == spider.recetas_encontradas:
+                print(f"[{self.recetas_procesadas}/{spider.recetas_encontradas}] {nombre} ........ OK")
 
         # Asignar ID_receta de forma consecutiva
         item['ID_receta'] = self.current_id

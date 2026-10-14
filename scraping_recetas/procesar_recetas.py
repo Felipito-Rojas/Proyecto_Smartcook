@@ -75,6 +75,11 @@ def process_all():
 
     for file_path in json_files:
         filename = os.path.basename(file_path)
+        out_path = script_dir / filename
+        if out_path.exists():
+            print(f"\n--- Omitiendo {filename} (ya existe en scraping_recetas) ---")
+            continue
+
         print(f"\n--- Procesando {filename} ---")
         
         with open(file_path, 'r', encoding='utf-8') as f:
