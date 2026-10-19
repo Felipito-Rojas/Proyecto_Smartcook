@@ -46,7 +46,7 @@ const RecetarioModule = {
     filteredRecipes: [],        // Recetas filtradas según pestaña activa
     activeMatchFilter: 'ALL',   // 'ALL' | '100' | 'ALMOST'
     currentPageSpread: 1,       // Pliego actual del libro (1 pliego = 2 páginas)
-    recipesPerPageSpread: 4,    // 2 recetas en pág izquierda, 2 en pág derecha
+    recipesPerPageSpread: 6,    // 3 recetas en pág izquierda, 3 en pág derecha (aprovechando el espacio)
     totalSpreads: 1
   },
 
@@ -257,9 +257,9 @@ const RecetarioModule = {
     const startIndex = (spreadIdx - 1) * this.state.recipesPerPageSpread;
     const spreadRecipes = this.state.filteredRecipes.slice(startIndex, startIndex + this.state.recipesPerPageSpread);
 
-    // Dividir en 2 para página izquierda y 2 para página derecha
-    const leftRecipes = spreadRecipes.slice(0, 2);
-    const rightRecipes = spreadRecipes.slice(2, 4);
+    // Dividir en 3 para página izquierda y 3 para página derecha (aprovechando el espacio)
+    const leftRecipes = spreadRecipes.slice(0, 3);
+    const rightRecipes = spreadRecipes.slice(3, 6);
 
     if (this.state.filteredRecipes.length === 0) {
       leftSlot.innerHTML = `
@@ -403,56 +403,132 @@ const RecetarioModule = {
     const r = item.recipe;
     const modal = document.getElementById('recipe-modal');
     const body = document.getElementById('recipe-modal-body');
+    const titleEl = document.getElementById('modal-recipe-title');
+    const subtitleEl = document.getElementById('modal-recipe-subtitle');
+    const tagEl = document.getElementById('modal-recipe-tag');
+
     if (!modal || !body) return;
 
+    const platform = r.sourcePlatform || 'Cocina Tradicional en Español';
+    const totalTime = r.totalTimeMinutes ? `${r.totalTimeMinutes} min` : '35 min';
+    const prepTime = r.prepTimeMinutes ? `${r.prepTimeMinutes} min` : '15 min';
+    const servings = r.servings ? `${r.servings} porciones` : '4 personas';
+    const difficulty = r.difficulty || 'Media';
+
+    // Encabezado estándar
+    if (tagEl) tagEl.textContent = `${platform} • Recetario en Español`;
+    if (titleEl) titleEl.textContent = r.title || 'Receta en Español';
+    if (subtitleEl) {
+      subtitleEl.textContent = `${totalTime} de preparación • ${difficulty} • ${(r.ingredients || []).length} ingredientes requeridos`;
+    }
+
+    // Banner de afinidad con la despensa
+    let affinityBannerHtml = '';
+    if (item.is100Percent) {
+      affinityBannerHtml = `
+        <div class="recetario-affinity-banner affinity-100">
+          <span>✓ ¡100% Preparable! Tienes todos los ingredientes necesarios en tu despensa.</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #2E7D32; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px;">Listo para cocinar</span>
+        </div>
+      `;
+    } else if (item.isMissingOne) {
+      const missingName = item.missingList[0] || '1 ingrediente';
+      affinityBannerHtml = `
+        <div class="recetario-affinity-banner affinity-almost">
+          <span>! Casi lista: Te falta únicamente <strong>${missingName}</strong> para completarla.</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #E68A00; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px;">Falta 1</span>
+        </div>
+      `;
+    } else {
+      affinityBannerHtml = `
+        <div class="recetario-affinity-banner affinity-partial">
+          <span>Coincidencia con tu despensa: Tienes <strong>${item.matchedCount} de ${item.totalIngredients}</strong> ingredientes requeridos.</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #8C7B73; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px;">${item.matchScore}% Afin</span>
+        </div>
+      `;
+    }
+
+    // Adaptabilidad de imagen
     const hasValidImage = Boolean(r.imageUrl && r.imageUrl.trim().length > 0);
-    const platform = r.sourcePlatform || 'Cocina Tradicional';
+    const heroImageHtml = hasValidImage ? `
+      <div class="recetario-modal-hero-img">
+        <img src="${r.imageUrl}" alt="${r.title}" onerror="this.parentElement.style.display='none';">
+      </div>
+    ` : '';
+
+    // Lista de ingredientes enriquecida
+    const ingsList = r.ingredients || [];
+    const ingredientsHtml = ingsList.length > 0 ? ingsList.map(ing => {
+      const isMatched = item.matchedList.some(m => m.raw === ing);
+      return `
+        <li class="recetario-ing-item ${isMatched ? 'in-pantry' : 'missing'}">
+          <span class="ing-text">${ing}</span>
+          <span class="ing-status-tag">${isMatched ? '✓ En despensa' : 'Por conseguir'}</span>
+        </li>
+      `;
+    }).join('') : '<li class="recetario-ing-item missing"><span class="ing-text">Consultar ingredientes en el recetario</span></li>';
+
+    // Pasos de preparación ordenados
+    const stepsList = r.instructions || [];
+    const stepsHtml = stepsList.length > 0 ? stepsList.map((step, idx) => `
+      <li class="recetario-step-item">
+        <span class="recetario-step-num">${idx + 1}</span>
+        <div class="recetario-step-text">${step}</div>
+      </li>
+    `).join('') : `
+      <li class="recetario-step-item">
+        <span class="recetario-step-num">1</span>
+        <div class="recetario-step-text">Sigue las instrucciones tradicionales de preparación para ${r.title}.</div>
+      </li>
+    `;
 
     body.innerHTML = `
-      <div class="book-modal-columns">
-        <!-- PÁGINA IZQUIERDA DEL LIBRO (METADATOS & INGREDIENTES DE TU DESPENSA) -->
-        <div class="book-modal-page book-modal-page-left">
-          <div class="book-chapter-caption">${platform}</div>
-          <h2 class="book-recipe-headline">${r.title}</h2>
-          
-          <div class="book-meta-strip" style="display: flex; gap: 0.85rem; margin-bottom: 1rem; font-size: 0.8rem; color: #7A6C63;">
-            <span>Tiempo: <strong>${r.totalTimeMinutes || 30} min</strong></span>
-            <span>Dificultad: <strong>${r.difficulty || 'Media'}</strong></span>
-            <span>Porciones: <strong>${r.servings || 4}</strong></span>
-          </div>
+      ${affinityBannerHtml}
 
-          ${hasValidImage ? `
-            <div style="width: 100%; height: 200px; border-radius: 8px; overflow: hidden; margin-bottom: 1rem; border: 1.5px solid var(--border-warm);">
-              <img src="${r.imageUrl}" alt="${r.title}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.display='none';">
-            </div>
-          ` : ''}
+      <!-- Métricas Clave de la Receta -->
+      <div class="recetario-metrics-row">
+        <div class="recetario-metric-badge">
+          <span class="metric-label">Tiempo Total</span>
+          <span class="metric-val">${totalTime}</span>
+        </div>
+        <div class="recetario-metric-badge">
+          <span class="metric-label">Preparación</span>
+          <span class="metric-val">${prepTime}</span>
+        </div>
+        <div class="recetario-metric-badge">
+          <span class="metric-label">Porciones</span>
+          <span class="metric-val">${servings}</span>
+        </div>
+        <div class="recetario-metric-badge">
+          <span class="metric-label">Dificultad</span>
+          <span class="metric-val">${difficulty}</span>
+        </div>
+      </div>
 
-          <h3 class="book-section-title" style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.65rem; border-bottom: 1px solid var(--border-warm); padding-bottom: 0.35rem;">
-            Ingredientes (${(r.ingredients || []).length})
-          </h3>
-          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.86rem; line-height: 1.6;">
-            ${(r.ingredients || []).map(ing => {
-              const isMatched = item.matchedList.some(m => m.raw === ing);
-              return `
-                <li style="display: flex; align-items: center; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px dashed rgba(0,0,0,0.06);">
-                  <span>${ing}</span>
-                  ${isMatched ? '<span style="color: #2E7D32; font-weight: 700; font-size: 0.74rem;">✓ En tu despensa</span>' : '<span style="color: #9C8C83; font-size: 0.74rem;">Por conseguir</span>'}
-                </li>
-              `;
-            }).join('')}
+      ${heroImageHtml}
+
+      <!-- Cuadrícula en dos columnas con fondo habitual -->
+      <div class="recetario-detail-grid">
+        <!-- Columna Izquierda: Ingredientes -->
+        <div class="recetario-detail-column">
+          <h4 class="recetario-column-title">
+            <span>Ingredientes</span>
+            <span style="font-size: 0.76rem; font-weight: 600; color: #8C7B73;">${ingsList.length} items</span>
+          </h4>
+          <ul class="recetario-ingredients-list">
+            ${ingredientsHtml}
           </ul>
         </div>
 
-        <!-- PÁGINA DERECHA DEL LIBRO (PREPARACIÓN PASO A PASO) -->
-        <div class="book-modal-page book-modal-page-right">
-          <h3 class="book-section-title" style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-warm); padding-bottom: 0.35rem;">
-            Preparación Paso a Paso
-          </h3>
-          <ol style="padding-left: 1.25rem; margin: 0; font-size: 0.88rem; line-height: 1.7; color: #4A3E37;">
-            ${(r.instructions || []).map(step => `
-              <li style="margin-bottom: 0.85rem;">${step}</li>
-            `).join('')}
-          </ol>
+        <!-- Columna Derecha: Preparación Paso a Paso -->
+        <div class="recetario-detail-column">
+          <h4 class="recetario-column-title">
+            <span>Preparación Paso a Paso</span>
+            <span style="font-size: 0.76rem; font-weight: 600; color: #8C7B73;">${stepsList.length} pasos</span>
+          </h4>
+          <ul class="recetario-steps-list">
+            ${stepsHtml}
+          </ul>
         </div>
       </div>
     `;

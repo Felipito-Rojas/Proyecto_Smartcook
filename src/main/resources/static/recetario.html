@@ -149,17 +149,19 @@
   </main>
 
   <!-- ========================================================================
-       MODAL DE DETALLE DE RECETA COMPLETO
+       MODAL DE DETALLE DE RECETA COMPLETO (MÁXIMO 70% ANCHO Y FONDO HABITUAL)
        ======================================================================== -->
   <div class="modal-screen-backdrop" id="recipe-modal">
-    <div class="recipe-book-modal-card">
-      <div class="book-modal-header-strip">
-        <div class="book-ribbon-tag">
-          <span>SmartcookIA Recetario de Despensa</span>
+    <div class="modal-window-card modal-recipe-card recetario-modal-card">
+      <div class="modal-window-header">
+        <div>
+          <span class="modal-eyebrow-tag" id="modal-recipe-tag">SmartcookIA &bull; Gran Recetario en Español</span>
+          <h3 class="modal-window-title" id="modal-recipe-title">Título de Receta</h3>
+          <p class="modal-window-subtitle" id="modal-recipe-subtitle">Detalle completo e ingredientes de tu despensa</p>
         </div>
-        <button class="btn-close-window" id="btn-close-modal" title="Cerrar libro de receta">&times;</button>
+        <button class="btn-close-window" id="btn-close-modal" aria-label="Cerrar">&times;</button>
       </div>
-      <div class="recipe-book-modal-body" id="recipe-modal-body">
+      <div class="recipe-detail-body recetario-modal-body" id="recipe-modal-body">
         <!-- Renderizado dinámico -->
       </div>
     </div>
