@@ -1,488 +1,301 @@
 /**
  * =========================================================================
- * SMARTCOOKIA 2.0 - LÓGICA DE LA DESPENSA (despensa.html)
+ * SMARTCOOKIA 2.0 - LÓGICA DE LA DESPENSA PREDICTIVA EN SESIÓN (despensa.html)
  * =========================================================================
  */
 
+function normalizeText(text) {
+  if (!text) return '';
+  return text.trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
 const DespensaModule = {
   state: {
-    existingIngredients: [],
-    potentialIngredients: [],
-    allIngredientsMaster: [],
-    activeCategory: 'TODAS',
-    searchQuery: '',
-    pickerLimit: 48
+    sessionIngredients: [],     // Array de strings guardados en sesión
+    allIngredientsMaster: [],   // Lista completa cargada desde /api/ingredients
+    activeCategory: 'TODAS',    // Categoría activa si el buscador está vacío
+    searchQuery: '',            // Búsqueda predictiva
+    debounceTimer: null
   },
 
   async init() {
     if (typeof AuthModule !== 'undefined') {
       AuthModule.init();
     }
-    this.loadPersistedInventory();
+    this.loadSessionPantry();
     this.bindEvents();
     await this.loadIngredientsMaster();
-    this.renderAll();
+    this.renderSessionChips();
+    this.renderCatalog();
   },
 
-  loadPersistedInventory() {
-    const savedExist = localStorage.getItem('smartcook_existing');
-    const savedPot = localStorage.getItem('smartcook_potential');
-
-    if (savedExist) {
-      try { this.state.existingIngredients = JSON.parse(savedExist); } catch(e) {}
-    } else {
-      this.state.existingIngredients = ['Huevos', 'Papa / Patata', 'Cebolla', 'Aceite de Oliva', 'Sal'];
-    }
-
-    if (savedPot) {
-      try { this.state.potentialIngredients = JSON.parse(savedPot); } catch(e) {}
-    } else {
-      this.state.potentialIngredients = ['Queso Parmesano', 'Pechuga de Pollo'];
-    }
-
-    this.deduplicateState();
-  },
-
-  deduplicateState() {
-    const existSet = new Set();
-    const cleanExist = [];
-    for (const item of this.state.existingIngredients) {
-      const norm = item.trim().toLowerCase();
-      if (!existSet.has(norm)) {
-        existSet.add(norm);
-        cleanExist.push(item.trim());
+  loadSessionPantry() {
+    try {
+      const sessionData = sessionStorage.getItem('smartcook_pantry_ingredients') || 
+                          localStorage.getItem('smartcook_pantry_ingredients');
+      if (sessionData) {
+        this.state.sessionIngredients = JSON.parse(sessionData);
+      } else {
+        // Por defecto, empezar con algunos ingredientes básicos del hogar si no hay nada
+        this.state.sessionIngredients = ['Huevos', 'Cebolla', 'Tomate', 'Aceite de Oliva'];
+        this.saveSessionPantry();
       }
+    } catch(e) {
+      this.state.sessionIngredients = ['Huevos', 'Cebolla', 'Tomate', 'Aceite de Oliva'];
     }
-    this.state.existingIngredients = cleanExist;
-
-    const potSet = new Set();
-    const cleanPot = [];
-    for (const item of this.state.potentialIngredients) {
-      const norm = item.trim().toLowerCase();
-      if (!existSet.has(norm) && !potSet.has(norm)) {
-        potSet.add(norm);
-        cleanPot.push(item.trim());
-      }
-    }
-    this.state.potentialIngredients = cleanPot;
   },
 
-  bindEvents() {
-    const searchInput = document.getElementById('pantry-search-input');
-    const btnAddExist = document.getElementById('btn-quick-add-existing');
-    const btnAddPot = document.getElementById('btn-quick-add-potential');
-    const btnConfirm = document.getElementById('btn-confirm-and-optimize');
-
-    // Buscador en tiempo real
-    if (searchInput) {
-      let debounceTimer;
-      searchInput.addEventListener('input', (e) => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          this.state.searchQuery = e.target.value.trim().toLowerCase();
-          this.state.pickerLimit = 48;
-          this.renderCatalogPicker();
-        }, 100);
-      });
-
-      searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const val = searchInput.value.trim();
-          if (val) {
-            this.addIngredient(val, 'existing');
-            searchInput.value = '';
-            this.state.searchQuery = '';
-            this.renderCatalogPicker();
-          }
-        }
-      });
-    }
-
-    // Agregar manual con botones
-    if (btnAddExist && searchInput) {
-      btnAddExist.addEventListener('click', () => {
-        const val = searchInput.value.trim();
-        if (val) {
-          this.addIngredient(val, 'existing');
-          searchInput.value = '';
-          this.state.searchQuery = '';
-          this.renderCatalogPicker();
-        } else {
-          this.showToast('Escribe un ingrediente para añadir', 'warning');
-        }
-      });
-    }
-
-    if (btnAddPot && searchInput) {
-      btnAddPot.addEventListener('click', () => {
-        const val = searchInput.value.trim();
-        if (val) {
-          this.addIngredient(val, 'potential');
-          searchInput.value = '';
-          this.state.searchQuery = '';
-          this.renderCatalogPicker();
-        } else {
-          this.showToast('Escribe un ingrediente para añadir', 'warning');
-        }
-      });
-    }
-
-    // Presets familiares
-    const presetBasic = document.getElementById('preset-pantry-basic');
-    if (presetBasic) {
-      presetBasic.addEventListener('click', () => {
-        this.applyPreset(['Huevos', 'Papa / Patata', 'Cebolla', 'Aceite de Oliva', 'Sal', 'Arroz', 'Leche'], ['Pechuga de Pollo', 'Tomate']);
-      });
-    }
-
-    const presetMed = document.getElementById('preset-mediterranean');
-    if (presetMed) {
-      presetMed.addEventListener('click', () => {
-        this.applyPreset(['Tomate', 'Queso Mozzarella', 'Albahaca', 'Aceite de Oliva', 'Sal', 'Ajo', 'Orégano'], ['Pasta / Espagueti', 'Limón']);
-      });
-    }
-
-    const presetFit = document.getElementById('preset-fitness');
-    if (presetFit) {
-      presetFit.addEventListener('click', () => {
-        this.applyPreset(['Pechuga de Pollo', 'Brócoli', 'Huevos', 'Espinaca', 'Avena'], ['Salmón', 'Palta']);
-      });
-    }
-
-    const presetClear = document.getElementById('preset-clear-all');
-    if (presetClear) {
-      presetClear.addEventListener('click', () => {
-        this.state.existingIngredients = [];
-        this.state.potentialIngredients = [];
-        this.renderAll();
-        this.persistLocalState();
-        this.showToast('Despensa vaciada', 'warning');
-      });
-    }
-
-    // Filtros por categoría
-    const catButtons = document.querySelectorAll('#ingredient-category-filter-bar .btn-category-tab');
-    catButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        catButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.state.activeCategory = btn.getAttribute('data-cat');
-        this.state.pickerLimit = 48;
-        this.renderCatalogPicker();
-      });
-    });
-
-    // Botón de Confirmación y Retorno
-    if (btnConfirm) {
-      btnConfirm.addEventListener('click', () => {
-        this.confirmAndRedirect();
-      });
+  saveSessionPantry() {
+    try {
+      const dataStr = JSON.stringify(this.state.sessionIngredients);
+      sessionStorage.setItem('smartcook_pantry_ingredients', dataStr);
+      localStorage.setItem('smartcook_pantry_ingredients', dataStr);
+    } catch(e) {
+      console.warn('Error al guardar en sesión:', e);
     }
   },
 
   async loadIngredientsMaster() {
     try {
       const res = await fetch('/api/ingredients');
+      if (!res.ok) throw new Error('Error al obtener catálogo de ingredientes');
       const data = await res.json();
       this.state.allIngredientsMaster = Array.isArray(data) ? data : [];
-
-      // Poblar datalist nativo
-      const datalist = document.getElementById('ingredients-datalist');
-      if (datalist) {
-        datalist.innerHTML = '';
-        this.state.allIngredientsMaster.forEach(ing => {
-          const opt = document.createElement('option');
-          opt.value = ing.name;
-          datalist.appendChild(opt);
-        });
-      }
-
-      this.renderCatalogPicker();
     } catch (err) {
-      console.error('Error cargando catalogo de ingredientes:', err);
+      console.warn('No se pudo cargar /api/ingredients, usando fallback básico:', err);
+      // Fallback básico
+      this.state.allIngredientsMaster = [
+        { id: '1', name: 'Zanahoria', normalizedName: 'zanahoria', category: 'Verduras' },
+        { id: '2', name: 'Zanahorias Baby', normalizedName: 'zanahorias baby', category: 'Verduras' },
+        { id: '3', name: 'Zanahorias Ralladas', normalizedName: 'zanahorias ralladas', category: 'Verduras' },
+        { id: '4', name: 'Tomate', normalizedName: 'tomate', category: 'Verduras' },
+        { id: '5', name: 'Tomates Cherry', normalizedName: 'tomates cherry', category: 'Verduras' },
+        { id: '6', name: 'Cebolla', normalizedName: 'cebolla', category: 'Verduras' },
+        { id: '7', name: 'Cebolla Morada', normalizedName: 'cebolla morada', category: 'Verduras' },
+        { id: '8', name: 'Huevos', normalizedName: 'huevos', category: 'Lácteos' },
+        { id: '9', name: 'Pechuga de Pollo', normalizedName: 'pechuga de pollo', category: 'Proteínas' },
+        { id: '10', name: 'Carne Molida', normalizedName: 'carne molida', category: 'Proteínas' },
+        { id: '11', name: 'Arroz', normalizedName: 'arroz', category: 'Despensa' },
+        { id: '12', name: 'Papas', normalizedName: 'papas', category: 'Verduras' },
+        { id: '13', name: 'Aceite de Oliva', normalizedName: 'aceite de oliva', category: 'Condimentos' },
+        { id: '14', name: 'Ajo', normalizedName: 'ajo', category: 'Verduras' }
+      ];
     }
   },
 
-  renderCatalogPicker() {
-    const grid = document.getElementById('pantry-catalog-picker-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
+  bindEvents() {
+    // 1. Buscador Predictivo con input instantáneo
+    const searchInput = document.getElementById('pantry-predictive-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(this.state.debounceTimer);
+        this.state.debounceTimer = setTimeout(() => {
+          this.state.searchQuery = e.target.value.trim();
+          this.renderCatalog();
+        }, 60); // 60ms para respuesta inmediata fluida
+      });
 
-    let list = this.state.allIngredientsMaster;
-
-    // Filtrar por categoría
-    if (this.state.activeCategory !== 'TODAS') {
-      list = list.filter(i => i.category === this.state.activeCategory);
-    }
-
-    // Filtrar por búsqueda
-    if (this.state.searchQuery) {
-      const q = this.state.searchQuery;
-      list = list.filter(i => {
-        return (i.name && i.name.toLowerCase().includes(q)) ||
-               (i.normalizedName && i.normalizedName.toLowerCase().includes(q)) ||
-               (i.category && i.category.toLowerCase().includes(q));
+      // Si presiona Enter, agregar lo escrito directamente si no está
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const val = searchInput.value.trim();
+          if (val.length > 0) {
+            this.addIngredient(val);
+            searchInput.value = '';
+            this.state.searchQuery = '';
+            this.renderCatalog();
+          }
+        }
       });
     }
 
-    if (list.length === 0) {
-      grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-subtle); font-size: 0.88rem; padding: 1.5rem;">No se encontraron ingredientes con ese nombre. ¡Puedes agregarlo manualmente con los botones superiores!</div>';
+    // 2. Filtros de categoría para cuando no hay búsqueda
+    const catContainer = document.getElementById('catalog-category-capsule');
+    if (catContainer) {
+      catContainer.querySelectorAll('.btn-catalog-cat').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catContainer.querySelectorAll('.btn-catalog-cat').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.state.activeCategory = btn.getAttribute('data-cat') || 'TODAS';
+          this.renderCatalog();
+        });
+      });
+    }
+
+    // 3. Botón para vaciar despensa
+    const clearBtn = document.getElementById('btn-clear-session-pantry');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (confirm('¿Deseas vaciar todos los ingredientes guardados en esta sesión?')) {
+          this.state.sessionIngredients = [];
+          this.saveSessionPantry();
+          this.renderSessionChips();
+          this.renderCatalog();
+        }
+      });
+    }
+
+    // 4. Botón Listo: Ir al Recetario
+    const btnGo = document.getElementById('btn-go-to-recetario');
+    if (btnGo) {
+      btnGo.addEventListener('click', () => {
+        if (this.state.sessionIngredients.length === 0) {
+          if (!confirm('No has seleccionado ingredientes en tu despensa. ¿Deseas abrir el recetario de todas formas para explorar todas las recetas?')) {
+            return;
+          }
+        }
+        this.saveSessionPantry();
+        window.location.href = 'recetario.html';
+      });
+    }
+  },
+
+  hasIngredient(name) {
+    const norm = normalizeText(name);
+    return this.state.sessionIngredients.some(item => normalizeText(item) === norm);
+  },
+
+  toggleIngredient(name) {
+    if (this.hasIngredient(name)) {
+      this.removeIngredient(name);
+    } else {
+      this.addIngredient(name);
+    }
+  },
+
+  addIngredient(name) {
+    const clean = name.trim();
+    if (!clean) return;
+    if (!this.hasIngredient(clean)) {
+      this.state.sessionIngredients.push(clean);
+      this.saveSessionPantry();
+      this.renderSessionChips();
+      this.renderCatalog();
+    }
+  },
+
+  removeIngredient(name) {
+    const norm = normalizeText(name);
+    this.state.sessionIngredients = this.state.sessionIngredients.filter(
+      item => normalizeText(item) !== norm
+    );
+    this.saveSessionPantry();
+    this.renderSessionChips();
+    this.renderCatalog();
+  },
+
+  renderSessionChips() {
+    const container = document.getElementById('session-chips-container');
+    const countTag = document.getElementById('session-count-tag');
+    if (!container) return;
+
+    const count = this.state.sessionIngredients.length;
+    if (countTag) {
+      countTag.textContent = `${count} guardado${count === 1 ? '' : 's'}`;
+    }
+
+    if (count === 0) {
+      container.innerHTML = `
+        <div class="session-chips-empty">
+          No has seleccionado ingredientes todavía. Escribe a la izquierda o haz clic en las tarjetas de la derecha para agregarlos.
+        </div>
+      `;
       return;
     }
 
-    // Paginación visual suave con DocumentFragment para cero lag
-    const visibleItems = list.slice(0, this.state.pickerLimit);
-    const fragment = document.createDocumentFragment();
+    container.innerHTML = this.state.sessionIngredients.map(item => `
+      <span class="session-chip-item">
+        <span>${item}</span>
+        <button class="btn-remove-chip" data-remove="${item}" title="Quitar ${item}">&times;</button>
+      </span>
+    `).join('');
 
-    visibleItems.forEach(ing => {
-      const card = document.createElement('div');
-      card.className = 'picker-ingredient-item';
+    container.querySelectorAll('.btn-remove-chip').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const toRemove = btn.getAttribute('data-remove');
+        this.removeIngredient(toRemove);
+      });
+    });
+  },
 
-      const norm = (ing.normalizedName || ing.name || '').trim().toLowerCase();
-      const isExist = this.state.existingIngredients.some(i => i.trim().toLowerCase() === norm || norm.includes(i.trim().toLowerCase()) || i.trim().toLowerCase().includes(norm));
-      const isPot = !isExist && this.state.potentialIngredients.some(i => i.trim().toLowerCase() === norm || norm.includes(i.trim().toLowerCase()) || i.trim().toLowerCase().includes(norm));
+  renderCatalog() {
+    const grid = document.getElementById('ingredients-display-grid');
+    const titleText = document.getElementById('catalog-title-text');
+    const subtitleText = document.getElementById('catalog-subtitle-text');
+    const matchedCount = document.getElementById('catalog-matched-count');
+    if (!grid) return;
 
-      if (isExist) card.classList.add('is-selected-exist');
-      else if (isPot) card.classList.add('is-selected-pot');
+    let items = [...this.state.allIngredientsMaster];
+    const query = normalizeText(this.state.searchQuery);
 
-      const icon = ing.icon || '🥬';
+    if (query.length > 0) {
+      // Filtrado predictivo por la palabra ingresada (ej. "Zanaho...")
+      items = items.filter(ing => {
+        const nameNorm = normalizeText(ing.name || '');
+        const normName = normalizeText(ing.normalizedName || '');
+        return nameNorm.includes(query) || normName.includes(query);
+      });
 
-      let statusHtml = '';
-      if (isExist) statusHtml = '<span style="font-size: 0.72rem; color: #16502A; font-weight: 800;">✓ En despensa</span>';
-      else if (isPot) statusHtml = '<span style="font-size: 0.72rem; color: #A04A00; font-weight: 800;">🛒 Por obtener</span>';
+      if (titleText) titleText.textContent = `Ingredientes coincidentes con «${this.state.searchQuery}»`;
+      if (subtitleText) subtitleText.textContent = `Resultados predictivos en tiempo real`;
+    } else {
+      // Si el buscador está vacío, filtrar por categoría
+      if (this.state.activeCategory !== 'TODAS') {
+        const catNorm = normalizeText(this.state.activeCategory);
+        items = items.filter(ing => normalizeText(ing.category || '').includes(catNorm));
+        if (titleText) titleText.textContent = `Ingredientes: ${this.state.activeCategory}`;
+        if (subtitleText) subtitleText.textContent = `Explora y selecciona los que tienes disponibles`;
+      } else {
+        if (titleText) titleText.textContent = `Catálogo de Ingredientes Disponibles`;
+        if (subtitleText) subtitleText.textContent = `Haz clic sobre cualquier ingrediente para sumarlo a tu despensa`;
+      }
+    }
 
-      card.innerHTML = `
-        <div class="picker-item-info">
-          <div class="picker-item-icon">${icon}</div>
-          <span class="picker-item-name">${ing.name}</span>
-          <span class="picker-item-category">${ing.category || 'Despensa'}</span>
-          ${statusHtml}
-        </div>
-        <div class="picker-item-actions">
-          <button class="btn-picker-action btn-add-exist" title="Agregar o mantener en tu despensa">${isExist ? '✓ En despensa' : 'En despensa'}</button>
-          <button class="btn-picker-action btn-add-pot" title="Marcar como por obtener">${isPot ? '✓ Obtener' : 'Obtener'}</button>
+    if (matchedCount) {
+      matchedCount.textContent = `${items.length} disponible${items.length === 1 ? '' : 's'}`;
+    }
+
+    if (items.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: #8C7B73;">
+          <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">No se encontraron ingredientes con «${this.state.searchQuery}»</p>
+          <p style="font-size: 0.85rem; margin-bottom: 1.25rem;">Puedes presionar Enter en la barra de búsqueda para agregarlo como ingrediente personalizado.</p>
+          <button class="btn-preset-chip" onclick="DespensaModule.addIngredient('${this.state.searchQuery}')">
+            + Agregar «${this.state.searchQuery}» a tu despensa
+          </button>
         </div>
       `;
+      return;
+    }
 
-      card.querySelector('.btn-add-exist').addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.addIngredient(ing.name, 'existing');
+    // Limitar para rendimiento óptimo
+    const displayItems = items.slice(0, 120);
+
+    const fragment = document.createDocumentFragment();
+    displayItems.forEach(ing => {
+      const isSelected = this.hasIngredient(ing.name);
+      const card = document.createElement('div');
+      card.className = `ingredient-pick-card ${isSelected ? 'selected' : ''}`;
+      card.setAttribute('data-name', ing.name);
+      card.innerHTML = `
+        <div class="ing-card-info">
+          <span class="ing-card-name">${ing.name}</span>
+          <span class="ing-card-category">${ing.category || 'Ingrediente'}</span>
+        </div>
+        <span class="ing-card-action-badge">
+          ${isSelected ? '✓ En despensa' : '+ Agregar'}
+        </span>
+      `;
+      card.addEventListener('click', () => {
+        this.toggleIngredient(ing.name);
       });
-
-      card.querySelector('.btn-add-pot').addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.addIngredient(ing.name, 'potential');
-      });
-
       fragment.appendChild(card);
     });
 
+    grid.innerHTML = '';
     grid.appendChild(fragment);
-
-    // Botón para cargar más si hay más de 48 elementos
-    if (list.length > this.state.pickerLimit) {
-      const loadMoreContainer = document.createElement('div');
-      loadMoreContainer.style.gridColumn = '1/-1';
-      loadMoreContainer.style.textAlign = 'center';
-      loadMoreContainer.style.padding = '1.25rem 0.5rem';
-
-      const loadMoreBtn = document.createElement('button');
-      loadMoreBtn.className = 'btn-preset-chip';
-      loadMoreBtn.style.padding = '0.75rem 1.75rem';
-      loadMoreBtn.style.fontSize = '0.9rem';
-      loadMoreBtn.textContent = `📋 Mostrar más ingredientes (+${Math.min(48, list.length - this.state.pickerLimit)} de ${list.length})`;
-      loadMoreBtn.addEventListener('click', () => {
-        this.state.pickerLimit += 48;
-        this.renderCatalogPicker();
-      });
-
-      loadMoreContainer.appendChild(loadMoreBtn);
-      grid.appendChild(loadMoreContainer);
-    }
-  },
-
-  addIngredient(name, targetGrid) {
-    if (!name || !name.trim()) return;
-    const clean = name.trim();
-    const norm = clean.toLowerCase();
-
-    if (targetGrid === 'existing') {
-      if (this.state.existingIngredients.some(i => i.toLowerCase() === norm)) {
-        this.showToast(`"${clean}" ya está en tu despensa`, 'warning');
-        return;
-      }
-      this.state.potentialIngredients = this.state.potentialIngredients.filter(i => i.toLowerCase() !== norm);
-      this.state.existingIngredients.push(clean);
-      this.showToast(`"${clean}" añadido a tu despensa 🥬`, 'success');
-    } else {
-      if (this.state.potentialIngredients.some(i => i.toLowerCase() === norm)) {
-        this.showToast(`"${clean}" ya está en por obtener`, 'warning');
-        return;
-      }
-      this.state.existingIngredients = this.state.existingIngredients.filter(i => i.toLowerCase() !== norm);
-      this.state.potentialIngredients.push(clean);
-      this.showToast(`"${clean}" añadido a por obtener 🛒`, 'success');
-    }
-
-    this.renderAll();
-    this.persistLocalState();
-  },
-
-  removeIngredient(index, targetGrid) {
-    if (targetGrid === 'existing') {
-      const removed = this.state.existingIngredients.splice(index, 1);
-      this.showToast(`"${removed[0]}" eliminado de tu despensa`, 'warning');
-    } else {
-      const removed = this.state.potentialIngredients.splice(index, 1);
-      this.showToast(`"${removed[0]}" eliminado de por obtener`, 'warning');
-    }
-    this.renderAll();
-    this.persistLocalState();
-  },
-
-  moveIngredient(index, fromGrid) {
-    if (fromGrid === 'existing') {
-      const [item] = this.state.existingIngredients.splice(index, 1);
-      this.state.potentialIngredients.push(item);
-      this.showToast(`"${item}" movido a por obtener 🛒`, 'success');
-    } else {
-      const [item] = this.state.potentialIngredients.splice(index, 1);
-      this.state.existingIngredients.push(item);
-      this.showToast(`"${item}" movido a tu despensa 🥬`, 'success');
-    }
-    this.renderAll();
-    this.persistLocalState();
-  },
-
-  applyPreset(existing, potential) {
-    this.state.existingIngredients = [...existing];
-    this.state.potentialIngredients = [...potential];
-    this.deduplicateState();
-    this.renderAll();
-    this.persistLocalState();
-    this.showToast('Menú predefinido cargado en tu despensa', 'success');
-  },
-
-  persistLocalState() {
-    localStorage.setItem('smartcook_existing', JSON.stringify(this.state.existingIngredients));
-    localStorage.setItem('smartcook_potential', JSON.stringify(this.state.potentialIngredients));
-
-    // Si está autenticado, sincronizar en el servidor
-    if (typeof AuthModule !== 'undefined' && AuthModule.currentUser && AuthModule.token) {
-      fetch('/api/auth/save-inventory', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${AuthModule.token}`
-        },
-        body: JSON.stringify({
-          existingIngredients: this.state.existingIngredients,
-          potentialIngredients: this.state.potentialIngredients
-        })
-      }).catch(() => {});
-    }
-  },
-
-  confirmAndRedirect() {
-    this.persistLocalState();
-    this.showToast('¡Despensa guardada! Buscando recetas...', 'success');
-    setTimeout(() => {
-      window.location.href = 'filtros.html?mode=pantry';
-    }, 350);
-  },
-
-  renderAll() {
-    this.renderCatalogPicker();
-    this.renderSelectionSummary();
-    this.updateDockCounts();
-  },
-
-  updateDockCounts() {
-    const dockExist = document.getElementById('dock-existing-count');
-    const dockPot = document.getElementById('dock-potential-count');
-    if (dockExist) dockExist.textContent = this.state.existingIngredients.length;
-    if (dockPot) dockPot.textContent = this.state.potentialIngredients.length;
-  },
-
-  renderSelectionSummary() {
-    const container = document.getElementById('selection-summary-container');
-    if (!container) return;
-
-    const hasExist = this.state.existingIngredients.length > 0;
-    const hasPot = this.state.potentialIngredients.length > 0;
-
-    if (!hasExist && !hasPot) {
-      container.innerHTML = '';
-      return;
-    }
-
-    // Build existing pills
-    const existPills = this.state.existingIngredients.map((item, idx) => `
-      <span class="summary-pill summary-pill-exist">
-        🥬 ${item}
-        <button class="pill-remove-x" data-idx="${idx}" data-grid="existing" title="Quitar">&times;</button>
-      </span>
-    `).join('');
-
-    // Build potential pills
-    const potPills = this.state.potentialIngredients.map((item, idx) => `
-      <span class="summary-pill summary-pill-pot">
-        🛒 ${item}
-        <button class="pill-remove-x" data-idx="${idx}" data-grid="potential" title="Quitar">&times;</button>
-      </span>
-    `).join('');
-
-    container.innerHTML = `
-      <div class="selection-summary-panel">
-        <div class="selection-summary-title">📋 Tu Selección Actual</div>
-        <div class="selection-summary-columns">
-          <div class="summary-col summary-col-exist">
-            <div class="summary-col-heading">🥬 En Despensa (${this.state.existingIngredients.length})</div>
-            <div class="summary-pills-wrap">
-              ${hasExist ? existPills : '<span class="summary-empty-hint">Sin ingredientes en despensa</span>'}
-            </div>
-          </div>
-          <div class="summary-col summary-col-pot">
-            <div class="summary-col-heading">🛒 Por Obtener (${this.state.potentialIngredients.length})</div>
-            <div class="summary-pills-wrap">
-              ${hasPot ? potPills : '<span class="summary-empty-hint">Sin ingredientes por obtener</span>'}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    // Bind remove buttons
-    container.querySelectorAll('.pill-remove-x').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const idx = parseInt(btn.getAttribute('data-idx'));
-        const grid = btn.getAttribute('data-grid');
-        this.removeIngredient(idx, grid);
-      });
-    });
-  },
-
-  showToast(message, type = 'success') {
-    const container = document.getElementById('toast-container');
-    if (!container) return;
-    const toast = document.createElement('div');
-    toast.className = `toast-item toast-${type}`;
-    
-    let icon = '✅';
-    if (type === 'warning') icon = '⚠️';
-    if (type === 'error') icon = '❌';
-
-    toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
-    container.appendChild(toast);
-
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transform = 'translateY(10px)';
-      toast.style.transition = '0.25s ease';
-      setTimeout(() => toast.remove(), 250);
-    }, 3000);
   }
 };
 

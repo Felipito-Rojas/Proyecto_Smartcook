@@ -26,5 +26,5 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo [2/2] Iniciando Servidor Web SmartcookIA en http://localhost:8080 ...
-%JAVA_CMD% -cp bin com.smartcookia.Main 8080
+%JAVA_CMD% -Xmx2G -cp bin com.smartcookia.Main 8080
 pause

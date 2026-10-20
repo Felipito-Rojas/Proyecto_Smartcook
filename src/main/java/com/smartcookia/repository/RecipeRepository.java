@@ -16,6 +16,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -41,7 +42,10 @@ public class RecipeRepository {
     private static final String FALLBACK_JSON_PATH = "data/recetas_completas_normalizadas.json";
     private static final String LEGACY_FALLBACK = "data/recipes.json";
 
-    private final List<Recipe> memoryStore = new CopyOnWriteArrayList<>();
+    private final List<Recipe> memoryStore = new ArrayList<>();
+    private final Map<String, Integer> idMap = new HashMap<>();
+    private final Map<String, Integer> urlMap = new HashMap<>();
+    private final Map<String, Integer> titlePlatformMap = new HashMap<>();
     private final List<String> loadedJsonFiles = new ArrayList<>();
     private String activeJsonPath = DEFAULT_JSON_PATH;
 
@@ -54,6 +58,9 @@ public class RecipeRepository {
      */
     public synchronized void initData() {
         memoryStore.clear();
+        idMap.clear();
+        urlMap.clear();
+        titlePlatformMap.clear();
         loadedJsonFiles.clear();
 
         int filesLoaded = loadAllJsonFilesFromDataDir();
@@ -141,21 +148,34 @@ public class RecipeRepository {
     }
 
     /**
-     * Identifica si una receta pertenece al catálogo internacional (Serious Eats).
+     * Identifica si una receta pertenece al catálogo internacional en inglés (Serious Eats, Allrecipes, BBC Good Food, Tasty).
      */
     public static boolean isInternational(Recipe r) {
         if (r == null) return false;
         String platform = r.getSourcePlatform();
-        if (platform != null && (platform.equalsIgnoreCase("Serious Eats") || platform.toLowerCase().contains("seriouseats"))) {
-            return true;
+        if (platform != null) {
+            String pLower = platform.toLowerCase().trim();
+            if (pLower.contains("serious") || pLower.contains("allrecipes") || 
+                pLower.contains("bbc") || pLower.contains("good food") || 
+                pLower.contains("tasty")) {
+                return true;
+            }
         }
         String url = r.getSourceUrl();
-        if (url != null && url.toLowerCase().contains("seriouseats.com")) {
-            return true;
+        if (url != null) {
+            String uLower = url.toLowerCase().trim();
+            if (uLower.contains("seriouseats.com") || uLower.contains("allrecipes.com") || 
+                uLower.contains("bbcgoodfood.com") || uLower.contains("tasty.co")) {
+                return true;
+            }
         }
         String id = r.getId();
-        if (id != null && id.toLowerCase().contains("seriouseats")) {
-            return true;
+        if (id != null) {
+            String idLower = id.toLowerCase().trim();
+            if (idLower.contains("seriouseats") || idLower.contains("allrecipes") || 
+                idLower.contains("bbcgoodfood") || idLower.contains("tasty")) {
+                return true;
+            }
         }
         return false;
     }
@@ -226,7 +246,7 @@ public class RecipeRepository {
     }
 
     /**
-     * Inserta o actualiza una receta en el memoryStore verificando:
+     * Inserta o actualiza una receta en el memoryStore verificando en O(1) con tablas hash:
      * 1. Mismo ID único compuesto.
      * 2. Misma URL de origen no vacía.
      * 3. Mismo título normalizado y misma fuente/plataforma.
@@ -236,25 +256,30 @@ public class RecipeRepository {
             return false;
         }
 
-        String normTitle = normalizeTitle(recipe.getTitle());
+        String idKey = (recipe.getId() != null) ? recipe.getId().toLowerCase().trim() : "";
         String normUrl = (recipe.getSourceUrl() != null) ? recipe.getSourceUrl().trim().toLowerCase() : "";
+        String titleKey = normalizeTitle(recipe.getTitle()) + "###" +
+                (recipe.getSourcePlatform() != null ? recipe.getSourcePlatform().toLowerCase().trim() : "");
 
-        for (int i = 0; i < memoryStore.size(); i++) {
-            Recipe existing = memoryStore.get(i);
-
-            boolean sameId = existing.getId() != null && existing.getId().equalsIgnoreCase(recipe.getId());
-            boolean sameUrl = !normUrl.isEmpty() && existing.getSourceUrl() != null && normUrl.equals(existing.getSourceUrl().trim().toLowerCase());
-            boolean sameTitleAndPlatform = normalizeTitle(existing.getTitle()).equals(normTitle) &&
-                    existing.getSourcePlatform() != null &&
-                    existing.getSourcePlatform().equalsIgnoreCase(recipe.getSourcePlatform());
-
-            if (sameId || sameUrl || sameTitleAndPlatform) {
-                memoryStore.set(i, recipe);
-                return true;
-            }
+        Integer existingIndex = null;
+        if (!idKey.isEmpty() && idMap.containsKey(idKey)) {
+            existingIndex = idMap.get(idKey);
+        } else if (!normUrl.isEmpty() && urlMap.containsKey(normUrl)) {
+            existingIndex = urlMap.get(normUrl);
+        } else if (titlePlatformMap.containsKey(titleKey)) {
+            existingIndex = titlePlatformMap.get(titleKey);
         }
 
-        memoryStore.add(recipe);
+        if (existingIndex != null && existingIndex >= 0 && existingIndex < memoryStore.size()) {
+            memoryStore.set(existingIndex, recipe);
+        } else {
+            int newIdx = memoryStore.size();
+            memoryStore.add(recipe);
+            if (!idKey.isEmpty()) idMap.put(idKey, newIdx);
+            if (!normUrl.isEmpty()) urlMap.put(normUrl, newIdx);
+            titlePlatformMap.put(titleKey, newIdx);
+        }
+
         return true;
     }
 
@@ -313,15 +338,14 @@ public class RecipeRepository {
     }
 
     /**
-     * Retorna estadísticas de recetas agrupadas por dominio de origen (extraído de sourceUrl).
-     * Cada entrada contiene: nombre del dominio -> cantidad de recetas.
+     * Retorna estadísticas de recetas agrupadas por portal de origen.
      */
     public Map<String, Integer> getSourceStats() {
         return getSourceStats("all");
     }
 
     /**
-     * Retorna estadísticas de recetas agrupadas por dominio de origen filtradas por catálogo ("es", "international", "all").
+     * Retorna estadísticas de recetas agrupadas por portal de origen filtradas por catálogo ("es", "international", "all").
      */
     public Map<String, Integer> getSourceStats(String catalog) {
         Map<String, Integer> stats = new LinkedHashMap<>();
@@ -332,21 +356,13 @@ public class RecipeRepository {
             if (onlySpanish && isInternational(r)) continue;
             if (onlyInternational && !isInternational(r)) continue;
 
-            String domain = "Sin fuente";
-            if (r.getSourceUrl() != null && !r.getSourceUrl().isEmpty()) {
-                domain = extractDomain(r.getSourceUrl());
-                // Use full host for more detail
-                try {
-                    String url = r.getSourceUrl().trim();
-                    String cleanUrl = url.replace("https://", "").replace("http://", "").replace("www.", "");
-                    int slashIdx = cleanUrl.indexOf('/');
-                    if (slashIdx > 0) domain = cleanUrl.substring(0, slashIdx);
-                    else domain = cleanUrl;
-                } catch (Exception e) {
-                    // keep extracted domain
+            String domain = r.getSourcePlatform();
+            if (domain == null || domain.trim().isEmpty() || domain.equalsIgnoreCase("Cocina Casera")) {
+                if (r.getSourceUrl() != null && !r.getSourceUrl().isEmpty()) {
+                    domain = extractDomain(r.getSourceUrl());
+                } else {
+                    domain = "Cocina Casera";
                 }
-            } else if (r.getSourcePlatform() != null && !r.getSourcePlatform().isEmpty()) {
-                domain = r.getSourcePlatform();
             }
             stats.merge(domain, 1, Integer::sum);
         }
@@ -481,20 +497,35 @@ public class RecipeRepository {
             if (sourcePlatform.isEmpty()) {
                 sourcePlatform = getString(map, "sourcePlatform", "");
             }
+            if (sourcePlatform.isEmpty() && sourceFileName != null) {
+                String fn = sourceFileName.toLowerCase();
+                if (fn.contains("dereyes")) {
+                    sourcePlatform = "De Reyes";
+                } else if (fn.contains("gourmet")) {
+                    sourcePlatform = "Gourmet";
+                } else if (fn.contains("martita")) {
+                    sourcePlatform = "Martita";
+                } else if (fn.contains("directoalpaladar")) {
+                    sourcePlatform = "Directo al Paladar";
+                } else if (fn.contains("seriouseats")) {
+                    sourcePlatform = "Serious Eats";
+                } else if (fn.contains("allrecipes")) {
+                    sourcePlatform = "Allrecipes";
+                } else if (fn.contains("bbcgoodfood")) {
+                    sourcePlatform = "BBC Good Food";
+                } else if (fn.contains("tasty")) {
+                    sourcePlatform = "Tasty";
+                }
+            }
             if (sourcePlatform.isEmpty()) {
                 if (!sourceUrl.isEmpty()) {
                     sourcePlatform = extractDomain(sourceUrl);
-                } else if (sourceFileName != null && sourceFileName.toLowerCase().contains("dereyes")) {
-                    sourcePlatform = "De Reyes";
-                } else if (sourceFileName != null && sourceFileName.toLowerCase().contains("gourmet")) {
-                    sourcePlatform = "Gourmet";
-                } else if (sourceFileName != null && sourceFileName.toLowerCase().contains("martita")) {
-                    sourcePlatform = "Martita";
-                } else if (sourceFileName != null && sourceFileName.toLowerCase().contains("seriouseats")) {
-                    sourcePlatform = "Serious Eats";
                 } else {
                     sourcePlatform = "Cocina Casera";
                 }
+            }
+            if (sourcePlatform.equalsIgnoreCase("gourmet.cl")) {
+                sourcePlatform = "Gourmet";
             }
 
             // 4. IMAGEN
@@ -796,6 +827,16 @@ public class RecipeRepository {
     static String extractDomain(String url) {
         if (url == null || url.isEmpty()) return "Cocina Casera";
         try {
+            String uLower = url.toLowerCase();
+            if (uLower.contains("allrecipes.com")) return "Allrecipes";
+            if (uLower.contains("bbcgoodfood.com")) return "BBC Good Food";
+            if (uLower.contains("tasty.co")) return "Tasty";
+            if (uLower.contains("seriouseats.com")) return "Serious Eats";
+            if (uLower.contains("directoalpaladar.com")) return "Directo al Paladar";
+            if (uLower.contains("dereyes.cl")) return "De Reyes";
+            if (uLower.contains("gourmet.cl")) return "Gourmet";
+            if (uLower.contains("martita.cl")) return "Martita";
+
             String clean = url.replace("https://", "").replace("http://", "").replace("www.", "");
             int slashIdx = clean.indexOf('/');
             if (slashIdx > 0) clean = clean.substring(0, slashIdx);

@@ -29,7 +29,7 @@ function escapeHtmlIntl(str) {
 
 const InternacionalModule = {
   state: {
-    allRecipes: [],           // Catálogo completo de Serious Eats (~7.000 recetas)
+    allRecipes: [],           // Catálogo completo de recetas internacionales (~47.900 recetas)
     filteredRecipes: [],      // Recetas filtradas activas
     displayedCount: 0,        // Tarjetas visibles en la cuadrícula
     pageSize: 36,             // Paginación en bloques para cero latencia
@@ -38,6 +38,9 @@ const InternacionalModule = {
     maxSteps: 30,             // Slider de pasos máximos (30 = sin límite)
     timeFilter: 0,            // Minutos máximos de cocción (0 = cualquiera)
     categoryFilter: 'ALL',    // Categoría culinaria seleccionada
+    sourceFilter: 'ALL',      // Compatibilidad
+    sourcesData: [],          // Datos dinámicos de fuentes internacionales
+    selectedSources: new Set(), // Set de libros seleccionados (vacío = todos desmarcados por defecto)
     isLoading: false,
   },
 
@@ -48,7 +51,10 @@ const InternacionalModule = {
     this.checkUrlParams();
     this.bindEvents();
     this.initScrollToTop();
-    await this.loadRecipesCatalog();
+    await Promise.all([
+      this.loadRecipesCatalog(),
+      this.loadSourceFilter()
+    ]);
   },
 
   checkUrlParams() {
@@ -99,16 +105,6 @@ const InternacionalModule = {
       });
     });
 
-    // 4. Selector de dificultad
-    const diffButtons = document.querySelectorAll('.btn-intl-diff');
-    diffButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        diffButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.state.difficultyFilter = btn.getAttribute('data-difficulty');
-        this.applyFilters();
-      });
-    });
 
     // 5. Slider de pasos máximos
     const stepsSlider = document.getElementById('intl-steps-range-slider');
@@ -122,12 +118,76 @@ const InternacionalModule = {
       });
     }
 
-    // 6. Selector de tiempo máximo
+    // Chips de pasos internacionales
+    document.querySelectorAll('[data-intl-steps-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-intl-steps-target'), 10);
+        if (stepsSlider) {
+          stepsSlider.value = target;
+          this.state.maxSteps = target;
+          if (stepsLabel) {
+            stepsLabel.textContent = target >= 30 ? 'Sin límite' : `≤ ${target} pasos`;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // 6. Slider simétrico de tiempo de preparación
+    const timeSlider = document.getElementById('intl-time-range-slider');
+    const timeLabel = document.getElementById('intl-time-range-label');
+    if (timeSlider) {
+      timeSlider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (val >= 180) {
+          if (timeLabel) timeLabel.textContent = 'Sin límite';
+          this.state.timeFilter = 0;
+        } else {
+          if (timeLabel) timeLabel.textContent = `${val} min`;
+          this.state.timeFilter = val;
+        }
+        this.applyFilters();
+      });
+    }
+
+    // Chips de tiempo internacional
+    document.querySelectorAll('[data-intl-time-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-intl-time-target'), 10);
+        if (timeSlider) {
+          timeSlider.value = target;
+          if (target >= 180) {
+            if (timeLabel) timeLabel.textContent = 'Sin límite';
+            this.state.timeFilter = 0;
+          } else {
+            if (timeLabel) timeLabel.textContent = `${target} min`;
+            this.state.timeFilter = target;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // Fallback legado para select de tiempo
     const timeSelect = document.getElementById('intl-filter-max-time');
     if (timeSelect) {
       timeSelect.addEventListener('change', (e) => {
         this.state.timeFilter = parseInt(e.target.value, 10) || 0;
         this.applyFilters();
+      });
+    }
+
+    // Acciones de libros de recetas
+    const btnSelectAll = document.getElementById('btn-intl-source-select-all');
+    const btnDeselectAll = document.getElementById('btn-intl-source-deselect-all');
+    if (btnSelectAll) {
+      btnSelectAll.addEventListener('click', () => {
+        this.selectAllSources();
+      });
+    }
+    if (btnDeselectAll) {
+      btnDeselectAll.addEventListener('click', () => {
+        this.deselectAllSources();
       });
     }
 
@@ -196,6 +256,8 @@ const InternacionalModule = {
     this.state.maxSteps = 30;
     this.state.timeFilter = 0;
     this.state.categoryFilter = 'ALL';
+    this.state.sourceFilter = 'ALL';
+    this.state.selectedSources = new Set();
 
     const searchInput = document.getElementById('intl-search-input');
     if (searchInput) searchInput.value = '';
@@ -205,6 +267,11 @@ const InternacionalModule = {
     if (stepsSlider) stepsSlider.value = 30;
     if (stepsLabel) stepsLabel.textContent = 'Sin límite';
 
+    const timeSlider = document.getElementById('intl-time-range-slider');
+    const timeLabel = document.getElementById('intl-time-range-label');
+    if (timeSlider) timeSlider.value = 180;
+    if (timeLabel) timeLabel.textContent = 'Sin límite';
+
     const timeSelect = document.getElementById('intl-filter-max-time');
     if (timeSelect) timeSelect.value = '0';
 
@@ -212,10 +279,7 @@ const InternacionalModule = {
       b.classList.toggle('active', idx === 0);
     });
 
-    document.querySelectorAll('.btn-intl-diff').forEach((b, idx) => {
-      b.classList.toggle('active', idx === 0);
-    });
-
+    this.renderSourceChips();
     this.applyFilters();
   },
 
@@ -253,10 +317,10 @@ const InternacionalModule = {
       if (grid) {
         grid.innerHTML = `
           <div class="empty-results-box">
-            <div class="empty-icon">⚠️</div>
+            <div class="empty-icon">—</div>
             <h3>Could not load international recipes</h3>
             <p>Make sure the SmartcookIA server is running on port 8080.</p>
-            <button class="btn-reset-filters" onclick="InternacionalModule.loadRecipesCatalog()">🔄 Retry connection</button>
+            <button class="btn-reset-filters" onclick="InternacionalModule.loadRecipesCatalog()">Retry connection</button>
           </div>
         `;
       }
@@ -271,8 +335,8 @@ const InternacionalModule = {
       grid.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 3.5rem 1.5rem;">
           <div class="loading-spinner-large"></div>
-          <p style="margin-top: 1rem; color: #7A6C63; font-weight: 700; font-size: 1.05rem;">Cargando catálogo internacional Serious Eats...</p>
-          <span style="font-size: 0.82rem; color: #A3968F;">Indexando más de 7.000 recetas internacionales en inglés</span>
+          <p style="margin-top: 1rem; color: #7A6C63; font-weight: 700; font-size: 1.05rem;">Cargando catálogo culinario internacional...</p>
+          <span style="font-size: 0.82rem; color: #A3968F;">Indexando más de 47.900 recetas de Allrecipes, BBC Food, Serious Eats y Tasty</span>
         </div>
       `;
     }
@@ -318,6 +382,18 @@ const InternacionalModule = {
         }
 
         return false;
+      });
+    }
+
+    // 1b. Filtro por libros de receta internacionales (desmarcados por defecto)
+    if (this.state.selectedSources && this.state.selectedSources.size > 0) {
+      results = results.filter(r => {
+        const p = (r.sourcePlatform || '').trim().toLowerCase();
+        const urlDomain = (r.sourceUrl || '').toLowerCase();
+        return Array.from(this.state.selectedSources).some(sel => {
+          const s = sel.toLowerCase();
+          return p.includes(s) || s.includes(p) || urlDomain.includes(s) || s.includes(urlDomain);
+        });
       });
     }
 
@@ -392,11 +468,11 @@ const InternacionalModule = {
 
     grid.innerHTML = `
       <div class="empty-results-box">
-        <div class="empty-icon">🌐</div>
+        <div class="empty-icon">—</div>
         <h3>No international recipes found with current filters</h3>
         <p>Try searching for a different English keyword (e.g. Chicken, Chili, Pasta, Butter, Garlic) or resetting filters.</p>
         <button class="btn-reset-filters" id="btn-empty-reset" onclick="InternacionalModule.resetFilters()">
-          <span>🔄 Show all Serious Eats recipes</span>
+          <span>Show all international recipes</span>
         </button>
       </div>
     `;
@@ -440,15 +516,13 @@ const InternacionalModule = {
 
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : '40 min';
+      const sourcePlatform = recipe.sourcePlatform || 'Global Cuisine';
 
-      let diffEmoji = '👶';
       let diffClass = 'diff-easy';
       const normDiff = normalizeTextIntl(recipe.difficulty);
       if (normDiff === 'media') {
-        diffEmoji = '👨‍🍳';
         diffClass = 'diff-medium';
       } else if (normDiff === 'dificil') {
-        diffEmoji = '🧑‍🍳';
         diffClass = 'diff-hard';
       }
 
@@ -464,19 +538,19 @@ const InternacionalModule = {
                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=500';">
           <div class="card-hover-overlay">
             <div class="hover-info">
-              <span class="hover-time">⏱️ ${timeDisplay}</span>
-              <span class="hover-diff">${diffEmoji} ${recipe.difficulty || 'Easy'} (${stepsCount} steps)</span>
+              <span class="hover-time">${timeDisplay}</span>
+              <span class="hover-diff">${recipe.difficulty || 'Easy'} (${stepsCount} steps)</span>
             </div>
-            <span class="hover-cta">👆 View full technique</span>
+            <span class="hover-cta">View full recipe &rarr;</span>
           </div>
-          <span class="card-source-badge">🌐 Serious Eats</span>
+          <span class="card-source-badge">${escapeHtmlIntl(sourcePlatform)}</span>
         </div>
         <div class="card-bottom">
           <h3 class="card-title">${escapeHtmlIntl(recipe.title)}</h3>
           <div class="card-meta-row">
-            <span class="card-meta-pill ${diffClass}">${diffEmoji} ${recipe.difficulty || 'Easy'}</span>
-            <span class="card-meta-pill card-time-pill">⏱️ ${timeDisplay}</span>
-            <span class="card-meta-pill card-steps-pill">📝 ${stepsCount} steps</span>
+            <span class="card-meta-pill ${diffClass}">${recipe.difficulty || 'Easy'}</span>
+            <span class="card-meta-pill card-time-pill">${timeDisplay}</span>
+            <span class="card-meta-pill card-steps-pill">${stepsCount} steps</span>
           </div>
         </div>
       `;
@@ -495,7 +569,7 @@ const InternacionalModule = {
         loadMoreWrap.style.display = 'block';
         if (loadMoreBtn) {
           const remaining = this.state.filteredRecipes.length - this.state.displayedCount;
-          loadMoreBtn.textContent = `📖 Load ${Math.min(this.state.pageSize, remaining)} more recipes (${remaining.toLocaleString()} remaining)`;
+          loadMoreBtn.textContent = `Load ${Math.min(this.state.pageSize, remaining)} more recipes (${remaining.toLocaleString()} remaining)`;
         }
       } else {
         loadMoreWrap.style.display = 'none';
@@ -527,18 +601,13 @@ const InternacionalModule = {
     const totalTime = recipe.totalTimeMinutes || (prepTime + cookTime);
     const timeDisplay = totalTime > 0 ? `${totalTime} min` : '45 min';
     const categoryName = (recipe.category && (recipe.category.displayName || recipe.category.name)) || 'International Cuisine';
-    const sourcePlatform = 'Serious Eats';
-
-    let diffEmoji = '👶';
-    const normDiff = normalizeTextIntl(recipe.difficulty);
-    if (normDiff === 'media') diffEmoji = '👨‍🍳';
-    else if (normDiff === 'dificil') diffEmoji = '🧑‍🍳';
+    const sourcePlatform = recipe.sourcePlatform || 'Global Cuisine';
 
     if (subtitle) {
-      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${diffEmoji} ${recipe.difficulty || 'Easy'} · ⏱️ ${timeDisplay}`;
+      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${recipe.difficulty || 'Easy'} · ${timeDisplay}`;
     }
 
-    // Pasos HTML
+    // Pasos HTML (Página Derecha del Libro)
     const stepsHtml = steps.map((step, idx) => `
       <li class="step-item">
         <span class="step-number">${idx + 1}</span>
@@ -546,7 +615,7 @@ const InternacionalModule = {
       </li>
     `).join('');
 
-    // Ingredientes en inglés
+    // Ingredientes en inglés (Página Izquierda del Libro)
     const ingList = recipe.ingredients || [];
     const ingredientsHtml = ingList.map(ing => `
       <li class="ingredient-item">
@@ -578,80 +647,260 @@ const InternacionalModule = {
       finalImageUrl = 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800';
     }
 
+    // Estructura de libro de recetas abierto en dos páginas (Book Spread)
     body.innerHTML = `
-      <div class="modal-recipe-hero">
-        <img src="${finalImageUrl}" 
-             alt="${escapeHtmlIntl(recipeTitle)}" class="modal-recipe-image"
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=800';">
-        <div class="modal-hero-badge-row">
-          <span class="modal-source-badge">🌐 ${escapeHtmlIntl(sourcePlatform)}</span>
-          <span class="modal-cat-badge">📂 ${escapeHtmlIntl(categoryName)}</span>
-        </div>
-      </div>
+      <div class="recipe-book-spread">
+        <!-- PÁGINA IZQUIERDA: PORTADA, MÉTRICAS E INGREDIENTES -->
+        <div class="book-page book-page-left">
+          <div class="modal-recipe-hero">
+            <img src="${finalImageUrl}" 
+                 alt="${escapeHtmlIntl(recipeTitle)}" class="modal-recipe-image"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=800';">
+            <div class="modal-hero-badge-row">
+              <span class="modal-source-badge">${escapeHtmlIntl(sourcePlatform)}</span>
+              <span class="modal-cat-badge">${escapeHtmlIntl(categoryName)}</span>
+            </div>
+          </div>
 
-      ${descriptionHtml}
-      ${tagsHtml}
+          <div class="modal-recipe-meta-grid">
+            <div class="meta-card">
+              <span class="meta-label">Total Time</span>
+              <strong class="meta-val">${timeDisplay}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Active Prep</span>
+              <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '20 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Cook Time</span>
+              <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '25 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Yield / Servings</span>
+              <strong class="meta-val">${recipe.servings || 4} servings</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Difficulty</span>
+              <strong class="meta-val">${recipe.difficulty || 'Easy'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Tested Rating</span>
+              <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.9'} / 5.0</strong>
+            </div>
+          </div>
 
-      <div class="modal-recipe-meta-grid">
-        <div class="meta-card">
-          <span class="meta-label">⏱️ Total Time</span>
-          <strong class="meta-val">${timeDisplay}</strong>
+          <div class="modal-section modal-section-ingredients">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Ingredients &amp; Measurements (${ingList.length})</h4>
+              <span class="modal-section-hint">Tested ingredients and ratios</span>
+            </div>
+            <ul class="ingredients-list">
+              ${ingredientsHtml || '<li class="ingredient-item"><span>Full ingredients available on the original web article.</span></li>'}
+            </ul>
+          </div>
         </div>
-        <div class="meta-card">
-          <span class="meta-label">🔪 Active Prep</span>
-          <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '20 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">🔥 Cook Time</span>
-          <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '25 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">🍽️ Yield / Servings</span>
-          <strong class="meta-val">${recipe.servings || 4} servings</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">📊 Difficulty</span>
-          <strong class="meta-val">${diffEmoji} ${recipe.difficulty || 'Easy'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">⭐ Tested Rating</span>
-          <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.9'} / 5.0</strong>
-        </div>
-      </div>
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">📋 Ingredients &amp; Quantities (${ingList.length})</h4>
-          <span class="modal-section-hint">Laboratory-tested measurements and ratios</span>
-        </div>
-        <ul class="ingredients-list">
-          ${ingredientsHtml || '<li class="ingredient-item"><span>Full ingredients available on the original web article.</span></li>'}
-        </ul>
-      </div>
+        <!-- PÁGINA DERECHA: RESEÑA, PASOS Y ENLACES -->
+        <div class="book-page book-page-right">
+          ${descriptionHtml}
+          ${tagsHtml}
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">👩‍🍳 Step-by-Step Directions (${stepsCount} steps)</h4>
-          <span class="modal-section-hint">Detailed culinary technique sequence</span>
-        </div>
-        <ol class="steps-list">
-          ${stepsHtml || '<li class="step-item"><div class="step-text">See complete directions and culinary techniques on the original Serious Eats article.</div></li>'}
-        </ol>
-      </div>
+          <div class="modal-section modal-section-steps">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Step-by-Step Directions (${stepsCount} steps)</h4>
+              <span class="modal-section-hint">Culinary technique and directions sequence</span>
+            </div>
+            <ol class="steps-list">
+              ${stepsHtml || '<li class="step-item"><div class="step-text">See complete directions and culinary techniques on the original article.</div></li>'}
+            </ol>
+          </div>
 
-      <div class="modal-recipe-footer">
-        <div class="footer-source-info">
-          <span>Official Source: <strong>Serious Eats (seriouseats.com)</strong></span>
-        </div>
-        <div class="footer-actions">
-          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">🌐 View original recipe on Serious Eats →</a>` : ''}
-          <button type="button" class="btn-close-modal-footer" data-close-modal>Close window</button>
+          <div class="modal-recipe-footer">
+            <div class="footer-source-info">
+              <span>Official Publisher: <strong>${escapeHtmlIntl(sourcePlatform)}</strong></span>
+            </div>
+            <div class="footer-actions">
+              ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">View recipe on ${escapeHtmlIntl(sourcePlatform)} &rarr;</a>` : ''}
+              <button type="button" class="btn-close-modal-footer" data-close-modal>Close culinary book</button>
+            </div>
+          </div>
         </div>
       </div>
     `;
 
-    modal.classList.add('open');
-    document.body.classList.add('modal-open');
+    // Cero lag: scroll al tope y apertura en el siguiente frame de animación
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    });
+  },
+
+  // =========================================================================
+  // SISTEMA DE FUENTES Y PORTALES INTERNACIONALES
+  // =========================================================================
+
+  async loadSourceFilter() {
+    try {
+      const res = await fetch('/api/recipes/sources?catalog=international');
+      if (!res.ok) throw new Error('Error fetching intl sources');
+      const data = await res.json();
+      this.state.sourcesData = data.sources || [];
+      this.renderSourceChips();
+    } catch (err) {
+      console.warn('Could not load intl sources:', err);
+      // Fallback: extraer fuentes del catálogo cargado
+      const domainMap = {};
+      for (const r of this.state.allRecipes) {
+        const domain = (r.sourcePlatform || 'International').trim();
+        domainMap[domain] = (domainMap[domain] || 0) + 1;
+      }
+      this.state.sourcesData = Object.entries(domainMap)
+        .map(([domain, count]) => ({ domain, count }))
+        .sort((a, b) => b.count - a.count);
+      this.renderSourceChips();
+    }
+  },
+
+  getBookMeta(domain) {
+    const d = (domain || '').trim().toLowerCase();
+    if (d.includes('allrecipes')) {
+      return {
+        title: 'Libro Allrecipes',
+        author: 'Allrecipes Kitchen',
+        themeClass: 'cookbook-theme-allrecipes',
+        badge: 'Classic'
+      };
+    }
+    if (d.includes('bbc')) {
+      return {
+        title: 'Libro BBC Good Food',
+        author: 'BBC Culinary Press',
+        themeClass: 'cookbook-theme-bbc',
+        badge: 'British'
+      };
+    }
+    if (d.includes('serious')) {
+      return {
+        title: 'Libro Serious Eats',
+        author: 'Serious Eats Lab',
+        themeClass: 'cookbook-theme-seriouseats',
+        badge: 'Science'
+      };
+    }
+    if (d.includes('tasty')) {
+      return {
+        title: 'Libro Tasty',
+        author: 'Tasty BuzzFeed',
+        themeClass: 'cookbook-theme-tasty',
+        badge: 'Viral'
+      };
+    }
+    return {
+      title: `Libro ${domain}`,
+      author: 'Global Culinary Press',
+      themeClass: '',
+      badge: 'Portal'
+    };
+  },
+
+  renderSourceChips() {
+    const container = document.getElementById('intl-source-chips-container');
+    const summaryText = document.getElementById('intl-source-summary-text');
+    if (!container) return;
+
+    if (this.state.sourcesData.length === 0) {
+      container.innerHTML = '<div class="source-loading-placeholder"><span>No international cookbooks found.</span></div>';
+      return;
+    }
+
+    container.innerHTML = this.state.sourcesData.map(src => {
+      const cleanDomain = (src.domain || '').trim().toLowerCase();
+      const isSelected = this.state.selectedSources && this.state.selectedSources.has(cleanDomain);
+      const meta = this.getBookMeta(src.domain);
+
+      return `
+        <div class="cookbook-card ${meta.themeClass} ${isSelected ? 'selected' : ''}" 
+             data-domain="${src.domain}" 
+             role="button"
+             tabindex="0"
+             aria-pressed="${isSelected ? 'true' : 'false'}"
+             title="${isSelected ? 'Deselect' : 'Select'} ${meta.title} (${src.count.toLocaleString()} recipes)">
+          <div class="cookbook-ribbon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="cookbook-header">
+              <span class="cookbook-tag-mini">${meta.badge}</span>
+              <div class="cookbook-check-circle">
+                ${isSelected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </div>
+            </div>
+            <h4 class="cookbook-title">${meta.title}</h4>
+            <p class="cookbook-author">${meta.author}</p>
+          </div>
+          <div class="cookbook-footer">
+            <span class="cookbook-count-badge">${src.count.toLocaleString()} recipes</span>
+            <span class="cookbook-status-badge">${isSelected ? 'Selected' : 'Unselected'}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.cookbook-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const domain = card.getAttribute('data-domain');
+        this.toggleSourceFilter(domain);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const domain = card.getAttribute('data-domain');
+          this.toggleSourceFilter(domain);
+        }
+      });
+    });
+
+    if (summaryText) {
+      if (!this.state.selectedSources || this.state.selectedSources.size === 0) {
+        const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
+        summaryText.innerHTML = `All books unselected (showing entire catalog of <strong>${total.toLocaleString()} recipes</strong>). Click books to filter.`;
+      } else {
+        const count = this.state.selectedSources.size;
+        const selectedRecipes = this.state.sourcesData
+          .filter(s => this.state.selectedSources.has(s.domain.trim().toLowerCase()))
+          .reduce((sum, s) => sum + s.count, 0);
+        summaryText.innerHTML = `Showing recipes from <strong>${count} book${count === 1 ? '' : 's'}</strong> (${selectedRecipes.toLocaleString()} recipes).`;
+      }
+    }
+  },
+
+  toggleSourceFilter(domain) {
+    const cleanDomain = (domain || '').trim().toLowerCase();
+    if (!this.state.selectedSources) {
+      this.state.selectedSources = new Set();
+    }
+    if (this.state.selectedSources.has(cleanDomain)) {
+      this.state.selectedSources.delete(cleanDomain);
+    } else {
+      this.state.selectedSources.add(cleanDomain);
+    }
+    this.renderSourceChips();
+    this.applyFilters();
+  },
+
+  selectAllSources() {
+    this.state.selectedSources = new Set(this.state.sourcesData.map(s => s.domain.trim().toLowerCase()));
+    this.renderSourceChips();
+    this.applyFilters();
+  },
+
+  deselectAllSources() {
+    this.state.selectedSources = new Set();
+    this.renderSourceChips();
+    this.applyFilters();
   }
 };
 

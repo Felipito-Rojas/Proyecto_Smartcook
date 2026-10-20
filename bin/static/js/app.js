@@ -43,7 +43,7 @@ const AppModule = {
     userPotential: [],        // Ingredientes potenciales/por comprar
     isLoading: false,
     sourcesData: [],          // [{domain, count}] fuentes disponibles
-    selectedSources: null,    // Set<string> de fuentes seleccionadas (null = todas)
+    selectedSources: new Set(), // Set<string> de fuentes seleccionadas (vacío = todas desmarcadas, muestra todo el catálogo)
   },
 
   async init() {
@@ -156,11 +156,11 @@ const AppModule = {
           if (val >= 30) {
             stepsLabel.textContent = 'Sin límite';
           } else if (val <= 4) {
-            stepsLabel.textContent = `Hasta ${val} pasos (Fácil 👶)`;
+            stepsLabel.textContent = `Hasta ${val} pasos (Fácil)`;
           } else if (val <= 7) {
-            stepsLabel.textContent = `Hasta ${val} pasos (Media 👨‍🍳)`;
+            stepsLabel.textContent = `Hasta ${val} pasos (Media)`;
           } else {
-            stepsLabel.textContent = `Hasta ${val} pasos (Elaborada 🧑‍🍳)`;
+            stepsLabel.textContent = `Hasta ${val} pasos (Elaborada)`;
           }
         }
 
@@ -175,7 +175,57 @@ const AppModule = {
       });
     }
 
-    // 5. Filtro por tiempo de preparación
+    // 5. Filtro por tiempo de preparación (slider simétrico)
+    const timeSlider = document.getElementById('time-range-slider');
+    const timeLabel = document.getElementById('time-range-label');
+    if (timeSlider) {
+      timeSlider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (val >= 180) {
+          if (timeLabel) timeLabel.textContent = 'Sin límite';
+          this.state.timeFilter = 0;
+        } else {
+          if (timeLabel) timeLabel.textContent = `${val} min`;
+          this.state.timeFilter = val;
+        }
+        this.applyFilters();
+      });
+    }
+
+    // Chips de atajo para tiempo
+    document.querySelectorAll('[data-time-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-time-target'), 10);
+        if (timeSlider) {
+          timeSlider.value = target;
+          if (target >= 180) {
+            if (timeLabel) timeLabel.textContent = 'Sin límite';
+            this.state.timeFilter = 0;
+          } else {
+            if (timeLabel) timeLabel.textContent = `${target} min`;
+            this.state.timeFilter = target;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // Chips de atajo para pasos
+    document.querySelectorAll('[data-steps-target]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const target = parseInt(chip.getAttribute('data-steps-target'), 10);
+        if (stepsSlider) {
+          stepsSlider.value = target;
+          this.state.maxSteps = target;
+          if (stepsLabel) {
+            stepsLabel.textContent = target >= 30 ? 'Sin límite' : `Hasta ${target} pasos`;
+          }
+          this.applyFilters();
+        }
+      });
+    });
+
+    // Fallback legado para select de tiempo si existiese
     const timeFilter = document.getElementById('filter-max-time');
     if (timeFilter) {
       timeFilter.addEventListener('change', (e) => {
@@ -192,21 +242,19 @@ const AppModule = {
       });
     }
 
-    // 6b. Filtro por fuente/página web
+    // 6b. Filtro por libros de receta (portales web)
     const btnSelectAll = document.getElementById('btn-source-select-all');
     const btnDeselectAll = document.getElementById('btn-source-deselect-all');
     if (btnSelectAll) {
       btnSelectAll.addEventListener('click', () => {
-        this.state.selectedSources = null; // null = todas seleccionadas
+        this.state.selectedSources = new Set(this.state.sourcesData.map(s => s.domain.trim().toLowerCase()));
         this.renderSourceChips();
         this.applyFilters();
       });
     }
     if (btnDeselectAll) {
       btnDeselectAll.addEventListener('click', () => {
-        this.state.selectedSources = new Set();
-        this.renderSourceChips();
-        this.applyFilters();
+        this.clearSourceFilter();
       });
     }
 
@@ -321,10 +369,10 @@ const AppModule = {
       if (grid) {
         grid.innerHTML = `
           <div class="empty-results-box">
-            <div class="empty-icon">⚠️</div>
+            <div class="empty-icon">—</div>
             <h3>No se pudo cargar el recetario</h3>
             <p>Verifica que el servidor esté activo en el puerto 8080.</p>
-            <button class="btn-reset-filters" onclick="AppModule.loadRecipesCatalog()">🔄 Reintentar conexión</button>
+            <button class="btn-reset-filters" onclick="AppModule.loadRecipesCatalog()">Reintentar conexión</button>
           </div>
         `;
       }
@@ -492,15 +540,18 @@ const AppModule = {
       results = results.filter(r => r.totalTimeMinutes > 0 && r.totalTimeMinutes <= this.state.timeFilter);
     }
 
-    // 6. Filtro por fuente/página web
-    if (this.state.selectedSources !== null && this.state.selectedSources.size > 0) {
+    // 6. Filtro por libros de receta seleccionados (desmarcados por defecto)
+    if (this.state.selectedSources && this.state.selectedSources.size > 0) {
       results = results.filter(r => {
-        const recipeDomain = this.extractDomainFromRecipe(r);
-        return this.state.selectedSources.has(recipeDomain.toLowerCase());
+        const platform = (r.sourcePlatform || '').trim().toLowerCase();
+        const urlDomain = this.extractDomainFromUrl(r.sourceUrl || '').toLowerCase();
+        return Array.from(this.state.selectedSources).some(sel => {
+          const s = sel.toLowerCase();
+          return platform.includes(s) || s.includes(platform) || urlDomain.includes(s) || s.includes(urlDomain);
+        });
       });
-    } else if (this.state.selectedSources !== null && this.state.selectedSources.size === 0) {
-      results = []; // ninguna fuente seleccionada = sin resultados
     }
+    // Cuando no hay ningún libro marcado (selectedSources.size === 0), se muestran todas las recetas del catálogo general
 
     this.state.filteredRecipes = results;
     this.state.displayedCount = 0;
@@ -569,14 +620,11 @@ const AppModule = {
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : 'Casera';
 
-      let diffEmoji = '👶';
       let diffClass = 'diff-easy';
       const normDiff = normalizeText(recipe.difficulty);
       if (normDiff === 'media') {
-        diffEmoji = '👨‍🍳';
         diffClass = 'diff-medium';
       } else if (normDiff === 'dificil') {
-        diffEmoji = '🧑‍🍳';
         diffClass = 'diff-hard';
       }
 
@@ -585,11 +633,11 @@ const AppModule = {
       if (this.state.userExisting.length > 0) {
         const pMatch = this.calculatePantryMatch(recipe);
         if (pMatch.isFull) {
-          pantryBadgeHtml = '<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">⭐ 100% Despensa</span>';
+          pantryBadgeHtml = '<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">100% Despensa</span>';
         } else if (pMatch.matchPercent >= 60) {
-          pantryBadgeHtml = `<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">🥬 ${pMatch.matchedCount}/${pMatch.total} en casa</span>`;
+          pantryBadgeHtml = `<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">${pMatch.matchedCount}/${pMatch.total} en casa</span>`;
         } else if (pMatch.potentialPercent >= 75) {
-          pantryBadgeHtml = `<span class="status-tag tag-potential" style="font-size: 0.72rem; padding: 2px 8px;">🛒 Viable con compras</span>`;
+          pantryBadgeHtml = `<span class="status-tag tag-potential" style="font-size: 0.72rem; padding: 2px 8px;">Viable con compras</span>`;
         }
       }
 
@@ -600,19 +648,19 @@ const AppModule = {
                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400';">
           <div class="card-hover-overlay">
             <div class="hover-info">
-              <span class="hover-time">⏱️ ${timeDisplay}</span>
-              <span class="hover-diff">${diffEmoji} ${recipe.difficulty || 'Fácil'} (${stepsCount} pasos)</span>
+              <span class="hover-time">${timeDisplay}</span>
+              <span class="hover-diff">${recipe.difficulty || 'Fácil'} (${stepsCount} pasos)</span>
             </div>
-            <span class="hover-cta">👆 Ver receta completa</span>
+            <span class="hover-cta">Ver receta completa &rarr;</span>
           </div>
           <span class="card-source-badge">${recipe.sourcePlatform || 'Cocina'}</span>
         </div>
         <div class="card-bottom">
           <h3 class="card-title">${recipe.title}</h3>
           <div class="card-meta-row">
-            <span class="card-meta-pill ${diffClass}">${diffEmoji} ${recipe.difficulty || 'Fácil'}</span>
-            <span class="card-meta-pill card-time-pill">⏱️ ${timeDisplay}</span>
-            <span class="card-meta-pill card-steps-pill">📝 ${stepsCount} pasos</span>
+            <span class="card-meta-pill ${diffClass}">${recipe.difficulty || 'Fácil'}</span>
+            <span class="card-meta-pill card-time-pill">${timeDisplay}</span>
+            <span class="card-meta-pill card-steps-pill">${stepsCount} pasos</span>
           </div>
           ${pantryBadgeHtml ? `<div style="margin-top: 6px;">${pantryBadgeHtml}</div>` : ''}
         </div>
@@ -633,7 +681,7 @@ const AppModule = {
         loadMoreWrap.style.display = 'block';
         if (loadMoreBtn) {
           const remaining = this.state.filteredRecipes.length - this.state.displayedCount;
-          loadMoreBtn.textContent = `📖 Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining} restantes)`;
+          loadMoreBtn.textContent = `Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining} restantes)`;
         }
       } else {
         loadMoreWrap.style.display = 'none';
@@ -647,11 +695,11 @@ const AppModule = {
 
     grid.innerHTML = `
       <div class="empty-results-box">
-        <div class="empty-icon">🍳</div>
+        <div class="empty-icon">—</div>
         <h3>No encontramos recetas con los filtros actuales</h3>
         <p>Prueba buscando otra palabra clave, agregando más ingredientes a tu despensa o ampliando la cantidad de pasos.</p>
         <button class="btn-reset-filters" id="btn-reset-all-filters">
-          <span>🔄 Ver todas las recetas</span>
+          <span>Ver todas las recetas</span>
         </button>
       </div>
     `;
@@ -690,12 +738,16 @@ const AppModule = {
     this.state.maxSteps = 30;
     if (stepsLabel) stepsLabel.textContent = 'Sin límite';
 
+    const timeSlider = document.getElementById('time-range-slider');
+    const timeLabel = document.getElementById('time-range-label');
+    if (timeSlider) timeSlider.value = 180;
+    if (timeLabel) timeLabel.textContent = 'Sin límite';
     const timeFilter = document.getElementById('filter-max-time');
     if (timeFilter) timeFilter.value = '0';
     this.state.timeFilter = 0;
 
-    // Reset source filter
-    this.state.selectedSources = null;
+    // Reset source filter (todos desmarcados por defecto)
+    this.state.selectedSources = new Set();
     this.renderSourceChips();
 
     this.applyFilters();
@@ -736,22 +788,17 @@ const AppModule = {
     const prepTime = recipe.prepTimeMinutes || 0;
     const cookTime = recipe.cookTimeMinutes || 0;
     const totalTime = recipe.totalTimeMinutes || (prepTime + cookTime);
-    const timeDisplay = totalTime > 0 ? `${totalTime} min` : 'Preparación casera';
+    const timeDisplay = totalTime > 0 ? `${totalTime} min` : '30 min';
     const categoryName = (recipe.category && (recipe.category.displayName || recipe.category.name)) 
       ? (recipe.category.displayName || recipe.category.name) 
       : 'Receta Gastronómica';
     const sourcePlatform = recipe.sourcePlatform || 'Cocina';
 
-    let diffEmoji = '👶';
-    const normDiff = normalizeText(recipe.difficulty);
-    if (normDiff === 'media') diffEmoji = '👨‍🍳';
-    else if (normDiff === 'dificil') diffEmoji = '🧑‍🍳';
-
     if (subtitle) {
-      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${diffEmoji} ${recipe.difficulty || 'Fácil'} · ⏱️ ${timeDisplay}`;
+      subtitle.textContent = `${categoryName} · ${sourcePlatform} · ${recipe.difficulty || 'Fácil'} · ${timeDisplay}`;
     }
 
-    // Pasos Paso a Paso
+    // Pasos Paso a Paso (Página Derecha del Libro)
     const stepsHtml = steps.map((step, idx) => `
       <li class="step-item">
         <span class="step-number">${idx + 1}</span>
@@ -759,7 +806,24 @@ const AppModule = {
       </li>
     `).join('');
 
-    // Ingredientes con detección de despensa (En despensa / Por comprar / Requerido)
+    // Pre-normalización rápida O(1) de despensa para eliminar lag en recetas con muchos ingredientes
+    const existingTokens = (this.state.userExisting || []).map(normalizeText);
+    const potentialTokens = (this.state.userPotential || []).map(normalizeText);
+
+    const isMatchInTokens = (raw, norm, tokens) => {
+      if (!tokens || tokens.length === 0) return false;
+      const cleanR = normalizeText(raw);
+      const cleanN = normalizeText(norm);
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        if (t.length > 2 && (cleanR === t || cleanR.includes(t) || t.includes(cleanR) || cleanN === t || cleanN.includes(t) || t.includes(cleanN))) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    // Ingredientes (Página Izquierda del Libro)
     const ingList = recipe.ingredients || [];
     const normList = recipe.normalizedIngredients || [];
 
@@ -769,12 +833,12 @@ const AppModule = {
       let statusClass = '';
       let statusBadge = '';
 
-      if (this.state.userExisting.length > 0 && (this.matchIngredientInList(norm, this.state.userExisting) || this.matchIngredientInList(ing, this.state.userExisting))) {
-        statusIcon = '✅';
+      if (existingTokens.length > 0 && isMatchInTokens(ing, norm, existingTokens)) {
+        statusIcon = '✓';
         statusClass = 'ing-in-pantry';
         statusBadge = '<span class="ing-badge ing-badge-pantry">En despensa</span>';
-      } else if (this.state.userPotential.length > 0 && (this.matchIngredientInList(norm, this.state.userPotential) || this.matchIngredientInList(ing, this.state.userPotential))) {
-        statusIcon = '🛒';
+      } else if (potentialTokens.length > 0 && isMatchInTokens(ing, norm, potentialTokens)) {
+        statusIcon = '+';
         statusClass = 'ing-in-potential';
         statusBadge = '<span class="ing-badge ing-badge-potential">Por comprar</span>';
       } else {
@@ -808,86 +872,99 @@ const AppModule = {
       </div>
     ` : '';
 
-    // Fallback de imagen inteligente si es genérica o vacía
+    // Imagen con fallback de calidad gastronómica
     let finalImageUrl = recipe.imageUrl;
     if (!finalImageUrl || finalImageUrl.includes('defaultImage.png') || finalImageUrl.includes('placeholder')) {
       finalImageUrl = 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';
     }
 
+    // Estructura de libro abierto en dos páginas (Book Spread)
     body.innerHTML = `
-      <div class="modal-recipe-hero">
-        <img src="${finalImageUrl}" 
-             alt="${escapeHtml(recipeTitle)}" class="modal-recipe-image"
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
-        <div class="modal-hero-badge-row">
-          <span class="modal-source-badge">🌐 ${escapeHtml(sourcePlatform)}</span>
-          <span class="modal-cat-badge">📂 ${escapeHtml(categoryName)}</span>
-        </div>
-      </div>
+      <div class="recipe-book-spread">
+        <!-- PÁGINA IZQUIERDA: PORTADA, MÉTRICAS E INGREDIENTES -->
+        <div class="book-page book-page-left">
+          <div class="modal-recipe-hero">
+            <img src="${finalImageUrl}" 
+                 alt="${escapeHtml(recipeTitle)}" class="modal-recipe-image"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';">
+            <div class="modal-hero-badge-row">
+              <span class="modal-source-badge">${escapeHtml(sourcePlatform)}</span>
+              <span class="modal-cat-badge">${escapeHtml(categoryName)}</span>
+            </div>
+          </div>
 
-      ${descriptionHtml}
-      ${tagsHtml}
+          <div class="modal-recipe-meta-grid">
+            <div class="meta-card">
+              <span class="meta-label">Tiempo Total</span>
+              <strong class="meta-val">${timeDisplay}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Preparación</span>
+              <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '15 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Cocción</span>
+              <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '0 min'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Porciones</span>
+              <strong class="meta-val">${recipe.servings || 4} porciones</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Dificultad</span>
+              <strong class="meta-val">${recipe.difficulty || 'Fácil'}</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Calificación</span>
+              <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
+            </div>
+          </div>
 
-      <div class="modal-recipe-meta-grid">
-        <div class="meta-card">
-          <span class="meta-label">⏱️ Tiempo Total</span>
-          <strong class="meta-val">${timeDisplay}</strong>
+          <div class="modal-section modal-section-ingredients">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Ingredientes Necesarios (${ingList.length})</h4>
+              <span class="modal-section-hint">Cruce en tiempo real con despensa</span>
+            </div>
+            <ul class="ingredients-list">
+              ${ingredientsHtml || '<li class="ingredient-item"><span>Ingredientes detallados en la fuente original.</span></li>'}
+            </ul>
+          </div>
         </div>
-        <div class="meta-card">
-          <span class="meta-label">🔪 Preparación</span>
-          <strong class="meta-val">${prepTime > 0 ? prepTime + ' min' : '15 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">🔥 Cocción</span>
-          <strong class="meta-val">${cookTime > 0 ? cookTime + ' min' : '0 min'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">🍽️ Porciones</span>
-          <strong class="meta-val">${recipe.servings || 4} porciones</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">📊 Dificultad</span>
-          <strong class="meta-val">${diffEmoji} ${recipe.difficulty || 'Fácil'}</strong>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">⭐ Valoración</span>
-          <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
-        </div>
-      </div>
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">📋 Ingredientes Necesarios (${ingList.length})</h4>
-          <span class="modal-section-hint">Marcado automático según tu despensa</span>
-        </div>
-        <ul class="ingredients-list">
-          ${ingredientsHtml || '<li class="ingredient-item"><span>Ingredientes detallados en la fuente original.</span></li>'}
-        </ul>
-      </div>
+        <!-- PÁGINA DERECHA: RESEÑA, PASOS DETALLADOS Y FUENTE -->
+        <div class="book-page book-page-right">
+          ${descriptionHtml}
+          ${tagsHtml}
 
-      <div class="modal-section">
-        <div class="modal-section-header">
-          <h4 class="modal-section-title">👩‍🍳 Instrucciones Paso a Paso (${stepsCount} pasos)</h4>
-          <span class="modal-section-hint">Secuencia completa de cocina</span>
-        </div>
-        <ol class="steps-list">
-          ${stepsHtml || '<li class="step-item"><div class="step-text">Revisa las instrucciones completas en la fuente original de la receta.</div></li>'}
-        </ol>
-      </div>
+          <div class="modal-section modal-section-steps">
+            <div class="modal-section-header">
+              <h4 class="modal-section-title">Instrucciones de Preparación (${stepsCount} pasos)</h4>
+              <span class="modal-section-hint">Secuencia completa paso a paso</span>
+            </div>
+            <ol class="steps-list">
+              ${stepsHtml || '<li class="step-item"><div class="step-text">Revisa las instrucciones completas en la fuente original de la receta.</div></li>'}
+            </ol>
+          </div>
 
-      <div class="modal-recipe-footer">
-        <div class="footer-source-info">
-          <span>Fuente Original: <strong>${escapeHtml(sourcePlatform)}</strong></span>
-        </div>
-        <div class="footer-actions">
-          ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">🌐 Ver receta en ${escapeHtml(sourcePlatform)} →</a>` : ''}
-          <button type="button" class="btn-close-modal-footer" data-close-modal>Cerrar ventana</button>
+          <div class="modal-recipe-footer">
+            <div class="footer-source-info">
+              <span>Fuente Verificada: <strong>${escapeHtml(sourcePlatform)}</strong></span>
+            </div>
+            <div class="footer-actions">
+              ${recipe.sourceUrl ? `<a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-source-link">Ver receta en ${escapeHtml(sourcePlatform)} &rarr;</a>` : ''}
+              <button type="button" class="btn-close-modal-footer" data-close-modal>Cerrar libro</button>
+            </div>
+          </div>
         </div>
       </div>
     `;
 
-    modal.classList.add('open');
-    document.body.classList.add('modal-open');
+    // Cero lag: scroll al tope y apertura en el siguiente frame de renderizado del navegador
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    });
   },
 
   // =========================================================================
@@ -912,7 +989,7 @@ const AppModule = {
         </div>
 
         <button class="btn-form-submit" id="btn-reload-json" style="margin-bottom: 0;">
-          <span class="btn-label">🔄 Recargar Recetas desde JSON</span>
+          <span class="btn-label">Recargar Recetas desde JSON</span>
         </button>
       `;
 
@@ -978,85 +1055,145 @@ const AppModule = {
     }
   },
 
+  getBookMeta(domain) {
+    const d = (domain || '').trim().toLowerCase();
+    if (d.includes('reyes')) {
+      return {
+        title: 'Libro de Reyes',
+        author: 'Colección De Reyes',
+        themeClass: 'cookbook-theme-reyes',
+        badge: 'Gourmet'
+      };
+    }
+    if (d.includes('martita')) {
+      return {
+        title: 'Libro de Martita',
+        author: 'Martita Serani',
+        themeClass: 'cookbook-theme-martita',
+        badge: 'Hogar'
+      };
+    }
+    if (d.includes('paladar')) {
+      return {
+        title: 'Libro Directo al Paladar',
+        author: 'DAP Gastronomía',
+        themeClass: 'cookbook-theme-directo',
+        badge: 'Técnica'
+      };
+    }
+    if (d.includes('gourmet')) {
+      return {
+        title: 'Libro Gourmet',
+        author: 'Recetario Gourmet',
+        themeClass: 'cookbook-theme-gourmet',
+        badge: 'Chef'
+      };
+    }
+    return {
+      title: `Libro ${domain}`,
+      author: 'Recetario Tradicional',
+      themeClass: '',
+      badge: 'Recetas'
+    };
+  },
+
   renderSourceChips() {
     const container = document.getElementById('source-chips-container');
     const summaryText = document.getElementById('source-summary-text');
     if (!container) return;
 
     if (this.state.sourcesData.length === 0) {
-      container.innerHTML = '<div class="source-loading-placeholder"><span>No se encontraron fuentes de recetas.</span></div>';
+      container.innerHTML = '<div class="source-loading-placeholder"><span>No se encontraron libros de recetas.</span></div>';
       return;
     }
 
-    const allSelected = this.state.selectedSources === null;
-
     container.innerHTML = this.state.sourcesData.map(src => {
-      const isActive = allSelected || (this.state.selectedSources && this.state.selectedSources.has(src.domain));
-      const emoji = this.getSourceEmoji(src.domain);
+      const cleanDomain = (src.domain || '').trim().toLowerCase();
+      const isSelected = this.state.selectedSources && this.state.selectedSources.has(cleanDomain);
+      const meta = this.getBookMeta(src.domain);
+
       return `
-        <button class="source-chip ${isActive ? 'active' : ''}" data-domain="${src.domain}" title="${src.count} recetas de ${src.domain}">
-          <span>${emoji} ${src.domain}</span>
-          <span class="source-chip-count">${src.count}</span>
-        </button>
+        <div class="cookbook-card ${meta.themeClass} ${isSelected ? 'selected' : ''}" 
+             data-domain="${src.domain}" 
+             role="button"
+             tabindex="0"
+             aria-pressed="${isSelected ? 'true' : 'false'}"
+             title="${isSelected ? 'Quitar filtro de' : 'Seleccionar'} ${meta.title} (${src.count.toLocaleString()} recetas)">
+          <div class="cookbook-ribbon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="cookbook-header">
+              <span class="cookbook-tag-mini">${meta.badge}</span>
+              <div class="cookbook-check-circle">
+                ${isSelected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </div>
+            </div>
+            <h4 class="cookbook-title">${meta.title}</h4>
+            <p class="cookbook-author">${meta.author}</p>
+          </div>
+          <div class="cookbook-footer">
+            <span class="cookbook-count-badge">${src.count.toLocaleString()} recetas</span>
+            <span class="cookbook-status-badge">${isSelected ? 'Marcado' : 'Desmarcado'}</span>
+          </div>
+        </div>
       `;
     }).join('');
 
     // Bind click events
-    container.querySelectorAll('.source-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const domain = chip.getAttribute('data-domain');
+    container.querySelectorAll('.cookbook-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const domain = card.getAttribute('data-domain');
         this.toggleSourceFilter(domain);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const domain = card.getAttribute('data-domain');
+          this.toggleSourceFilter(domain);
+        }
       });
     });
 
-    // Update summary
+    // Update summary text
     if (summaryText) {
-      if (allSelected) {
+      if (!this.state.selectedSources || this.state.selectedSources.size === 0) {
         const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
-        summaryText.innerHTML = `🌐 Mostrando recetas de <strong>todas las ${this.state.sourcesData.length} fuentes</strong> (${total} recetas en total)`;
+        summaryText.innerHTML = `Todos los libros desmarcados (mostrando <strong>${total.toLocaleString()} recetas</strong>). Toca uno o varios para filtrar.`;
       } else {
-        const selectedCount = this.state.selectedSources ? this.state.selectedSources.size : 0;
+        const count = this.state.selectedSources.size;
         const selectedRecipes = this.state.sourcesData
-          .filter(s => this.state.selectedSources && this.state.selectedSources.has(s.domain))
+          .filter(s => this.state.selectedSources.has(s.domain.trim().toLowerCase()))
           .reduce((sum, s) => sum + s.count, 0);
-        summaryText.innerHTML = `🔍 Filtrando por <strong>${selectedCount} de ${this.state.sourcesData.length}</strong> fuentes (${selectedRecipes} recetas seleccionadas)`;
+        summaryText.innerHTML = `Mostrando recetas de <strong>${count} libro${count === 1 ? '' : 's'} marcado${count === 1 ? '' : 's'}</strong> (${selectedRecipes.toLocaleString()} recetas).`;
       }
     }
   },
 
   toggleSourceFilter(domain) {
     const cleanDomain = (domain || '').trim().toLowerCase();
-    // If currently showing all, switch to showing only clicked domain
-    if (this.state.selectedSources === null) {
-      this.state.selectedSources = new Set([cleanDomain]);
+    if (!this.state.selectedSources) {
+      this.state.selectedSources = new Set();
+    }
+    if (this.state.selectedSources.has(cleanDomain)) {
+      this.state.selectedSources.delete(cleanDomain);
     } else {
-      if (this.state.selectedSources.has(cleanDomain)) {
-        this.state.selectedSources.delete(cleanDomain);
-        // If none selected, revert to all
-        if (this.state.selectedSources.size === 0) {
-          this.state.selectedSources = null;
-        }
-      } else {
-        this.state.selectedSources.add(cleanDomain);
-        // If all are now selected, revert to null (= all)
-        if (this.state.selectedSources.size === this.state.sourcesData.length) {
-          this.state.selectedSources = null;
-        }
-      }
+      this.state.selectedSources.add(cleanDomain);
     }
     this.renderSourceChips();
     this.applyFilters();
   },
 
+  clearSourceFilter() {
+    this.state.selectedSources = new Set();
+    this.renderSourceChips();
+    this.applyFilters();
+  },
+
   getSourceEmoji(domain) {
-    const d = domain.toLowerCase();
-    if (d.includes('gourmet')) return '👨‍🍳';
-    if (d.includes('dereyes')) return '👑';
-    if (d.includes('martita')) return '🧑‍🍳';
-    if (d.includes('seriouseats') || d.includes('serious')) return '🍔';
-    if (d.includes('cookpad')) return '📓';
-    if (d.includes('allrecipes')) return '📋';
-    return '🌐';
+    return '';
   },
 
   showToast(message, type = 'success') {
@@ -1064,10 +1201,10 @@ const AppModule = {
     if (!container) return;
     const toast = document.createElement('div');
     toast.className = `toast-item toast-${type}`;
-    let icon = '✅';
-    if (type === 'warning') icon = '⚠️';
-    if (type === 'error') icon = '❌';
-    toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+    let icon = '✓';
+    if (type === 'warning') icon = '!';
+    if (type === 'error') icon = '×';
+    toast.innerHTML = `<span class="toast-symbol">${icon}</span> <span>${message}</span>`;
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';
