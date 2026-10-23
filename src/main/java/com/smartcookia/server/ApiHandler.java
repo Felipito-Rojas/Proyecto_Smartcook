@@ -6,6 +6,7 @@ import com.smartcookia.model.Category;
 import com.smartcookia.model.Ingredient;
 import com.smartcookia.model.OptimizationResult;
 import com.smartcookia.model.Recipe;
+import com.smartcookia.service.DatabaseService;
 import com.smartcookia.service.IngredientCatalog;
 import com.smartcookia.service.RecipeService;
 import com.sun.net.httpserver.HttpExchange;
@@ -21,6 +22,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Manejador Central de la API REST de SmartcookIA.
@@ -59,6 +61,8 @@ public class ApiHandler implements HttpHandler {
                 handleRecipes(exchange, path, method);
             } else if (path.equals("/api/stats")) {
                 handleStats(exchange);
+            } else if (path.startsWith("/api/db")) {
+                handleDatabase(exchange, path, method);
             } else {
                 sendError(exchange, 404, "Ruta no encontrada: " + path);
             }
@@ -193,13 +197,54 @@ public class ApiHandler implements HttpHandler {
     private void handleRecipes(HttpExchange exchange, String path, String method) throws IOException {
         String query = exchange.getRequestURI().getQuery();
         String catalogParam = null;
+        String sourcesParam = null;
+        Integer maxTimeParam = null;
+        Integer maxStepsParam = null;
+        String searchParam = null;
+        int offset = 0;
+        int limit = 60;
+
         if (query != null) {
             for (String param : query.split("&")) {
                 String[] kv = param.split("=", 2);
-                if (kv.length == 2 && "catalog".equalsIgnoreCase(kv[0])) {
-                    catalogParam = kv[1];
+                if (kv.length == 2) {
+                    String k = kv[0].toLowerCase();
+                    String v = java.net.URLDecoder.decode(kv[1], StandardCharsets.UTF_8);
+                    switch (k) {
+                        case "catalog": catalogParam = v; break;
+                        case "sources":
+                        case "source": sourcesParam = v; break;
+                        case "maxtime":
+                        case "time":
+                            try { maxTimeParam = Integer.parseInt(v); } catch (NumberFormatException ignored) {}
+                            break;
+                        case "maxsteps":
+                        case "steps":
+                            try { maxStepsParam = Integer.parseInt(v); } catch (NumberFormatException ignored) {}
+                            break;
+                        case "q":
+                        case "search": searchParam = v; break;
+                        case "offset":
+                            try { offset = Integer.parseInt(v); } catch (NumberFormatException ignored) {}
+                            break;
+                        case "limit":
+                            try { limit = Math.min(Integer.parseInt(v), 2000); } catch (NumberFormatException ignored) {}
+                            break;
+                    }
                 }
             }
+        }
+
+        // Endpoint detalle de receta por ID: /api/recipes/{id}
+        if (path.matches("^/api/recipes/\\d+$") && "GET".equalsIgnoreCase(method)) {
+            String idStr = path.substring("/api/recipes/".length());
+            Optional<Recipe> r = recipeService.getRecipeById(idStr);
+            if (r.isPresent()) {
+                sendJson(exchange, 200, JsonUtil.toJson(r.get()));
+            } else {
+                sendError(exchange, 404, "Receta no encontrada con ID: " + idStr);
+            }
+            return;
         }
 
         if ((path.equals("/api/recipes") || path.equals("/api/recipes/spanish") || path.equals("/api/recipes/international")) && "GET".equalsIgnoreCase(method)) {
@@ -207,72 +252,47 @@ public class ApiHandler implements HttpHandler {
             if (path.equals("/api/recipes/spanish")) catalog = "es";
             else if (path.equals("/api/recipes/international")) catalog = "international";
 
-            List<Recipe> recipes;
-            if ("es".equalsIgnoreCase(catalog) || "spanish".equalsIgnoreCase(catalog)) {
-                recipes = recipeService.getSpanishRecipes();
-            } else if ("international".equalsIgnoreCase(catalog) || "seriouseats".equalsIgnoreCase(catalog)) {
-                recipes = recipeService.getInternationalRecipes();
-            } else {
-                recipes = recipeService.getAllRecipes();
+            List<String> sourcesList = null;
+            if (sourcesParam != null && !sourcesParam.trim().isEmpty()) {
+                sourcesList = Arrays.asList(sourcesParam.split(","));
             }
+
+            // Si hay filtros o paginación específicos, consultar con findFiltered en PostgreSQL
+            List<Recipe> recipes = recipeService.findFiltered(catalog, sourcesList, maxTimeParam, maxStepsParam, searchParam, limit, offset);
             sendJson(exchange, 200, JsonUtil.toJson(recipes));
 
         } else if (path.equals("/api/recipes/browse") && "GET".equalsIgnoreCase(method)) {
-            // Endpoint paginado para navegar recetas con offset y limit
-            int offset = 0;
-            int limit = 40;
-            if (query != null) {
-                for (String param : query.split("&")) {
-                    String[] kv = param.split("=", 2);
-                    if (kv.length == 2) {
-                        if ("offset".equals(kv[0])) {
-                            try { offset = Integer.parseInt(kv[1]); } catch (NumberFormatException e) {}
-                        } else if ("limit".equals(kv[0])) {
-                            try { limit = Math.min(Integer.parseInt(kv[1]), 100); } catch (NumberFormatException e) {}
-                        }
-                    }
-                }
+            List<String> sourcesList = null;
+            if (sourcesParam != null && !sourcesParam.trim().isEmpty()) {
+                sourcesList = Arrays.asList(sourcesParam.split(","));
             }
 
-            List<Recipe> baseList;
-            if ("es".equalsIgnoreCase(catalogParam) || "spanish".equalsIgnoreCase(catalogParam)) {
-                baseList = recipeService.getSpanishRecipes();
-            } else if ("international".equalsIgnoreCase(catalogParam) || "seriouseats".equalsIgnoreCase(catalogParam)) {
-                baseList = recipeService.getInternationalRecipes();
-            } else {
-                baseList = recipeService.getAllRecipes();
-            }
-
-            int total = baseList.size();
-            int end = Math.min(offset + limit, total);
-            List<Recipe> page = (offset < total) ? baseList.subList(offset, end) : new ArrayList<>();
+            List<Recipe> recipes = recipeService.findFiltered(catalogParam, sourcesList, maxTimeParam, maxStepsParam, searchParam, limit, offset);
+            int total = recipeService.countFiltered(catalogParam, sourcesList, maxTimeParam, maxStepsParam, searchParam);
 
             Map<String, Object> resp = new HashMap<>();
-            resp.put("recipes", page);
+            resp.put("recipes", recipes);
             resp.put("total", total);
             resp.put("offset", offset);
             resp.put("limit", limit);
-            resp.put("hasMore", end < total);
+            resp.put("hasMore", (offset + recipes.size()) < total);
             sendJson(exchange, 200, JsonUtil.toJson(resp));
 
         } else if (path.equals("/api/recipes/import") && "POST".equalsIgnoreCase(method)) {
-            // Importación directa desde payload JSON generado por Scrapy u otro conector
             String body = readBody(exchange);
             if (body == null || body.trim().isEmpty()) {
-                sendError(exchange, 400, "Payload JSON requerido para importación de recetas");
+                sendError(exchange, 400, "Payload JSON requerido para importación");
                 return;
             }
-
             int count = recipeService.importRecipesFromJson(body);
             Map<String, Object> resp = new HashMap<>();
             resp.put("success", true);
             resp.put("importedCount", count);
-            resp.put("totalRecipes", recipeService.getAllRecipes().size());
-            resp.put("message", "Se importaron e indexaron " + count + " recetas correctamente");
+            resp.put("message", "Operación procesada");
             sendJson(exchange, 200, JsonUtil.toJson(resp));
 
         } else if (path.equals("/api/recipes/sources") && "GET".equalsIgnoreCase(method)) {
-            // Endpoint para obtener las fuentes/dominios según catálogo (es, international, all)
+            // Fuentes (libros de receta) calculadas directamente con COUNT(*) en PostgreSQL
             Map<String, Integer> sourceStats = recipeService.getRepository().getSourceStats(catalogParam != null ? catalogParam : "all");
             List<Map<String, Object>> sourceList = new ArrayList<>();
             for (Map.Entry<String, Integer> entry : sourceStats.entrySet()) {
@@ -281,17 +301,8 @@ public class ApiHandler implements HttpHandler {
                 item.put("count", entry.getValue());
                 sourceList.add(item);
             }
-            // Sort by count descending
-            sourceList.sort((a, b) -> ((Integer) b.get("count")).compareTo((Integer) a.get("count")));
 
-            int totalInCatalog;
-            if ("es".equalsIgnoreCase(catalogParam) || "spanish".equalsIgnoreCase(catalogParam)) {
-                totalInCatalog = recipeService.getSpanishRecipes().size();
-            } else if ("international".equalsIgnoreCase(catalogParam) || "seriouseats".equalsIgnoreCase(catalogParam)) {
-                totalInCatalog = recipeService.getInternationalRecipes().size();
-            } else {
-                totalInCatalog = recipeService.getAllRecipes().size();
-            }
+            int totalInCatalog = recipeService.countFiltered(catalogParam, null, null, null, null);
 
             Map<String, Object> resp = new HashMap<>();
             resp.put("sources", sourceList);
@@ -303,8 +314,7 @@ public class ApiHandler implements HttpHandler {
             boolean ok = recipeService.reloadRecipes();
             Map<String, Object> resp = new HashMap<>();
             resp.put("success", ok);
-            resp.put("totalRecipes", recipeService.getAllRecipes().size());
-            resp.put("message", ok ? "Recetario recargado desde archivo de datos" : "No se pudo recargar el recetario");
+            resp.put("message", ok ? "Recetario recargado desde PostgreSQL" : "Error al recargar");
             sendJson(exchange, 200, JsonUtil.toJson(resp));
 
         } else {
@@ -397,5 +407,23 @@ public class ApiHandler implements HttpHandler {
             return authHeader.substring(7).trim();
         }
         return null;
+    }
+
+    // =========================================================================
+    // ENDPOINTS DE BASE DE DATOS POSTGRESQL (DOCKER / LOCAL)
+    // =========================================================================
+
+    private void handleDatabase(HttpExchange exchange, String path, String method) throws IOException {
+        DatabaseService db = DatabaseService.getInstance();
+        if ((path.equals("/api/db/status") || path.equals("/api/db")) && "GET".equalsIgnoreCase(method)) {
+            sendJson(exchange, 200, JsonUtil.toJson(db.getStatus()));
+        } else if (path.equals("/api/db/recipes") && "GET".equalsIgnoreCase(method)) {
+            Map<String, Object> resp = new HashMap<>();
+            resp.put("success", true);
+            resp.put("recipes", db.getRecipes("all", null, null, null, null, 10, 0));
+            sendJson(exchange, 200, JsonUtil.toJson(resp));
+        } else {
+            sendError(exchange, 404, "Endpoint de base de datos no encontrado: " + path);
+        }
     }
 }

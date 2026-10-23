@@ -427,6 +427,114 @@
   </section>
 
   <!-- ========================================================================
+       SECCIÓN DE MONITOREO DE BASE DE DATOS POSTGRESQL (DOCKER ENGINE)
+       ======================================================================== -->
+  <section class="db-status-section" id="db-status-section">
+    <div class="db-status-wrap">
+      
+      <!-- Encabezado Editorial -->
+      <div class="db-status-header">
+        <div>
+          <div class="db-status-eyebrow">
+            <span class="gold-line"></span>
+            <span>MOTOR DE DATOS EN VIVO &bull; DOCKER</span>
+          </div>
+          <h2 class="db-status-title">
+            Base de Datos PostgreSQL<br>
+            <span class="accent-gold">&amp; Estado del Sistema</span>
+          </h2>
+          <p class="db-status-desc">
+            Diagnóstico en tiempo real de la base de datos <code>SMARTCOOKIA</code> ejecutándose en tu contenedor Docker local.
+            Permite validar la conectividad JDBC, inspeccionar el número de registros por tabla y visualizar recetas almacenadas.
+          </p>
+        </div>
+
+        <div class="db-status-controls">
+          <button class="btn-db-refresh" id="btn-db-refresh" type="button" title="Probar conexión con PostgreSQL">
+            <span>Actualizar Diagnóstico</span>
+            <span class="btn-arrow">&circlearrowright;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas Métricas de Conexión -->
+      <div class="db-metrics-grid">
+        <div class="db-metric-card">
+          <span class="db-metric-label">Estado de Conexión</span>
+          <div class="db-metric-val-wrap">
+            <span class="db-indicator-dot online" id="db-status-badge"></span>
+            <span class="db-metric-val" id="db-status-text">Comprobando...</span>
+          </div>
+        </div>
+
+        <div class="db-metric-card">
+          <span class="db-metric-label">Motor / Versión</span>
+          <div class="db-metric-val-wrap">
+            <span class="db-metric-val" id="db-version">PostgreSQL 17 (Docker)</span>
+          </div>
+        </div>
+
+        <div class="db-metric-card">
+          <span class="db-metric-label">Endpoint Local</span>
+          <div class="db-metric-val-wrap">
+            <span class="db-metric-val" id="db-endpoint">localhost:5432 / SMARTCOOKIA</span>
+          </div>
+        </div>
+
+        <div class="db-metric-card">
+          <span class="db-metric-label">Latencia (Ping JDBC)</span>
+          <div class="db-metric-val-wrap">
+            <span class="db-metric-val" id="db-ping">- ms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteo de Registros por Tablas -->
+      <div class="db-tables-section-title">
+        <span class="accent-gold">&bull;</span>
+        <span>Conteo de Registros en Tablas de PostgreSQL</span>
+      </div>
+      <div class="db-tables-rack" id="db-tables-rack">
+        <!-- Renderizado dinámico vía js/db-monitor.js -->
+        <div class="db-table-metric-card">
+          <span class="db-table-count">...</span>
+          <span class="db-table-name">Cargando...</span>
+          <span class="db-table-code">docker container</span>
+        </div>
+      </div>
+
+      <!-- Tabla de Registros en Vivo de la Base de Datos -->
+      <div class="db-table-preview-card">
+        <div class="db-preview-header">
+          <h3 class="db-preview-title">Muestra de Recetas Almacenadas en PostgreSQL (Tabla: recipe)</h3>
+          <span class="db-preview-badge">Query SELECT en Vivo</span>
+        </div>
+        <div class="db-responsive-table-box">
+          <table class="db-data-table" aria-label="Recetas en PostgreSQL">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Idioma</th>
+                <th>Título de Receta</th>
+                <th>Portal / Fuente</th>
+                <th>Porciones</th>
+                <th>Tiempo Total</th>
+                <th>Dificultad</th>
+              </tr>
+            </thead>
+            <tbody id="db-recipes-table-body">
+              <tr>
+                <td colspan="6" class="db-empty-cell">Cargando registros desde PostgreSQL en Docker...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
        FOOTER EDITORIAL CON DERECHOS DE DESARROLLO (UPLA)
        ======================================================================== -->
   <footer class="app-footer platform-footer">
@@ -512,6 +620,7 @@
   <!-- Scripts del Sistema -->
   <script src="js/auth.js"></script>
   <script src="js/editorial-ui.js"></script>
+  <script src="js/db-monitor.js"></script>
 </body>
 
 </html>

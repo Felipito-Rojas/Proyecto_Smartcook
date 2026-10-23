@@ -28,6 +28,17 @@ public class IngredientCatalog {
     }
 
     /**
+     * Reconstruye el catálogo maestro a partir de la lista de ingredientes de PostgreSQL.
+     */
+    public static synchronized void populateFromDatabase(List<Ingredient> ingredients) {
+        if (ingredients != null && !ingredients.isEmpty()) {
+            DYNAMIC_CATALOG.clear();
+            DYNAMIC_CATALOG.addAll(ingredients);
+            System.out.println("🌿 Catálogo de Ingredientes cargado directamente desde PostgreSQL: " + DYNAMIC_CATALOG.size() + " ingredientes.");
+        }
+    }
+
+    /**
      * Reconstruye el catálogo maestro extrayendo todos los ingredientes únicos
      * presentes en el recetario activo.
      */

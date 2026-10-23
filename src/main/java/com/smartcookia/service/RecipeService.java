@@ -80,6 +80,20 @@ public class RecipeService {
     }
 
     /**
+     * Obtiene recetas filtradas directamente desde la base de datos PostgreSQL.
+     */
+    public List<Recipe> findFiltered(String catalog, List<String> sources, Integer maxTimeMinutes, Integer maxSteps, String query, int limit, int offset) {
+        return repository.findFiltered(catalog, sources, maxTimeMinutes, maxSteps, query, limit, offset);
+    }
+
+    /**
+     * Conteo total de recetas filtradas en PostgreSQL.
+     */
+    public int countFiltered(String catalog, List<String> sources, Integer maxTimeMinutes, Integer maxSteps, String query) {
+        return repository.countFiltered(catalog, sources, maxTimeMinutes, maxSteps, query);
+    }
+
+    /**
      * Obtiene el repositorio subyacente para operaciones de datos avanzadas.
      */
     public RecipeRepository getRepository() {
