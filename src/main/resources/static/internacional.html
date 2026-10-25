@@ -104,27 +104,54 @@
     </div>
   </section>
 
-  <!-- Contenido Principal: Diseño Split Cero-Lag (3 Columnas de Recetas a la Izquierda + Sidebar de Filtros a la Derecha) -->
+  <!-- Contenido Principal: Gran Exhibición Libre de Recetas Internacionales (Ancho Completo, Sin Filtros Laterales) -->
   <main class="main-viewport-intl">
-    <div class="intl-split-layout">
+    <!-- Banner Principal de Sorteo de Recetas Globales -->
+    <div class="raffle-banner">
+      <div class="raffle-banner-info">
+        <span class="raffle-eyebrow">
+          <span class="gold-line" style="width: 25px; height: 1.5px; background: #E6C594; display: inline-block;"></span>
+          RANDOM RECIPE RAFFLE &bull; SMARTCOOKIA GLOBAL DATABASE
+        </span>
+        <h2 class="raffle-title">Undecided what to cook? Draw a surprise recipe</h2>
+        <p class="raffle-desc">
+          Pick a lucky dish at random from over 47,900 international recipes across Allrecipes, BBC Good Food, Serious Eats &amp; Tasty with raw preparation ingredients and instructions.
+        </p>
+      </div>
+      <div class="raffle-banner-actions">
+        <button class="btn-raffle-draw" id="btn-intl-raffle-draw" title="Draw a random international recipe from the database">
+          <span>Draw Lucky Recipe</span>
+          <span style="font-size: 1.1rem;">🎲</span>
+        </button>
+        <button class="btn-raffle-shuffle" id="btn-intl-raffle-shuffle" title="Shuffle exhibition order">
+          <span>Shuffle Catalog</span>
+          <span>↻</span>
+        </button>
+      </div>
+    </div>
 
-      <!-- ====================================================================
-           COLUMNA IZQUIERDA: CUADRÍCULA DE 3 RECETAS POR FILA
-           ==================================================================== -->
-      <section class="intl-recipes-main-column">
+    <div class="intl-split-layout full-exhibition">
+
+      <!-- COLUMNA PRINCIPAL DE EXHIBICIÓN EN ANCHO COMPLETO -->
+      <section class="intl-recipes-main-column" style="width: 100%;">
         <!-- Barra Superior de Estado y Conteo -->
         <div class="intl-column-toolbar">
           <div class="intl-toolbar-info">
             <span class="cuadrilla-counter-tag" id="intl-results-count-text-toolbar">Loading recipes...</span>
-            <span class="intl-tag-pill-subtle">CATÁLOGO INTERNACIONAL &bull; VISTA 3 COLUMNAS</span>
+            <span class="intl-tag-pill-subtle">GLOBAL EXHIBITION &bull; RAW INGREDIENTS &bull; ORIGINAL SOURCE</span>
           </div>
-          <button class="btn-intl-reset-quick" id="btn-intl-reset-filters-quick" title="Clear all active filters">
-            <span>Reset Filters</span>
-          </button>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button class="btn-intl-reset-quick" id="btn-intl-sort-name" title="Sort A to Z">
+              <span>A - Z</span>
+            </button>
+            <button class="btn-intl-reset-quick" id="btn-intl-reset-filters-quick" title="Reset catalog">
+              <span>Reset</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Cuadrícula Fija de 3 Columnas para las Recetas -->
-        <div class="intl-recipes-grid" id="intl-recipes-grid-container">
+        <!-- Cuadrícula Fija de Exhibición con Ingredientes Raw -->
+        <div class="intl-recipes-grid full-exhibition-grid" id="intl-recipes-grid-container">
           <!-- Renderizado dinámico eficiente desde internacional.js -->
         </div>
 
@@ -136,156 +163,24 @@
         </div>
       </section>
 
-      <!-- ====================================================================
-           COLUMNA DERECHA: SIDEBAR CON LOS PANELES DE FILTRADO
-           ==================================================================== -->
-      <aside class="intl-filters-sidebar">
-        <!-- PANEL 1: LÍMITE DE PASOS (Dificultad removida) -->
-        <div class="intl-panel-card" id="card-steps-limit">
-          <div class="intl-panel-header">
-            <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">TECHNIQUE &amp; STEPS</span>
-            </div>
-            <h2 class="intl-panel-title">Límite de pasos</h2>
-            <p class="intl-panel-subtitle">Filter by maximum recipe preparation steps</p>
-          </div>
-
-          <div class="intl-panel-body">
-            <!-- Slider interactivo para cantidad máxima de pasos -->
-            <div class="slider-control-card">
-              <div class="slider-info-row">
-                <span class="slider-caption">Maximum Recipe Steps:</span>
-                <span class="slider-active-value" id="intl-steps-range-label">Sin límite</span>
-              </div>
-              <div class="slider-track-wrap">
-                <span class="slider-extreme-hint">1</span>
-                <input type="range" id="intl-steps-range-slider" min="2" max="30" value="30" class="kitchen-range-slider">
-                <span class="slider-extreme-hint">30+</span>
-              </div>
-              <div class="slider-legend-row">
-                <span class="legend-chip" data-intl-steps-target="4">Fast Track (1-4)</span>
-                <span class="legend-chip" data-intl-steps-target="7">Standard (5-7)</span>
-                <span class="legend-chip" data-intl-steps-target="30">Haute Technique (8+)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL 2: TIEMPO DE PREPARACIÓN (Barra simétrica al slider de pasos) -->
-        <div class="intl-panel-card" id="card-preparation-time">
-          <div class="intl-panel-header">
-            <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">COOKING TIME</span>
-            </div>
-            <h2 class="intl-panel-title">Tiempo de preparación</h2>
-            <p class="intl-panel-subtitle">Adjust maximum cooking and preparation duration</p>
-          </div>
-
-          <div class="intl-panel-body">
-            <!-- Slider simétrico para tiempo de preparación -->
-            <div class="slider-control-card">
-              <div class="slider-info-row">
-                <span class="slider-caption">Cooking Time Limit:</span>
-                <span class="slider-active-value" id="intl-time-range-label">Sin límite</span>
-              </div>
-              <div class="slider-track-wrap">
-                <span class="slider-extreme-hint">10m</span>
-                <input type="range" id="intl-time-range-slider" min="10" max="180" step="5" value="180" class="kitchen-range-slider">
-                <span class="slider-extreme-hint">180m+</span>
-              </div>
-              <div class="slider-legend-row">
-                <span class="legend-chip" data-intl-time-target="25">Quick (&le;25m)</span>
-                <span class="legend-chip" data-intl-time-target="45">Standard (45m)</span>
-                <span class="legend-chip" data-intl-time-target="180">Sin límite</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL 3: PORTALES WEB / LIBROS DE RECETAS INTERNACIONALES -->
-        <div class="intl-panel-card" id="card-cookbooks-portals">
-          <div class="intl-panel-header">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.15rem;">
-              <span class="intl-panel-badge">GLOBAL PORTALS</span>
-              <button class="btn-source-action" id="btn-intl-source-deselect-all" title="Deselect all portals" style="font-size: 0.72rem; padding: 0.15rem 0.55rem; background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); border-radius: 999px; cursor: pointer; color: #5E4E45;">Limpiar</button>
-            </div>
-            <h2 class="intl-panel-title">Portales web</h2>
-            <p class="intl-panel-subtitle">Select recipe books to filter (all unselected by default)</p>
-          </div>
-
-          <div class="intl-panel-body">
-            <div class="cookbooks-shelf-grid" id="intl-source-chips-container">
-              <div class="source-loading-placeholder">
-                <span>Loading international culinary books...</span>
-              </div>
-            </div>
-            <div class="source-summary" id="intl-source-summary" style="margin-top: 0.35rem;">
-              <span id="intl-source-summary-text" style="font-size: 0.76rem; color: #7A6C63; line-height: 1.3;"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL 4: CATEGORÍAS CULINARIAS -->
-        <div class="intl-panel-card" id="card-course-category">
-          <div class="intl-panel-header">
-            <div class="intl-panel-badge-row">
-              <span class="intl-panel-badge">GASTRONOMÍA</span>
-            </div>
-            <h2 class="intl-panel-title">Categorías Culinarias</h2>
-            <p class="intl-panel-subtitle">Filter by culinary course or key preparation type</p>
-          </div>
-
-          <div class="intl-panel-body">
-
-            <!-- Categorías Gastronómicas -->
-            <div class="intl-control-group" style="margin-top: 0.85rem;">
-              <label class="intl-control-label">Categorías Culinarias</label>
-              <div class="intl-category-strip-vertical" id="intl-category-strip">
-                <button class="btn-intl-cat active" data-cat="ALL">
-                  <span class="cat-text">All Categories</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="bakery, bread, pastry, dough, baking, flour, biscuit, muffin, croissant">
-                  <span class="cat-text">Bakery &amp; Breads</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="meat, beef, steak, pork, chicken, poultry, sausage, lamb, rib, bacon">
-                  <span class="cat-text">Meat &amp; Poultry</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="seafood, fish, salmon, shrimp, lobster, tuna, crab, scallop">
-                  <span class="cat-text">Seafood &amp; Fish</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="dessert, cake, pastry, sweet, cookie, pie, chocolate, pudding, tart">
-                  <span class="cat-text">Desserts &amp; Pastry</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="pasta, noodle, spaghetti, lasagna, ramen, mac and cheese">
-                  <span class="cat-text">Pasta &amp; Noodles</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="soup, stew, chili, chowder, broth, bisque">
-                  <span class="cat-text">Soups, Stews &amp; Chili</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="salad, vegetarian, vegan, vegetable, sides, greens">
-                  <span class="cat-text">Salads &amp; Veggies</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="quick, easy, 30-minute, 15-minute, fast, snack">
-                  <span class="cat-text">Quick &amp; Easy</span>
-                </button>
-                <button class="btn-intl-cat" data-cat="sauce, condiment, dip, dressing, vinaigrette">
-                  <span class="cat-text">Sauces &amp; Dips</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="intl-panel-footer">
-            <button class="btn-reset-filters" id="btn-intl-reset-filters" style="width: 100%; justify-content: center;">
-              <span>Reset All Filters</span>
-            </button>
-          </div>
-        </div>
-
-      </aside>
-
     </div>
   </main>
+
+  <!-- MODAL DE SORTEO GANADOR INTERNACIONAL -->
+  <div class="modal-screen-backdrop" id="intl-raffle-winner-modal" style="display: none;">
+    <div class="raffle-modal-content">
+      <div class="raffle-modal-header">
+        <div>
+          <span style="font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #E6C594; font-weight: 800;">RANDOM LUCKY DRAW</span>
+          <h3 class="raffle-modal-title" id="intl-raffle-winner-title">Drawing recipe...</h3>
+        </div>
+        <button class="btn-close-window" id="btn-close-intl-raffle-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="raffle-modal-body" id="intl-raffle-winner-body">
+        <!-- Renderizado dinámico de la receta sorteada -->
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DE DETALLE DE RECETA INTERNACIONAL -->
   <div class="modal-screen-backdrop" id="recipe-modal">

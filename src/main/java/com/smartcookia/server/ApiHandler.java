@@ -247,6 +247,14 @@ public class ApiHandler implements HttpHandler {
             return;
         }
 
+        // Endpoint de sorteo aleatorio de recetas: /api/recipes/random?catalog=es&limit=1
+        if (path.equals("/api/recipes/random") && "GET".equalsIgnoreCase(method)) {
+            String catalog = catalogParam != null ? catalogParam : "es";
+            List<Recipe> randomList = recipeService.getRandomRecipes(catalog, limit > 0 ? Math.min(limit, 30) : 1);
+            sendJson(exchange, 200, JsonUtil.toJson(randomList));
+            return;
+        }
+
         if ((path.equals("/api/recipes") || path.equals("/api/recipes/spanish") || path.equals("/api/recipes/international")) && "GET".equalsIgnoreCase(method)) {
             String catalog = catalogParam;
             if (path.equals("/api/recipes/spanish")) catalog = "es";

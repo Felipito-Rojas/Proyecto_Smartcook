@@ -283,6 +283,50 @@ public class DatabaseService {
     }
 
     /**
+     * Retorna recetas sorteadas de forma completamente aleatoria desde PostgreSQL.
+     */
+    public List<Recipe> getRandomRecipes(String catalog, int limit) {
+        List<Recipe> list = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+        List<Object> params = new ArrayList<>();
+
+        sql.append("SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, ");
+        sql.append("s.name as source_name, s.url as source_url, c.name as category_name, ");
+        sql.append("COALESCE((SELECT json_agg(ir.text ORDER BY ir.position) FROM ingredient_raw ir WHERE ir.recipe_id = r.id), '[]'::json) as raw_ings, ");
+        sql.append("COALESCE((SELECT json_agg(DISTINCT n.name) FROM ingredient_normalized n WHERE n.recipe_id = r.id), '[]'::json) as norm_ings, ");
+        sql.append("COALESCE((SELECT json_agg(st.text ORDER BY st.position) FROM step st WHERE st.recipe_id = r.id), '[]'::json) as instructions ");
+        sql.append("FROM recipe r ");
+        sql.append("LEFT JOIN source s ON r.source_id = s.id ");
+        sql.append("LEFT JOIN category c ON r.category_id = c.id ");
+        sql.append("WHERE 1=1 ");
+
+        if ("es".equalsIgnoreCase(catalog) || "spanish".equalsIgnoreCase(catalog)) {
+            sql.append("AND r.language = 'es' ");
+        } else if ("international".equalsIgnoreCase(catalog) || "en".equalsIgnoreCase(catalog) || "seriouseats".equalsIgnoreCase(catalog)) {
+            sql.append("AND r.language = 'en' ");
+        }
+
+        sql.append("ORDER BY RANDOM() LIMIT ?");
+        params.add(limit > 0 ? limit : 1);
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowToRecipe(rs));
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("❌ Error al sortear recetas en PostgreSQL: " + e.getMessage());
+        }
+        return list;
+    }
+
+    /**
      * Conteo total de recetas que cumplen con el conjunto de filtros SQL activo.
      */
     public int countRecipes(String catalog, List<String> sourceNames, Integer maxTimeMinutes, Integer maxSteps, String query) {

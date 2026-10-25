@@ -94,6 +94,13 @@ public class RecipeService {
     }
 
     /**
+     * Sortea recetas al azar desde PostgreSQL.
+     */
+    public List<Recipe> getRandomRecipes(String catalog, int limit) {
+        return repository.getRandomRecipes(catalog, limit);
+    }
+
+    /**
      * Obtiene el repositorio subyacente para operaciones de datos avanzadas.
      */
     public RecipeRepository getRepository() {

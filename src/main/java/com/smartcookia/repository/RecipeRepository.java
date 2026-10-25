@@ -124,6 +124,13 @@ public class RecipeRepository {
     }
 
     /**
+     * Retorna recetas sorteadas de forma aleatoria desde PostgreSQL.
+     */
+    public List<Recipe> getRandomRecipes(String catalog, int limit) {
+        return db.getRandomRecipes(catalog, limit);
+    }
+
+    /**
      * Recarga la conexión y catálogos desde la base de datos PostgreSQL.
      */
     public boolean reload() {

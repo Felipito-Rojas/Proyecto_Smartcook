@@ -116,6 +116,35 @@ const AppModule = {
       });
     }
 
+    // 2.1 Botones de Sorteo y Mezcla de Catálogo Libre
+    document.getElementById('btn-raffle-draw')?.addEventListener('click', () => {
+      this.drawRaffle();
+    });
+
+    document.getElementById('btn-raffle-shuffle')?.addEventListener('click', () => {
+      this.shuffleCatalog();
+    });
+
+    document.getElementById('btn-sort-name')?.addEventListener('click', () => {
+      this.sortByName();
+    });
+
+    document.getElementById('btn-reset-filters-quick')?.addEventListener('click', () => {
+      this.state.searchQuery = '';
+      const sInput = document.getElementById('recipe-search-input');
+      if (sInput) sInput.value = '';
+      this.state.filteredRecipes = [...this.state.allRecipes];
+      this.state.displayedCount = 0;
+      const grid = document.getElementById('recipes-grid-container');
+      if (grid) grid.innerHTML = '';
+      this.loadMoreCards();
+    });
+
+    document.getElementById('btn-close-raffle-modal')?.addEventListener('click', () => {
+      const modal = document.getElementById('raffle-winner-modal');
+      if (modal) modal.style.display = 'none';
+    });
+
     // 3. Filtro de dificultad por botones (Fácil / Media / Difícil)
     const diffBtns = document.querySelectorAll('.btn-difficulty-filter');
     diffBtns.forEach(btn => {
@@ -479,32 +508,15 @@ const AppModule = {
   },
 
   // =========================================================================
-  // SISTEMA DE FILTRADO Y BÚSQUEDA
+  // SISTEMA DE FILTRADO Y LIBRE EXHIBICIÓN (SIN RESTRICCIÓN DE DESPENSA)
   // =========================================================================
 
   applyFilters() {
     let results = [...this.state.allRecipes];
     const query = this.state.searchQuery;
 
-    // 1. Filtro de Despensa
-    if (this.state.pantryMode === 'ONLY_READY') {
-      // Filtrar recetas que tengan alta coincidencia en despensa
-      if (this.state.userExisting.length > 0) {
-        results = results.map(r => ({ recipe: r, match: this.calculatePantryMatch(r) }))
-          .filter(item => item.match.matchPercent >= 60 || item.match.isFull || (item.match.matchedCount >= 3 && item.match.missingCount <= 2))
-          .sort((a, b) => b.match.matchPercent - a.match.matchPercent)
-          .map(item => item.recipe);
-      }
-    } else if (this.state.pantryMode === 'POTENTIAL_READY') {
-      if (this.state.userExisting.length > 0 || this.state.userPotential.length > 0) {
-        results = results.map(r => ({ recipe: r, match: this.calculatePantryMatch(r) }))
-          .filter(item => item.match.potentialPercent >= 60 || item.match.isPotentialFull)
-          .sort((a, b) => (b.match.matchPercent * 0.7 + b.match.potentialPercent * 0.3) - (a.match.matchPercent * 0.7 + a.match.potentialPercent * 0.3))
-          .map(item => item.recipe);
-      }
-    }
-
-    // 2. Búsqueda por texto (título, ingredientes, plataforma)
+    // Libre exhibición: no aplicamos filtros de despensa
+    // Búsqueda por texto (título, ingredientes, plataforma)
     if (query) {
       results = results.filter(r => {
         const titleNorm = normalizeText(r.title);
@@ -521,48 +533,16 @@ const AppModule = {
       });
     }
 
-    // 3. Filtro de dificultad
-    if (this.state.difficultyFilter && this.state.difficultyFilter !== 'TODAS') {
-      const targetDiff = normalizeText(this.state.difficultyFilter);
-      results = results.filter(r => normalizeText(r.difficulty) === targetDiff);
-    }
-
-    // 4. Filtro por cantidad de pasos con slider
-    if (this.state.maxSteps < 30) {
-      results = results.filter(r => {
-        const steps = (r.instructions || []).length;
-        return steps <= this.state.maxSteps;
-      });
-    }
-
-    // 5. Filtro por tiempo de preparación
-    if (this.state.timeFilter > 0) {
-      results = results.filter(r => r.totalTimeMinutes > 0 && r.totalTimeMinutes <= this.state.timeFilter);
-    }
-
-    // 6. Filtro por libros de receta seleccionados (desmarcados por defecto)
-    if (this.state.selectedSources && this.state.selectedSources.size > 0) {
-      results = results.filter(r => {
-        const platform = (r.sourcePlatform || '').trim().toLowerCase();
-        const urlDomain = this.extractDomainFromUrl(r.sourceUrl || '').toLowerCase();
-        return Array.from(this.state.selectedSources).some(sel => {
-          const s = sel.toLowerCase();
-          return platform.includes(s) || s.includes(platform) || urlDomain.includes(s) || s.includes(urlDomain);
-        });
-      });
-    }
-    // Cuando no hay ningún libro marcado (selectedSources.size === 0), se muestran todas las recetas del catálogo general
-
     this.state.filteredRecipes = results;
     this.state.displayedCount = 0;
 
     const countText = document.getElementById('results-count-text');
     if (countText) {
-      countText.textContent = `${results.length} receta${results.length === 1 ? '' : 's'} encontrada${results.length === 1 ? '' : 's'}`;
+      countText.textContent = `${results.length.toLocaleString()} recetas en libre exhibición`;
     }
     const countToolbar = document.getElementById('results-count-text-toolbar');
     if (countToolbar) {
-      countToolbar.textContent = `${results.length} receta${results.length === 1 ? '' : 's'} encontrada${results.length === 1 ? '' : 's'}`;
+      countToolbar.textContent = `${results.length.toLocaleString()} recetas en libre exhibición`;
     }
 
     const grid = document.getElementById('recipes-grid-container');
@@ -576,22 +556,139 @@ const AppModule = {
   },
 
   renderAll() {
-    this.loadUserInventory();
     this.applyFilters();
   },
 
   // =========================================================================
-  // RENDERIZADO DE TARJETAS COMPACTAS CON HOVER PRELIMINAR
+  // SORTEO GASTRONÓMICO Y MEZCLA DE CATÁLOGO
+  // =========================================================================
+
+  async drawRaffle() {
+    const modal = document.getElementById('raffle-winner-modal');
+    const titleEl = document.getElementById('raffle-winner-title');
+    const bodyEl = document.getElementById('raffle-winner-body');
+    if (!modal || !bodyEl) return;
+
+    modal.style.display = 'flex';
+    if (titleEl) titleEl.textContent = '¡Sorteando entre 16.800+ recetas!';
+    bodyEl.innerHTML = `
+      <div style="text-align: center; padding: 2.5rem 1rem;">
+        <div style="font-size: 3.2rem; display: inline-block; animation: spin 1s infinite linear;">🎲</div>
+        <p style="margin-top: 1rem; color: #7A6C63; font-weight: 700; font-size: 1rem;">Girando la ruleta de recetas en español...</p>
+      </div>
+    `;
+
+    try {
+      const res = await fetch('/api/recipes/random?catalog=es&limit=1');
+      if (!res.ok) throw new Error('Error al sortear receta');
+      const data = await res.json();
+      const recipe = Array.isArray(data) ? data[0] : data;
+
+      if (!recipe) {
+        bodyEl.innerHTML = `<p style="text-align: center; color: #991B1B;">No se pudo obtener la receta sorteada.</p>`;
+        return;
+      }
+
+      setTimeout(() => {
+        this.renderRaffleWinner(recipe);
+      }, 650);
+    } catch(err) {
+      bodyEl.innerHTML = `<p style="text-align: center; color: #991B1B;">Error al sortear receta: ${err.message}</p>`;
+    }
+  },
+
+  renderRaffleWinner(recipe) {
+    const titleEl = document.getElementById('raffle-winner-title');
+    const bodyEl = document.getElementById('raffle-winner-body');
+    if (titleEl) titleEl.textContent = recipe.title;
+
+    const rawList = recipe.ingredients || [];
+    const steps = recipe.instructions || [];
+    const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : '40 min';
+
+    bodyEl.innerHTML = `
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <div style="flex: 1 1 260px; max-width: 100%;">
+          <div style="position: relative; border-radius: 12px; overflow: hidden; height: 220px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+            <img src="${recipe.imageUrl || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500'}" 
+                 alt="${escapeHtml(recipe.title)}"
+                 style="width: 100%; height: 100%; object-fit: cover;"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(26,21,18,0.9); color: #E6C594; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; border: 1px solid rgba(230,197,148,0.4);">
+              ${escapeHtml(recipe.sourcePlatform || 'Cocina en Español')}
+            </span>
+            <span style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.95); color: #2D1E14; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
+              ${timeDisplay}
+            </span>
+          </div>
+          <div style="display: flex; gap: 0.4rem; margin-top: 0.85rem; flex-wrap: wrap;">
+            <span class="exhibition-meta-pill diff-medium">${recipe.difficulty || 'Fácil'}</span>
+            <span class="exhibition-meta-pill">${steps.length} pasos</span>
+            <span class="exhibition-meta-pill">${recipe.servings || 4} porciones</span>
+          </div>
+        </div>
+        <div style="flex: 1 1 300px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid #EBE3D7; padding-bottom: 0.35rem;">
+            <h4 style="font-size: 0.82rem; font-weight: 800; color: #8C7B73; text-transform: uppercase; letter-spacing: 0.05em; margin: 0;">
+              Ingredientes de la preparación
+            </h4>
+            <span style="font-size: 0.76rem; font-weight: 700; color: #A84E33;">${rawList.length} en total</span>
+          </div>
+          <ul style="list-style: none; padding: 0; margin: 0; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: #382E28;">
+            ${rawList.map(ing => `<li style="display: flex; gap: 0.45rem; line-height: 1.3;"><span style="color: #C25E3E;">&bull;</span><span>${escapeHtml(ing)}</span></li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 1.5rem; display: flex; gap: 0.85rem; justify-content: flex-end; flex-wrap: wrap;">
+        <button class="btn-raffle-draw" id="btn-draw-again" style="padding: 0.65rem 1.2rem; font-size: 0.84rem;">
+          <span>Sortear otra vez</span>
+          <span>🎲</span>
+        </button>
+        <button class="btn-exhibition-view" id="btn-open-winner-full" style="width: auto; padding: 0.65rem 1.4rem; background: #2D1E14; color: #FAF7F2; border-color: #2D1E14;">
+          <span>Ver preparación completa &rarr;</span>
+        </button>
+      </div>
+    `;
+
+    document.getElementById('btn-draw-again')?.addEventListener('click', () => this.drawRaffle());
+    document.getElementById('btn-open-winner-full')?.addEventListener('click', () => {
+      document.getElementById('raffle-winner-modal').style.display = 'none';
+      this.openRecipeModal(recipe);
+    });
+  },
+
+  shuffleCatalog() {
+    const arr = [...this.state.filteredRecipes];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    this.state.filteredRecipes = arr;
+    this.state.displayedCount = 0;
+    const grid = document.getElementById('recipes-grid-container');
+    if (grid) grid.innerHTML = '';
+    this.loadMoreCards();
+  },
+
+  sortByName() {
+    this.state.filteredRecipes.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+    this.state.displayedCount = 0;
+    const grid = document.getElementById('recipes-grid-container');
+    if (grid) grid.innerHTML = '';
+    this.loadMoreCards();
+  },
+
+  // =========================================================================
+  // RENDERIZADO DE TARJETAS DE LIBRE EXHIBICIÓN (CON INGREDIENTES CRUDOS RAW)
   // =========================================================================
 
   loadMoreCards() {
     const grid = document.getElementById('recipes-grid-container');
     if (!grid) return;
 
-    // Event delegation: bind once on grid for recipe card clicks (cero listeners duplicados)
     if (!grid._delegated) {
       grid.addEventListener('click', (e) => {
-        const card = e.target.closest('.recipe-card-compact');
+        const card = e.target.closest('.exhibition-recipe-card');
         if (card) {
           const idx = parseInt(card.getAttribute('data-recipe-idx'), 10);
           if (!isNaN(idx) && this.state.filteredRecipes[idx]) {
@@ -606,16 +703,14 @@ const AppModule = {
     const end = Math.min(start + this.state.pageSize, this.state.filteredRecipes.length);
     const slice = this.state.filteredRecipes.slice(start, end);
 
-    // Batch DOM: build all cards in a DocumentFragment for a single reflow
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < slice.length; i++) {
       const recipe = slice[i];
       const globalIdx = start + i;
       const card = document.createElement('div');
-      card.className = 'recipe-card-compact';
+      card.className = 'exhibition-recipe-card';
       card.setAttribute('data-recipe-idx', globalIdx);
-      card.style.animationDelay = `${(i % 12) * 0.03}s`;
 
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : 'Casera';
@@ -628,50 +723,60 @@ const AppModule = {
         diffClass = 'diff-hard';
       }
 
-      // Cruce con despensa para badge opcional
-      let pantryBadgeHtml = '';
-      if (this.state.userExisting.length > 0) {
-        const pMatch = this.calculatePantryMatch(recipe);
-        if (pMatch.isFull) {
-          pantryBadgeHtml = '<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">100% Despensa</span>';
-        } else if (pMatch.matchPercent >= 60) {
-          pantryBadgeHtml = `<span class="status-tag tag-matched" style="font-size: 0.72rem; padding: 2px 8px;">${pMatch.matchedCount}/${pMatch.total} en casa</span>`;
-        } else if (pMatch.potentialPercent >= 75) {
-          pantryBadgeHtml = `<span class="status-tag tag-potential" style="font-size: 0.72rem; padding: 2px 8px;">Viable con compras</span>`;
-        }
-      }
+      // Ingredientes raw de la preparación para visualización directa
+      const rawIngs = recipe.ingredients || [];
+      const previewCount = Math.min(rawIngs.length, 3);
+      const previewList = rawIngs.slice(0, previewCount);
+      const remainingCount = rawIngs.length - previewCount;
+
+      const rawHtml = previewList.map(ing => `
+        <li class="exhibition-raw-item">
+          <span class="exhibition-raw-bullet">&bull;</span>
+          <span class="exhibition-raw-text">${escapeHtml(ing)}</span>
+        </li>
+      `).join('');
 
       card.innerHTML = `
-        <div class="card-image-wrap">
-          <img src="${recipe.imageUrl || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400'}" 
-               alt="${recipe.title}" class="card-img" loading="lazy"
-               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400';">
-          <div class="card-hover-overlay">
-            <div class="hover-info">
-              <span class="hover-time">${timeDisplay}</span>
-              <span class="hover-diff">${recipe.difficulty || 'Fácil'} (${stepsCount} pasos)</span>
-            </div>
-            <span class="hover-cta">Ver receta completa &rarr;</span>
-          </div>
-          <span class="card-source-badge">${recipe.sourcePlatform || 'Cocina'}</span>
+        <div class="exhibition-card-img-wrap">
+          <img src="${recipe.imageUrl || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500'}" 
+               alt="${escapeHtml(recipe.title)}" class="exhibition-card-img" loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500';">
+          <span class="exhibition-origin-badge">
+            <span style="font-size: 0.75rem;">◆</span>
+            ${escapeHtml(recipe.sourcePlatform || 'Cocina en Español')}
+          </span>
+          <span class="exhibition-time-badge">${timeDisplay}</span>
         </div>
-        <div class="card-bottom">
-          <h3 class="card-title">${recipe.title}</h3>
-          <div class="card-meta-row">
-            <span class="card-meta-pill ${diffClass}">${recipe.difficulty || 'Fácil'}</span>
-            <span class="card-meta-pill card-time-pill">${timeDisplay}</span>
-            <span class="card-meta-pill card-steps-pill">${stepsCount} pasos</span>
+        <div class="exhibition-card-content">
+          <h3 class="exhibition-card-title">${escapeHtml(recipe.title)}</h3>
+          <div class="exhibition-meta-row">
+            <span class="exhibition-meta-pill ${diffClass}">${recipe.difficulty || 'Fácil'}</span>
+            <span class="exhibition-meta-pill">${stepsCount} pasos</span>
+            <span class="exhibition-meta-pill">${recipe.servings || 4} porciones</span>
           </div>
-          ${pantryBadgeHtml ? `<div style="margin-top: 6px;">${pantryBadgeHtml}</div>` : ''}
+          <div class="exhibition-raw-box">
+            <div class="exhibition-raw-header">
+              <span class="exhibition-raw-title">Ingredientes</span>
+              <span class="exhibition-raw-count">${rawIngs.length} en total</span>
+            </div>
+            <ul class="exhibition-raw-list">
+              ${rawHtml || '<li class="exhibition-raw-item"><span class="exhibition-raw-text" style="color:#8C7B73;font-style:italic;">Ver detalles al abrir</span></li>'}
+            </ul>
+            ${remainingCount > 0 ? `<span class="exhibition-raw-more">+ ${remainingCount} ingredientes más...</span>` : ''}
+          </div>
+          <div class="exhibition-card-footer">
+            <button class="btn-exhibition-view" type="button">
+              <span>Ver preparación completa</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
         </div>
       `;
 
       fragment.appendChild(card);
     }
 
-    // Single DOM operation: append entire fragment at once
     grid.appendChild(fragment);
-
     this.state.displayedCount = end;
 
     const loadMoreBtn = document.getElementById('btn-load-more');
@@ -681,7 +786,7 @@ const AppModule = {
         loadMoreWrap.style.display = 'block';
         if (loadMoreBtn) {
           const remaining = this.state.filteredRecipes.length - this.state.displayedCount;
-          loadMoreBtn.textContent = `Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining} restantes)`;
+          loadMoreBtn.textContent = `Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining.toLocaleString()} restantes)`;
         }
       } else {
         loadMoreWrap.style.display = 'none';
@@ -694,11 +799,19 @@ const AppModule = {
     if (!grid) return;
 
     grid.innerHTML = `
-      <div class="empty-results-box">
-        <div class="empty-icon">—</div>
-        <h3>No encontramos recetas con los filtros actuales</h3>
-        <p>Prueba buscando otra palabra clave, agregando más ingredientes a tu despensa o ampliando la cantidad de pasos.</p>
-        <button class="btn-reset-filters" id="btn-reset-all-filters">
+      <div class="empty-results-box" style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem;">
+        <div class="empty-icon" style="font-size: 2.5rem; color: #A84E33;">—</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1A1512; margin: 0.5rem 0;">No encontramos recetas con ese término</h3>
+        <p style="color: #7A6C63; max-width: 480px; margin: 0 auto 1.5rem auto;">Prueba buscando otra preparación, ingrediente o haz clic en sortear una receta al azar.</p>
+        <button class="btn-raffle-draw" id="btn-empty-draw" style="margin: 0 auto;">
+          <span>Sortear Receta Sorpresa</span>
+          <span>🎲</span>
+        </button>
+      </div>
+    `;
+
+    document.getElementById('btn-empty-draw')?.addEventListener('click', () => this.drawRaffle());
+  },
           <span>Ver todas las recetas</span>
         </button>
       </div>

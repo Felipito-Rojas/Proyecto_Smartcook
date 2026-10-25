@@ -1,10 +1,10 @@
 /**
  * =========================================================================
- * SMARTCOOKIA - MÓDULO DE COCINA INTERNACIONAL (SERIOUS EATS)
+ * SMARTCOOKIA - MÓDULO DE COCINA INTERNACIONAL (CATÁLOGO GLOBAL)
  * =========================================================================
- * Catálogo exclusivo de alta gastronomía internacional en inglés con buscador
- * propio, filtros de técnica/tiempo/dificultad y ajeno al filtro de despensa
- * local para evitar redundancias y garantizar máxima velocidad y precisión.
+ * Gran exhibición de alta gastronomía internacional en inglés con sorteo
+ * aleatorio de recetas, tarjetas ricas con ingredientes crudos (raw) y
+ * portal de procedencia. Libre de filtros restrictivos de despensa.
  */
 
 function normalizeTextIntl(str) {
@@ -29,18 +29,12 @@ function escapeHtmlIntl(str) {
 
 const InternacionalModule = {
   state: {
-    allRecipes: [],           // Catálogo completo de recetas internacionales (~47.900 recetas)
+    allRecipes: [],           // Catálogo completo de recetas internacionales (~47.950 recetas en BD)
     filteredRecipes: [],      // Recetas filtradas activas
     displayedCount: 0,        // Tarjetas visibles en la cuadrícula
-    pageSize: 36,             // Paginación en bloques para cero latencia
+    pageSize: 30,             // Bloques de renderizado
     searchQuery: '',          // Búsqueda textual en inglés
-    difficultyFilter: 'TODAS',// 'TODAS' | 'Facil' | 'Media' | 'Dificil'
-    maxSteps: 30,             // Slider de pasos máximos (30 = sin límite)
-    timeFilter: 0,            // Minutos máximos de cocción (0 = cualquiera)
-    categoryFilter: 'ALL',    // Categoría culinaria seleccionada
-    sourceFilter: 'ALL',      // Compatibilidad
-    sourcesData: [],          // Datos dinámicos de fuentes internacionales
-    selectedSources: new Set(), // Set de libros seleccionados (vacío = todos desmarcados por defecto)
+    sortAsc: true,            // Orden alfabético
     isLoading: false,
   },
 
@@ -51,10 +45,7 @@ const InternacionalModule = {
     this.checkUrlParams();
     this.bindEvents();
     this.initScrollToTop();
-    await Promise.all([
-      this.loadRecipesCatalog(),
-      this.loadSourceFilter()
-    ]);
+    await this.loadRecipesCatalog();
   },
 
   checkUrlParams() {
@@ -81,124 +72,31 @@ const InternacionalModule = {
       });
     }
 
-    // 2. Tags rápidos (trending pills)
-    const trendingPills = document.querySelectorAll('.trending-tag-pill');
-    trendingPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        const query = pill.getAttribute('data-query') || pill.textContent.trim();
-        if (searchInput) {
-          searchInput.value = query;
-          this.state.searchQuery = normalizeTextIntl(query);
-          this.applyFilters();
-        }
-      });
-    });
-
-    // 3. Pestañas de categorías internacionales
-    const catButtons = document.querySelectorAll('#intl-category-strip .btn-intl-cat');
-    catButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        catButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.state.categoryFilter = btn.getAttribute('data-cat') || 'ALL';
-        this.applyFilters();
-      });
-    });
-
-
-    // 5. Slider de pasos máximos
-    const stepsSlider = document.getElementById('intl-steps-range-slider');
-    const stepsLabel = document.getElementById('intl-steps-range-label');
-    if (stepsSlider && stepsLabel) {
-      stepsSlider.addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        this.state.maxSteps = val;
-        stepsLabel.textContent = val >= 30 ? 'Sin límite' : `≤ ${val} pasos`;
-        this.applyFilters();
+    // 2. Botón de Sorteo de Receta Internacional (PostgreSQL ORDER BY RANDOM() LIMIT 1)
+    const btnRaffleDraw = document.getElementById('btn-intl-raffle-draw');
+    if (btnRaffleDraw) {
+      btnRaffleDraw.addEventListener('click', () => {
+        this.drawRaffle();
       });
     }
 
-    // Chips de pasos internacionales
-    document.querySelectorAll('[data-intl-steps-target]').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const target = parseInt(chip.getAttribute('data-intl-steps-target'), 10);
-        if (stepsSlider) {
-          stepsSlider.value = target;
-          this.state.maxSteps = target;
-          if (stepsLabel) {
-            stepsLabel.textContent = target >= 30 ? 'Sin límite' : `≤ ${target} pasos`;
-          }
-          this.applyFilters();
-        }
-      });
-    });
-
-    // 6. Slider simétrico de tiempo de preparación
-    const timeSlider = document.getElementById('intl-time-range-slider');
-    const timeLabel = document.getElementById('intl-time-range-label');
-    if (timeSlider) {
-      timeSlider.addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        if (val >= 180) {
-          if (timeLabel) timeLabel.textContent = 'Sin límite';
-          this.state.timeFilter = 0;
-        } else {
-          if (timeLabel) timeLabel.textContent = `${val} min`;
-          this.state.timeFilter = val;
-        }
-        this.applyFilters();
+    // 3. Botón de Mezclar Catálogo de Exhibición
+    const btnRaffleShuffle = document.getElementById('btn-intl-raffle-shuffle');
+    if (btnRaffleShuffle) {
+      btnRaffleShuffle.addEventListener('click', () => {
+        this.shuffleCatalog();
       });
     }
 
-    // Chips de tiempo internacional
-    document.querySelectorAll('[data-intl-time-target]').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const target = parseInt(chip.getAttribute('data-intl-time-target'), 10);
-        if (timeSlider) {
-          timeSlider.value = target;
-          if (target >= 180) {
-            if (timeLabel) timeLabel.textContent = 'Sin límite';
-            this.state.timeFilter = 0;
-          } else {
-            if (timeLabel) timeLabel.textContent = `${target} min`;
-            this.state.timeFilter = target;
-          }
-          this.applyFilters();
-        }
-      });
-    });
-
-    // Fallback legado para select de tiempo
-    const timeSelect = document.getElementById('intl-filter-max-time');
-    if (timeSelect) {
-      timeSelect.addEventListener('change', (e) => {
-        this.state.timeFilter = parseInt(e.target.value, 10) || 0;
-        this.applyFilters();
+    // 4. Ordenar A-Z
+    const btnSortName = document.getElementById('btn-intl-sort-name');
+    if (btnSortName) {
+      btnSortName.addEventListener('click', () => {
+        this.sortByName();
       });
     }
 
-    // Acciones de libros de recetas
-    const btnSelectAll = document.getElementById('btn-intl-source-select-all');
-    const btnDeselectAll = document.getElementById('btn-intl-source-deselect-all');
-    if (btnSelectAll) {
-      btnSelectAll.addEventListener('click', () => {
-        this.selectAllSources();
-      });
-    }
-    if (btnDeselectAll) {
-      btnDeselectAll.addEventListener('click', () => {
-        this.deselectAllSources();
-      });
-    }
-
-    // 7. Botones reset de filtros
-    const btnReset = document.getElementById('btn-intl-reset-filters');
-    if (btnReset) {
-      btnReset.addEventListener('click', () => {
-        this.resetFilters();
-      });
-    }
-
+    // 5. Botón Reset Rápido
     const btnResetQuick = document.getElementById('btn-intl-reset-filters-quick');
     if (btnResetQuick) {
       btnResetQuick.addEventListener('click', () => {
@@ -206,7 +104,7 @@ const InternacionalModule = {
       });
     }
 
-    // 8. Botón Cargar Más
+    // 6. Botón Cargar Más
     const btnLoadMore = document.getElementById('intl-btn-load-more');
     if (btnLoadMore) {
       btnLoadMore.addEventListener('click', () => {
@@ -214,7 +112,21 @@ const InternacionalModule = {
       });
     }
 
-    // 9. Modal de Detalle de Receta
+    // 7. Modal de Sorteo Ganador
+    const raffleModal = document.getElementById('intl-raffle-winner-modal');
+    const btnCloseRaffle = document.getElementById('btn-close-intl-raffle-modal');
+    if (btnCloseRaffle) {
+      btnCloseRaffle.addEventListener('click', () => this.closeRaffleModal());
+    }
+    if (raffleModal) {
+      raffleModal.addEventListener('click', (e) => {
+        if (e.target === raffleModal || e.target.closest('#btn-close-intl-raffle-modal')) {
+          this.closeRaffleModal();
+        }
+      });
+    }
+
+    // 8. Modal de Detalle de Receta
     const recipeModal = document.getElementById('recipe-modal');
     const closeRecipeModal = () => {
       if (recipeModal) recipeModal.classList.remove('open');
@@ -232,10 +144,11 @@ const InternacionalModule = {
       });
     }
 
-    // Cerrar modal con tecla Escape
+    // Cerrar modales con tecla Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-screen-backdrop.open').forEach(m => m.classList.remove('open'));
+        this.closeRaffleModal();
+        if (recipeModal) recipeModal.classList.remove('open');
         document.body.classList.remove('modal-open');
       }
     });
@@ -252,39 +165,13 @@ const InternacionalModule = {
 
   resetFilters() {
     this.state.searchQuery = '';
-    this.state.difficultyFilter = 'TODAS';
-    this.state.maxSteps = 30;
-    this.state.timeFilter = 0;
-    this.state.categoryFilter = 'ALL';
-    this.state.sourceFilter = 'ALL';
-    this.state.selectedSources = new Set();
-
     const searchInput = document.getElementById('intl-search-input');
     if (searchInput) searchInput.value = '';
-
-    const stepsSlider = document.getElementById('intl-steps-range-slider');
-    const stepsLabel = document.getElementById('intl-steps-range-label');
-    if (stepsSlider) stepsSlider.value = 30;
-    if (stepsLabel) stepsLabel.textContent = 'Sin límite';
-
-    const timeSlider = document.getElementById('intl-time-range-slider');
-    const timeLabel = document.getElementById('intl-time-range-label');
-    if (timeSlider) timeSlider.value = 180;
-    if (timeLabel) timeLabel.textContent = 'Sin límite';
-
-    const timeSelect = document.getElementById('intl-filter-max-time');
-    if (timeSelect) timeSelect.value = '0';
-
-    document.querySelectorAll('#intl-category-strip .btn-intl-cat').forEach((b, idx) => {
-      b.classList.toggle('active', idx === 0);
-    });
-
-    this.renderSourceChips();
     this.applyFilters();
   },
 
   // =========================================================================
-  // CARGA DEL CATÁLOGO INTERNACIONAL (SERIOUS EATS)
+  // CARGA DEL CATÁLOGO INTERNACIONAL DESDE POSTGRESQL
   // =========================================================================
 
   async loadRecipesCatalog() {
@@ -316,7 +203,7 @@ const InternacionalModule = {
       const grid = document.getElementById('intl-recipes-grid-container');
       if (grid) {
         grid.innerHTML = `
-          <div class="empty-results-box">
+          <div class="empty-results-box" style="grid-column: 1 / -1;">
             <div class="empty-icon">—</div>
             <h3>Could not load international recipes</h3>
             <p>Make sure the SmartcookIA server is running on port 8080.</p>
@@ -336,14 +223,14 @@ const InternacionalModule = {
         <div style="grid-column: 1/-1; text-align: center; padding: 3.5rem 1.5rem;">
           <div class="loading-spinner-large"></div>
           <p style="margin-top: 1rem; color: #7A6C63; font-weight: 700; font-size: 1.05rem;">Cargando catálogo culinario internacional...</p>
-          <span style="font-size: 0.82rem; color: #A3968F;">Indexando más de 47.900 recetas de Allrecipes, BBC Food, Serious Eats y Tasty</span>
+          <span style="font-size: 0.82rem; color: #A3968F;">Indexando más de 47.950 recetas de Allrecipes, BBC Good Food, Serious Eats y Tasty</span>
         </div>
       `;
     }
   },
 
   updateTotalCounter(count) {
-    const text = `${count.toLocaleString()} international recipes available`;
+    const text = `${count.toLocaleString()} international recipes in exhibition`;
     const countEl = document.getElementById('intl-results-count-text');
     if (countEl) countEl.textContent = text;
     const countToolbar = document.getElementById('intl-results-count-text-toolbar');
@@ -351,31 +238,27 @@ const InternacionalModule = {
   },
 
   // =========================================================================
-  // SISTEMA DE FILTRADO Y BÚSQUEDA EXCLUSIVO EN INGLÉS
+  // LIBRE EXHIBICIÓN: SIN FILTROS DE DESPENSA
   // =========================================================================
 
   applyFilters() {
     let results = [...this.state.allRecipes];
     const query = this.state.searchQuery;
 
-    // 1. Búsqueda por texto (título, ingredientes, categoría, tags)
+    // Búsqueda por texto (título, ingredientes, tags)
     if (query) {
       results = results.filter(r => {
-        // Título
         const titleNorm = normalizeTextIntl(r.title);
         if (titleNorm.includes(query)) return true;
 
-        // Categoría
         const catName = (r.category && (r.category.displayName || r.category.name)) || '';
         if (normalizeTextIntl(catName).includes(query)) return true;
 
-        // Ingredientes en inglés
         const ings = r.ingredients || [];
         for (const ing of ings) {
           if (normalizeTextIntl(ing).includes(query)) return true;
         }
 
-        // Tags
         const tags = r.tags || [];
         for (const tag of tags) {
           if (normalizeTextIntl(tag).includes(query)) return true;
@@ -385,73 +268,15 @@ const InternacionalModule = {
       });
     }
 
-    // 1b. Filtro por libros de receta internacionales (desmarcados por defecto)
-    if (this.state.selectedSources && this.state.selectedSources.size > 0) {
-      results = results.filter(r => {
-        const p = (r.sourcePlatform || '').trim().toLowerCase();
-        const urlDomain = (r.sourceUrl || '').toLowerCase();
-        return Array.from(this.state.selectedSources).some(sel => {
-          const s = sel.toLowerCase();
-          return p.includes(s) || s.includes(p) || urlDomain.includes(s) || s.includes(urlDomain);
-        });
-      });
-    }
-
-    // 2. Filtro por categoría culinaria
-    if (this.state.categoryFilter !== 'ALL') {
-      const targetCats = this.state.categoryFilter.split(',').map(s => normalizeTextIntl(s.trim()));
-      results = results.filter(r => {
-        const catName = normalizeTextIntl((r.category && (r.category.displayName || r.category.name)) || '');
-        const titleNorm = normalizeTextIntl(r.title);
-        const tagsNorm = (r.tags || []).map(t => normalizeTextIntl(t)).join(' ');
-        const ingsNorm = (r.ingredients || []).slice(0, 10).map(i => normalizeTextIntl(i)).join(' ');
-        return targetCats.some(tc => 
-          catName.includes(tc) || 
-          titleNorm.includes(tc) || 
-          tagsNorm.includes(tc) ||
-          ingsNorm.includes(tc)
-        );
-      });
-    }
-
-    // 3. Filtro por dificultad
-    if (this.state.difficultyFilter !== 'TODAS') {
-      const targetDiff = normalizeTextIntl(this.state.difficultyFilter);
-      results = results.filter(r => {
-        const d = normalizeTextIntl(r.difficulty || 'facil');
-        return d.includes(targetDiff) || (targetDiff === 'facil' && d.includes('easy')) ||
-          (targetDiff === 'media' && (d.includes('med') || d.includes('intermed'))) ||
-          (targetDiff === 'dificil' && (d.includes('hard') || d.includes('advanc')));
-      });
-    }
-
-    // 4. Filtro por cantidad de pasos
-    if (this.state.maxSteps < 30) {
-      results = results.filter(r => {
-        const steps = (r.instructions || []).length;
-        return steps <= this.state.maxSteps;
-      });
-    }
-
-    // 5. Filtro por tiempo máximo de cocción
-    if (this.state.timeFilter > 0) {
-      results = results.filter(r => {
-        const t = r.totalTimeMinutes || (r.prepTimeMinutes + r.cookTimeMinutes);
-        return t > 0 && t <= this.state.timeFilter;
-      });
-    }
-
     this.state.filteredRecipes = results;
     this.state.displayedCount = 0;
 
-    // Actualizar indicador de cantidad
-    const text = `${results.length.toLocaleString()} recipes found`;
+    const text = `${results.length.toLocaleString()} recipes available in exhibition`;
     const countEl = document.getElementById('intl-results-count-text');
     if (countEl) countEl.textContent = text;
     const countToolbar = document.getElementById('intl-results-count-text-toolbar');
     if (countToolbar) countToolbar.textContent = text;
 
-    // Limpiar grid y renderizar
     const grid = document.getElementById('intl-recipes-grid-container');
     if (grid) grid.innerHTML = '';
 
@@ -467,10 +292,10 @@ const InternacionalModule = {
     if (!grid) return;
 
     grid.innerHTML = `
-      <div class="empty-results-box">
+      <div class="empty-results-box" style="grid-column: 1 / -1;">
         <div class="empty-icon">—</div>
-        <h3>No international recipes found with current filters</h3>
-        <p>Try searching for a different English keyword (e.g. Chicken, Chili, Pasta, Butter, Garlic) or resetting filters.</p>
+        <h3>No international recipes found with "${escapeHtmlIntl(this.state.searchQuery)}"</h3>
+        <p>Try searching for a different English keyword (e.g. Chicken, Chili, Pasta, Butter, Garlic) or resetting.</p>
         <button class="btn-reset-filters" id="btn-empty-reset" onclick="InternacionalModule.resetFilters()">
           <span>Show all international recipes</span>
         </button>
@@ -479,17 +304,168 @@ const InternacionalModule = {
   },
 
   // =========================================================================
-  // RENDERIZADO DE TARJETAS COMPACTAS (CERO LAG & LAZY LOADING)
+  // SORTEO DE RECETAS EN INGLÉS (POSTGRESQL ORDER BY RANDOM() LIMIT 1)
+  // =========================================================================
+
+  async drawRaffle() {
+    const btn = document.getElementById('btn-intl-raffle-draw');
+    if (btn) {
+      btn.classList.add('loading');
+      btn.disabled = true;
+    }
+
+    try {
+      const res = await fetch('/api/recipes/random?catalog=international&limit=1');
+      if (res.ok) {
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0) {
+          this.renderRaffleWinner(list[0]);
+          this.openRaffleModal();
+          return;
+        }
+      }
+
+      // Fallback local
+      if (this.state.allRecipes.length > 0) {
+        const randIdx = Math.floor(Math.random() * this.state.allRecipes.length);
+        this.renderRaffleWinner(this.state.allRecipes[randIdx]);
+        this.openRaffleModal();
+      }
+    } catch (err) {
+      console.error('Error drawing random international recipe:', err);
+      if (this.state.allRecipes.length > 0) {
+        const randIdx = Math.floor(Math.random() * this.state.allRecipes.length);
+        this.renderRaffleWinner(this.state.allRecipes[randIdx]);
+        this.openRaffleModal();
+      }
+    } finally {
+      if (btn) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    }
+  },
+
+  renderRaffleWinner(recipe) {
+    const titleEl = document.getElementById('intl-raffle-winner-title');
+    const bodyEl = document.getElementById('intl-raffle-winner-body');
+    if (!bodyEl) return;
+
+    if (titleEl) {
+      titleEl.textContent = recipe.title || 'Selected Surprise Recipe';
+    }
+
+    let finalImageUrl = recipe.imageUrl;
+    if (!finalImageUrl || finalImageUrl.includes('defaultImage.png') || finalImageUrl.includes('placeholder')) {
+      finalImageUrl = 'https://images.unsplash.com/photo-1544025162-d76694265947?w=700';
+    }
+
+    const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : '35 min';
+    const stepsCount = (recipe.instructions || []).length;
+    const sourcePlatform = recipe.sourcePlatform || 'Global Cuisine';
+    const rawIngs = recipe.ingredients || [];
+
+    bodyEl.innerHTML = `
+      <div class="raffle-winner-card">
+        <div class="raffle-winner-img-wrap">
+          <img src="${finalImageUrl}" alt="${escapeHtmlIntl(recipe.title)}" 
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=700';">
+          <span class="exhibition-origin-badge">${escapeHtmlIntl(sourcePlatform)}</span>
+        </div>
+        <div class="raffle-winner-details">
+          <div class="raffle-winner-meta">
+            <span>⏱️ ${timeDisplay}</span>
+            <span>🍽️ ${recipe.servings ? recipe.servings + ' servings' : '4 servings'}</span>
+            <span>⭐ ${recipe.difficulty || 'Easy'}</span>
+            <span>📜 ${stepsCount} steps</span>
+          </div>
+
+          <div class="exhibition-raw-box" style="margin-top: 1rem;">
+            <span class="exhibition-raw-title">Preparation Raw Ingredients (${rawIngs.length}):</span>
+            <div class="exhibition-raw-list">
+              ${rawIngs.slice(0, 6).map(ing => `<span class="exhibition-raw-item">• ${escapeHtmlIntl(ing)}</span>`).join('')}
+              ${rawIngs.length > 6 ? `<span class="exhibition-raw-item" style="color:#C48B47; font-weight:700;">+${rawIngs.length - 6} more ingredients</span>` : ''}
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn-raffle-draw" id="btn-raffle-view-full" style="padding: 0.7rem 1.4rem; font-size: 0.88rem;">
+              <span>View Full Recipe Book</span>
+              <span>&rarr;</span>
+            </button>
+            <button class="btn-raffle-shuffle" onclick="InternacionalModule.drawRaffle()" style="padding: 0.7rem 1.4rem; font-size: 0.88rem;">
+              <span>Draw Another</span>
+              <span>🎲</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const btnViewFull = document.getElementById('btn-raffle-view-full');
+    if (btnViewFull) {
+      btnViewFull.addEventListener('click', () => {
+        this.closeRaffleModal();
+        this.openRecipeModal(recipe);
+      });
+    }
+  },
+
+  openRaffleModal() {
+    const modal = document.getElementById('intl-raffle-winner-modal');
+    if (modal) {
+      modal.style.display = 'flex';
+      requestAnimationFrame(() => modal.classList.add('open'));
+      document.body.classList.add('modal-open');
+    }
+  },
+
+  closeRaffleModal() {
+    const modal = document.getElementById('intl-raffle-winner-modal');
+    if (modal) {
+      modal.classList.remove('open');
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 200);
+      document.body.classList.remove('modal-open');
+    }
+  },
+
+  shuffleCatalog() {
+    for (let i = this.state.filteredRecipes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [this.state.filteredRecipes[i], this.state.filteredRecipes[j]] = [this.state.filteredRecipes[j], this.state.filteredRecipes[i]];
+    }
+    this.state.displayedCount = 0;
+    const grid = document.getElementById('intl-recipes-grid-container');
+    if (grid) grid.innerHTML = '';
+    this.loadMoreCards();
+  },
+
+  sortByName() {
+    this.state.filteredRecipes.sort((a, b) => {
+      const titleA = (a.title || '').toLowerCase();
+      const titleB = (b.title || '').toLowerCase();
+      return this.state.sortAsc ? titleA.localeCompare(titleB) : titleB.localeCompare(titleA);
+    });
+    this.state.sortAsc = !this.state.sortAsc;
+    this.state.displayedCount = 0;
+    const grid = document.getElementById('intl-recipes-grid-container');
+    if (grid) grid.innerHTML = '';
+    this.loadMoreCards();
+  },
+
+  // =========================================================================
+  // RENDERIZADO DE TARJETAS DE GRAN EXHIBICIÓN CON INGREDIENTES RAW Y ORIGEN
   // =========================================================================
 
   loadMoreCards() {
     const grid = document.getElementById('intl-recipes-grid-container');
     if (!grid) return;
 
-    // Event delegation: registrar clic una sola vez
     if (!grid._delegated) {
       grid.addEventListener('click', (e) => {
-        const card = e.target.closest('.recipe-card-compact');
+        const card = e.target.closest('.exhibition-recipe-card');
         if (card) {
           const idx = parseInt(card.getAttribute('data-recipe-idx'), 10);
           if (!isNaN(idx) && this.state.filteredRecipes[idx]) {
@@ -509,48 +485,52 @@ const InternacionalModule = {
     for (let i = 0; i < slice.length; i++) {
       const recipe = slice[i];
       const globalIdx = start + i;
-      const card = document.createElement('div');
-      card.className = 'recipe-card-compact';
+      const card = document.createElement('article');
+      card.className = 'exhibition-recipe-card';
       card.setAttribute('data-recipe-idx', globalIdx);
       card.style.animationDelay = `${(i % 12) * 0.03}s`;
 
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : '40 min';
       const sourcePlatform = recipe.sourcePlatform || 'Global Cuisine';
-
-      let diffClass = 'diff-easy';
-      const normDiff = normalizeTextIntl(recipe.difficulty);
-      if (normDiff === 'media') {
-        diffClass = 'diff-medium';
-      } else if (normDiff === 'dificil') {
-        diffClass = 'diff-hard';
-      }
+      const rawIngs = recipe.ingredients || [];
 
       let finalImageUrl = recipe.imageUrl;
       if (!finalImageUrl || finalImageUrl.includes('defaultImage.png') || finalImageUrl.includes('placeholder')) {
         finalImageUrl = 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500';
       }
 
+      const previewRaw = rawIngs.slice(0, 5);
+      const remainingRawCount = rawIngs.length - previewRaw.length;
+
       card.innerHTML = `
-        <div class="card-image-wrap">
+        <div class="exhibition-card-image-wrap">
           <img src="${finalImageUrl}" 
-               alt="${escapeHtmlIntl(recipe.title)}" class="card-img" loading="lazy"
+               alt="${escapeHtmlIntl(recipe.title)}" class="exhibition-card-img" loading="lazy"
                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=500';">
-          <div class="card-hover-overlay">
-            <div class="hover-info">
-              <span class="hover-time">${timeDisplay}</span>
-              <span class="hover-diff">${recipe.difficulty || 'Easy'} (${stepsCount} steps)</span>
-            </div>
-            <span class="hover-cta">View full recipe &rarr;</span>
-          </div>
-          <span class="card-source-badge">${escapeHtmlIntl(sourcePlatform)}</span>
+          <span class="exhibition-origin-badge">${escapeHtmlIntl(sourcePlatform)}</span>
+          <span class="exhibition-time-badge">${timeDisplay}</span>
         </div>
-        <div class="card-bottom">
-          <h3 class="card-title">${escapeHtmlIntl(recipe.title)}</h3>
-          <div class="card-meta-row">
-            <span class="card-meta-pill ${diffClass}">${recipe.difficulty || 'Easy'}</span>
-            <span class="card-meta-pill card-time-pill">${timeDisplay}</span>
-            <span class="card-meta-pill card-steps-pill">${stepsCount} steps</span>
+        <div class="exhibition-card-body">
+          <h3 class="exhibition-recipe-title">${escapeHtmlIntl(recipe.title)}</h3>
+          
+          <div class="exhibition-meta-row">
+            <span class="exhibition-meta-tag">${recipe.servings ? recipe.servings + ' servings' : '4 servings'}</span>
+            <span class="exhibition-meta-tag">${recipe.difficulty || 'Easy'}</span>
+            <span class="exhibition-meta-tag">${stepsCount} steps</span>
+          </div>
+
+          <div class="exhibition-raw-box">
+            <span class="exhibition-raw-title">Preparation Raw Ingredients (${rawIngs.length}):</span>
+            <div class="exhibition-raw-list">
+              ${previewRaw.map(ing => `<span class="exhibition-raw-item">• ${escapeHtmlIntl(ing)}</span>`).join('')}
+              ${remainingRawCount > 0 ? `<span class="exhibition-raw-item" style="color:#C48B47; font-weight:700;">+${remainingRawCount} more ingredients</span>` : ''}
+            </div>
+          </div>
+
+          <div class="exhibition-card-footer">
+            <span class="exhibition-portal-note">Published by <strong>${escapeHtmlIntl(sourcePlatform)}</strong></span>
+            <button class="btn-exhibition-open">View culinary article &rarr;</button>
           </div>
         </div>
       `;
@@ -647,10 +627,9 @@ const InternacionalModule = {
       finalImageUrl = 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800';
     }
 
-    // Estructura de libro de recetas abierto en dos páginas (Book Spread)
     body.innerHTML = `
       <div class="recipe-book-spread">
-        <!-- PÁGINA IZQUIERDA: PORTADA, MÉTRICAS E INGREDIENTES -->
+        <!-- PÁGINA IZQUIERDA: PORTADA, MÉTRICAS E INGREDIENTES RAW -->
         <div class="book-page book-page-left">
           <div class="modal-recipe-hero">
             <img src="${finalImageUrl}" 
@@ -692,7 +671,7 @@ const InternacionalModule = {
           <div class="modal-section modal-section-ingredients">
             <div class="modal-section-header">
               <h4 class="modal-section-title">Ingredients &amp; Measurements (${ingList.length})</h4>
-              <span class="modal-section-hint">Tested ingredients and ratios</span>
+              <span class="modal-section-hint">Tested raw ingredients and ratios</span>
             </div>
             <ul class="ingredients-list">
               ${ingredientsHtml || '<li class="ingredient-item"><span>Full ingredients available on the original web article.</span></li>'}
@@ -728,179 +707,11 @@ const InternacionalModule = {
       </div>
     `;
 
-    // Cero lag: scroll al tope y apertura en el siguiente frame de animación
     body.scrollTop = 0;
     requestAnimationFrame(() => {
       modal.classList.add('open');
       document.body.classList.add('modal-open');
     });
-  },
-
-  // =========================================================================
-  // SISTEMA DE FUENTES Y PORTALES INTERNACIONALES
-  // =========================================================================
-
-  async loadSourceFilter() {
-    try {
-      const res = await fetch('/api/recipes/sources?catalog=international');
-      if (!res.ok) throw new Error('Error fetching intl sources');
-      const data = await res.json();
-      this.state.sourcesData = data.sources || [];
-      this.renderSourceChips();
-    } catch (err) {
-      console.warn('Could not load intl sources:', err);
-      // Fallback: extraer fuentes del catálogo cargado
-      const domainMap = {};
-      for (const r of this.state.allRecipes) {
-        const domain = (r.sourcePlatform || 'International').trim();
-        domainMap[domain] = (domainMap[domain] || 0) + 1;
-      }
-      this.state.sourcesData = Object.entries(domainMap)
-        .map(([domain, count]) => ({ domain, count }))
-        .sort((a, b) => b.count - a.count);
-      this.renderSourceChips();
-    }
-  },
-
-  getBookMeta(domain) {
-    const d = (domain || '').trim().toLowerCase();
-    if (d.includes('allrecipes')) {
-      return {
-        title: 'Libro Allrecipes',
-        author: 'Allrecipes Kitchen',
-        themeClass: 'cookbook-theme-allrecipes',
-        badge: 'Classic'
-      };
-    }
-    if (d.includes('bbc')) {
-      return {
-        title: 'Libro BBC Good Food',
-        author: 'BBC Culinary Press',
-        themeClass: 'cookbook-theme-bbc',
-        badge: 'British'
-      };
-    }
-    if (d.includes('serious')) {
-      return {
-        title: 'Libro Serious Eats',
-        author: 'Serious Eats Lab',
-        themeClass: 'cookbook-theme-seriouseats',
-        badge: 'Science'
-      };
-    }
-    if (d.includes('tasty')) {
-      return {
-        title: 'Libro Tasty',
-        author: 'Tasty BuzzFeed',
-        themeClass: 'cookbook-theme-tasty',
-        badge: 'Viral'
-      };
-    }
-    return {
-      title: `Libro ${domain}`,
-      author: 'Global Culinary Press',
-      themeClass: '',
-      badge: 'Portal'
-    };
-  },
-
-  renderSourceChips() {
-    const container = document.getElementById('intl-source-chips-container');
-    const summaryText = document.getElementById('intl-source-summary-text');
-    if (!container) return;
-
-    if (this.state.sourcesData.length === 0) {
-      container.innerHTML = '<div class="source-loading-placeholder"><span>No international cookbooks found.</span></div>';
-      return;
-    }
-
-    container.innerHTML = this.state.sourcesData.map(src => {
-      const cleanDomain = (src.domain || '').trim().toLowerCase();
-      const isSelected = this.state.selectedSources && this.state.selectedSources.has(cleanDomain);
-      const meta = this.getBookMeta(src.domain);
-
-      return `
-        <div class="cookbook-card ${meta.themeClass} ${isSelected ? 'selected' : ''}" 
-             data-domain="${src.domain}" 
-             role="button"
-             tabindex="0"
-             aria-pressed="${isSelected ? 'true' : 'false'}"
-             title="${isSelected ? 'Deselect' : 'Select'} ${meta.title} (${src.count.toLocaleString()} recipes)">
-          <div class="cookbook-ribbon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <div>
-            <div class="cookbook-header">
-              <span class="cookbook-tag-mini">${meta.badge}</span>
-              <div class="cookbook-check-circle">
-                ${isSelected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
-              </div>
-            </div>
-            <h4 class="cookbook-title">${meta.title}</h4>
-            <p class="cookbook-author">${meta.author}</p>
-          </div>
-          <div class="cookbook-footer">
-            <span class="cookbook-count-badge">${src.count.toLocaleString()} recipes</span>
-            <span class="cookbook-status-badge">${isSelected ? 'Selected' : 'Unselected'}</span>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    container.querySelectorAll('.cookbook-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const domain = card.getAttribute('data-domain');
-        this.toggleSourceFilter(domain);
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const domain = card.getAttribute('data-domain');
-          this.toggleSourceFilter(domain);
-        }
-      });
-    });
-
-    if (summaryText) {
-      if (!this.state.selectedSources || this.state.selectedSources.size === 0) {
-        const total = this.state.sourcesData.reduce((s, x) => s + x.count, 0);
-        summaryText.innerHTML = `All books unselected (showing entire catalog of <strong>${total.toLocaleString()} recipes</strong>). Click books to filter.`;
-      } else {
-        const count = this.state.selectedSources.size;
-        const selectedRecipes = this.state.sourcesData
-          .filter(s => this.state.selectedSources.has(s.domain.trim().toLowerCase()))
-          .reduce((sum, s) => sum + s.count, 0);
-        summaryText.innerHTML = `Showing recipes from <strong>${count} book${count === 1 ? '' : 's'}</strong> (${selectedRecipes.toLocaleString()} recipes).`;
-      }
-    }
-  },
-
-  toggleSourceFilter(domain) {
-    const cleanDomain = (domain || '').trim().toLowerCase();
-    if (!this.state.selectedSources) {
-      this.state.selectedSources = new Set();
-    }
-    if (this.state.selectedSources.has(cleanDomain)) {
-      this.state.selectedSources.delete(cleanDomain);
-    } else {
-      this.state.selectedSources.add(cleanDomain);
-    }
-    this.renderSourceChips();
-    this.applyFilters();
-  },
-
-  selectAllSources() {
-    this.state.selectedSources = new Set(this.state.sourcesData.map(s => s.domain.trim().toLowerCase()));
-    this.renderSourceChips();
-    this.applyFilters();
-  },
-
-  deselectAllSources() {
-    this.state.selectedSources = new Set();
-    this.renderSourceChips();
-    this.applyFilters();
   }
 };
 

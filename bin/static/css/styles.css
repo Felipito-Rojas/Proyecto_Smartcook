@@ -6909,3 +6909,407 @@ h1, h2, h3, h4 {
   border: 1px solid #BFDBFE;
 }
 
+/* =========================================================================
+   SECCIÓN DE LIBRE EXHIBICIÓN - CUADRÍCULA COMPLETA Y SIN FILTROS DE DESPENSA
+   ========================================================================= */
+
+.intl-split-layout.full-exhibition {
+  display: block;
+  width: 100%;
+}
+
+.intl-recipes-grid.full-exhibition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.65rem;
+}
+
+/* BANNER DE SORTEO GASTRONÓMICO */
+.raffle-banner {
+  background: linear-gradient(135deg, #1C1917 0%, #292524 60%, #382A20 100%);
+  border: 1.5px solid rgba(230, 197, 148, 0.35);
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.6rem 2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.raffle-banner-info {
+  flex: 1 1 500px;
+}
+
+.raffle-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E6C594;
+  margin-bottom: 0.4rem;
+}
+
+.raffle-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #FAF7F2;
+  margin: 0 0 0.45rem 0;
+  line-height: 1.25;
+}
+
+.raffle-desc {
+  font-size: 0.92rem;
+  color: #D6CBC2;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.raffle-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btn-raffle-draw {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #E6C594 0%, #C49B66 100%);
+  color: #1A1512;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+  box-shadow: 0 4px 18px rgba(230, 197, 148, 0.4);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-raffle-draw:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 22px rgba(230, 197, 148, 0.55);
+}
+
+.btn-raffle-draw:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-raffle-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.3rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(230, 197, 148, 0.25);
+  color: #FAF7F2;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill, 999px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-raffle-shuffle:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #E6C594;
+  color: #FFFFFF;
+}
+
+/* TARJETAS RICAS DE EXHIBICIÓN CON INGREDIENTES CRUDOS */
+.exhibition-recipe-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-warm, #E8DFD5);
+  border-radius: var(--radius-lg, 14px);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(45, 30, 20, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.exhibition-recipe-card:hover {
+  transform: translateY(-4px);
+  border-color: #D6C2B0;
+  box-shadow: 0 14px 32px rgba(45, 30, 20, 0.12);
+}
+
+.exhibition-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #EDE6DD;
+}
+
+.exhibition-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exhibition-recipe-card:hover .exhibition-card-img {
+  transform: scale(1.05);
+}
+
+.exhibition-origin-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(26, 21, 18, 0.88);
+  backdrop-filter: blur(8px);
+  color: #E6C594;
+  border: 1px solid rgba(230, 197, 148, 0.4);
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.exhibition-time-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  color: #2D1E14;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.exhibition-card-content {
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.exhibition-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #1A1512;
+  line-height: 1.35;
+  margin: 0 0 0.65rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.7rem;
+}
+
+.exhibition-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.95rem;
+}
+
+.exhibition-meta-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill, 999px);
+  background: #F4EFEB;
+  color: #5C4B40;
+  border: 1px solid #E5DCD2;
+}
+
+.exhibition-meta-pill.diff-easy {
+  background: #EAF6ED;
+  color: #175228;
+  border-color: #C5E8CE;
+}
+
+.exhibition-meta-pill.diff-medium {
+  background: #FFF7ED;
+  color: #9A3412;
+  border-color: #FED7AA;
+}
+
+.exhibition-meta-pill.diff-hard {
+  background: #FEF2F2;
+  color: #991B1B;
+  border-color: #FECACA;
+}
+
+/* CAJA DE INGREDIENTES CRUDOS (RAW) EN LA TARJETA */
+.exhibition-raw-box {
+  background: #FAF7F2;
+  border: 1px solid #EBE3D7;
+  border-radius: 9px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+
+.exhibition-raw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(217, 203, 191, 0.6);
+  padding-bottom: 0.35rem;
+}
+
+.exhibition-raw-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7A6C63;
+}
+
+.exhibition-raw-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9C897E;
+}
+
+.exhibition-raw-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.exhibition-raw-item {
+  font-size: 0.82rem;
+  color: #382E28;
+  line-height: 1.35;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.exhibition-raw-bullet {
+  color: #C25E3E;
+  font-size: 0.75rem;
+}
+
+.exhibition-raw-text {
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.exhibition-raw-more {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #A84E33;
+  margin-top: 0.4rem;
+  text-align: right;
+}
+
+.exhibition-card-footer {
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+.btn-exhibition-view {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  background: #FAF7F2;
+  border: 1px solid #D9CBBF;
+  border-radius: 8px;
+  color: #2D1E14;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exhibition-recipe-card:hover .btn-exhibition-view {
+  background: #2D1E14;
+  color: #FAF7F2;
+  border-color: #2D1E14;
+}
+
+/* MODAL DE SORTEO GANADOR */
+.raffle-modal-content {
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 680px;
+  width: 90%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  animation: rafflePopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rafflePopIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.raffle-modal-header {
+  background: linear-gradient(135deg, #1C1917 0%, #2E251E 100%);
+  color: #FAF7F2;
+  padding: 1.25rem 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.raffle-modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  color: #E6C594;
+  margin: 0;
+}
+
+.raffle-modal-body {
+  padding: 1.6rem;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 992px) {
+  .intl-recipes-grid.full-exhibition-grid {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  }
+  .raffle-banner {
+    padding: 1.25rem 1.4rem;
+  }
+  .raffle-title {
+    font-size: 1.35rem;
+  }
+}
+
+
