@@ -38,7 +38,7 @@ public class SmartCookServer {
         System.out.println("===============================================================");
         System.out.println("  - Servidor Activo: http://localhost:" + port);
         System.out.println("  - Usuario Demo: chef_demo / Contraseña: cook1234");
-        System.out.println("  - Almacén de Datos: data/recipes.json (Listo para Scrapy / BD)");
+        System.out.println("  - Base de Datos: PostgreSQL (SMARTCOOKIA en localhost:5432) - 100% Nativo");
         System.out.println("  - Presione Ctrl+C para detener el servicio.");
         System.out.println("===============================================================");
     }

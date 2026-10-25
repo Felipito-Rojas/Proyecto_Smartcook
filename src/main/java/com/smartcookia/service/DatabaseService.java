@@ -246,7 +246,7 @@ public class DatabaseService {
         }
 
         if (maxTimeMinutes != null && maxTimeMinutes > 0 && maxTimeMinutes < 180) {
-            sql.append("AND (r.total_minutes <= ? AND r.total_minutes > 0) ");
+            sql.append("AND (COALESCE(r.total_minutes, 35) <= ?) ");
             params.add(maxTimeMinutes);
         }
 
@@ -313,7 +313,7 @@ public class DatabaseService {
         }
 
         if (maxTimeMinutes != null && maxTimeMinutes > 0 && maxTimeMinutes < 180) {
-            sql.append("AND (r.total_minutes <= ? AND r.total_minutes > 0) ");
+            sql.append("AND (COALESCE(r.total_minutes, 35) <= ?) ");
             params.add(maxTimeMinutes);
         }
 

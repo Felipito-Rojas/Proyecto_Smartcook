@@ -151,14 +151,30 @@ def procesar_archivos(conn, archivo_especifico=None):
     scraping_dir = root_dir / 'scraping_recetas'
     norm_dir = root_dir / 'Norm_App' / 'recetas_normalizadas'
 
+    ARCHIVOS_ES = [
+        'dereyes_recetas.json',
+        'gourmet_recetas.json',
+        'martita_recetas.json',
+        'directoalpaladar_recetas.json'
+    ]
+    ARCHIVOS_EN = [
+        'tasty_recetas.json',
+        'seriouseats_recetas.json',
+        'bbcgoodfood_recetas.json',
+        'allrecipes_recetas.json'
+    ]
+
     # Identificar archivos JSON disponibles en data/
     if archivo_especifico:
         archivos = [data_dir / archivo_especifico]
     else:
-        archivos = sorted(data_dir.glob('*.json'))
+        # Procesar primero los 4 de español y luego los 4 de inglés
+        archivos = [data_dir / f for f in (ARCHIVOS_ES + ARCHIVOS_EN) if (data_dir / f).exists()]
 
     print("\n========================================================")
     print(" 🚀 INICIANDO INSERCIÓN AUTOMÁTICA EN BASE DE DATOS")
+    print(f"    - Archivos en Español: {[f.name for f in archivos if f.name in ARCHIVOS_ES]}")
+    print(f"    - Archivos en Inglés:  {[f.name for f in archivos if f.name in ARCHIVOS_EN]}")
     print("========================================================")
 
     cursor = conn.cursor()
@@ -232,6 +248,8 @@ def procesar_archivos(conn, archivo_especifico=None):
             batch_scraped = scraped_data[i:i + BATCH_SIZE] if has_scraped else []
             batch_norm = norm_data[i:i + BATCH_SIZE] if has_norm else []
 
+            idioma = 'es' if filename in ARCHIVOS_ES else 'en'
+
             for idx_in_batch, r_item in enumerate(batch_raw):
                 s_item = batch_scraped[idx_in_batch] if batch_scraped else {}
                 n_item = batch_norm[idx_in_batch] if batch_norm else {}
@@ -249,12 +267,14 @@ def procesar_archivos(conn, archivo_especifico=None):
                 if fuente_key not in fuentes_cache:
                     cursor.execute(
                         f"""
-                        INSERT INTO {source_table} (name, url) 
-                        VALUES (%s, %s)
-                        ON CONFLICT (name, url) DO UPDATE SET name = EXCLUDED.name
+                        INSERT INTO {source_table} (name, url, language) 
+                        VALUES (%s, %s, %s)
+                        ON CONFLICT (name, url) DO UPDATE SET 
+                            name = EXCLUDED.name,
+                            language = EXCLUDED.language
                         RETURNING id
                         """,
-                        (fuente_key[0], fuente_key[1])
+                        (fuente_key[0], fuente_key[1], idioma)
                     )
                     fuente_id = cursor.fetchone()[0]
                     fuentes_cache[fuente_key] = fuente_id
@@ -301,9 +321,9 @@ def procesar_archivos(conn, archivo_especifico=None):
                     """
                     INSERT INTO recipe (
                         source_id, title, description, image_url, servings, 
-                        total_minutes, difficulty, category_id, raw_json_path
+                        total_minutes, difficulty, category_id, raw_json_path, language
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     ON CONFLICT (source_id, title) DO UPDATE SET
                         description = EXCLUDED.description,
                         image_url = EXCLUDED.image_url,
@@ -311,7 +331,8 @@ def procesar_archivos(conn, archivo_especifico=None):
                         total_minutes = EXCLUDED.total_minutes,
                         difficulty = EXCLUDED.difficulty,
                         category_id = EXCLUDED.category_id,
-                        raw_json_path = EXCLUDED.raw_json_path
+                        raw_json_path = EXCLUDED.raw_json_path,
+                        language = EXCLUDED.language
                     RETURNING id
                     """,
                     (
@@ -323,7 +344,8 @@ def procesar_archivos(conn, archivo_especifico=None):
                         total_minutos,
                         (dificultad or 'Media')[:50],
                         cat_id,
-                        str(raw_path.relative_to(root_dir))[:255]
+                        str(raw_path.relative_to(root_dir))[:255],
+                        idioma
                     )
                 )
                 recipe_id = cursor.fetchone()[0]
