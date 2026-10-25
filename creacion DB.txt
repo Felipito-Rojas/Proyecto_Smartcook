@@ -1,0 +1,136 @@
+/* ============================================================= */
+/*                    CREACION TABLAS                            */
+/* ============================================================= */
+
+
+/* 1. Fuentes (sitios web de origen) */
+CREATE TABLE IF NOT EXISTS source (
+    id   SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    url  VARCHAR(255) NOT NULL,
+    UNIQUE (name, url)
+);
+
+/* 2. Categorías de receta */
+CREATE TABLE IF NOT EXISTS category (
+    id   SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE
+);
+
+/* 3. Recetas (después de la primera fase de procesamiento) */
+CREATE TABLE IF NOT EXISTS recipe (
+    id            SERIAL PRIMARY KEY,
+    source_id     INTEGER,                 -- Se convertirá en FK en fase 2
+    title         VARCHAR(255) NOT NULL,
+    description   TEXT,
+    image_url     VARCHAR(255),
+    servings      INTEGER,                 -- número de porciones (puede ser NULL)
+    total_minutes INTEGER,                 -- prep + cocción (puede ser NULL)
+    difficulty    VARCHAR(50),              -- "Fácil", "Media", etc.
+    category_id   INTEGER,                 -- Se convertirá en FK en fase 2
+    raw_json_path VARCHAR(255) NOT NULL,   -- ruta al archivo JSON procesado
+    UNIQUE (source_id, title)
+);
+
+/* 4. Ingredientes crudos (texto tal cual del archivo) */
+CREATE TABLE IF NOT EXISTS ingredient_raw (
+    id        SERIAL PRIMARY KEY,
+    recipe_id INTEGER NOT NULL,            -- FK en fase 2
+    position  INTEGER NOT NULL,            -- orden en la lista
+    text      TEXT NOT NULL
+);
+
+/* 5. Pasos de preparación (texto tal cual) */
+CREATE TABLE IF NOT EXISTS step (
+    id        SERIAL PRIMARY KEY,
+    recipe_id INTEGER NOT NULL,            -- FK en fase 2
+    position  INTEGER NOT NULL,            -- número de paso
+    text      TEXT NOT NULL
+);
+
+/* 6. Ingredientes normalizados (resultado de la segunda fase) */
+CREATE TABLE IF NOT EXISTS ingredient_normalized (
+    id       SERIAL PRIMARY KEY,
+    recipe_id INTEGER NOT NULL,            -- FK en fase 2
+    name     VARCHAR(150) NOT NULL,
+    quantity NUMERIC,                      -- puede ser NULL
+    unit     VARCHAR(50),                  -- "g", "cdas", etc.
+    brand    VARCHAR(100),                 -- marca (opcional)
+    notes    TEXT,
+    UNIQUE (recipe_id, name, quantity, unit, brand)
+);
+
+/* 7. Términos extraídos en la normalización (adjetivos, unidades…) */
+CREATE TABLE IF NOT EXISTS term (
+    id         SERIAL PRIMARY KEY,
+    recipe_id  INTEGER NOT NULL,           -- FK en fase 2
+    token      VARCHAR(100) NOT NULL,
+    token_type VARCHAR(50) NOT NULL,
+    UNIQUE (recipe_id, token, token_type)
+);
+
+/* ============================================================= */
+/*                    RELACIONES (FK)                            */
+/* ============================================================= */
+
+/* 2.1  recipe → source */
+ALTER TABLE recipe
+    ADD CONSTRAINT fk_recipe_source
+    FOREIGN KEY (source_id)
+    REFERENCES source (id)
+    ON DELETE SET NULL;
+
+/* 2.2  recipe → category */
+ALTER TABLE recipe
+    ADD CONSTRAINT fk_recipe_category
+    FOREIGN KEY (category_id)
+    REFERENCES category (id)
+    ON DELETE SET NULL;
+
+/* 2.3  ingredient_raw → recipe */
+ALTER TABLE ingredient_raw
+    ADD CONSTRAINT fk_ingraw_recipe
+    FOREIGN KEY (recipe_id)
+    REFERENCES recipe (id)
+    ON DELETE CASCADE;
+
+/* 2.4  step → recipe */
+ALTER TABLE step
+    ADD CONSTRAINT fk_step_recipe
+    FOREIGN KEY (recipe_id)
+    REFERENCES recipe (id)
+    ON DELETE CASCADE;
+
+/* 2.5  ingredient_normalized → recipe */
+ALTER TABLE ingredient_normalized
+    ADD CONSTRAINT fk_ingnorm_recipe
+    FOREIGN KEY (recipe_id)
+    REFERENCES recipe (id)
+    ON DELETE CASCADE;
+
+/* 2.6  term → recipe */
+ALTER TABLE term
+    ADD CONSTRAINT fk_term_recipe
+    FOREIGN KEY (recipe_id)
+    REFERENCES recipe (id)
+    ON DELETE CASCADE;
+
+/* ============================================================= */
+/*                         ÍNDICES                               */
+/* ============================================================= */
+
+/* búsquedas por fuente */
+CREATE INDEX IF NOT EXISTS idx_recipe_source   ON recipe (source_id);
+
+/* buscar ingredientes crudos en orden */
+CREATE INDEX IF NOT EXISTS idx_ingraw_position ON ingredient_raw (recipe_id, position);
+
+/* buscar pasos en orden */
+CREATE INDEX IF NOT EXISTS idx_step_position   ON step (recipe_id, position);
+
+/* búsquedas rápidas por nombre de ingrediente normalizado */
+CREATE INDEX IF NOT EXISTS idx_ingnorm_name     ON ingredient_normalized (name);
+
+/* búsquedas por término */
+CREATE INDEX IF NOT EXISTS idx_term_token       ON term (token);
+
