@@ -202,7 +202,7 @@ public class ApiHandler implements HttpHandler {
         Integer maxStepsParam = null;
         String searchParam = null;
         int offset = 0;
-        int limit = 60;
+        int limit = 120;
 
         if (query != null) {
             for (String param : query.split("&")) {
@@ -228,7 +228,7 @@ public class ApiHandler implements HttpHandler {
                             try { offset = Integer.parseInt(v); } catch (NumberFormatException ignored) {}
                             break;
                         case "limit":
-                            try { limit = Math.min(Integer.parseInt(v), 2000); } catch (NumberFormatException ignored) {}
+                            try { limit = Math.min(Integer.parseInt(v), 5000); } catch (NumberFormatException ignored) {}
                             break;
                     }
                 }

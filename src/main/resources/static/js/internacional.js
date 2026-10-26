@@ -29,10 +29,11 @@ function escapeHtmlIntl(str) {
 
 const InternacionalModule = {
   state: {
-    allRecipes: [],           // Catálogo completo de recetas internacionales (~47.950 recetas en BD)
+    allRecipes: [],           // Catálogo cargado en memoria
     filteredRecipes: [],      // Recetas filtradas activas
     displayedCount: 0,        // Tarjetas visibles en la cuadrícula
-    pageSize: 30,             // Bloques de renderizado
+    pageSize: 36,             // Bloques de renderizado
+    totalOnServer: 0,         // Total real en PostgreSQL (47.951)
     searchQuery: '',          // Búsqueda textual en inglés
     sortAsc: true,            // Orden alfabético
     isLoading: false,
@@ -65,10 +66,32 @@ const InternacionalModule = {
       let debounceTimer;
       searchInput.addEventListener('input', (e) => {
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          this.state.searchQuery = normalizeTextIntl(e.target.value);
+        debounceTimer = setTimeout(async () => {
+          const val = normalizeTextIntl(e.target.value);
+          this.state.searchQuery = val;
+          if (val.length >= 3) {
+            try {
+              const res = await fetch(`/api/recipes/browse?catalog=international&q=${encodeURIComponent(val)}&limit=120`);
+              if (res.ok) {
+                const data = await res.json();
+                this.state.filteredRecipes = data.recipes || [];
+                this.state.displayedCount = 0;
+                const grid = document.getElementById('intl-recipes-grid-container');
+                if (grid) grid.innerHTML = '';
+                this.updateTotalCounter(data.total || this.state.filteredRecipes.length);
+                if (this.state.filteredRecipes.length === 0) {
+                  this.renderEmptyState();
+                } else {
+                  this.loadMoreCards();
+                }
+                return;
+              }
+            } catch (err) {
+              console.warn('Remote search error:', err);
+            }
+          }
           this.applyFilters();
-        }, 180);
+        }, 220);
       });
     }
 
@@ -179,24 +202,27 @@ const InternacionalModule = {
     this.showLoadingState();
 
     try {
-      const res = await fetch('/api/recipes?catalog=international');
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          this.state.allRecipes = data;
-          this.updateTotalCounter(data.length);
-          this.applyFilters();
-          this.state.isLoading = false;
-          return;
-        }
+      // 1. Cargar lote inicial con total real de PostgreSQL
+      const browseRes = await fetch('/api/recipes/browse?catalog=international&offset=0&limit=120');
+      if (browseRes.ok) {
+        const browseData = await browseRes.json();
+        this.state.allRecipes = browseData.recipes || [];
+        this.state.totalOnServer = browseData.total || this.state.allRecipes.length;
+        this.updateTotalCounter(this.state.totalOnServer);
+        this.applyFilters();
+        this.state.isLoading = false;
+        return;
       }
 
-      // Fallback a browse paginado
-      const browseRes = await fetch('/api/recipes/browse?catalog=international&offset=0&limit=100');
-      const browseData = await browseRes.json();
-      this.state.allRecipes = browseData.recipes || [];
-      this.updateTotalCounter(browseData.total || this.state.allRecipes.length);
-      this.applyFilters();
+      // Fallback
+      const res = await fetch('/api/recipes?catalog=international&limit=120');
+      if (res.ok) {
+        const data = await res.json();
+        this.state.allRecipes = Array.isArray(data) ? data : [];
+        this.state.totalOnServer = this.state.allRecipes.length;
+        this.updateTotalCounter(this.state.allRecipes.length);
+        this.applyFilters();
+      }
 
     } catch (err) {
       console.error('Error al cargar recetas internacionales:', err);
@@ -459,9 +485,30 @@ const InternacionalModule = {
   // RENDERIZADO DE TARJETAS DE GRAN EXHIBICIÓN CON INGREDIENTES RAW Y ORIGEN
   // =========================================================================
 
-  loadMoreCards() {
+  async loadMoreCards() {
     const grid = document.getElementById('intl-recipes-grid-container');
     if (!grid) return;
+
+    // Si ya mostramos lo que hay en memoria pero quedan más en PostgreSQL, traer siguiente bloque
+    if (this.state.displayedCount >= this.state.filteredRecipes.length && !this.state.searchQuery) {
+      if (this.state.allRecipes.length < this.state.totalOnServer) {
+        const loadMoreBtn = document.getElementById('intl-btn-load-more');
+        if (loadMoreBtn) loadMoreBtn.textContent = 'Loading more recipes from PostgreSQL...';
+        try {
+          const res = await fetch(`/api/recipes/browse?catalog=international&offset=${this.state.allRecipes.length}&limit=60`);
+          if (res.ok) {
+            const data = await res.json();
+            const newBatch = data.recipes || [];
+            if (newBatch.length > 0) {
+              this.state.allRecipes.push(...newBatch);
+              this.state.filteredRecipes.push(...newBatch);
+            }
+          }
+        } catch (e) {
+          console.warn('Error fetching more international recipes:', e);
+        }
+      }
+    }
 
     if (!grid._delegated) {
       grid.addEventListener('click', (e) => {
@@ -545,11 +592,13 @@ const InternacionalModule = {
     const loadMoreBtn = document.getElementById('intl-btn-load-more');
     const loadMoreWrap = document.getElementById('intl-load-more-wrapper');
     if (loadMoreWrap) {
-      if (this.state.displayedCount < this.state.filteredRecipes.length) {
+      const hasMoreLocally = this.state.displayedCount < this.state.filteredRecipes.length;
+      const hasMoreOnServer = !this.state.searchQuery && this.state.allRecipes.length < this.state.totalOnServer;
+      if (hasMoreLocally || hasMoreOnServer) {
         loadMoreWrap.style.display = 'block';
         if (loadMoreBtn) {
-          const remaining = this.state.filteredRecipes.length - this.state.displayedCount;
-          loadMoreBtn.textContent = `Load ${Math.min(this.state.pageSize, remaining)} more recipes (${remaining.toLocaleString()} remaining)`;
+          const remaining = (this.state.totalOnServer || this.state.filteredRecipes.length) - this.state.displayedCount;
+          loadMoreBtn.textContent = `Load more recipes (${Math.max(0, remaining).toLocaleString()} remaining)`;
         }
       } else {
         loadMoreWrap.style.display = 'none';

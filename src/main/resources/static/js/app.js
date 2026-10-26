@@ -54,10 +54,7 @@ const AppModule = {
     this.checkUrlParams();
     this.bindEvents();
     this.initScrollToTop();
-    await Promise.all([
-      this.loadRecipesCatalog(),
-      this.loadSourceFilter()
-    ]);
+    await this.loadRecipesCatalog();
   },
 
   loadUserInventory() {
@@ -367,29 +364,26 @@ const AppModule = {
     this.showLoadingState();
 
     try {
-      const res = await fetch('/api/recipes?catalog=es');
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          this.state.allRecipes = data;
-          this.state.totalOnServer = data.length;
-          this.updateTotalCounter(data.length);
-          this.applyFilters();
-          this.state.isLoading = false;
-          return;
-        }
+      // 1. Cargar lote inicial con total real de PostgreSQL
+      const browseRes = await fetch('/api/recipes/browse?catalog=es&offset=0&limit=120');
+      if (browseRes.ok) {
+        const browseData = await browseRes.json();
+        this.state.allRecipes = browseData.recipes || [];
+        this.state.totalOnServer = browseData.total || this.state.allRecipes.length;
+        this.updateTotalCounter(this.state.totalOnServer);
+        this.applyFilters();
+        this.state.isLoading = false;
+        return;
       }
 
-      // Fallback a browse si fuera necesario
-      const browseRes = await fetch('/api/recipes/browse?catalog=es&offset=0&limit=100');
-      const browseData = await browseRes.json();
-      this.state.allRecipes = browseData.recipes || [];
-      this.state.totalOnServer = browseData.total || this.state.allRecipes.length;
-      this.updateTotalCounter(this.state.totalOnServer);
-      this.applyFilters();
-
-      if (browseData.hasMore) {
-        this.fetchRemainingInBackground(100);
+      // Fallback
+      const res = await fetch('/api/recipes?catalog=es&limit=120');
+      if (res.ok) {
+        const data = await res.json();
+        this.state.allRecipes = Array.isArray(data) ? data : [];
+        this.state.totalOnServer = this.state.allRecipes.length;
+        this.updateTotalCounter(this.state.allRecipes.length);
+        this.applyFilters();
       }
 
     } catch (err) {
@@ -397,7 +391,7 @@ const AppModule = {
       const grid = document.getElementById('recipes-grid-container');
       if (grid) {
         grid.innerHTML = `
-          <div class="empty-results-box">
+          <div class="empty-results-box" style="grid-column: 1 / -1;">
             <div class="empty-icon">—</div>
             <h3>No se pudo cargar el recetario</h3>
             <p>Verifica que el servidor esté activo en el puerto 8080.</p>
@@ -410,38 +404,14 @@ const AppModule = {
     this.state.isLoading = false;
   },
 
-  async fetchRemainingInBackground(startOffset) {
-    let offset = startOffset;
-    const limit = 100;
-    let hasMore = true;
-
-    while (hasMore) {
-      try {
-        const res = await fetch(`/api/recipes/browse?catalog=es&offset=${offset}&limit=${limit}`);
-        const data = await res.json();
-        const batch = data.recipes || [];
-        if (batch.length === 0) break;
-
-        this.state.allRecipes.push(...batch);
-        hasMore = data.hasMore || false;
-        offset += limit;
-
-        this.updateTotalCounter(this.state.allRecipes.length);
-
-        if (!this.state.searchQuery && this.state.difficultyFilter === 'TODAS' && this.state.maxSteps >= 30 && this.state.pantryMode === 'ALL') {
-          this.state.filteredRecipes = [...this.state.allRecipes];
-          const countText = document.getElementById('results-count-text');
-          if (countText) countText.textContent = `${this.state.allRecipes.length} recetas listas`;
-        }
-      } catch (e) {
-        break;
-      }
-    }
-  },
-
   updateTotalCounter(count) {
+    const text = `${count.toLocaleString()} recetas en libre exhibición`;
+    const countEl = document.getElementById('results-count-text');
+    if (countEl) countEl.textContent = text;
+    const countToolbar = document.getElementById('results-count-text-toolbar');
+    if (countToolbar) countToolbar.textContent = text;
     const totalEl = document.getElementById('total-recipes-count');
-    if (totalEl) totalEl.textContent = count;
+    if (totalEl) totalEl.textContent = count.toLocaleString();
   },
 
   // =========================================================================
@@ -682,9 +652,30 @@ const AppModule = {
   // RENDERIZADO DE TARJETAS DE LIBRE EXHIBICIÓN (CON INGREDIENTES CRUDOS RAW)
   // =========================================================================
 
-  loadMoreCards() {
+  async loadMoreCards() {
     const grid = document.getElementById('recipes-grid-container');
     if (!grid) return;
+
+    // Si ya mostramos lo que hay en memoria pero quedan más en PostgreSQL, traer siguiente bloque
+    if (this.state.displayedCount >= this.state.filteredRecipes.length && !this.state.searchQuery) {
+      if (this.state.allRecipes.length < this.state.totalOnServer) {
+        const loadMoreBtn = document.getElementById('btn-load-more');
+        if (loadMoreBtn) loadMoreBtn.textContent = 'Cargando más recetas desde PostgreSQL...';
+        try {
+          const res = await fetch(`/api/recipes/browse?catalog=es&offset=${this.state.allRecipes.length}&limit=60`);
+          if (res.ok) {
+            const data = await res.json();
+            const newBatch = data.recipes || [];
+            if (newBatch.length > 0) {
+              this.state.allRecipes.push(...newBatch);
+              this.state.filteredRecipes.push(...newBatch);
+            }
+          }
+        } catch (e) {
+          console.warn('Error fetching more recipes:', e);
+        }
+      }
+    }
 
     if (!grid._delegated) {
       grid.addEventListener('click', (e) => {
@@ -782,11 +773,13 @@ const AppModule = {
     const loadMoreBtn = document.getElementById('btn-load-more');
     const loadMoreWrap = document.getElementById('load-more-wrapper');
     if (loadMoreWrap) {
-      if (this.state.displayedCount < this.state.filteredRecipes.length) {
+      const hasMoreLocally = this.state.displayedCount < this.state.filteredRecipes.length;
+      const hasMoreOnServer = !this.state.searchQuery && this.state.allRecipes.length < this.state.totalOnServer;
+      if (hasMoreLocally || hasMoreOnServer) {
         loadMoreWrap.style.display = 'block';
         if (loadMoreBtn) {
-          const remaining = this.state.filteredRecipes.length - this.state.displayedCount;
-          loadMoreBtn.textContent = `Cargar ${Math.min(this.state.pageSize, remaining)} recetas más (${remaining.toLocaleString()} restantes)`;
+          const remaining = (this.state.totalOnServer || this.state.filteredRecipes.length) - this.state.displayedCount;
+          loadMoreBtn.textContent = `Cargar más recetas (${Math.max(0, remaining).toLocaleString()} disponibles)`;
         }
       } else {
         loadMoreWrap.style.display = 'none';
@@ -811,21 +804,6 @@ const AppModule = {
     `;
 
     document.getElementById('btn-empty-draw')?.addEventListener('click', () => this.drawRaffle());
-  },
-          <span>Ver todas las recetas</span>
-        </button>
-      </div>
-    `;
-
-    const resetBtn = document.getElementById('btn-reset-all-filters');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        this.resetAllFilters();
-      });
-    }
-
-    const loadMoreWrap = document.getElementById('load-more-wrapper');
-    if (loadMoreWrap) loadMoreWrap.style.display = 'none';
   },
 
   resetAllFilters() {

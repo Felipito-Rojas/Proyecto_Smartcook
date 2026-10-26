@@ -7046,23 +7046,31 @@ h1, h2, h3, h4 {
   box-shadow: 0 14px 32px rgba(45, 30, 20, 0.12);
 }
 
-.exhibition-card-img-wrap {
+.exhibition-card-img-wrap,
+.exhibition-card-image-wrap {
   position: relative;
   width: 100%;
-  height: 200px;
+  min-height: 160px;
+  max-height: 290px;
   overflow: hidden;
   background: #EDE6DD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .exhibition-card-img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 160px;
+  max-height: 290px;
   object-fit: cover;
+  display: block;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .exhibition-recipe-card:hover .exhibition-card-img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .exhibition-origin-badge {
