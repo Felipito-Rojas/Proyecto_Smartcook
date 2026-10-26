@@ -8,12 +8,14 @@ import com.smartcookia.server.JsonUtil;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.sql.Array;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -450,7 +452,7 @@ public class DatabaseService {
                 list.add(new Ingredient(
                         "db_ing_" + (idx++),
                         displayName,
-                        displayName,
+                        cat,
                         cat,
                         inferUnit(rawName.toLowerCase())
                 ));
@@ -459,6 +461,204 @@ public class DatabaseService {
             System.err.println("❌ Error al consultar ingredientes de despensa en PostgreSQL: " + e.getMessage());
         }
         return list;
+    }
+
+    /**
+     * Motor de búsqueda y comparación de despensa sobre PostgreSQL con ingredientes normalizados.
+     * Cruza en milisegundos los ingredientes que tiene el usuario contra la base de datos
+     * completa de recetas en español o internacional.
+     */
+    public Map<String, Object> searchRecipesByPantry(List<String> userIngredients, String catalog, String matchFilter, Integer maxTimeMinutes, String difficulty, int limit, int offset) {
+        Map<String, Object> response = new HashMap<>();
+        List<Map<String, Object>> recipeResults = new ArrayList<>();
+        int total100 = 0;
+        int totalMissingOne = 0;
+        int totalFound = 0;
+
+        if (userIngredients == null || userIngredients.isEmpty()) {
+            response.put("recipes", recipeResults);
+            response.put("total", 0);
+            response.put("total100Percent", 0);
+            response.put("totalMissingOne", 0);
+            return response;
+        }
+
+        List<String> cleanPantry = new ArrayList<>();
+        for (String item : userIngredients) {
+            if (item != null && !item.trim().isEmpty()) {
+                cleanPantry.add(Ingredient.normalize(item.trim()));
+            }
+        }
+
+        if (cleanPantry.isEmpty()) {
+            response.put("recipes", recipeResults);
+            response.put("total", 0);
+            response.put("total100Percent", 0);
+            response.put("totalMissingOne", 0);
+            return response;
+        }
+
+        String lang = "es";
+        if ("international".equalsIgnoreCase(catalog) || "en".equalsIgnoreCase(catalog)) {
+            lang = "en";
+        }
+
+        StringBuilder sql = new StringBuilder();
+        sql.append("WITH user_pantry AS ( ");
+        sql.append("    SELECT unnest(?::varchar[]) AS p_item ");
+        sql.append("), ");
+        sql.append("matching_items AS ( ");
+        sql.append("    SELECT n.recipe_id, n.id as norm_id, n.name as norm_name ");
+        sql.append("    FROM ingredient_normalized n ");
+        sql.append("    JOIN recipe r ON r.id = n.recipe_id ");
+        sql.append("    WHERE (r.language = ? OR ? = 'all') ");
+        sql.append("      AND EXISTS ( ");
+        sql.append("          SELECT 1 FROM user_pantry up ");
+        sql.append("          WHERE n.name ILIKE '%' || up.p_item || '%' OR up.p_item ILIKE '%' || n.name || '%' ");
+        sql.append("      ) ");
+        sql.append("), ");
+        sql.append("candidate_recipes AS ( ");
+        sql.append("    SELECT mi.recipe_id, ");
+        sql.append("           count(DISTINCT mi.norm_id) as matched_count, ");
+        sql.append("           array_agg(DISTINCT mi.norm_name) as matched_names ");
+        sql.append("    FROM matching_items mi ");
+        sql.append("    GROUP BY mi.recipe_id ");
+        sql.append("), ");
+        sql.append("ranked_recipes AS ( ");
+        sql.append("    SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, ");
+        sql.append("           s.name as source_name, s.url as source_url, c.name as category_name, ");
+        sql.append("           count(DISTINCT all_n.id) as total_required, ");
+        sql.append("           cr.matched_count, ");
+        sql.append("           (count(DISTINCT all_n.id) - cr.matched_count) as missing_count, ");
+        sql.append("           ROUND((cr.matched_count::numeric / count(DISTINCT all_n.id)::numeric) * 100, 1) as match_percent, ");
+        sql.append("           cr.matched_names, ");
+        sql.append("           COALESCE((SELECT json_agg(ir.text ORDER BY ir.position) FROM ingredient_raw ir WHERE ir.recipe_id = r.id), '[]'::json) as raw_ings, ");
+        sql.append("           COALESCE((SELECT json_agg(DISTINCT n2.name) FROM ingredient_normalized n2 WHERE n2.recipe_id = r.id), '[]'::json) as all_norm_ings, ");
+        sql.append("           COALESCE((SELECT json_agg(st.text ORDER BY st.position) FROM step st WHERE st.recipe_id = r.id), '[]'::json) as instructions ");
+        sql.append("    FROM candidate_recipes cr ");
+        sql.append("    JOIN recipe r ON r.id = cr.recipe_id ");
+        sql.append("    LEFT JOIN source s ON r.source_id = s.id ");
+        sql.append("    LEFT JOIN category c ON r.category_id = c.id ");
+        sql.append("    JOIN ingredient_normalized all_n ON all_n.recipe_id = r.id ");
+        sql.append("    WHERE 1=1 ");
+
+        List<Object> filterParams = new ArrayList<>();
+        if (maxTimeMinutes != null && maxTimeMinutes > 0 && maxTimeMinutes < 180) {
+            sql.append("    AND (COALESCE(r.total_minutes, 35) <= ?) ");
+            filterParams.add(maxTimeMinutes);
+        }
+        if (difficulty != null && !difficulty.equalsIgnoreCase("TODAS") && !difficulty.trim().isEmpty()) {
+            sql.append("    AND LOWER(r.difficulty) = LOWER(?) ");
+            filterParams.add(difficulty.trim());
+        }
+
+        sql.append("    GROUP BY r.id, s.name, s.url, c.name, cr.matched_count, cr.matched_names ");
+        sql.append(") ");
+
+        sql.append("SELECT id, title, description, image_url, servings, total_minutes, difficulty, language, ");
+        sql.append("       source_name, source_url, category_name, total_required, matched_count, missing_count, ");
+        sql.append("       match_percent, matched_names, raw_ings, all_norm_ings, instructions, ");
+        sql.append("       COUNT(*) OVER() as full_count, ");
+        sql.append("       COUNT(CASE WHEN missing_count = 0 THEN 1 END) OVER() as full_100_count, ");
+        sql.append("       COUNT(CASE WHEN missing_count = 1 THEN 1 END) OVER() as full_missing_one_count ");
+        sql.append("FROM ranked_recipes ");
+        sql.append("WHERE 1=1 ");
+
+        if ("100".equalsIgnoreCase(matchFilter) || "ONLY_READY".equalsIgnoreCase(matchFilter)) {
+            sql.append("  AND missing_count = 0 ");
+        } else if ("MISSING_ONE".equalsIgnoreCase(matchFilter) || "ALMOST".equalsIgnoreCase(matchFilter)) {
+            sql.append("  AND missing_count = 1 ");
+        }
+
+        sql.append("ORDER BY missing_count ASC, match_percent DESC, matched_count DESC ");
+        sql.append("LIMIT ? OFFSET ?;");
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            Array pgArray = conn.createArrayOf("varchar", cleanPantry.toArray());
+            ps.setArray(1, pgArray);
+            ps.setString(2, lang);
+            ps.setString(3, catalog != null ? catalog : "es");
+
+            int paramIdx = 4;
+            for (Object p : filterParams) {
+                ps.setObject(paramIdx++, p);
+            }
+
+            int lim = limit > 0 ? Math.min(limit, 500) : 120;
+            int off = Math.max(0, offset);
+            ps.setInt(paramIdx++, lim);
+            ps.setInt(paramIdx++, off);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    totalFound = rs.getInt("full_count");
+                    total100 = rs.getInt("full_100_count");
+                    totalMissingOne = rs.getInt("full_missing_one_count");
+
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("id", rs.getInt("id"));
+                    item.put("title", rs.getString("title"));
+                    item.put("description", rs.getString("description"));
+                    item.put("imageUrl", rs.getString("image_url"));
+                    item.put("servings", rs.getInt("servings"));
+                    item.put("totalMinutes", rs.getInt("total_minutes"));
+                    item.put("difficulty", rs.getString("difficulty"));
+                    item.put("sourcePlatform", rs.getString("source_name"));
+                    item.put("sourceUrl", rs.getString("source_url"));
+                    item.put("category", rs.getString("category_name"));
+
+                    int totalReq = rs.getInt("total_required");
+                    int matchedCnt = rs.getInt("matched_count");
+                    int missingCnt = rs.getInt("missing_count");
+                    double matchPct = rs.getDouble("match_percent");
+
+                    item.put("totalIngredients", totalReq);
+                    item.put("matchedCount", matchedCnt);
+                    item.put("missingCount", missingCnt);
+                    item.put("matchScore", (int) Math.round(matchPct));
+                    item.put("matchPercentage", matchPct);
+                    item.put("is100Percent", missingCnt == 0 && matchedCnt > 0);
+                    item.put("isMissingOne", missingCnt == 1 && matchedCnt > 0);
+
+                    Array matchedArr = rs.getArray("matched_names");
+                    List<String> matchedNames = new ArrayList<>();
+                    if (matchedArr != null) {
+                        String[] arr = (String[]) matchedArr.getArray();
+                        matchedNames.addAll(Arrays.asList(arr));
+                    }
+                    item.put("matchedNormalizedIngredients", matchedNames);
+
+                    String rawIngsJson = rs.getString("raw_ings");
+                    List<String> rawIngs = JsonUtil.parseStringList(rawIngsJson);
+                    item.put("rawIngredients", rawIngs);
+                    item.put("ingredients", rawIngs); // compatibilidad
+
+                    String allNormJson = rs.getString("all_norm_ings");
+                    List<String> allNorm = JsonUtil.parseStringList(allNormJson);
+                    item.put("normalizedIngredients", allNorm);
+
+                    String instrJson = rs.getString("instructions");
+                    List<String> steps = JsonUtil.parseStringList(instrJson);
+                    item.put("instructions", steps);
+
+                    recipeResults.add(item);
+                }
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error en searchRecipesByPantry: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        response.put("recipes", recipeResults);
+        response.put("total", totalFound);
+        response.put("total100Percent", total100);
+        response.put("totalMissingOne", totalMissingOne);
+        response.put("limit", limit);
+        response.put("offset", offset);
+        return response;
     }
 
     private Recipe mapRowToRecipe(ResultSet rs) throws Exception {
@@ -521,15 +721,14 @@ public class DatabaseService {
     }
 
     private String inferCategory(String name) {
-        if (name.contains("pollo") || name.contains("carne") || name.contains("cerdo") || name.contains("vacuno") || name.contains("ternera") || name.contains("jamon") || name.contains("pavo")) return "Carnes y Aves";
-        if (name.contains("merluza") || name.contains("salmon") || name.contains("atun") || name.contains("bacalao") || name.contains("camaron") || name.contains("pescado") || name.contains("marisco")) return "Pescados y Mariscos";
-        if (name.contains("cebolla") || name.contains("tomate") || name.contains("ajo") || name.contains("zanahoria") || name.contains("pimiento") || name.contains("patata") || name.contains("papa") || name.contains("espinaca") || name.contains("lechuga") || name.contains("calabacin")) return "Verduras y Hortalizas";
-        if (name.contains("leche") || name.contains("queso") || name.contains("mantequilla") || name.contains("nata") || name.contains("crema") || name.contains("yogur")) return "Lácteos y Huevos";
-        if (name.contains("huevo")) return "Lácteos y Huevos";
-        if (name.contains("harina") || name.contains("arroz") || name.contains("pasta") || name.contains("fideo") || name.contains("espagueti") || name.contains("pan") || name.contains("lenteja") || name.contains("garbanzo")) return "Pastas, Arroces y Legumbres";
-        if (name.contains("aceite") || name.contains("vinagre") || name.contains("sal") || name.contains("pimienta") || name.contains("oregano") || name.contains("comino") || name.contains("perejil") || name.contains("albahaca") || name.contains("azucar")) return "Condimentos, Aceites y Especias";
-        if (name.contains("manzana") || name.contains("limon") || name.contains("naranja") || name.contains("platano") || name.contains("frutilla") || name.contains("fresa")) return "Frutas";
-        return "Despensa General";
+        if (name.contains("pollo") || name.contains("carne") || name.contains("cerdo") || name.contains("vacuno") || name.contains("ternera") || name.contains("jamon") || name.contains("pavo") || name.contains("tocino") || name.contains("salchicha") || name.contains("posta") || name.contains("lomo") || name.contains("cordero")) return "Proteínas";
+        if (name.contains("merluza") || name.contains("salmon") || name.contains("atun") || name.contains("bacalao") || name.contains("camaron") || name.contains("pescado") || name.contains("marisco") || name.contains("chorito") || name.contains("almeja") || name.contains("calamar")) return "Proteínas";
+        if (name.contains("cebolla") || name.contains("tomate") || name.contains("ajo") || name.contains("zanahoria") || name.contains("pimiento") || name.contains("patata") || name.contains("papa") || name.contains("espinaca") || name.contains("lechuga") || name.contains("calabacin") || name.contains("choclo") || name.contains("maiz") || name.contains("zapallo") || name.contains("apio") || name.contains("puerro") || name.contains("champinon") || name.contains("berenjena")) return "Verduras";
+        if (name.contains("leche") || name.contains("queso") || name.contains("mantequilla") || name.contains("nata") || name.contains("crema") || name.contains("yogur") || name.contains("huevo") || name.contains("yema") || name.contains("clara")) return "Lácteos";
+        if (name.contains("harina") || name.contains("arroz") || name.contains("pasta") || name.contains("fideo") || name.contains("espagueti") || name.contains("pan") || name.contains("lenteja") || name.contains("garbanzo") || name.contains("poroto") || name.contains("avena") || name.contains("levadura")) return "Despensa";
+        if (name.contains("aceite") || name.contains("vinagre") || name.contains("sal") || name.contains("pimienta") || name.contains("oregano") || name.contains("comino") || name.contains("perejil") || name.contains("albahaca") || name.contains("azucar") || name.contains("canela") || name.contains("curcuma") || name.contains("pimenton") || name.contains("aji")) return "Condimentos";
+        if (name.contains("manzana") || name.contains("limon") || name.contains("naranja") || name.contains("platano") || name.contains("frutilla") || name.contains("fresa") || name.contains("durazno") || name.contains("palta") || name.contains("uva") || name.contains("pera") || name.contains("pina") || name.contains("mango")) return "Frutas";
+        return "Despensa";
     }
 
     private String inferUnit(String name) {

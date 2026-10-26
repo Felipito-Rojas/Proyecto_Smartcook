@@ -177,7 +177,7 @@ public class ApiHandler implements HttpHandler {
             sendError(exchange, 405, "Método no permitido");
             return;
         }
-        List<Ingredient> list = IngredientCatalog.getAllIngredients();
+        List<Ingredient> list = DatabaseService.getInstance().getPantryIngredients("es");
         sendJson(exchange, 200, JsonUtil.toJson(list));
     }
 
@@ -268,6 +268,58 @@ public class ApiHandler implements HttpHandler {
             // Si hay filtros o paginación específicos, consultar con findFiltered en PostgreSQL
             List<Recipe> recipes = recipeService.findFiltered(catalog, sourcesList, maxTimeParam, maxStepsParam, searchParam, limit, offset);
             sendJson(exchange, 200, JsonUtil.toJson(recipes));
+
+        } else if (path.equals("/api/recipes/pantry-match") && ("POST".equalsIgnoreCase(method) || "GET".equalsIgnoreCase(method))) {
+            List<String> ingredients = new ArrayList<>();
+            String matchFilter = "ALL";
+            String catalog = catalogParam != null ? catalogParam : "es";
+            String difficulty = null;
+
+            if ("POST".equalsIgnoreCase(method)) {
+                String body = readBody(exchange);
+                if (body != null && !body.trim().isEmpty()) {
+                    Map<String, Object> req = JsonUtil.parseJsonObject(body);
+                    if (req.containsKey("ingredients")) {
+                        @SuppressWarnings("unchecked")
+                        List<String> list = (List<String>) req.get("ingredients");
+                        if (list != null) ingredients.addAll(list);
+                    }
+                    if (req.containsKey("matchFilter")) matchFilter = (String) req.get("matchFilter");
+                    if (req.containsKey("matchMode")) matchFilter = (String) req.get("matchMode");
+                    if (req.containsKey("catalog")) catalog = (String) req.get("catalog");
+                    if (req.containsKey("difficulty")) difficulty = (String) req.get("difficulty");
+                    if (req.containsKey("maxTime")) {
+                        try { maxTimeParam = ((Number) req.get("maxTime")).intValue(); } catch (Exception ignored) {}
+                    }
+                    if (req.containsKey("limit")) {
+                        try { limit = ((Number) req.get("limit")).intValue(); } catch (Exception ignored) {}
+                    }
+                    if (req.containsKey("offset")) {
+                        try { offset = ((Number) req.get("offset")).intValue(); } catch (Exception ignored) {}
+                    }
+                }
+            } else {
+                if (query != null) {
+                    for (String param : query.split("&")) {
+                        String[] kv = param.split("=", 2);
+                        if (kv.length == 2) {
+                            String k = kv[0].toLowerCase();
+                            String v = java.net.URLDecoder.decode(kv[1], StandardCharsets.UTF_8);
+                            if (k.equals("ingredients") || k.equals("pantry")) {
+                                ingredients.addAll(Arrays.asList(v.split(",")));
+                            } else if (k.equals("matchfilter") || k.equals("filter") || k.equals("mode")) {
+                                matchFilter = v;
+                            } else if (k.equals("difficulty")) {
+                                difficulty = v;
+                            }
+                        }
+                    }
+                }
+            }
+
+            Map<String, Object> pantryResult = recipeService.searchByPantry(ingredients, catalog, matchFilter, maxTimeParam, difficulty, limit, offset);
+            sendJson(exchange, 200, JsonUtil.toJson(pantryResult));
+            return;
 
         } else if (path.equals("/api/recipes/browse") && "GET".equalsIgnoreCase(method)) {
             List<String> sourcesList = null;

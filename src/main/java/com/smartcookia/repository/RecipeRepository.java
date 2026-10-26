@@ -168,6 +168,10 @@ public class RecipeRepository {
         return true;
     }
 
+    public Map<String, Object> searchByPantry(List<String> userIngredients, String catalog, String matchFilter, Integer maxTimeMinutes, String difficulty, int limit, int offset) {
+        return db.searchRecipesByPantry(userIngredients, catalog, matchFilter, maxTimeMinutes, difficulty, limit, offset);
+    }
+
     public int importFromJson(String jsonContent) {
         // Método conservado para compatibilidad con la interfaz
         return 0;

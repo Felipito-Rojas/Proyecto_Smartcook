@@ -7,6 +7,7 @@ import com.smartcookia.optimizer.RecipeOptimizer;
 import com.smartcookia.repository.RecipeRepository;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -128,5 +129,18 @@ public class RecipeService {
                 difficulty,
                 sortBy
         );
+    }
+
+    /**
+     * Búsqueda nativa de despensa en PostgreSQL con ingredientes normalizados.
+     */
+    public Map<String, Object> searchByPantry(List<String> userIngredients,
+                                             String catalog,
+                                             String matchFilter,
+                                             Integer maxTimeMinutes,
+                                             String difficulty,
+                                             int limit,
+                                             int offset) {
+        return repository.searchByPantry(userIngredients, catalog, matchFilter, maxTimeMinutes, difficulty, limit, offset);
     }
 }

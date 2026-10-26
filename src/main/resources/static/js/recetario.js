@@ -1,7 +1,7 @@
 /**
  * =========================================================================
  * SMARTCOOKIA 2.0 - GRAN RECETARIO DE LA DESPENSA (recetario.html)
- * SCRIPT COMPARADOR DE STRINGS DE ALTA PRECISIÓN PARA RECETAS EN ESPAÑOL
+ * ALGORITMO DE BÚSQUEDA Y COMPARACIÓN SOBRE INGREDIENTES NORMALIZADOS
  * =========================================================================
  */
 
@@ -14,40 +14,18 @@ function normalizeStr(text) {
     .trim();
 }
 
-// Limpia cantidades y unidades para aislar el nombre del ingrediente
-function cleanIngredientName(rawIng) {
-  if (!rawIng) return '';
-  let str = normalizeStr(rawIng);
-  // Eliminar números y fracciones
-  str = str.replace(/\b\d+(\/\d+)?\b/g, '');
-  // Eliminar medidas comunes en español
-  const units = [
-    'kg', 'kilos', 'kilo', 'gramos', 'gramo', 'gr', 'g', 'mg',
-    'litros', 'litro', 'l', 'ml', 'cc', 'taza', 'tazas',
-    'cucharada', 'cucharadas', 'cucharadita', 'cucharaditas', 'cda', 'cdta',
-    'pizca', 'pizcas', 'diente', 'dientes', 'unidad', 'unidades', 'chorrito',
-    'ramita', 'ramitas', 'hoja', 'hojas', 'vaso', 'vasos', 'bote', 'botes',
-    'lata', 'latas', 'paquete', 'paquetes', 'loncha', 'lonchas', 'rebanada',
-    'rebanadas', 'trozo', 'trozos', 'al gusto', 'opcional', 'fresco', 'picado',
-    'rallado', 'cortado', 'pelado', 'cocido', 'para freir', 'a temperatura ambiente'
-  ];
-  for (const unit of units) {
-    const reg = new RegExp(`\\b${unit}\\b`, 'gi');
-    str = str.replace(reg, '');
-  }
-  return str.replace(/\s+/g, ' ').trim();
-}
-
 const RecetarioModule = {
   state: {
-    userIngredients: [],        // Ingredientes en la despensa del usuario
-    allSpanishRecipes: [],      // Catálogo de recetas en español
-    processedRecipes: [],       // Recetas con cálculo de afinidad de strings
+    userIngredients: [],        // Ingredientes limpios seleccionados en sesión
+    processedRecipes: [],       // Recetas evaluadas por afinidad
     filteredRecipes: [],        // Recetas filtradas según pestaña activa
     activeMatchFilter: 'ALL',   // 'ALL' | '100' | 'ALMOST'
+    total100Count: 0,
+    totalMissingOneCount: 0,
     currentPageSpread: 1,       // Pliego actual del libro (1 pliego = 2 páginas)
-    recipesPerPageSpread: 6,    // 3 recetas en pág izquierda, 3 en pág derecha (aprovechando el espacio)
-    totalSpreads: 1
+    recipesPerPageSpread: 6,    // 3 recetas en pág izquierda, 3 en pág derecha
+    totalSpreads: 1,
+    isLoading: false
   },
 
   async init() {
@@ -57,8 +35,7 @@ const RecetarioModule = {
     this.loadUserPantry();
     this.bindEvents();
     this.renderPantrySummaryBar();
-    await this.loadSpanishRecipes();
-    this.executeStringComparator();
+    await this.fetchPantryMatchedRecipes();
     this.applyMatchFilter();
   },
 
@@ -82,133 +59,193 @@ const RecetarioModule = {
     if (!bar) return;
 
     if (this.state.userIngredients.length === 0) {
-      bar.innerHTML = `<span style="font-size: 0.8rem; color: #8C7B73; font-style: italic;">Sin ingredientes seleccionados (mostrando recetario completo).</span>`;
+      bar.innerHTML = `<span style="font-size: 0.8rem; color: #8C7B73; font-style: italic;">Sin ingredientes en despensa (mostrando recetas en español).</span>`;
       if (subtitle) {
-        subtitle.textContent = `Explorando todo el recetario en español. Agrega ingredientes desde tu despensa para ver compatibilidad.`;
+        subtitle.innerHTML = `Explorando recetario en español. Haz clic en <strong>«Modificar ingredientes»</strong> para registrar lo que tienes en casa.`;
       }
       return;
     }
 
     bar.innerHTML = this.state.userIngredients.map(ing => `
-      <span style="display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; background: #FFF1EE; border: 1px solid rgba(224,90,71,0.25); border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #A83827;">
+      <span style="display: inline-flex; align-items: center; padding: 0.2rem 0.65rem; background: #FFF1EE; border: 1px solid rgba(224,90,71,0.25); border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #A83827;">
         ${ing}
       </span>
     `).join('');
 
     if (subtitle) {
-      subtitle.innerHTML = `Comparando tus <strong>${this.state.userIngredients.length} ingredientes</strong> con el recetario en español.`;
-    }
-  },
-
-  async loadSpanishRecipes() {
-    try {
-      const res = await fetch('/api/recipes?catalog=es&limit=400');
-      if (!res.ok) throw new Error('Error al cargar recetas en español');
-      const data = await res.json();
-      this.state.allSpanishRecipes = Array.isArray(data) ? data : (data.recipes || []);
-    } catch (err) {
-      console.warn('Error al cargar recetas en español:', err);
-      this.state.allSpanishRecipes = [];
+      subtitle.innerHTML = `Comparando tus <strong>${this.state.userIngredients.length} ingredientes</strong> contra más de 16.800 recetas normalizadas en español.`;
     }
   },
 
   /**
-   * =========================================================================
-   * SCRIPT COMPARADOR DE STRINGS DE ALTA PRECISIÓN (IA)
-   * =========================================================================
-   * Cruza cada ingrediente seleccionado por el usuario con cada ingrediente
-   * de cada receta en español.
+   * Consulta el nuevo algoritmo de despensa en PostgreSQL
    */
-  executeStringComparator() {
-    const userTokens = this.state.userIngredients.map(ing => {
-      const clean = cleanIngredientName(ing);
-      return {
-        original: ing,
-        cleaned: clean,
-        tokens: clean.split(' ').filter(w => w.length > 2)
-      };
-    });
+  async fetchPantryMatchedRecipes() {
+    this.state.isLoading = true;
+    const leftSlot = document.getElementById('recipes-slot-left');
+    const rightSlot = document.getElementById('recipes-slot-right');
+    if (leftSlot) {
+      leftSlot.innerHTML = `<div style="text-align: center; padding: 3rem 1rem; color: #8A7B72;"><p style="font-size: 1rem; font-weight: 700;">Analizando despensa contra el recetario...</p></div>`;
+    }
+    if (rightSlot) rightSlot.innerHTML = '';
 
-    const evaluated = [];
-
-    for (const recipe of this.state.allSpanishRecipes) {
-      const rawRecipeIngs = recipe.ingredients || [];
-      if (rawRecipeIngs.length === 0) continue;
-
-      const matchedList = [];
-      const missingList = [];
-
-      for (const recipeIng of rawRecipeIngs) {
-        const cleanedRecipeIng = cleanIngredientName(recipeIng);
-        let isMatch = false;
-        let matchedUserToken = null;
-
-        // Comprobación de cruce de strings
-        for (const userItem of userTokens) {
-          // 1. Coincidencia directa de substring completa
-          if (cleanedRecipeIng.includes(userItem.cleaned) || userItem.cleaned.includes(cleanedRecipeIng)) {
-            isMatch = true;
-            matchedUserToken = userItem.original;
-            break;
-          }
-
-          // 2. Coincidencia de tokens clave (raíces de palabras)
-          for (const token of userItem.tokens) {
-            if (cleanedRecipeIng.includes(token)) {
-              isMatch = true;
-              matchedUserToken = userItem.original;
-              break;
-            }
-          }
-          if (isMatch) break;
-        }
-
-        if (isMatch) {
-          matchedList.push({
-            raw: recipeIng,
-            userIng: matchedUserToken
-          });
-        } else {
-          missingList.push(recipeIng);
-        }
+    // Si el usuario no tiene ingredientes, cargar recetas populares en español
+    if (this.state.userIngredients.length === 0) {
+      try {
+        const res = await fetch('/api/recipes/spanish?limit=120');
+        const list = await res.json();
+        this.state.processedRecipes = (Array.isArray(list) ? list : []).map(r => ({
+          recipe: r,
+          totalIngredients: (r.ingredients || []).length,
+          matchedCount: 0,
+          missingCount: (r.ingredients || []).length,
+          matchScore: 0,
+          is100Percent: false,
+          isMissingOne: false,
+          matchedNormalizedIngredients: [],
+          rawIngredients: r.ingredients || []
+        }));
+      } catch (err) {
+        console.warn('Error al cargar recetas base:', err);
+        this.state.processedRecipes = [];
       }
-
-      const totalCount = rawRecipeIngs.length;
-      const matchedCount = matchedList.length;
-      const missingCount = missingList.length;
-      const matchScore = totalCount > 0 ? Math.round((matchedCount / totalCount) * 100) : 0;
-
-      evaluated.push({
-        recipe,
-        totalIngredients: totalCount,
-        matchedCount,
-        missingCount,
-        matchedList,
-        missingList,
-        matchScore,
-        is100Percent: missingCount === 0 && matchedCount > 0,
-        isMissingOne: missingCount === 1 && matchedCount > 0
-      });
+      this.state.isLoading = false;
+      return;
     }
 
-    // Ordenar con prioridad:
-    // 1. Recetas 100% listas
-    // 2. Recetas con falta de 1 ingrediente
-    // 3. Mayor número de coincidencias y mayor porcentaje
-    evaluated.sort((a, b) => {
-      if (a.is100Percent && !b.is100Percent) return -1;
-      if (!a.is100Percent && b.is100Percent) return 1;
+    try {
+      // Llamar al endpoint /api/recipes/pantry-match
+      const res = await fetch('/api/recipes/pantry-match', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ingredients: this.state.userIngredients,
+          matchFilter: 'ALL',
+          catalog: 'es',
+          limit: 300
+        })
+      });
 
-      if (a.isMissingOne && !b.isMissingOne) return -1;
-      if (!a.isMissingOne && b.isMissingOne) return 1;
+      if (!res.ok) throw new Error('Error al consultar /api/recipes/pantry-match');
+      const data = await res.json();
+      const rawList = Array.isArray(data) ? data : (data.recipes || []);
 
-      if (b.matchedCount !== a.matchedCount) {
-        return b.matchedCount - a.matchedCount;
+      this.state.total100Count = data.total100Percent || 0;
+      this.state.totalMissingOneCount = data.totalMissingOne || 0;
+
+      this.state.processedRecipes = rawList.map(item => {
+        // Envolver en formato homogéneo para la vista
+        const recipeObj = {
+          id: String(item.id),
+          title: item.title,
+          description: item.description,
+          imageUrl: item.imageUrl,
+          sourcePlatform: item.sourcePlatform || 'Recetario Tradicional',
+          sourceUrl: item.sourceUrl,
+          totalTimeMinutes: item.totalMinutes || 30,
+          prepTimeMinutes: item.prepTimeMinutes || 15,
+          difficulty: item.difficulty || 'Media',
+          servings: item.servings || 4,
+          ingredients: item.rawIngredients || item.ingredients || [],
+          rawIngredients: item.rawIngredients || item.ingredients || [],
+          normalizedIngredients: item.normalizedIngredients || [],
+          instructions: item.instructions || []
+        };
+
+        return {
+          recipe: recipeObj,
+          totalIngredients: item.totalIngredients || recipeObj.ingredients.length,
+          matchedCount: item.matchedCount || 0,
+          missingCount: item.missingCount !== undefined ? item.missingCount : Math.max(0, (item.totalIngredients || 0) - (item.matchedCount || 0)),
+          matchScore: item.matchScore || Math.round(item.matchPercentage || 0),
+          is100Percent: Boolean(item.is100Percent),
+          isMissingOne: Boolean(item.isMissingOne),
+          matchedNormalizedIngredients: item.matchedNormalizedIngredients || [],
+          rawIngredients: recipeObj.rawIngredients
+        };
+      });
+
+      this.updateFilterButtonsBadges();
+
+    } catch (err) {
+      console.warn('Fallo en búsqueda remota de despensa, usando fallback local:', err);
+      await this.fallbackClientComparator();
+    } finally {
+      this.state.isLoading = false;
+    }
+  },
+
+  /**
+   * Fallback de comparación en cliente cruzando ingredientes normalizados
+   */
+  async fallbackClientComparator() {
+    try {
+      const res = await fetch('/api/recipes/spanish?limit=250');
+      const recipes = await res.json();
+      const userNorms = this.state.userIngredients.map(normalizeStr).filter(Boolean);
+
+      const evaluated = [];
+      for (const r of (Array.isArray(recipes) ? recipes : [])) {
+        const normIngs = (r.normalizedIngredients && r.normalizedIngredients.length > 0)
+          ? r.normalizedIngredients
+          : (r.ingredients || []).map(normalizeStr);
+
+        if (normIngs.length === 0) continue;
+
+        const matchedNorms = [];
+        for (const norm of normIngs) {
+          const nClean = normalizeStr(norm);
+          const hasMatch = userNorms.some(u => nClean.includes(u) || u.includes(nClean));
+          if (hasMatch) {
+            matchedNorms.push(norm);
+          }
+        }
+
+        const total = normIngs.length;
+        const matched = matchedNorms.length;
+        const missing = total - matched;
+        const score = total > 0 ? Math.round((matched / total) * 100) : 0;
+
+        evaluated.push({
+          recipe: r,
+          totalIngredients: total,
+          matchedCount: matched,
+          missingCount: missing,
+          matchScore: score,
+          is100Percent: missing === 0 && matched > 0,
+          isMissingOne: missing === 1 && matched > 0,
+          matchedNormalizedIngredients: matchedNorms,
+          rawIngredients: r.ingredients || []
+        });
       }
-      return b.matchScore - a.matchScore;
-    });
 
-    this.state.processedRecipes = evaluated;
+      evaluated.sort((a, b) => {
+        if (a.is100Percent && !b.is100Percent) return -1;
+        if (!a.is100Percent && b.is100Percent) return 1;
+        if (a.isMissingOne && !b.isMissingOne) return -1;
+        if (!a.isMissingOne && b.isMissingOne) return 1;
+        return b.matchScore - a.matchScore;
+      });
+
+      this.state.processedRecipes = evaluated;
+      this.updateFilterButtonsBadges();
+    } catch (e) {
+      this.state.processedRecipes = [];
+    }
+  },
+
+  updateFilterButtonsBadges() {
+    const btn100 = document.querySelector('#recetario-filter-capsule [data-match="100"]');
+    const btnAlmost = document.querySelector('#recetario-filter-capsule [data-match="ALMOST"]');
+    const btnAll = document.querySelector('#recetario-filter-capsule [data-match="ALL"]');
+
+    const c100 = this.state.processedRecipes.filter(r => r.is100Percent).length;
+    const cAlmost = this.state.processedRecipes.filter(r => r.isMissingOne).length;
+    const cAll = this.state.processedRecipes.length;
+
+    if (btn100) btn100.innerHTML = `⭐ 100% Preparables (${c100})`;
+    if (btnAlmost) btnAlmost.innerHTML = `⚡ Falta 1 Ingrediente (${cAlmost})`;
+    if (btnAll) btnAll.innerHTML = `Todas con Coincidencias (${cAll})`;
   },
 
   applyMatchFilter() {
@@ -241,14 +278,13 @@ const RecetarioModule = {
     const spreadIdx = this.state.currentPageSpread;
     const totalSpreads = this.state.totalSpreads;
 
-    // Números de página del libro (pág 1, pág 2, etc.)
     const leftNum = (spreadIdx - 1) * 2 + 1;
     const rightNum = leftNum + 1;
     if (leftPageNum) leftPageNum.textContent = `Pág. ${leftNum}`;
     if (rightPageNum) rightPageNum.textContent = `Pág. ${rightNum}`;
 
     if (indicator) {
-      indicator.textContent = `Pliego ${spreadIdx} de ${totalSpreads} (${this.state.filteredRecipes.length} recetas en español)`;
+      indicator.textContent = `Pliego ${spreadIdx} de ${totalSpreads} (${this.state.filteredRecipes.length} recetas)`;
     }
 
     if (prevBtn) prevBtn.disabled = (spreadIdx <= 1);
@@ -257,7 +293,6 @@ const RecetarioModule = {
     const startIndex = (spreadIdx - 1) * this.state.recipesPerPageSpread;
     const spreadRecipes = this.state.filteredRecipes.slice(startIndex, startIndex + this.state.recipesPerPageSpread);
 
-    // Dividir en 3 para página izquierda y 3 para página derecha (aprovechando el espacio)
     const leftRecipes = spreadRecipes.slice(0, 3);
     const rightRecipes = spreadRecipes.slice(3, 6);
 
@@ -284,11 +319,6 @@ const RecetarioModule = {
     });
   },
 
-  /**
-   * Renderiza una receta en el libro.
-   * ADAPTABILIDAD REQUERIDA POR EL USUARIO:
-   * "si no tiene imagen, que sea adaptable y que no salga y solo se muestre texto"
-   */
   renderRecipeBookCard(item) {
     const r = item.recipe;
     const hasValidImage = Boolean(r.imageUrl && r.imageUrl.trim().length > 0);
@@ -296,20 +326,20 @@ const RecetarioModule = {
 
     let matchPillHtml = '';
     if (item.is100Percent) {
-      matchPillHtml = `<span class="recipe-match-pill match-100">✓ 100% en tu Despensa</span>`;
+      matchPillHtml = `<span class="recipe-match-pill match-100" style="background:#2E7D32; color:#fff; font-weight:800;">⭐ 100% en tu Despensa</span>`;
     } else if (item.isMissingOne) {
-      matchPillHtml = `<span class="recipe-match-pill match-almost">! Falta 1 Ingrediente</span>`;
+      matchPillHtml = `<span class="recipe-match-pill match-almost" style="background:#D97706; color:#fff; font-weight:800;">⚡ Falta 1 Ingrediente</span>`;
     } else {
-      matchPillHtml = `<span class="recipe-match-pill match-partial">${item.matchedCount} de ${item.totalIngredients} ingredientes</span>`;
+      matchPillHtml = `<span class="recipe-match-pill match-partial">${item.matchedCount} de ${item.totalIngredients} (${item.matchScore}%)</span>`;
     }
 
-    const platform = r.sourcePlatform || 'Recetario Tradicional';
-    const timeDisplay = r.totalTimeMinutes ? `${r.totalTimeMinutes} min` : 'Tiempo medio';
+    const platform = r.sourcePlatform || 'Cocina Tradicional';
+    const timeDisplay = r.totalTimeMinutes ? `${r.totalTimeMinutes} min` : '35 min';
     const stepsCount = (r.instructions || []).length;
 
-    // Resumen de ingredientes coincidentes
-    const matchedNames = item.matchedList.slice(0, 3).map(m => m.userIng || cleanIngredientName(m.raw)).join(', ');
-    const matchedNote = matchedNames.length > 0 ? `Tienes: <strong>${matchedNames}</strong>` : '';
+    // Resumen de ingredientes coincidentes en despensa
+    const matchedNames = (item.matchedNormalizedIngredients || []).slice(0, 4).join(', ');
+    const matchedNote = matchedNames.length > 0 ? `<p style="font-size: 0.76rem; color: #4A3E37; margin: 0 0 0.4rem 0;">En despensa: <strong>${matchedNames}</strong></p>` : '';
 
     return `
       <div class="book-recipe-card ${isTextOnlyClass}" data-recipe-id="${r.id}" title="Haz clic para abrir receta completa">
@@ -325,11 +355,11 @@ const RecetarioModule = {
               ${matchPillHtml}
             </div>
             <h4 class="book-recipe-title">${r.title}</h4>
-            ${matchedNote ? `<p style="font-size: 0.76rem; color: #4A3E37; margin: 0 0 0.4rem 0;">${matchedNote}</p>` : ''}
+            ${matchedNote}
           </div>
           <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; color: #8A7B72; border-top: 1px dashed rgba(0,0,0,0.08); padding-top: 0.4rem; margin-top: 0.3rem;">
             <span>${timeDisplay} &bull; ${stepsCount} pasos</span>
-            <span style="color: var(--color-primary); font-weight: 700;">Abrir receta &rarr;</span>
+            <span style="color: var(--color-primary); font-weight: 700;">Ver preparación &rarr;</span>
           </div>
         </div>
       </div>
@@ -397,7 +427,7 @@ const RecetarioModule = {
   },
 
   openRecipeDetailModal(recipeId) {
-    const item = this.state.processedRecipes.find(p => p.recipe.id === recipeId);
+    const item = this.state.processedRecipes.find(p => p.recipe.id === String(recipeId));
     if (!item) return;
 
     const r = item.recipe;
@@ -415,35 +445,33 @@ const RecetarioModule = {
     const servings = r.servings ? `${r.servings} porciones` : '4 personas';
     const difficulty = r.difficulty || 'Media';
 
-    // Encabezado estándar
     if (tagEl) tagEl.textContent = `${platform} • Recetario en Español`;
     if (titleEl) titleEl.textContent = r.title || 'Receta en Español';
     if (subtitleEl) {
-      subtitleEl.textContent = `${totalTime} de preparación • ${difficulty} • ${(r.ingredients || []).length} ingredientes requeridos`;
+      subtitleEl.textContent = `${totalTime} de preparación • ${difficulty} • ${item.totalIngredients} ingredientes requeridos`;
     }
 
     // Banner de afinidad con la despensa
     let affinityBannerHtml = '';
     if (item.is100Percent) {
       affinityBannerHtml = `
-        <div class="recetario-affinity-banner affinity-100">
-          <span>✓ ¡100% Preparable! Tienes todos los ingredientes necesarios en tu despensa.</span>
-          <span style="font-size: 0.74rem; text-transform: uppercase; background: #2E7D32; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px;">Listo para cocinar</span>
+        <div class="recetario-affinity-banner affinity-100" style="background: #E8F5E9; border-color: #81C784;">
+          <span style="color: #1B5E20; font-weight: 700;">⭐ ¡100% Preparable! Tienes todos los ingredientes necesarios en tu despensa.</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #2E7D32; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 800;">Listo para cocinar</span>
         </div>
       `;
     } else if (item.isMissingOne) {
-      const missingName = item.missingList[0] || '1 ingrediente';
       affinityBannerHtml = `
-        <div class="recetario-affinity-banner affinity-almost">
-          <span>! Casi lista: Te falta únicamente <strong>${missingName}</strong> para completarla.</span>
-          <span style="font-size: 0.74rem; text-transform: uppercase; background: #E68A00; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px;">Falta 1</span>
+        <div class="recetario-affinity-banner affinity-almost" style="background: #FFF8E1; border-color: #FFE082;">
+          <span style="color: #795548; font-weight: 700;">⚡ ¡Casi lista! Te falta únicamente 1 ingrediente para completarla.</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #D97706; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 800;">Falta 1</span>
         </div>
       `;
     } else {
       affinityBannerHtml = `
         <div class="recetario-affinity-banner affinity-partial">
-          <span>Coincidencia con tu despensa: Tienes <strong>${item.matchedCount} de ${item.totalIngredients}</strong> ingredientes requeridos.</span>
-          <span style="font-size: 0.74rem; text-transform: uppercase; background: #8C7B73; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px;">${item.matchScore}% Afin</span>
+          <span>Coincidencia con tu despensa: Tienes <strong>${item.matchedCount} de ${item.totalIngredients}</strong> ingredientes requeridos (${item.matchScore}%).</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #8C7B73; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 800;">${item.matchScore}% Afin</span>
         </div>
       `;
     }
@@ -456,14 +484,22 @@ const RecetarioModule = {
       </div>
     ` : '';
 
-    // Lista de ingredientes enriquecida
-    const ingsList = r.ingredients || [];
-    const ingredientsHtml = ingsList.length > 0 ? ingsList.map(ing => {
-      const isMatched = item.matchedList.some(m => m.raw === ing);
+    // Cruce de ingredientes crudos de la preparación vs despensa
+    const ingsList = r.rawIngredients || r.ingredients || [];
+    const userTokens = this.state.userIngredients.map(normalizeStr);
+    const matchedNorms = (item.matchedNormalizedIngredients || []).map(normalizeStr);
+
+    const ingredientsHtml = ingsList.length > 0 ? ingsList.map(rawText => {
+      const cleanText = normalizeStr(rawText);
+      const isMatched = matchedNorms.some(n => cleanText.includes(n) || n.includes(cleanText)) ||
+                        userTokens.some(u => cleanText.includes(u));
+
       return `
         <li class="recetario-ing-item ${isMatched ? 'in-pantry' : 'missing'}">
-          <span class="ing-text">${ing}</span>
-          <span class="ing-status-tag">${isMatched ? '✓ En despensa' : 'Por conseguir'}</span>
+          <span class="ing-text">${rawText}</span>
+          <span class="ing-status-tag" style="padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; ${isMatched ? 'background: #E8F5E9; color: #2E7D32;' : 'background: #FFEBEE; color: #C62828;'}">
+            ${isMatched ? '✓ En despensa' : 'Por conseguir'}
+          </span>
         </li>
       `;
     }).join('') : '<li class="recetario-ing-item missing"><span class="ing-text">Consultar ingredientes en el recetario</span></li>';
@@ -485,7 +521,6 @@ const RecetarioModule = {
     body.innerHTML = `
       ${affinityBannerHtml}
 
-      <!-- Métricas Clave de la Receta -->
       <div class="recetario-metrics-row">
         <div class="recetario-metric-badge">
           <span class="metric-label">Tiempo Total</span>
@@ -507,12 +542,10 @@ const RecetarioModule = {
 
       ${heroImageHtml}
 
-      <!-- Cuadrícula en dos columnas con fondo habitual -->
       <div class="recetario-detail-grid">
-        <!-- Columna Izquierda: Ingredientes -->
         <div class="recetario-detail-column">
           <h4 class="recetario-column-title">
-            <span>Ingredientes</span>
+            <span>Ingredientes de Preparación</span>
             <span style="font-size: 0.76rem; font-weight: 600; color: #8C7B73;">${ingsList.length} items</span>
           </h4>
           <ul class="recetario-ingredients-list">
@@ -520,7 +553,6 @@ const RecetarioModule = {
           </ul>
         </div>
 
-        <!-- Columna Derecha: Preparación Paso a Paso -->
         <div class="recetario-detail-column">
           <h4 class="recetario-column-title">
             <span>Preparación Paso a Paso</span>
