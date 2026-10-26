@@ -913,23 +913,9 @@ h1, h2, h3, h4 {
   right: 1.5rem;
 }
 
-/* Barra de Navegación Editorial del Slider (Deck) */
+/* Barra de Navegación Editorial del Slider (Deck) - Ocultada a petición */
 .hero-slider-nav-deck {
-  position: absolute;
-  bottom: 0.85rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: rgba(253, 251, 247, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 0.35rem 0.55rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(212, 163, 115, 0.35);
-  box-shadow: 0 6px 20px rgba(45, 30, 20, 0.08);
+  display: none !important;
 }
 
 .slider-nav-tab {
