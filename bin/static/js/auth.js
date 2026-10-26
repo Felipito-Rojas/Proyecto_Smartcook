@@ -14,6 +14,7 @@ const AuthModule = {
   init() {
     this.bindEvents();
     this.checkSession();
+    this.setupPergaminoTriggers();
   },
 
   bindEvents() {
@@ -666,6 +667,57 @@ const AuthModule = {
     if (widget) widget.style.display = 'flex';
     if (userName) userName.textContent = this.currentUser.username;
     if (userAvatar) userAvatar.textContent = this.currentUser.username.charAt(0).toUpperCase();
+
+    // Si estamos en login.html y hay usuario activo, renderizar la tarjeta de perfil activa con glassmorfismo 50%
+    if (window.location.pathname.includes('login.html')) {
+      const card = document.querySelector('.auth-page-card');
+      if (card && !card.querySelector('.profile-active-card')) {
+        const initial = (this.currentUser.username || 'C').charAt(0).toUpperCase();
+        const role = this.currentUser.isGuest ? 'Invitado de Honor' : 'Chef Gourmet Registrado';
+        const pantryCount = this._getPantryCount();
+
+        card.innerHTML = `
+          <div class="profile-active-card">
+            <div class="profile-avatar-large">${initial}</div>
+            <span class="profile-role-badge">${role}</span>
+            <h2 class="profile-user-name">${this.currentUser.username}</h2>
+            <p class="profile-user-email">${this.currentUser.email || 'Sesión activa en tu navegador'}</p>
+
+            <div class="profile-stats-grid">
+              <div class="profile-stat-box">
+                <span class="profile-stat-num">${pantryCount}</span>
+                <span class="profile-stat-lbl">Ingredientes en Despensa</span>
+              </div>
+              <div class="profile-stat-box">
+                <span class="profile-stat-num">16.822</span>
+                <span class="profile-stat-lbl">Recetas en Español</span>
+              </div>
+            </div>
+
+            <div class="profile-actions-strip">
+              <a href="despensa.html" class="btn-profile-primary">
+                <span>Ir a Mi Despensa IA</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="recetario.html" class="btn-profile-secondary">
+                <span>Abrir Gran Recetario</span>
+              </a>
+              <button type="button" class="btn-profile-logout" id="btn-page-logout">
+                Cerrar Sesión
+              </button>
+            </div>
+          </div>
+        `;
+
+        const btnLogout = card.querySelector('#btn-page-logout');
+        if (btnLogout) {
+          btnLogout.addEventListener('click', () => {
+            this.logout();
+            window.location.reload();
+          });
+        }
+      }
+    }
   },
 
   logout(silent = false) {
@@ -717,6 +769,305 @@ const AuthModule = {
       AppModule.showToast(message, type);
     } else if (typeof DespensaModule !== 'undefined' && DespensaModule.showToast) {
       DespensaModule.showToast(message, type);
+    } else {
+      // Fallback nativo si no hay módulo de toast cargado
+      let rack = document.getElementById('toast-container');
+      if (!rack) {
+        rack = document.createElement('div');
+        rack.id = 'toast-container';
+        rack.className = 'toast-notifications-rack';
+        document.body.appendChild(rack);
+      }
+      const toast = document.createElement('div');
+      toast.className = `toast-notification ${type}`;
+      toast.textContent = message;
+      rack.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  },
+
+  // =========================================================================
+  // SISTEMA DESPLEGABLE TIPO PERGAMINO GLASSMÓRFICO (ANCHO DEL 50%)
+  // =========================================================================
+
+  setupPergaminoTriggers() {
+    // Interceptar enlaces de "MI CUENTA" en cualquier página
+    document.querySelectorAll('a[href="login.html"], .nav-item[href="login.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (!window.location.pathname.endsWith('login.html')) {
+          e.preventDefault();
+          this.openPergamino();
+        }
+      });
+    });
+
+    // Clic en el widget de perfil del usuario logueado en la cabecera
+    const userWidget = document.getElementById('user-profile-widget');
+    if (userWidget) {
+      userWidget.style.cursor = 'pointer';
+      userWidget.title = 'Abrir perfil de cuenta';
+      userWidget.addEventListener('click', () => {
+        this.openPergamino();
+      });
+    }
+
+    // Tecla Escape para cerrar
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        this.closePergamino();
+      }
+    });
+  },
+
+  openPergamino() {
+    let backdrop = document.getElementById('pergamino-auth-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'pergamino-auth-backdrop';
+      backdrop.className = 'pergamino-backdrop';
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          this.closePergamino();
+        }
+      });
+    }
+
+    this._renderPergaminoContent(backdrop);
+
+    requestAnimationFrame(() => {
+      backdrop.classList.add('open');
+      document.body.classList.add('pergamino-open');
+    });
+  },
+
+  closePergamino() {
+    const backdrop = document.getElementById('pergamino-auth-backdrop');
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      document.body.classList.remove('pergamino-open');
+    }
+  },
+
+  _getPantryCount() {
+    try {
+      const data = sessionStorage.getItem('smartcook_pantry_ingredients') || 
+                   localStorage.getItem('smartcook_pantry_ingredients');
+      if (data) {
+        const arr = JSON.parse(data);
+        return Array.isArray(arr) ? arr.length : 0;
+      }
+    } catch(e) {}
+    return 0;
+  },
+
+  _renderPergaminoContent(backdrop) {
+    if (this.currentUser) {
+      // ESTADO A: PERFIL DE USUARIO LOGUEADO
+      const initial = (this.currentUser.username || 'C').charAt(0).toUpperCase();
+      const role = this.currentUser.isGuest ? 'Invitado de Honor' : 'Chef Gourmet Registrado';
+      const pantryCount = this._getPantryCount();
+
+      backdrop.innerHTML = `
+        <div class="pergamino-profile-card">
+          <button class="btn-close-pergamino" id="btn-close-pergamino" title="Cerrar ventana">&times;</button>
+          
+          <div class="profile-active-card">
+            <div class="profile-avatar-large">${initial}</div>
+            <span class="profile-role-badge">${role}</span>
+            <h2 class="profile-user-name">${this.currentUser.username}</h2>
+            <p class="profile-user-email">${this.currentUser.email || 'Sesión activa en tu navegador'}</p>
+
+            <div class="profile-stats-grid">
+              <div class="profile-stat-box">
+                <span class="profile-stat-num">${pantryCount}</span>
+                <span class="profile-stat-lbl">Ingredientes en Despensa</span>
+              </div>
+              <div class="profile-stat-box">
+                <span class="profile-stat-num">16.822</span>
+                <span class="profile-stat-lbl">Recetas en Español</span>
+              </div>
+            </div>
+
+            <div class="profile-actions-strip">
+              <a href="despensa.html" class="btn-profile-primary">
+                <span>Ir a Mi Despensa IA</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="recetario.html" class="btn-profile-secondary">
+                <span>Abrir Gran Recetario</span>
+              </a>
+              <button type="button" class="btn-profile-logout" id="btn-pergamino-logout">
+                Cerrar Sesión
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const btnClose = backdrop.querySelector('#btn-close-pergamino');
+      if (btnClose) btnClose.addEventListener('click', () => this.closePergamino());
+
+      const btnLogout = backdrop.querySelector('#btn-pergamino-logout');
+      if (btnLogout) {
+        btnLogout.addEventListener('click', () => {
+          this.logout();
+          this._renderPergaminoContent(backdrop);
+        });
+      }
+
+    } else {
+      // ESTADO B: INICIO DE SESIÓN / REGISTRO / INVITADO (GLASSMORFISMO DEL 50%)
+      backdrop.innerHTML = `
+        <div class="pergamino-profile-card">
+          <button class="btn-close-pergamino" id="btn-close-pergamino" title="Cerrar ventana">&times;</button>
+
+          <div class="auth-header-brand" style="margin-bottom: 1.25rem;">
+            <div class="auth-logo-badge">
+              <img src="images/logo.jpg" alt="SmartcookIA" class="auth-logo-img">
+            </div>
+            <h2 class="auth-page-title" style="font-size: 1.75rem; margin-bottom: 0.25rem;">Tu Cocina Personal</h2>
+            <p class="auth-page-subtitle">Accede a tu recetario inteligente y despensa sincronizada</p>
+          </div>
+
+          <!-- BOTÓN GUEST ENTRAR COMO INVITADO -->
+          <div class="guest-entry-box" style="margin-bottom: 1.15rem;">
+            <button type="button" class="btn-guest-entry" id="btn-pergamino-guest" title="Acceder de inmediato sin crear cuenta">
+              <div class="guest-entry-icon" style="font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent-gold, #C8954E);">GUEST</div>
+              <div class="guest-entry-text">
+                <span class="guest-entry-headline">Entrar como Invitado</span>
+                <span class="guest-entry-caption">Explora sin registro con acceso inmediato a despensa y recetas</span>
+              </div>
+              <span class="guest-entry-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="auth-divider" style="margin: 0.95rem 0;">
+            <span>o accede con tu cuenta</span>
+          </div>
+
+          <!-- Switch Iniciar Sesión / Crear Cuenta -->
+          <div class="auth-segmented-switch" style="margin-bottom: 1.25rem;">
+            <button type="button" class="auth-mode-tab-btn active" id="tab-pergamino-login">Iniciar Sesión</button>
+            <button type="button" class="auth-mode-tab-btn" id="tab-pergamino-register">Crear Cuenta</button>
+          </div>
+
+          <form id="pergamino-auth-form" class="auth-editorial-form">
+            <div class="form-field-unit">
+              <label for="pergamino-input-username">Nombre de Usuario</label>
+              <div class="form-input-wrapper">
+                <span class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
+                <input type="text" id="pergamino-input-username" class="form-input-control" placeholder="Ej. chef_gourmet" required autocomplete="username">
+              </div>
+            </div>
+
+            <div class="form-field-unit" id="pergamino-group-email" style="display: none;">
+              <label for="pergamino-input-email">Correo Electrónico (opcional)</label>
+              <div class="form-input-wrapper">
+                <span class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <input type="email" id="pergamino-input-email" class="form-input-control" placeholder="tu@cocina.com" autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-field-unit">
+              <label for="pergamino-input-password">Contraseña</label>
+              <div class="form-input-wrapper">
+                <span class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </span>
+                <input type="password" id="pergamino-input-password" class="form-input-control" placeholder="Tu contraseña segura" required autocomplete="current-password">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-auth-editorial-submit" id="btn-pergamino-submit">
+              <span class="btn-label" id="pergamino-submit-label">Entrar a mi Cocina</span>
+              <span class="btn-arrow">&rarr;</span>
+            </button>
+          </form>
+
+          <div class="auth-divider" style="margin: 0.95rem 0;">
+            <span>o acceso de prueba</span>
+          </div>
+
+          <button type="button" class="btn-demo-access" id="btn-pergamino-demo">
+            Entrar rápido con Usuario Demo (chef_demo)
+          </button>
+        </div>
+      `;
+
+      let currentMode = 'login';
+      const btnClose = backdrop.querySelector('#btn-close-pergamino');
+      if (btnClose) btnClose.addEventListener('click', () => this.closePergamino());
+
+      const btnGuest = backdrop.querySelector('#btn-pergamino-guest');
+      if (btnGuest) {
+        btnGuest.addEventListener('click', () => {
+          this.loginAsGuest();
+          this._renderPergaminoContent(backdrop);
+        });
+      }
+
+      const btnDemo = backdrop.querySelector('#btn-pergamino-demo');
+      if (btnDemo) {
+        btnDemo.addEventListener('click', async () => {
+          await this.login('chef_demo', 'cook1234');
+          this._renderPergaminoContent(backdrop);
+        });
+      }
+
+      const tabLogin = backdrop.querySelector('#tab-pergamino-login');
+      const tabReg = backdrop.querySelector('#tab-pergamino-register');
+      const emailGroup = backdrop.querySelector('#pergamino-group-email');
+      const submitLabel = backdrop.querySelector('#pergamino-submit-label');
+
+      if (tabLogin && tabReg) {
+        tabLogin.addEventListener('click', () => {
+          currentMode = 'login';
+          tabLogin.classList.add('active');
+          tabReg.classList.remove('active');
+          if (emailGroup) emailGroup.style.display = 'none';
+          if (submitLabel) submitLabel.textContent = 'Entrar a mi Cocina';
+        });
+
+        tabReg.addEventListener('click', () => {
+          currentMode = 'register';
+          tabReg.classList.add('active');
+          tabLogin.classList.remove('active');
+          if (emailGroup) emailGroup.style.display = 'block';
+          if (submitLabel) submitLabel.textContent = 'Crear mi Cuenta';
+        });
+      }
+
+      const form = backdrop.querySelector('#pergamino-auth-form');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const u = (backdrop.querySelector('#pergamino-input-username')?.value || '').trim();
+          const p = backdrop.querySelector('#pergamino-input-password')?.value || '';
+          const em = (backdrop.querySelector('#pergamino-input-email')?.value || '').trim();
+
+          if (!u || !p) {
+            this.showToast('Por favor completa todos los campos requeridos', 'error');
+            return;
+          }
+
+          if (currentMode === 'register') {
+            await this.register(u, em, p);
+          } else {
+            await this.login(u, p);
+          }
+          this._renderPergaminoContent(backdrop);
+        });
+      }
     }
   }
 };
+
