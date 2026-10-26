@@ -389,52 +389,62 @@ const InternacionalModule = {
     const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : '35 min';
     const stepsCount = (recipe.instructions || []).length;
     const sourcePlatform = recipe.sourcePlatform || 'Global Cuisine';
-    const rawIngs = recipe.ingredients || [];
+    const rawList = recipe.ingredients || [];
+
+    let diffClass = 'diff-easy';
+    const normDiff = normalizeTextIntl(recipe.difficulty);
+    if (normDiff === 'media') diffClass = 'diff-medium';
+    else if (normDiff === 'dificil') diffClass = 'diff-hard';
 
     bodyEl.innerHTML = `
-      <div class="raffle-winner-card">
-        <div class="raffle-winner-img-wrap">
-          <img src="${finalImageUrl}" alt="${escapeHtmlIntl(recipe.title)}" 
-               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=700';">
-          <span class="exhibition-origin-badge">${escapeHtmlIntl(sourcePlatform)}</span>
-        </div>
-        <div class="raffle-winner-details">
-          <div class="raffle-winner-meta">
-            <span>⏱️ ${timeDisplay}</span>
-            <span>🍽️ ${recipe.servings ? recipe.servings + ' servings' : '4 servings'}</span>
-            <span>⭐ ${recipe.difficulty || 'Easy'}</span>
-            <span>📜 ${stepsCount} steps</span>
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <div style="flex: 1 1 260px; max-width: 100%;">
+          <div style="position: relative; border-radius: 12px; overflow: hidden; height: 220px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+            <img src="${finalImageUrl}" 
+                 alt="${escapeHtmlIntl(recipe.title)}"
+                 style="width: 100%; height: 100%; object-fit: cover;"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=700';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(26,21,18,0.9); color: #E6C594; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; border: 1px solid rgba(230,197,148,0.4);">
+              ◆ ${escapeHtmlIntl(sourcePlatform)}
+            </span>
+            <span style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.95); color: #2D1E14; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
+              ${timeDisplay}
+            </span>
           </div>
-
-          <div class="exhibition-raw-box" style="margin-top: 1rem;">
-            <span class="exhibition-raw-title">Preparation Raw Ingredients (${rawIngs.length}):</span>
-            <div class="exhibition-raw-list">
-              ${rawIngs.slice(0, 6).map(ing => `<span class="exhibition-raw-item">• ${escapeHtmlIntl(ing)}</span>`).join('')}
-              ${rawIngs.length > 6 ? `<span class="exhibition-raw-item" style="color:#C48B47; font-weight:700;">+${rawIngs.length - 6} more ingredients</span>` : ''}
-            </div>
-          </div>
-
-          <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <button class="btn-raffle-draw" id="btn-raffle-view-full" style="padding: 0.7rem 1.4rem; font-size: 0.88rem;">
-              <span>View Full Recipe Book</span>
-              <span>&rarr;</span>
-            </button>
-            <button class="btn-raffle-shuffle" onclick="InternacionalModule.drawRaffle()" style="padding: 0.7rem 1.4rem; font-size: 0.88rem;">
-              <span>Draw Another</span>
-              <span>🎲</span>
-            </button>
+          <div style="display: flex; gap: 0.4rem; margin-top: 0.85rem; flex-wrap: wrap;">
+            <span class="exhibition-meta-pill ${diffClass}">${recipe.difficulty || 'Easy'}</span>
+            <span class="exhibition-meta-pill">${stepsCount} steps</span>
+            <span class="exhibition-meta-pill">${recipe.servings || 4} servings</span>
           </div>
         </div>
+        <div style="flex: 1 1 300px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid #EBE3D7; padding-bottom: 0.35rem;">
+            <h4 style="font-size: 0.82rem; font-weight: 800; color: #8C7B73; text-transform: uppercase; letter-spacing: 0.05em; margin: 0;">
+              Preparation Ingredients
+            </h4>
+            <span style="font-size: 0.76rem; font-weight: 700; color: #A84E33;">${rawList.length} total</span>
+          </div>
+          <ul style="list-style: none; padding: 0; margin: 0; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: #382E28;">
+            ${rawList.map(ing => `<li style="display: flex; gap: 0.45rem; line-height: 1.3;"><span style="color: #C25E3E;">&bull;</span><span>${escapeHtmlIntl(ing)}</span></li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 1.5rem; display: flex; gap: 0.85rem; justify-content: flex-end; flex-wrap: wrap;">
+        <button class="btn-raffle-draw" id="btn-intl-draw-again" style="padding: 0.65rem 1.2rem; font-size: 0.84rem;">
+          <span>Draw another</span>
+          <span>🎲</span>
+        </button>
+        <button class="btn-exhibition-view" id="btn-intl-open-winner-full" style="width: auto; padding: 0.65rem 1.4rem; background: #2D1E14; color: #FAF7F2; border-color: #2D1E14;">
+          <span>View complete recipe &rarr;</span>
+        </button>
       </div>
     `;
 
-    const btnViewFull = document.getElementById('btn-raffle-view-full');
-    if (btnViewFull) {
-      btnViewFull.addEventListener('click', () => {
-        this.closeRaffleModal();
-        this.openRecipeModal(recipe);
-      });
-    }
+    document.getElementById('btn-intl-draw-again')?.addEventListener('click', () => this.drawRaffle());
+    document.getElementById('btn-intl-open-winner-full')?.addEventListener('click', () => {
+      this.closeRaffleModal();
+      this.openRecipeModal(recipe);
+    });
   },
 
   openRaffleModal() {
@@ -483,6 +493,7 @@ const InternacionalModule = {
 
   // =========================================================================
   // RENDERIZADO DE TARJETAS DE GRAN EXHIBICIÓN CON INGREDIENTES RAW Y ORIGEN
+  // (IDÉNTICO EN ESTILOS Y ESTRUCTURA A COCINA EN ESPAÑOL)
   // =========================================================================
 
   async loadMoreCards() {
@@ -532,52 +543,72 @@ const InternacionalModule = {
     for (let i = 0; i < slice.length; i++) {
       const recipe = slice[i];
       const globalIdx = start + i;
-      const card = document.createElement('article');
+      const card = document.createElement('div');
       card.className = 'exhibition-recipe-card';
       card.setAttribute('data-recipe-idx', globalIdx);
-      card.style.animationDelay = `${(i % 12) * 0.03}s`;
 
       const stepsCount = (recipe.instructions || []).length;
       const timeDisplay = recipe.totalTimeMinutes > 0 ? `${recipe.totalTimeMinutes} min` : '40 min';
       const sourcePlatform = recipe.sourcePlatform || 'Global Cuisine';
       const rawIngs = recipe.ingredients || [];
 
+      let diffClass = 'diff-easy';
+      const normDiff = normalizeTextIntl(recipe.difficulty);
+      if (normDiff === 'media') {
+        diffClass = 'diff-medium';
+      } else if (normDiff === 'dificil') {
+        diffClass = 'diff-hard';
+      }
+
       let finalImageUrl = recipe.imageUrl;
       if (!finalImageUrl || finalImageUrl.includes('defaultImage.png') || finalImageUrl.includes('placeholder')) {
         finalImageUrl = 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500';
       }
 
-      const previewRaw = rawIngs.slice(0, 5);
-      const remainingRawCount = rawIngs.length - previewRaw.length;
+      const previewCount = Math.min(rawIngs.length, 3);
+      const previewList = rawIngs.slice(0, previewCount);
+      const remainingCount = rawIngs.length - previewCount;
+
+      const rawHtml = previewList.map(ing => `
+        <li class="exhibition-raw-item">
+          <span class="exhibition-raw-bullet">&bull;</span>
+          <span class="exhibition-raw-text">${escapeHtmlIntl(ing)}</span>
+        </li>
+      `).join('');
 
       card.innerHTML = `
-        <div class="exhibition-card-image-wrap">
+        <div class="exhibition-card-img-wrap">
           <img src="${finalImageUrl}" 
                alt="${escapeHtmlIntl(recipe.title)}" class="exhibition-card-img" loading="lazy"
                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=500';">
-          <span class="exhibition-origin-badge">${escapeHtmlIntl(sourcePlatform)}</span>
+          <span class="exhibition-origin-badge">
+            <span style="font-size: 0.75rem;">◆</span>
+            ${escapeHtmlIntl(sourcePlatform)}
+          </span>
           <span class="exhibition-time-badge">${timeDisplay}</span>
         </div>
-        <div class="exhibition-card-body">
-          <h3 class="exhibition-recipe-title">${escapeHtmlIntl(recipe.title)}</h3>
-          
+        <div class="exhibition-card-content">
+          <h3 class="exhibition-card-title">${escapeHtmlIntl(recipe.title)}</h3>
           <div class="exhibition-meta-row">
-            <span class="exhibition-meta-tag">${recipe.servings ? recipe.servings + ' servings' : '4 servings'}</span>
-            <span class="exhibition-meta-tag">${recipe.difficulty || 'Easy'}</span>
-            <span class="exhibition-meta-tag">${stepsCount} steps</span>
+            <span class="exhibition-meta-pill ${diffClass}">${recipe.difficulty || 'Easy'}</span>
+            <span class="exhibition-meta-pill">${stepsCount} steps</span>
+            <span class="exhibition-meta-pill">${recipe.servings || 4} servings</span>
           </div>
-
           <div class="exhibition-raw-box">
-            <span class="exhibition-raw-title">Preparation Raw Ingredients (${rawIngs.length}):</span>
-            <div class="exhibition-raw-list">
-              ${previewRaw.map(ing => `<span class="exhibition-raw-item">• ${escapeHtmlIntl(ing)}</span>`).join('')}
-              ${remainingRawCount > 0 ? `<span class="exhibition-raw-item" style="color:#C48B47; font-weight:700;">+${remainingRawCount} more ingredients</span>` : ''}
+            <div class="exhibition-raw-header">
+              <span class="exhibition-raw-title">Ingredients</span>
+              <span class="exhibition-raw-count">${rawIngs.length} total</span>
             </div>
+            <ul class="exhibition-raw-list">
+              ${rawHtml || '<li class="exhibition-raw-item"><span class="exhibition-raw-text" style="color:#8C7B73;font-style:italic;">See details on open</span></li>'}
+            </ul>
+            ${remainingCount > 0 ? `<span class="exhibition-raw-more">+ ${remainingCount} more ingredients...</span>` : ''}
           </div>
-
           <div class="exhibition-card-footer">
-            <span class="exhibition-portal-note">Published by <strong>${escapeHtmlIntl(sourcePlatform)}</strong></span>
-            <button class="btn-exhibition-open">View culinary article &rarr;</button>
+            <button class="btn-exhibition-view" type="button">
+              <span>View complete recipe</span>
+              <span>&rarr;</span>
+            </button>
           </div>
         </div>
       `;
