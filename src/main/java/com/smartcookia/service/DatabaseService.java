@@ -426,19 +426,24 @@ public class DatabaseService {
         return Optional.empty();
     }
 
+    public List<Ingredient> getPantryIngredients(String catalog) {
+        return getPantryIngredients(catalog, 2500);
+    }
+
     /**
      * Extrae los ingredientes más frecuentes de recetas en español directamente desde
      * la tabla ingredient_normalized para nutrir "Mi Despensa".
      */
-    public List<Ingredient> getPantryIngredients(String catalog) {
+    public List<Ingredient> getPantryIngredients(String catalog, int limit) {
         List<Ingredient> list = new ArrayList<>();
+        int maxLimit = limit > 0 ? Math.min(limit, 10000) : 2500;
         String sql = "SELECT TRIM(REPLACE(REPLACE(n.name, 'count de ', ''), 'count ', '')) AS clean_name, count(*) as freq " +
                      "FROM ingredient_normalized n " +
                      "JOIN recipe r ON n.recipe_id = r.id " +
                      "WHERE r.language = 'es' AND length(trim(n.name)) > 2 " +
                      "GROUP BY clean_name " +
                      "ORDER BY freq DESC " +
-                     "LIMIT 1000";
+                     "LIMIT " + maxLimit;
 
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);

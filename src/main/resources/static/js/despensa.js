@@ -16,7 +16,9 @@ const DespensaModule = {
     allIngredientsMaster: [],   // Lista completa cargada desde /api/ingredients
     activeCategory: 'TODAS',    // Categoría activa si el buscador está vacío
     searchQuery: '',            // Búsqueda predictiva
-    debounceTimer: null
+    debounceTimer: null,
+    displayLimit: 80,           // Cantidad visible actualmente
+    pageSize: 80                // Incremento al pulsar 'Cargar más'
   },
 
   async init() {
@@ -58,28 +60,23 @@ const DespensaModule = {
 
   async loadIngredientsMaster() {
     try {
-      const res = await fetch('/api/ingredients');
+      const res = await fetch('/api/ingredients?limit=3000');
       if (!res.ok) throw new Error('Error al obtener catálogo de ingredientes');
       const data = await res.json();
       this.state.allIngredientsMaster = Array.isArray(data) ? data : [];
     } catch (err) {
       console.warn('No se pudo cargar /api/ingredients, usando fallback básico:', err);
-      // Fallback básico
       this.state.allIngredientsMaster = [
         { id: '1', name: 'Zanahoria', normalizedName: 'zanahoria', category: 'Verduras' },
-        { id: '2', name: 'Zanahorias Baby', normalizedName: 'zanahorias baby', category: 'Verduras' },
-        { id: '3', name: 'Zanahorias Ralladas', normalizedName: 'zanahorias ralladas', category: 'Verduras' },
-        { id: '4', name: 'Tomate', normalizedName: 'tomate', category: 'Verduras' },
-        { id: '5', name: 'Tomates Cherry', normalizedName: 'tomates cherry', category: 'Verduras' },
-        { id: '6', name: 'Cebolla', normalizedName: 'cebolla', category: 'Verduras' },
-        { id: '7', name: 'Cebolla Morada', normalizedName: 'cebolla morada', category: 'Verduras' },
-        { id: '8', name: 'Huevos', normalizedName: 'huevos', category: 'Lácteos' },
-        { id: '9', name: 'Pechuga de Pollo', normalizedName: 'pechuga de pollo', category: 'Proteínas' },
-        { id: '10', name: 'Carne Molida', normalizedName: 'carne molida', category: 'Proteínas' },
-        { id: '11', name: 'Arroz', normalizedName: 'arroz', category: 'Despensa' },
-        { id: '12', name: 'Papas', normalizedName: 'papas', category: 'Verduras' },
-        { id: '13', name: 'Aceite de Oliva', normalizedName: 'aceite de oliva', category: 'Condimentos' },
-        { id: '14', name: 'Ajo', normalizedName: 'ajo', category: 'Verduras' }
+        { id: '2', name: 'Tomate', normalizedName: 'tomate', category: 'Verduras' },
+        { id: '3', name: 'Cebolla', normalizedName: 'cebolla', category: 'Verduras' },
+        { id: '4', name: 'Huevos', normalizedName: 'huevos', category: 'Lácteos' },
+        { id: '5', name: 'Pechuga de Pollo', normalizedName: 'pechuga de pollo', category: 'Proteínas' },
+        { id: '6', name: 'Carne Molida', normalizedName: 'carne molida', category: 'Proteínas' },
+        { id: '7', name: 'Arroz', normalizedName: 'arroz', category: 'Despensa' },
+        { id: '8', name: 'Papas', normalizedName: 'papas', category: 'Verduras' },
+        { id: '9', name: 'Aceite de Oliva', normalizedName: 'aceite de oliva', category: 'Condimentos' },
+        { id: '10', name: 'Ajo', normalizedName: 'ajo', category: 'Verduras' }
       ];
     }
   },
@@ -92,8 +89,9 @@ const DespensaModule = {
         clearTimeout(this.state.debounceTimer);
         this.state.debounceTimer = setTimeout(() => {
           this.state.searchQuery = e.target.value.trim();
+          this.state.displayLimit = this.state.pageSize; // Reset al buscar
           this.renderCatalog();
-        }, 60); // 60ms para respuesta inmediata fluida
+        }, 60);
       });
 
       // Si presiona Enter, agregar lo escrito directamente si no está
@@ -104,6 +102,7 @@ const DespensaModule = {
             this.addIngredient(val);
             searchInput.value = '';
             this.state.searchQuery = '';
+            this.state.displayLimit = this.state.pageSize;
             this.renderCatalog();
           }
         }
@@ -118,6 +117,7 @@ const DespensaModule = {
           catContainer.querySelectorAll('.btn-catalog-cat').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           this.state.activeCategory = btn.getAttribute('data-cat') || 'TODAS';
+          this.state.displayLimit = this.state.pageSize; // Reset al cambiar categoría
           this.renderCatalog();
         });
       });
@@ -147,6 +147,23 @@ const DespensaModule = {
         }
         this.saveSessionPantry();
         window.location.href = 'recetario.html';
+      });
+    }
+
+    // 5. Botones de Carga Progresiva de Ingredientes
+    const loadMoreBtn = document.getElementById('btn-load-more-ingredients');
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        this.state.displayLimit += this.state.pageSize;
+        this.renderCatalog();
+      });
+    }
+
+    const loadAllBtn = document.getElementById('btn-load-all-ingredients');
+    if (loadAllBtn) {
+      loadAllBtn.addEventListener('click', () => {
+        this.state.displayLimit = 99999;
+        this.renderCatalog();
       });
     }
   },
@@ -225,13 +242,17 @@ const DespensaModule = {
     const titleText = document.getElementById('catalog-title-text');
     const subtitleText = document.getElementById('catalog-subtitle-text');
     const matchedCount = document.getElementById('catalog-matched-count');
+    const loadMoreContainer = document.getElementById('catalog-load-more-container');
+    const loadMoreBtn = document.getElementById('btn-load-more-ingredients');
+    const loadAllBtn = document.getElementById('btn-load-all-ingredients');
+    const progressText = document.getElementById('catalog-progress-text');
     if (!grid) return;
 
     let items = [...this.state.allIngredientsMaster];
     const query = normalizeText(this.state.searchQuery);
 
     if (query.length > 0) {
-      // Filtrado predictivo por la palabra ingresada (ej. "Zanaho...")
+      // Filtrado predictivo por la palabra ingresada
       items = items.filter(ing => {
         const nameNorm = normalizeText(ing.name || '');
         const normName = normalizeText(ing.normalizedName || '');
@@ -253,11 +274,13 @@ const DespensaModule = {
       }
     }
 
+    const totalFiltered = items.length;
+
     if (matchedCount) {
-      matchedCount.textContent = `${items.length} disponible${items.length === 1 ? '' : 's'}`;
+      matchedCount.textContent = `${totalFiltered} disponible${totalFiltered === 1 ? '' : 's'}`;
     }
 
-    if (items.length === 0) {
+    if (totalFiltered === 0) {
       grid.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: #8C7B73;">
           <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">No se encontraron ingredientes con «${this.state.searchQuery}»</p>
@@ -267,11 +290,12 @@ const DespensaModule = {
           </button>
         </div>
       `;
+      if (loadMoreContainer) loadMoreContainer.style.display = 'none';
       return;
     }
 
-    // Limitar para rendimiento óptimo
-    const displayItems = items.slice(0, 120);
+    // Paginación progresiva según displayLimit
+    const displayItems = items.slice(0, this.state.displayLimit);
 
     const fragment = document.createDocumentFragment();
     displayItems.forEach(ing => {
@@ -296,6 +320,41 @@ const DespensaModule = {
 
     grid.innerHTML = '';
     grid.appendChild(fragment);
+
+    // Control del Botón de Cargar Más
+    if (loadMoreContainer) {
+      if (displayItems.length < totalFiltered) {
+        loadMoreContainer.style.display = 'flex';
+        const remaining = totalFiltered - displayItems.length;
+        const nextBatch = Math.min(this.state.pageSize, remaining);
+
+        if (loadMoreBtn) {
+          loadMoreBtn.style.display = 'inline-flex';
+          const spanText = loadMoreBtn.querySelector('span');
+          if (spanText) {
+            spanText.textContent = `Cargar más ingredientes (+${nextBatch})`;
+          }
+        }
+        if (loadAllBtn) {
+          loadAllBtn.style.display = 'inline-block';
+        }
+        if (progressText) {
+          progressText.textContent = `Mostrando ${displayItems.length} de ${totalFiltered} ingredientes disponibles`;
+        }
+      } else {
+        // Se cargaron todos
+        if (totalFiltered > this.state.pageSize) {
+          loadMoreContainer.style.display = 'flex';
+          if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+          if (loadAllBtn) loadAllBtn.style.display = 'none';
+          if (progressText) {
+            progressText.textContent = `✓ Mostrando todos los ${totalFiltered} ingredientes disponibles`;
+          }
+        } else {
+          loadMoreContainer.style.display = 'none';
+        }
+      }
+    }
   }
 };
 

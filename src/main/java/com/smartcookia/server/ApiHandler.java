@@ -177,7 +177,17 @@ public class ApiHandler implements HttpHandler {
             sendError(exchange, 405, "Método no permitido");
             return;
         }
-        List<Ingredient> list = DatabaseService.getInstance().getPantryIngredients("es");
+        int limit = 2500;
+        String query = exchange.getRequestURI().getQuery();
+        if (query != null) {
+            for (String param : query.split("&")) {
+                String[] kv = param.split("=", 2);
+                if (kv.length == 2 && kv[0].equalsIgnoreCase("limit")) {
+                    try { limit = Integer.parseInt(kv[1]); } catch (Exception ignored) {}
+                }
+            }
+        }
+        List<Ingredient> list = DatabaseService.getInstance().getPantryIngredients("es", limit);
         sendJson(exchange, 200, JsonUtil.toJson(list));
     }
 
