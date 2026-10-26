@@ -10,8 +10,11 @@ const AuthModule = {
   currentUser: null,
   token: localStorage.getItem('smartcook_token') || null,
   _mode: 'login', // 'login' | 'register'
+  _initialized: false,
 
   init() {
+    if (this._initialized) return;
+    this._initialized = true;
     this.bindEvents();
     this.checkSession();
     this.setupPergaminoTriggers();
@@ -37,9 +40,9 @@ const AuthModule = {
       });
     }
 
-    // Abrir modal o redirigir a login.html si no hay modal
+    // Abrir pergamino o modal
     if (btnOpen) {
-      btnOpen.addEventListener('click', () => {
+      btnOpen.addEventListener('click', (e) => {
         if (modal) {
           modal.classList.add('open');
           setTimeout(() => {
@@ -47,13 +50,14 @@ const AuthModule = {
             if (first) first.focus();
           }, 200);
         } else {
-          window.location.href = 'login.html';
+          e.preventDefault();
+          this.openPergamino();
         }
       });
     }
 
     if (btnOpenRegister) {
-      btnOpenRegister.addEventListener('click', () => {
+      btnOpenRegister.addEventListener('click', (e) => {
         if (modal && tabRegister) {
           modal.classList.add('open');
           tabRegister.click();
@@ -62,7 +66,8 @@ const AuthModule = {
             if (first) first.focus();
           }, 200);
         } else {
-          window.location.href = 'login.html?mode=register';
+          e.preventDefault();
+          this.openPergamino();
         }
       });
     }
@@ -794,8 +799,8 @@ const AuthModule = {
   // =========================================================================
 
   setupPergaminoTriggers() {
-    // Interceptar enlaces de "MI CUENTA" en cualquier página
-    document.querySelectorAll('a[href="login.html"], .nav-item[href="login.html"]').forEach(link => {
+    // Interceptar enlaces de "MI CUENTA", "Ingresar", o cualquier enlace a login.html en cualquier página
+    document.querySelectorAll('a[href*="login.html"], .nav-item[href*="login.html"]').forEach(link => {
       link.addEventListener('click', (e) => {
         if (!window.location.pathname.endsWith('login.html')) {
           e.preventDefault();
@@ -809,7 +814,8 @@ const AuthModule = {
     if (userWidget) {
       userWidget.style.cursor = 'pointer';
       userWidget.title = 'Abrir perfil de cuenta';
-      userWidget.addEventListener('click', () => {
+      userWidget.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'btn-logout') return;
         this.openPergamino();
       });
     }
@@ -1070,4 +1076,13 @@ const AuthModule = {
     }
   }
 };
+
+// Auto-inicialización global para asegurar que AuthModule funcione en todas las páginas (incluyendo index.html)
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof AuthModule !== 'undefined') AuthModule.init();
+  });
+} else {
+  if (typeof AuthModule !== 'undefined') AuthModule.init();
+}
 
