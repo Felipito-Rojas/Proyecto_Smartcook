@@ -7624,3 +7624,161 @@ h1, h2, h3, h4 {
 }
 
 
+
+
+/* =========================================================================
+   ÍNDICE DE DIFICULTAD OPERATIVA (IDO) - MODELO MCDA / SAW
+   ========================================================================= */
+
+.ido-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill, 9999px);
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.ido-badge strong {
+  font-weight: 800;
+}
+
+.ido-tier-simple {
+  background: #EAF7EE !important;
+  color: #1E6B37 !important;
+  border: 1px solid #B8E4C4 !important;
+}
+
+.ido-tier-medio {
+  background: #FFF9E6 !important;
+  color: #9A6700 !important;
+  border: 1px solid #FFE082 !important;
+}
+
+.ido-tier-alto {
+  background: #FDF0EC !important;
+  color: #C0441B !important;
+  border: 1px solid #FFAB91 !important;
+}
+
+.ido-tier-experto {
+  background: #F8EBF2 !important;
+  color: #8C1D58 !important;
+  border: 1px solid #F48FB1 !important;
+}
+
+/* Caja de Análisis MCDA en el Modal de Receta */
+.modal-ido-analysis-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(250, 246, 240, 0.92));
+  border: 1.5px solid rgba(200, 149, 78, 0.35);
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  margin: 1.15rem 0 1.35rem 0;
+  box-shadow: 0 4px 18px rgba(44, 24, 16, 0.05);
+}
+
+.modal-ido-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.modal-ido-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modal-ido-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2D241E;
+}
+
+.modal-ido-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8C7D73;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.modal-ido-score-badge {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.modal-ido-score-badge strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.modal-ido-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+@media (max-width: 680px) {
+  .modal-ido-bars-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+}
+
+.modal-ido-bar-item {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+
+.modal-ido-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #5A4E45;
+  margin-bottom: 0.35rem;
+}
+
+.modal-ido-bar-header span {
+  font-weight: 600;
+}
+
+.modal-ido-bar-header strong {
+  font-weight: 700;
+  color: #2D241E;
+}
+
+.modal-ido-progress-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.modal-ido-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #D4A373, #E05A47);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}

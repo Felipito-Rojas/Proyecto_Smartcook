@@ -351,7 +351,12 @@ const RecetarioModule = {
         <div class="book-recipe-info">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; flex-wrap: wrap; gap: 0.25rem;">
-              <span style="font-size: 0.68rem; font-weight: 800; color: #9C721D; text-transform: uppercase;">${platform}</span>
+              <div style="display: flex; align-items: center; gap: 0.35rem;">
+                <span style="font-size: 0.68rem; font-weight: 800; color: #9C721D; text-transform: uppercase;">${platform}</span>
+                <span class="ido-badge ido-tier-${(item.idoTier || r.idoTier || 'Medio').toLowerCase()}" style="padding: 1px 6px; font-size: 0.65rem;">
+                  ⚡ ${Number(item.idoScore || r.idoScore || 5.0).toFixed(1)} &bull; ${item.idoTier || r.idoTier || 'Medio'}
+                </span>
+              </div>
               ${matchPillHtml}
             </div>
             <h4 class="book-recipe-title">${r.title}</h4>
@@ -518,6 +523,17 @@ const RecetarioModule = {
       </li>
     `;
 
+    const rawIngsCount = ingsList.length;
+    const stepsCountModal = stepsList.length;
+    const timeTotalModal = r.totalTimeMinutes > 0 ? r.totalTimeMinutes : 35;
+    const idoScoreVal = item.idoScore || r.idoScore ? Number(item.idoScore || r.idoScore) : 5.0;
+    const idoTierVal = item.idoTier || r.idoTier || 'Medio';
+    const idoTierClass = idoTierVal.toLowerCase();
+
+    const iNormPercent = Math.min(100, Math.max(12, Math.round(((rawIngsCount - 1) / 16) * 100)));
+    const pNormPercent = Math.min(100, Math.max(12, Math.round(((stepsCountModal - 1) / 8) * 100)));
+    const tNormPercent = Math.min(100, Math.max(12, Math.round((Math.log(1 + timeTotalModal) / Math.log(151)) * 100)));
+
     body.innerHTML = `
       ${affinityBannerHtml}
 
@@ -535,8 +551,50 @@ const RecetarioModule = {
           <span class="metric-val">${servings}</span>
         </div>
         <div class="recetario-metric-badge">
-          <span class="metric-label">Dificultad</span>
-          <span class="metric-val">${difficulty}</span>
+          <span class="metric-label">Dificultad (IDO)</span>
+          <span class="metric-val" style="color: var(--color-primary); font-weight: 800;">${idoScoreVal.toFixed(1)} &bull; ${idoTierVal}</span>
+        </div>
+      </div>
+
+      <!-- DESGLOSE MATEMÁTICO IDO (MCDA) -->
+      <div class="modal-ido-analysis-box" style="margin: 0.8rem 0 1rem 0;">
+        <div class="modal-ido-header">
+          <div class="modal-ido-title-wrap">
+            <span class="modal-ido-title">⚡ Dificultad Operativa (IDO)</span>
+            <span class="modal-ido-sub">MCDA &bull; Triantaphyllou 2000</span>
+          </div>
+          <span class="modal-ido-score-badge ido-tier-${idoTierClass}">
+            <strong>${idoScoreVal.toFixed(1)}</strong> / 10 &bull; ${idoTierVal}
+          </span>
+        </div>
+        <div class="modal-ido-bars-grid">
+          <div class="modal-ido-bar-item">
+            <div class="modal-ido-bar-header">
+              <span>Mise en Place (40%)</span>
+              <strong>${rawIngsCount} insumos</strong>
+            </div>
+            <div class="modal-ido-progress-bg">
+              <div class="modal-ido-progress-fill" style="width: ${iNormPercent}%;"></div>
+            </div>
+          </div>
+          <div class="modal-ido-bar-item">
+            <div class="modal-ido-bar-header">
+              <span>Pasos (35%)</span>
+              <strong>${stepsCountModal} pasos</strong>
+            </div>
+            <div class="modal-ido-progress-bg">
+              <div class="modal-ido-progress-fill" style="width: ${pNormPercent}%;"></div>
+            </div>
+          </div>
+          <div class="modal-ido-bar-item">
+            <div class="modal-ido-bar-header">
+              <span>Tiempo (25%)</span>
+              <strong>${timeTotalModal} min</strong>
+            </div>
+            <div class="modal-ido-progress-bg">
+              <div class="modal-ido-progress-fill" style="width: ${tNormPercent}%;"></div>
+            </div>
+          </div>
         </div>
       </div>
 

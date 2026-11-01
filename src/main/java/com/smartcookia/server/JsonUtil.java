@@ -55,6 +55,8 @@ public class JsonUtil {
                     "\"cookTimeMinutes\":" + r.getCookTimeMinutes() + "," +
                     "\"totalTimeMinutes\":" + r.getTotalTimeMinutes() + "," +
                     "\"difficulty\":\"" + escapeJson(r.getDifficulty()) + "\"," +
+                    "\"idoScore\":" + r.getIdoScore() + "," +
+                    "\"idoTier\":\"" + escapeJson(r.getIdoTier() != null ? r.getIdoTier() : "Medio") + "\"," +
                     "\"category\":" + toJson(r.getCategory()) + "," +
                     "\"servings\":" + r.getServings() + "," +
                     "\"rating\":" + r.getRating() + "," +

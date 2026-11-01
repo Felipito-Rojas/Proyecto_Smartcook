@@ -218,7 +218,7 @@ public class DatabaseService {
         StringBuilder sql = new StringBuilder();
         List<Object> params = new ArrayList<>();
 
-        sql.append("SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, ");
+        sql.append("SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, r.ido_score, r.ido_tier, ");
         sql.append("s.name as source_name, s.url as source_url, c.name as category_name, ");
         sql.append("COALESCE((SELECT json_agg(ir.text ORDER BY ir.position) FROM ingredient_raw ir WHERE ir.recipe_id = r.id), '[]'::json) as raw_ings, ");
         sql.append("COALESCE((SELECT json_agg(DISTINCT n.name) FROM ingredient_normalized n WHERE n.recipe_id = r.id), '[]'::json) as norm_ings, ");
@@ -292,7 +292,7 @@ public class DatabaseService {
         StringBuilder sql = new StringBuilder();
         List<Object> params = new ArrayList<>();
 
-        sql.append("SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, ");
+        sql.append("SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, r.ido_score, r.ido_tier, ");
         sql.append("s.name as source_name, s.url as source_url, c.name as category_name, ");
         sql.append("COALESCE((SELECT json_agg(ir.text ORDER BY ir.position) FROM ingredient_raw ir WHERE ir.recipe_id = r.id), '[]'::json) as raw_ings, ");
         sql.append("COALESCE((SELECT json_agg(DISTINCT n.name) FROM ingredient_normalized n WHERE n.recipe_id = r.id), '[]'::json) as norm_ings, ");
@@ -402,7 +402,7 @@ public class DatabaseService {
             return Optional.empty();
         }
 
-        String sql = "SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, " +
+        String sql = "SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, r.ido_score, r.ido_tier, " +
                      "s.name as source_name, s.url as source_url, c.name as category_name, " +
                      "COALESCE((SELECT json_agg(ir.text ORDER BY ir.position) FROM ingredient_raw ir WHERE ir.recipe_id = r.id), '[]'::json) as raw_ings, " +
                      "COALESCE((SELECT json_agg(DISTINCT n.name) FROM ingredient_normalized n WHERE n.recipe_id = r.id), '[]'::json) as norm_ings, " +
@@ -530,7 +530,7 @@ public class DatabaseService {
         sql.append("    GROUP BY mi.recipe_id ");
         sql.append("), ");
         sql.append("ranked_recipes AS ( ");
-        sql.append("    SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, ");
+        sql.append("    SELECT r.id, r.title, r.description, r.image_url, r.servings, r.total_minutes, r.difficulty, r.language, r.ido_score, r.ido_tier, ");
         sql.append("           s.name as source_name, s.url as source_url, c.name as category_name, ");
         sql.append("           count(DISTINCT all_n.id) as total_required, ");
         sql.append("           cr.matched_count, ");
@@ -557,10 +557,10 @@ public class DatabaseService {
             filterParams.add(difficulty.trim());
         }
 
-        sql.append("    GROUP BY r.id, s.name, s.url, c.name, cr.matched_count, cr.matched_names ");
+        sql.append("    GROUP BY r.id, s.name, s.url, c.name, cr.matched_count, cr.matched_names, r.ido_score, r.ido_tier ");
         sql.append(") ");
 
-        sql.append("SELECT id, title, description, image_url, servings, total_minutes, difficulty, language, ");
+        sql.append("SELECT id, title, description, image_url, servings, total_minutes, difficulty, language, ido_score, ido_tier, ");
         sql.append("       source_name, source_url, category_name, total_required, matched_count, missing_count, ");
         sql.append("       match_percent, matched_names, raw_ings, all_norm_ings, instructions, ");
         sql.append("       COUNT(*) OVER() as full_count, ");
@@ -610,6 +610,8 @@ public class DatabaseService {
                     item.put("servings", rs.getInt("servings"));
                     item.put("totalMinutes", rs.getInt("total_minutes"));
                     item.put("difficulty", rs.getString("difficulty"));
+                    item.put("idoScore", rs.getDouble("ido_score"));
+                    item.put("idoTier", rs.getString("ido_tier") != null ? rs.getString("ido_tier") : "Medio");
                     item.put("sourcePlatform", rs.getString("source_name"));
                     item.put("sourceUrl", rs.getString("source_url"));
                     item.put("category", rs.getString("category_name"));
@@ -707,6 +709,16 @@ public class DatabaseService {
                 instructions,
                 new ArrayList<>()
         );
+        double idoScore = 5.0;
+        String idoTier = "Medio";
+        try {
+            idoScore = rs.getDouble("ido_score");
+            String tier = rs.getString("ido_tier");
+            if (tier != null && !tier.isEmpty()) idoTier = tier;
+        } catch (Exception ignored) {}
+
+        r.setIdoScore(idoScore);
+        r.setIdoTier(idoTier);
         return r;
     }
 

@@ -741,7 +741,9 @@ const AppModule = {
         <div class="exhibition-card-content">
           <h3 class="exhibition-card-title">${escapeHtml(recipe.title)}</h3>
           <div class="exhibition-meta-row">
-            <span class="exhibition-meta-pill ${diffClass}">${recipe.difficulty || 'Fácil'}</span>
+            <span class="ido-badge ido-tier-${(recipe.idoTier || 'Medio').toLowerCase()}" title="Índice de Dificultad Operativa (MCDA)">
+              ⚡ <strong>${recipe.idoScore ? Number(recipe.idoScore).toFixed(1) : '5.0'}</strong> · ${recipe.idoTier || 'Medio'}
+            </span>
             <span class="exhibition-meta-pill">${stepsCount} pasos</span>
             <span class="exhibition-meta-pill">${recipe.servings || 4} porciones</span>
           </div>
@@ -969,6 +971,18 @@ const AppModule = {
       finalImageUrl = 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800';
     }
 
+    // Métricas del Índice de Dificultad Operativa (MCDA / SAW)
+    const rawIngsCount = ingList.length;
+    const stepsCountModal = (recipe.instructions || []).length;
+    const timeTotalModal = recipe.totalTimeMinutes > 0 ? recipe.totalTimeMinutes : 30;
+    const idoScoreVal = recipe.idoScore ? Number(recipe.idoScore) : 5.0;
+    const idoTierVal = recipe.idoTier || 'Medio';
+    const idoTierClass = idoTierVal.toLowerCase();
+
+    const iNormPercent = Math.min(100, Math.max(12, Math.round(((rawIngsCount - 1) / 16) * 100)));
+    const pNormPercent = Math.min(100, Math.max(12, Math.round(((stepsCountModal - 1) / 8) * 100)));
+    const tNormPercent = Math.min(100, Math.max(12, Math.round((Math.log(1 + timeTotalModal) / Math.log(151)) * 100)));
+
     // Estructura de libro abierto en dos páginas (Book Spread)
     body.innerHTML = `
       <div class="recipe-book-spread">
@@ -1002,12 +1016,54 @@ const AppModule = {
               <strong class="meta-val">${recipe.servings || 4} porciones</strong>
             </div>
             <div class="meta-card">
-              <span class="meta-label">Dificultad</span>
-              <strong class="meta-val">${recipe.difficulty || 'Fácil'}</strong>
+              <span class="meta-label">Dificultad (IDO)</span>
+              <strong class="meta-val" style="color: var(--color-primary);">${idoScoreVal.toFixed(1)} &bull; ${idoTierVal}</strong>
             </div>
             <div class="meta-card">
               <span class="meta-label">Calificación</span>
               <strong class="meta-val">${recipe.rating ? Number(recipe.rating).toFixed(1) : '4.8'} / 5.0</strong>
+            </div>
+          </div>
+
+          <!-- DESGLOSE MATEMÁTICO IDO (MCDA) -->
+          <div class="modal-ido-analysis-box">
+            <div class="modal-ido-header">
+              <div class="modal-ido-title-wrap">
+                <span class="modal-ido-title">⚡ Dificultad Operativa (IDO)</span>
+                <span class="modal-ido-sub">MCDA &bull; Triantaphyllou 2000</span>
+              </div>
+              <span class="modal-ido-score-badge ido-tier-${idoTierClass}">
+                <strong>${idoScoreVal.toFixed(1)}</strong> / 10 &bull; ${idoTierVal}
+              </span>
+            </div>
+            <div class="modal-ido-bars-grid">
+              <div class="modal-ido-bar-item">
+                <div class="modal-ido-bar-header">
+                  <span>Mise en Place (40%)</span>
+                  <strong>${rawIngsCount} insumos</strong>
+                </div>
+                <div class="modal-ido-progress-bg">
+                  <div class="modal-ido-progress-fill" style="width: ${iNormPercent}%;"></div>
+                </div>
+              </div>
+              <div class="modal-ido-bar-item">
+                <div class="modal-ido-bar-header">
+                  <span>Pasos (35%)</span>
+                  <strong>${stepsCountModal} pasos</strong>
+                </div>
+                <div class="modal-ido-progress-bg">
+                  <div class="modal-ido-progress-fill" style="width: ${pNormPercent}%;"></div>
+                </div>
+              </div>
+              <div class="modal-ido-bar-item">
+                <div class="modal-ido-bar-header">
+                  <span>Tiempo (25%)</span>
+                  <strong>${timeTotalModal} min</strong>
+                </div>
+                <div class="modal-ido-progress-bg">
+                  <div class="modal-ido-progress-fill" style="width: ${tNormPercent}%;"></div>
+                </div>
+              </div>
             </div>
           </div>
 

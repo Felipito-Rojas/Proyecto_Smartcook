@@ -24,6 +24,8 @@ public class Recipe {
     private List<String> normalizedIngredients; // Lista normalizada para comparación rápida
     private List<String> instructions; // Pasos de preparación
     private List<String> tags; // e.g. "sin gluten", "alta fibra", "cena rapida"
+    private double idoScore; // Índice de Dificultad Operativa (1.0 - 10.0)
+    private String idoTier; // "Simple", "Medio", "Alto", "Experto"
 
     public Recipe() {
         this.ingredients = new ArrayList<>();
@@ -152,4 +154,10 @@ public class Recipe {
 
     public List<String> getTags() { return tags; }
     public void setTags(List<String> tags) { this.tags = tags; }
+
+    public double getIdoScore() { return idoScore; }
+    public void setIdoScore(double idoScore) { this.idoScore = idoScore; }
+
+    public String getIdoTier() { return idoTier; }
+    public void setIdoTier(String idoTier) { this.idoTier = idoTier; }
 }
