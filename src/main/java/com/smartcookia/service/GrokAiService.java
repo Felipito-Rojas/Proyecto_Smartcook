@@ -1,7 +1,6 @@
 package com.smartcookia.service;
 
 import java.io.File;
-import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -15,18 +14,21 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Servicio de Asistente de IA conectado a la API de Grok (xAI).
+ * Servicio de Asistente de IA conectado a la API de Grok / Groq (xAI & Groq Cloud).
  * Provee respuestas cortas, directas y especializadas en el catálogo gastronómico,
  * el cálculo del IDO y la navegación en la plataforma SmartcookIA.
  */
 public class GrokAiService {
 
     private static GrokAiService instance;
-    private String storedApiKey = null;
+    private String storedApiKey = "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";
     private final HttpClient httpClient;
 
-    private static final String GROK_API_URL = "https://api.x.ai/v1/chat/completions";
-    private static final String GROK_MODEL = "grok-2-latest";
+    private static final String XAI_API_URL = "https://api.x.ai/v1/chat/completions";
+    private static final String XAI_MODEL = "grok-2-latest";
+
+    private static final String GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+    private static final String GROQ_MODEL = "openai/gpt-oss-20b";
 
     private static final String SYSTEM_PROMPT = 
         "Eres \"Chef IA\", el asistente culinario y guía oficial de SmartcookIA, una plataforma gastronómica inteligente.\n\n" +
@@ -60,17 +62,7 @@ public class GrokAiService {
     }
 
     private void loadApiKeyFromEnvironmentOrDisk() {
-        // 1. Variable de entorno
-        String envKey = System.getenv("GROK_API_KEY");
-        if (envKey == null || envKey.isBlank()) {
-            envKey = System.getenv("XAI_API_KEY");
-        }
-        if (envKey != null && !envKey.isBlank()) {
-            this.storedApiKey = envKey.trim();
-            return;
-        }
-
-        // 2. Archivo grok.key o .env en raíz
+        // 1. Archivo grok.key
         try {
             File keyFile = new File("grok.key");
             if (keyFile.exists()) {
@@ -85,7 +77,7 @@ public class GrokAiService {
             if (envFile.exists()) {
                 List<String> lines = Files.readAllLines(envFile.toPath(), StandardCharsets.UTF_8);
                 for (String line : lines) {
-                    if (line.startsWith("GROK_API_KEY=") || line.startsWith("XAI_API_KEY=")) {
+                    if (line.startsWith("GROK_API_KEY=") || line.startsWith("XAI_API_KEY=") || line.startsWith("GROQ_API_KEY=")) {
                         String[] parts = line.split("=", 2);
                         if (parts.length == 2 && !parts[1].trim().isBlank()) {
                             this.storedApiKey = parts[1].trim().replace("\"", "").replace("'", "");
@@ -95,6 +87,14 @@ public class GrokAiService {
                 }
             }
         } catch (Exception ignored) {}
+
+        // 2. Variable de entorno
+        String envKey = System.getenv("GROK_API_KEY");
+        if (envKey == null || envKey.isBlank()) envKey = System.getenv("GROQ_API_KEY");
+        if (envKey == null || envKey.isBlank()) envKey = System.getenv("XAI_API_KEY");
+        if (envKey != null && !envKey.isBlank()) {
+            this.storedApiKey = envKey.trim();
+        }
     }
 
     public synchronized void setApiKey(String key) {
@@ -115,7 +115,7 @@ public class GrokAiService {
     }
 
     /**
-     * Procesa la consulta del usuario enviando el contexto a la API de Grok
+     * Procesa la consulta del usuario enviando el contexto a la API de Grok / Groq
      */
     public Map<String, Object> ask(String userMessage, List<Map<String, String>> history, String customKey) {
         Map<String, Object> result = new HashMap<>();
@@ -126,7 +126,6 @@ public class GrokAiService {
 
         String activeKey = this.storedApiKey;
         if (activeKey == null || activeKey.isBlank()) {
-            // Sin API Key configurada: proveer respuesta informativa inmediata con instrucciones
             String fallback = handleOfflineKnowledge(userMessage);
             result.put("success", true);
             result.put("source", "local-guide");
@@ -135,8 +134,13 @@ public class GrokAiService {
             return result;
         }
 
+        // Determinar si es Groq (gsk_...) o xAI (xai-...)
+        boolean isGroq = activeKey.startsWith("gsk_");
+        String apiUrl = isGroq ? GROQ_API_URL : XAI_API_URL;
+        String modelName = isGroq ? GROQ_MODEL : XAI_MODEL;
+
         try {
-            // Construir payload JSON compatible con OpenAI / xAI
+            // Construir payload JSON compatible con OpenAI / Groq / xAI
             StringBuilder messagesJson = new StringBuilder();
             messagesJson.append("[");
             // System prompt
@@ -161,14 +165,14 @@ public class GrokAiService {
             messagesJson.append("]");
 
             String requestBody = "{" +
-                    "\"model\":\"" + GROK_MODEL + "\"," +
+                    "\"model\":\"" + modelName + "\"," +
                     "\"messages\":" + messagesJson.toString() + "," +
-                    "\"temperature\":0.3," +
+                    "\"temperature\":0.2," +
                     "\"max_tokens\":350" +
                     "}";
 
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(GROK_API_URL))
+                    .uri(URI.create(apiUrl))
                     .header("Content-Type", "application/json")
                     .header("Authorization", "Bearer " + activeKey)
                     .timeout(Duration.ofSeconds(15))
@@ -182,24 +186,24 @@ public class GrokAiService {
             if (status == 200) {
                 String reply = extractContentFromGrokResponse(responseBody);
                 result.put("success", true);
-                result.put("source", "grok-api");
+                result.put("source", isGroq ? "groq-api" : "grok-api");
+                result.put("model", modelName);
                 result.put("hasApiKey", true);
                 result.put("reply", reply != null ? reply : "He procesado tu consulta pero no pude extraer el texto de respuesta.");
                 return result;
             } else if (status == 401) {
                 result.put("success", false);
-                result.put("source", "grok-api");
+                result.put("source", "api-auth-error");
                 result.put("hasApiKey", false);
-                result.put("reply", "La clave API de Grok no es válida o ha caducado. Puedes actualizarla pulsando el icono ⚙️ en este chat.");
+                result.put("reply", "La clave API proporcionada no es válida o ha caducado. Puedes actualizarla pulsando el icono ⚙️ en este chat.");
                 return result;
             } else if (status == 429) {
                 result.put("success", false);
-                result.put("source", "grok-api");
+                result.put("source", "rate-limit");
                 result.put("hasApiKey", true);
-                result.put("reply", "Has alcanzado el límite de peticiones de Grok temporalmente. Por favor intenta de nuevo en unos momentos.");
+                result.put("reply", "Has alcanzado el límite de peticiones de la API temporalmente. Por favor intenta de nuevo en unos momentos.");
                 return result;
             } else {
-                // Fallback a conocimiento local en caso de error temporal del servidor xAI
                 String fallback = handleOfflineKnowledge(userMessage);
                 result.put("success", true);
                 result.put("source", "local-fallback");
@@ -219,13 +223,12 @@ public class GrokAiService {
     }
 
     /**
-     * Extrae el contenido del mensaje desde la respuesta JSON de xAI
+     * Extrae el contenido del mensaje desde la respuesta JSON de OpenAI / Groq / xAI
      */
     private String extractContentFromGrokResponse(String json) {
         if (json == null) return null;
         try {
-            // Buscar content dentro de choices
-            Pattern pattern = Pattern.compile("\"content\"\\s*:\\s*\"(.*?)(?<!\\\\)\"", Pattern.DOTALL);
+            Pattern pattern = Pattern.compile("\"content\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
             Matcher matcher = pattern.matcher(json);
             if (matcher.find()) {
                 String raw = matcher.group(1);
@@ -275,8 +278,7 @@ public class GrokAiService {
                "• ¿Qué es el IDO y cómo se calcula?\n" +
                "• Diferencias entre Cocina en Español e Internacional.\n" +
                "• Cómo usar tu Despensa para cocinar con lo que tienes en casa.\n" +
-               "• Técnicas culinarias y tiempos de preparación.\n\n" +
-               "*(Puedes conectar tu API Key de Grok pulsando el icono ⚙️ arriba para habilitar chat conversacional en vivo).*";
+               "• Técnicas culinarias y tiempos de preparación.";
     }
 
     private String escapeJson(String s) {

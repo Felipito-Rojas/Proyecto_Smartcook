@@ -35,7 +35,8 @@ const ChefAssistant = {
 
   init() {
     this.apiKey = sessionStorage.getItem(this.apiKeyStorageKey) || 
-                  localStorage.getItem(this.apiKeyStorageKey) || '';
+                  localStorage.getItem(this.apiKeyStorageKey) || 
+                  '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';
     this.renderWidget();
     this.bindEvents();
     this.loadSessionHistory();
@@ -62,7 +63,7 @@ const ChefAssistant = {
         <span class="chef-floating-tooltip">Chef IA &bull; Grok</span>
       </button>
 
-      <!-- Panel Desplegable Lateral Izquierdo (Chat Drawer) -->
+      <!-- Panel Desplegable Lateral Derecho (Chat Drawer) -->
       <aside class="chef-chat-drawer" id="chef-chat-drawer" role="dialog" aria-label="Chat con Chef IA">
         
         <!-- Header del Asistente -->
@@ -474,3 +475,4 @@ if (document.readyState === 'loading') {
 } else {
   ChefAssistant.init();
 }
+

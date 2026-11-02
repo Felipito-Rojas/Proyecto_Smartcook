@@ -7985,11 +7985,12 @@ h1, h2, h3, h4 {
    CHEF ASISTENTE IA (GROK / XAI) - WIDGET FLOTANTE Y PANEL IZQUIERDO
    ========================================================================== */
 
-/* Botón Flotante Circular (Inferior Izquierdo) */
+/* Botón Flotante Circular (Inferior Derecho) */
 .chef-floating-btn {
   position: fixed;
   bottom: 28px;
-  left: 28px;
+  right: 28px;
+  left: auto;
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -8041,12 +8042,13 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 8px rgba(46, 125, 50, 0.8);
 }
 
-/* Tooltip Flotante del Botón */
+/* Tooltip Flotante del Botón (Aparece a la izquierda del botón derecho) */
 .chef-floating-tooltip {
   position: absolute;
-  left: calc(100% + 14px);
+  right: calc(100% + 14px);
+  left: auto;
   top: 50%;
-  transform: translateY(-50%) translateX(-8px);
+  transform: translateY(-50%) translateX(8px);
   background: #1C1917;
   color: #E6C594;
   border: 1px solid rgba(197, 155, 39, 0.4);
@@ -8083,19 +8085,21 @@ h1, h2, h3, h4 {
   pointer-events: auto;
 }
 
-/* Panel Desplegable Lateral Izquierdo (Chat Drawer) */
+/* Panel Desplegable Lateral Derecho (Chat Drawer) */
 .chef-chat-drawer {
   position: fixed;
   top: 0;
-  left: 0;
+  right: 0;
+  left: auto;
   bottom: 0;
   width: 410px;
   max-width: calc(100vw - 24px);
   background: #FAF7F2;
-  border-right: 2px solid #E5DCD0;
-  box-shadow: 16px 0 50px rgba(28, 25, 23, 0.28);
+  border-left: 2px solid #E5DCD0;
+  border-right: none;
+  box-shadow: -16px 0 50px rgba(28, 25, 23, 0.28);
   z-index: 9999;
-  transform: translateX(-105%);
+  transform: translateX(105%);
   transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
@@ -8505,7 +8509,8 @@ h1, h2, h3, h4 {
 @media (max-width: 600px) {
   .chef-floating-btn {
     bottom: 20px;
-    left: 20px;
+    right: 20px;
+    left: auto;
     width: 58px;
     height: 58px;
   }
