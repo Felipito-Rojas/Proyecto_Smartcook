@@ -7852,3 +7852,56 @@ h1, h2, h3, h4 {
   border-color: #2D241E !important;
   font-weight: 700;
 }
+
+/* ==========================================================================
+   CAPSULA DE DIFICULTAD IDO EN RECETARIO (MI DESPENSA)
+   ========================================================================== */
+#recetario-difficulty-capsule {
+  background: #FDFBF7;
+  border: 1.5px solid var(--border-warm);
+  box-shadow: 0 2px 8px rgba(58, 41, 35, 0.04);
+}
+
+#recetario-difficulty-capsule .btn-category-tab {
+  flex: initial;
+  min-width: 100px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#recetario-difficulty-capsule .btn-category-tab:hover {
+  background: rgba(197, 155, 39, 0.12);
+  color: #1E2128;
+}
+
+#recetario-difficulty-capsule .btn-category-tab.active {
+  background: #181A1D;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(24, 26, 29, 0.22);
+}
+
+#recetario-difficulty-capsule .btn-category-tab[data-difficulty="Simple"].active {
+  background: #1B5E20;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.28);
+}
+
+#recetario-difficulty-capsule .btn-category-tab[data-difficulty="Medio"].active {
+  background: #B45309;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28);
+}
+
+#recetario-difficulty-capsule .btn-category-tab[data-difficulty="Alto"].active {
+  background: #C2410C;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.28);
+}
+
+#recetario-difficulty-capsule .btn-category-tab[data-difficulty="Experto"].active {
+  background: #991B1B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(153, 27, 27, 0.28);
+}

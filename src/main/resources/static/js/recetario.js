@@ -253,6 +253,61 @@ const RecetarioModule = {
     if (btn100) btn100.innerHTML = `⭐ 100% Preparables (${c100})`;
     if (btnAlmost) btnAlmost.innerHTML = `⚡ Falta 1 Ingrediente (${cAlmost})`;
     if (btnAll) btnAll.innerHTML = `Todas con Coincidencias (${cAll})`;
+
+    this.updateDifficultyBadges();
+  },
+
+  getBaseListForAffinity() {
+    const matchFilter = this.state.activeMatchFilter;
+    if (matchFilter === '100') {
+      return this.state.processedRecipes.filter(item => item.is100Percent);
+    } else if (matchFilter === 'ALMOST') {
+      return this.state.processedRecipes.filter(item => item.isMissingOne);
+    }
+    return this.state.processedRecipes;
+  },
+
+  updateDifficultyBadges() {
+    const baseList = this.getBaseListForAffinity();
+
+    const counts = {
+      TODAS: baseList.length,
+      Simple: 0,
+      Medio: 0,
+      Alto: 0,
+      Experto: 0
+    };
+
+    baseList.forEach(item => {
+      const tier = ((item.recipe && item.recipe.idoTier) || item.idoTier || '').toLowerCase();
+      const diff = ((item.recipe && item.recipe.difficulty) || item.difficulty || '').toLowerCase();
+      const score = Number((item.recipe && item.recipe.idoScore) || item.idoScore || 5.0);
+
+      if (tier === 'simple' || score <= 3.5 || diff.includes('fácil') || diff.includes('facil')) {
+        counts.Simple++;
+      } else if (tier === 'medio' || (score > 3.5 && score <= 6.5) || diff.includes('media') || diff.includes('medio')) {
+        counts.Medio++;
+      } else if (tier === 'alto' || (score > 6.5 && score <= 8.5) || diff.includes('alta') || diff.includes('difícil') || diff.includes('dificil')) {
+        counts.Alto++;
+      } else {
+        counts.Experto++;
+      }
+    });
+
+    const diffCapsule = document.getElementById('recetario-difficulty-capsule');
+    if (!diffCapsule) return;
+
+    const btnTodas = diffCapsule.querySelector('[data-difficulty="TODAS"]');
+    const btnSimple = diffCapsule.querySelector('[data-difficulty="Simple"]');
+    const btnMedio = diffCapsule.querySelector('[data-difficulty="Medio"]');
+    const btnAlto = diffCapsule.querySelector('[data-difficulty="Alto"]');
+    const btnExperto = diffCapsule.querySelector('[data-difficulty="Experto"]');
+
+    if (btnTodas) btnTodas.innerHTML = `Todas (${counts.TODAS})`;
+    if (btnSimple) btnSimple.innerHTML = `🟢 Simple &le; 3.5 (${counts.Simple})`;
+    if (btnMedio) btnMedio.innerHTML = `🟡 Medio 3.6 - 6.5 (${counts.Medio})`;
+    if (btnAlto) btnAlto.innerHTML = `🟠 Alto 6.6 - 8.5 (${counts.Alto})`;
+    if (btnExperto) btnExperto.innerHTML = `🔴 Experto &ge; 8.6 (${counts.Experto})`;
   },
 
   applyMatchFilter() {
@@ -267,10 +322,19 @@ const RecetarioModule = {
     }
 
     if (diffFilter && diffFilter !== 'TODAS') {
+      const target = diffFilter.toLowerCase();
       list = list.filter(item => {
-        const tier = (item.recipe && item.recipe.idoTier) || item.idoTier || '';
-        const diff = (item.recipe && item.recipe.difficulty) || item.difficulty || '';
-        return tier.toLowerCase() === diffFilter.toLowerCase() || diff.toLowerCase() === diffFilter.toLowerCase();
+        const tier = ((item.recipe && item.recipe.idoTier) || item.idoTier || '').toLowerCase();
+        const diff = ((item.recipe && item.recipe.difficulty) || item.difficulty || '').toLowerCase();
+        const score = Number((item.recipe && item.recipe.idoScore) || item.idoScore || 5.0);
+
+        if (tier === target || diff === target) return true;
+        if (target === 'simple') return score <= 3.5 || diff.includes('fácil') || diff.includes('facil');
+        if (target === 'medio') return (score > 3.5 && score <= 6.5) || diff.includes('media') || diff.includes('medio');
+        if (target === 'alto') return (score > 6.5 && score <= 8.5) || diff.includes('alta') || diff.includes('difícil') || diff.includes('dificil');
+        if (target === 'experto') return score > 8.5 || diff.includes('muy difícil') || diff.includes('experto');
+
+        return false;
       });
     }
 
@@ -325,10 +389,12 @@ const RecetarioModule = {
     const rightRecipes = spreadRecipes.slice(3, 6);
 
     if (this.state.filteredRecipes.length === 0) {
+      const diffName = this.state.activeDifficultyFilter !== 'TODAS' ? ` con dificultad "${this.state.activeDifficultyFilter}"` : '';
+      const matchName = this.state.activeMatchFilter === '100' ? ' 100% preparables' : (this.state.activeMatchFilter === 'ALMOST' ? ' con 1 ingrediente faltante' : '');
       leftSlot.innerHTML = `
         <div style="text-align: center; padding: 3rem 1rem; color: #8A7B72;">
-          <h3 style="font-family: var(--font-display); font-size: 1.2rem; color: #4A3E37; margin-bottom: 0.5rem;">Sin recetas para este filtro</h3>
-          <p style="font-size: 0.85rem;">Prueba seleccionando "Todas con Coincidencias" o agrega más ingredientes a tu despensa.</p>
+          <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: #4A3E37; margin-bottom: 0.5rem;">No se encontraron recetas${matchName}${diffName}</h3>
+          <p style="font-size: 0.88rem; line-height: 1.5; max-width: 440px; margin: 0 auto;">Prueba seleccionando otra dificultad o pulsa <strong>"Todas"</strong> para explorar todo el repertorio disponible con tu despensa.</p>
         </div>
       `;
       rightSlot.innerHTML = '';
@@ -408,6 +474,20 @@ const RecetarioModule = {
           capsule.querySelectorAll('.btn-category-tab').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           this.state.activeMatchFilter = btn.getAttribute('data-match') || 'ALL';
+          this.updateDifficultyBadges();
+          this.applyMatchFilter();
+        });
+      });
+    }
+
+    // Pestañas de dificultad IDO del recetario
+    const diffCapsule = document.getElementById('recetario-difficulty-capsule');
+    if (diffCapsule) {
+      diffCapsule.querySelectorAll('.btn-category-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          diffCapsule.querySelectorAll('.btn-category-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.state.activeDifficultyFilter = btn.getAttribute('data-difficulty') || 'TODAS';
           this.applyMatchFilter();
         });
       });
