@@ -96,3 +96,4 @@ Sobre el universo de **64.773 recetas**, la distribución resultante del IDO sig
 - Compilación limpia con OpenJDK 25 sin advertencias ni regresiones.
 - Validación sintáctica de archivos JavaScript mediante Node.js (`node -c`).
 - Respuestas HTTP 200 en endpoints `/api/recipes`, `/api/recipes/random`, `/api/recipes/{id}` conteniendo los datos calculados del IDO.
+

@@ -20,6 +20,7 @@ const RecetarioModule = {
     processedRecipes: [],       // Recetas evaluadas por afinidad
     filteredRecipes: [],        // Recetas filtradas según pestaña activa
     activeMatchFilter: 'ALL',   // 'ALL' | '100' | 'ALMOST'
+    activeDifficultyFilter: 'TODAS', // 'TODAS' | 'Simple' | 'Medio' | 'Alto' | 'Experto'
     total100Count: 0,
     totalMissingOneCount: 0,
     currentPageSpread: 1,       // Pliego actual del libro (1 pliego = 2 páginas)
@@ -145,6 +146,8 @@ const RecetarioModule = {
           totalTimeMinutes: item.totalMinutes || 30,
           prepTimeMinutes: item.prepTimeMinutes || 15,
           difficulty: item.difficulty || 'Media',
+          idoScore: item.idoScore !== undefined ? Number(item.idoScore) : 5.0,
+          idoTier: item.idoTier || 'Medio',
           servings: item.servings || 4,
           ingredients: item.rawIngredients || item.ingredients || [],
           rawIngredients: item.rawIngredients || item.ingredients || [],
@@ -161,7 +164,9 @@ const RecetarioModule = {
           is100Percent: Boolean(item.is100Percent),
           isMissingOne: Boolean(item.isMissingOne),
           matchedNormalizedIngredients: item.matchedNormalizedIngredients || [],
-          rawIngredients: recipeObj.rawIngredients
+          rawIngredients: recipeObj.rawIngredients,
+          idoScore: recipeObj.idoScore,
+          idoTier: recipeObj.idoTier
         };
       });
 
@@ -219,12 +224,14 @@ const RecetarioModule = {
         });
       }
 
+      // Orden por defecto: menor faltantes y de fácil a más difícil
       evaluated.sort((a, b) => {
-        if (a.is100Percent && !b.is100Percent) return -1;
-        if (!a.is100Percent && b.is100Percent) return 1;
-        if (a.isMissingOne && !b.isMissingOne) return -1;
-        if (!a.isMissingOne && b.isMissingOne) return 1;
-        return b.matchScore - a.matchScore;
+        if (a.missingCount !== b.missingCount) {
+          return a.missingCount - b.missingCount;
+        }
+        const scoreA = Number((a.recipe && a.recipe.idoScore) || a.idoScore || 5.0);
+        const scoreB = Number((b.recipe && b.recipe.idoScore) || b.idoScore || 5.0);
+        return scoreA - scoreB;
       });
 
       this.state.processedRecipes = evaluated;
@@ -249,14 +256,35 @@ const RecetarioModule = {
   },
 
   applyMatchFilter() {
-    const filter = this.state.activeMatchFilter;
-    let list = this.state.processedRecipes;
+    const matchFilter = this.state.activeMatchFilter;
+    const diffFilter = this.state.activeDifficultyFilter;
+    let list = [...this.state.processedRecipes];
 
-    if (filter === '100') {
+    if (matchFilter === '100') {
       list = list.filter(item => item.is100Percent);
-    } else if (filter === 'ALMOST') {
+    } else if (matchFilter === 'ALMOST') {
       list = list.filter(item => item.isMissingOne);
     }
+
+    if (diffFilter && diffFilter !== 'TODAS') {
+      list = list.filter(item => {
+        const tier = (item.recipe && item.recipe.idoTier) || item.idoTier || '';
+        const diff = (item.recipe && item.recipe.difficulty) || item.difficulty || '';
+        return tier.toLowerCase() === diffFilter.toLowerCase() || diff.toLowerCase() === diffFilter.toLowerCase();
+      });
+    }
+
+    // ORDEN POR DEFECTO: DE MÁS FÁCIL A MÁS DIFÍCIL (menor IDO primero)
+    list.sort((a, b) => {
+      // 1. Menor cantidad de faltantes primero
+      if (a.missingCount !== b.missingCount) {
+        return a.missingCount - b.missingCount;
+      }
+      // 2. Orden ascendente de dificultad (IDO: fácil -> más difícil)
+      const scoreA = Number((a.recipe && a.recipe.idoScore) || a.idoScore || 5.0);
+      const scoreB = Number((b.recipe && b.recipe.idoScore) || b.idoScore || 5.0);
+      return scoreA - scoreB;
+    });
 
     this.state.filteredRecipes = list;
     this.state.currentPageSpread = 1;

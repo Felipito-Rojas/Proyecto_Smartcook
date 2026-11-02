@@ -553,7 +553,8 @@ public class DatabaseService {
             filterParams.add(maxTimeMinutes);
         }
         if (difficulty != null && !difficulty.equalsIgnoreCase("TODAS") && !difficulty.trim().isEmpty()) {
-            sql.append("    AND LOWER(r.difficulty) = LOWER(?) ");
+            sql.append("    AND (LOWER(r.difficulty) = LOWER(?) OR LOWER(r.ido_tier) = LOWER(?)) ");
+            filterParams.add(difficulty.trim());
             filterParams.add(difficulty.trim());
         }
 
@@ -575,7 +576,7 @@ public class DatabaseService {
             sql.append("  AND missing_count = 1 ");
         }
 
-        sql.append("ORDER BY missing_count ASC, match_percent DESC, matched_count DESC ");
+        sql.append("ORDER BY missing_count ASC, COALESCE(ido_score, 5.0) ASC, match_percent DESC, matched_count DESC ");
         sql.append("LIMIT ? OFFSET ?;");
 
         try (Connection conn = getConnection();

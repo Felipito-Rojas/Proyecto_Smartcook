@@ -3519,12 +3519,15 @@ h1, h2, h3, h4 {
    ESTILOS DE DETALLE DE RECETA: INGREDIENTES & PASOS EN MODAL
    ========================================================================== */
 .modal-recipe-image {
-  width: 100%;
-  max-height: 320px;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain; /* Relación de aspecto original sin recorte */
   border-radius: var(--radius-md);
-  margin-bottom: 1.25rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 0 auto 1.25rem auto;
+  display: block;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 .modal-recipe-meta-bar {
@@ -6704,20 +6707,31 @@ h1, h2, h3, h4 {
   color: var(--color-charcoal, #181A1D);
 }
 
-/* Hero image adaptable de la receta */
+/* Hero image adaptable de la receta con relación de aspecto original */
 .recetario-modal-hero-img {
   width: 100%;
-  max-height: 240px;
-  border-radius: 10px;
+  max-height: 480px;
+  border-radius: 14px;
   overflow: hidden;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--border-warm);
+  margin-bottom: 1.35rem;
+  border: 1px solid rgba(212, 163, 115, 0.35);
+  background: rgba(240, 235, 227, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.03);
+  padding: 0.5rem;
 }
 
 .recetario-modal-hero-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain; /* Relación de aspecto original sin recorte */
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(45, 30, 20, 0.08);
 }
 
 /* Grid de contenido de la receta: Ingredientes a la izquierda, Pasos a la derecha */
@@ -7781,4 +7795,60 @@ h1, h2, h3, h4 {
   background: linear-gradient(90deg, #D4A373, #E05A47);
   border-radius: 9999px;
   transition: width 0.4s ease;
+}
+
+
+/* =========================================================================
+   ANIMACIÓN Y BOTÓN X PARA DESPLEGABLE SUPERPUESTO DE RECETARIO
+   ========================================================================= */
+
+@keyframes modalPergaminoDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-screen-backdrop.open .recetario-modal-card {
+  animation: modalPergaminoDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.recetario-modal-card .btn-close-window {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(212, 163, 115, 0.45) !important;
+  color: #2D241E !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  flex-shrink: 0 !important;
+  margin-left: 1.25rem !important;
+}
+
+.recetario-modal-card .btn-close-window:hover {
+  background: #E05A47 !important;
+  color: #FFFFFF !important;
+  border-color: #E05A47 !important;
+  transform: rotate(90deg) scale(1.1) !important;
+  box-shadow: 0 4px 14px rgba(224, 90, 71, 0.35) !important;
+}
+
+/* Filtro de dificultad activo */
+.recetario-diff-filter-bar .btn-category-tab.active {
+  background: #2D241E !important;
+  color: #FDFBF7 !important;
+  border-color: #2D241E !important;
+  font-weight: 700;
 }
