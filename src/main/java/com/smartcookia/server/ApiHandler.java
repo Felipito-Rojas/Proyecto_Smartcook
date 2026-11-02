@@ -7,6 +7,7 @@ import com.smartcookia.model.Ingredient;
 import com.smartcookia.model.OptimizationResult;
 import com.smartcookia.model.Recipe;
 import com.smartcookia.service.DatabaseService;
+import com.smartcookia.service.GrokAiService;
 import com.smartcookia.service.IngredientCatalog;
 import com.smartcookia.service.RecipeService;
 import com.sun.net.httpserver.HttpExchange;
@@ -63,6 +64,8 @@ public class ApiHandler implements HttpHandler {
                 handleStats(exchange);
             } else if (path.startsWith("/api/db")) {
                 handleDatabase(exchange, path, method);
+            } else if (path.startsWith("/api/ai")) {
+                handleAi(exchange, path, method);
             } else {
                 sendError(exchange, 404, "Ruta no encontrada: " + path);
             }
@@ -496,4 +499,55 @@ public class ApiHandler implements HttpHandler {
             sendError(exchange, 404, "Endpoint de base de datos no encontrado: " + path);
         }
     }
+
+    // =========================================================================
+    // ENDPOINTS DE ASISTENTE IA (GROK / XAI)
+    // =========================================================================
+
+    private void handleAi(HttpExchange exchange, String path, String method) throws IOException {
+        GrokAiService grok = GrokAiService.getInstance();
+
+        if (path.equals("/api/ai/status") && "GET".equalsIgnoreCase(method)) {
+            Map<String, Object> resp = new HashMap<>();
+            resp.put("success", true);
+            resp.put("hasApiKey", grok.hasApiKey());
+            sendJson(exchange, 200, JsonUtil.toJson(resp));
+            return;
+        }
+
+        if (path.equals("/api/ai/config") && "POST".equalsIgnoreCase(method)) {
+            String body = readBody(exchange);
+            Map<String, Object> req = JsonUtil.parseJsonObject(body);
+            String apiKey = (String) req.get("apiKey");
+            if (apiKey != null && !apiKey.trim().isEmpty()) {
+                grok.setApiKey(apiKey.trim());
+                Map<String, Object> resp = new HashMap<>();
+                resp.put("success", true);
+                resp.put("message", "Clave API de Grok guardada correctamente");
+                sendJson(exchange, 200, JsonUtil.toJson(resp));
+            } else {
+                sendError(exchange, 400, "API key no proporcionada");
+            }
+            return;
+        }
+
+        if (path.equals("/api/ai/chat") && "POST".equalsIgnoreCase(method)) {
+            String body = readBody(exchange);
+            Map<String, Object> req = JsonUtil.parseJsonObject(body);
+            String message = (String) req.get("message");
+            String apiKey = (String) req.get("apiKey");
+
+            if (message == null || message.trim().isEmpty()) {
+                sendError(exchange, 400, "El mensaje no puede estar vacío");
+                return;
+            }
+
+            Map<String, Object> result = grok.ask(message.trim(), null, apiKey);
+            sendJson(exchange, 200, JsonUtil.toJson(result));
+            return;
+        }
+
+        sendError(exchange, 404, "Endpoint de IA no encontrado: " + path);
+    }
+
 }
