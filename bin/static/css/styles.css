@@ -7905,3 +7905,78 @@ h1, h2, h3, h4 {
   color: #FFFFFF;
   box-shadow: 0 4px 12px rgba(153, 27, 27, 0.28);
 }
+
+/* ==========================================================================
+   ESTRUCTURA DEL TOMO DE RECETARIO (EXHIBICIÓN DE ALTA GAMA DE LA DESPENSA)
+   ========================================================================== */
+.recetario-book-tome {
+  background: #FAF7F2;
+  border-radius: 16px;
+  border: 2px solid #E5DCD0;
+  box-shadow: 0 20px 50px rgba(45, 30, 20, 0.12), 0 0 0 8px #3A2923;
+  padding: 2.2rem 2.5rem;
+  position: relative;
+  min-height: 600px;
+}
+
+@media (max-width: 768px) {
+  .recetario-book-tome {
+    padding: 1.25rem 0.9rem;
+    box-shadow: 0 10px 30px rgba(45, 30, 20, 0.1), 0 0 0 4px #3A2923;
+  }
+}
+
+.book-tome-header {
+  border-bottom: 1.5px solid rgba(200, 149, 78, 0.35);
+  padding-bottom: 1rem;
+  margin-bottom: 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.book-tome-title {
+  font-family: var(--font-display, serif);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #3A2923;
+  margin: 0.3rem 0 0 0;
+  line-height: 1.2;
+}
+
+.recetario-badge-match-card {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+  z-index: 3;
+}
+
+.recetario-badge-match-card.match-100 {
+  background: #1B5E20;
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.recetario-badge-match-card.match-almost {
+  background: #D97706;
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.recetario-badge-match-card.match-partial {
+  background: rgba(30, 24, 20, 0.88);
+  backdrop-filter: blur(6px);
+  color: #E6C594;
+  border: 1px solid rgba(230, 197, 148, 0.4);
+}

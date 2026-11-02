@@ -553,8 +553,7 @@ public class DatabaseService {
             filterParams.add(maxTimeMinutes);
         }
         if (difficulty != null && !difficulty.equalsIgnoreCase("TODAS") && !difficulty.trim().isEmpty()) {
-            sql.append("    AND (LOWER(r.difficulty) = LOWER(?) OR LOWER(r.ido_tier) = LOWER(?)) ");
-            filterParams.add(difficulty.trim());
+            sql.append("    AND LOWER(r.ido_tier) = LOWER(?) ");
             filterParams.add(difficulty.trim());
         }
 

@@ -14,6 +14,16 @@ function normalizeStr(text) {
     .trim();
 }
 
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 const RecetarioModule = {
   state: {
     userIngredients: [],        // Ingredientes limpios seleccionados en sesión
@@ -23,8 +33,8 @@ const RecetarioModule = {
     activeDifficultyFilter: 'TODAS', // 'TODAS' | 'Simple' | 'Medio' | 'Alto' | 'Experto'
     total100Count: 0,
     totalMissingOneCount: 0,
-    currentPageSpread: 1,       // Pliego actual del libro (1 pliego = 2 páginas)
-    recipesPerPageSpread: 6,    // 3 recetas en pág izquierda, 3 en pág derecha
+    currentPageSpread: 1,       // Pliego actual del libro
+    recipesPerPageSpread: 12,   // 12 recetas por pliego (display cuadrícula de alta gama)
     totalSpreads: 1,
     isLoading: false
   },
@@ -69,7 +79,7 @@ const RecetarioModule = {
 
     bar.innerHTML = this.state.userIngredients.map(ing => `
       <span style="display: inline-flex; align-items: center; padding: 0.2rem 0.65rem; background: #FFF1EE; border: 1px solid rgba(224,90,71,0.25); border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #A83827;">
-        ${ing}
+        ${escapeHtml(ing)}
       </span>
     `).join('');
 
@@ -79,43 +89,68 @@ const RecetarioModule = {
   },
 
   /**
+   * Determina de forma estricta y única el nivel IDO de una receta según su puntaje
+   */
+  getRecipeIdoTier(item) {
+    const rawScore = (item.recipe && item.recipe.idoScore !== undefined) ? item.recipe.idoScore : item.idoScore;
+    const score = Number.isFinite(Number(rawScore)) ? Number(rawScore) : 5.0;
+    if (score <= 3.5) return 'Simple';
+    if (score <= 6.5) return 'Medio';
+    if (score <= 8.5) return 'Alto';
+    return 'Experto';
+  },
+
+  /**
    * Consulta el nuevo algoritmo de despensa en PostgreSQL
    */
   async fetchPantryMatchedRecipes() {
     this.state.isLoading = true;
-    const leftSlot = document.getElementById('recipes-slot-left');
-    const rightSlot = document.getElementById('recipes-slot-right');
-    if (leftSlot) {
-      leftSlot.innerHTML = `<div style="text-align: center; padding: 3rem 1rem; color: #8A7B72;"><p style="font-size: 1rem; font-weight: 700;">Analizando despensa contra el recetario...</p></div>`;
+    const grid = document.getElementById('recipes-grid-container');
+    if (grid) {
+      grid.innerHTML = `<div style="text-align: center; grid-column: 1 / -1; padding: 4rem 1rem; color: #8A7B72;"><p style="font-size: 1.05rem; font-weight: 700;">Analizando despensa contra el recetario...</p></div>`;
     }
-    if (rightSlot) rightSlot.innerHTML = '';
 
     // Si el usuario no tiene ingredientes, cargar recetas populares en español
     if (this.state.userIngredients.length === 0) {
       try {
         const res = await fetch('/api/recipes/spanish?limit=120');
         const list = await res.json();
-        this.state.processedRecipes = (Array.isArray(list) ? list : []).map(r => ({
-          recipe: r,
-          totalIngredients: (r.ingredients || []).length,
-          matchedCount: 0,
-          missingCount: (r.ingredients || []).length,
-          matchScore: 0,
-          is100Percent: false,
-          isMissingOne: false,
-          matchedNormalizedIngredients: [],
-          rawIngredients: r.ingredients || []
-        }));
+        this.state.processedRecipes = (Array.isArray(list) ? list : []).map(r => {
+          const rawScore = (r.idoScore !== undefined && r.idoScore !== null) ? Number(r.idoScore) : 5.0;
+          const score = Number.isFinite(rawScore) ? rawScore : 5.0;
+          let tier = 'Medio';
+          if (score <= 3.5) tier = 'Simple';
+          else if (score <= 6.5) tier = 'Medio';
+          else if (score <= 8.5) tier = 'Alto';
+          else tier = 'Experto';
+
+          r.idoScore = score;
+          r.idoTier = tier;
+
+          return {
+            recipe: r,
+            totalIngredients: (r.ingredients || []).length,
+            matchedCount: 0,
+            missingCount: (r.ingredients || []).length,
+            matchScore: 0,
+            is100Percent: false,
+            isMissingOne: false,
+            matchedNormalizedIngredients: [],
+            rawIngredients: r.ingredients || [],
+            idoScore: score,
+            idoTier: tier
+          };
+        });
       } catch (err) {
         console.warn('Error al cargar recetas base:', err);
         this.state.processedRecipes = [];
       }
+      this.updateFilterButtonsBadges();
       this.state.isLoading = false;
       return;
     }
 
     try {
-      // Llamar al endpoint /api/recipes/pantry-match
       const res = await fetch('/api/recipes/pantry-match', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -135,7 +170,15 @@ const RecetarioModule = {
       this.state.totalMissingOneCount = data.totalMissingOne || 0;
 
       this.state.processedRecipes = rawList.map(item => {
-        // Envolver en formato homogéneo para la vista
+        const rawScore = (item.idoScore !== undefined && item.idoScore !== null) ? Number(item.idoScore) : 5.0;
+        const score = Number.isFinite(rawScore) ? rawScore : 5.0;
+
+        let tier = 'Medio';
+        if (score <= 3.5) tier = 'Simple';
+        else if (score <= 6.5) tier = 'Medio';
+        else if (score <= 8.5) tier = 'Alto';
+        else tier = 'Experto';
+
         const recipeObj = {
           id: String(item.id),
           title: item.title,
@@ -145,9 +188,9 @@ const RecetarioModule = {
           sourceUrl: item.sourceUrl,
           totalTimeMinutes: item.totalMinutes || 30,
           prepTimeMinutes: item.prepTimeMinutes || 15,
-          difficulty: item.difficulty || 'Media',
-          idoScore: item.idoScore !== undefined ? Number(item.idoScore) : 5.0,
-          idoTier: item.idoTier || 'Medio',
+          difficulty: tier,
+          idoScore: score,
+          idoTier: tier,
           servings: item.servings || 4,
           ingredients: item.rawIngredients || item.ingredients || [],
           rawIngredients: item.rawIngredients || item.ingredients || [],
@@ -165,8 +208,8 @@ const RecetarioModule = {
           isMissingOne: Boolean(item.isMissingOne),
           matchedNormalizedIngredients: item.matchedNormalizedIngredients || [],
           rawIngredients: recipeObj.rawIngredients,
-          idoScore: recipeObj.idoScore,
-          idoTier: recipeObj.idoTier
+          idoScore: score,
+          idoTier: tier
         };
       });
 
@@ -181,7 +224,7 @@ const RecetarioModule = {
   },
 
   /**
-   * Fallback de comparación en cliente cruzando ingredientes normalizados
+   * Fallback de comparación en cliente
    */
   async fallbackClientComparator() {
     try {
@@ -211,6 +254,17 @@ const RecetarioModule = {
         const missing = total - matched;
         const score = total > 0 ? Math.round((matched / total) * 100) : 0;
 
+        const rawScore = (r.idoScore !== undefined && r.idoScore !== null) ? Number(r.idoScore) : 5.0;
+        const idoScoreVal = Number.isFinite(rawScore) ? rawScore : 5.0;
+        let tier = 'Medio';
+        if (idoScoreVal <= 3.5) tier = 'Simple';
+        else if (idoScoreVal <= 6.5) tier = 'Medio';
+        else if (idoScoreVal <= 8.5) tier = 'Alto';
+        else tier = 'Experto';
+
+        r.idoScore = idoScoreVal;
+        r.idoTier = tier;
+
         evaluated.push({
           recipe: r,
           totalIngredients: total,
@@ -220,19 +274,11 @@ const RecetarioModule = {
           is100Percent: missing === 0 && matched > 0,
           isMissingOne: missing === 1 && matched > 0,
           matchedNormalizedIngredients: matchedNorms,
-          rawIngredients: r.ingredients || []
+          rawIngredients: r.ingredients || [],
+          idoScore: idoScoreVal,
+          idoTier: tier
         });
       }
-
-      // Orden por defecto: menor faltantes y de fácil a más difícil
-      evaluated.sort((a, b) => {
-        if (a.missingCount !== b.missingCount) {
-          return a.missingCount - b.missingCount;
-        }
-        const scoreA = Number((a.recipe && a.recipe.idoScore) || a.idoScore || 5.0);
-        const scoreB = Number((b.recipe && b.recipe.idoScore) || b.idoScore || 5.0);
-        return scoreA - scoreB;
-      });
 
       this.state.processedRecipes = evaluated;
       this.updateFilterButtonsBadges();
@@ -279,18 +325,9 @@ const RecetarioModule = {
     };
 
     baseList.forEach(item => {
-      const tier = ((item.recipe && item.recipe.idoTier) || item.idoTier || '').toLowerCase();
-      const diff = ((item.recipe && item.recipe.difficulty) || item.difficulty || '').toLowerCase();
-      const score = Number((item.recipe && item.recipe.idoScore) || item.idoScore || 5.0);
-
-      if (tier === 'simple' || score <= 3.5 || diff.includes('fácil') || diff.includes('facil')) {
-        counts.Simple++;
-      } else if (tier === 'medio' || (score > 3.5 && score <= 6.5) || diff.includes('media') || diff.includes('medio')) {
-        counts.Medio++;
-      } else if (tier === 'alto' || (score > 6.5 && score <= 8.5) || diff.includes('alta') || diff.includes('difícil') || diff.includes('dificil')) {
-        counts.Alto++;
-      } else {
-        counts.Experto++;
+      const tier = this.getRecipeIdoTier(item);
+      if (counts[tier] !== undefined) {
+        counts[tier]++;
       }
     });
 
@@ -321,20 +358,12 @@ const RecetarioModule = {
       list = list.filter(item => item.isMissingOne);
     }
 
+    // FILTRO DE DIFICULTAD ESTRICTO: Solamente y únicamente la dificultad seleccionada
     if (diffFilter && diffFilter !== 'TODAS') {
       const target = diffFilter.toLowerCase();
       list = list.filter(item => {
-        const tier = ((item.recipe && item.recipe.idoTier) || item.idoTier || '').toLowerCase();
-        const diff = ((item.recipe && item.recipe.difficulty) || item.difficulty || '').toLowerCase();
-        const score = Number((item.recipe && item.recipe.idoScore) || item.idoScore || 5.0);
-
-        if (tier === target || diff === target) return true;
-        if (target === 'simple') return score <= 3.5 || diff.includes('fácil') || diff.includes('facil');
-        if (target === 'medio') return (score > 3.5 && score <= 6.5) || diff.includes('media') || diff.includes('medio');
-        if (target === 'alto') return (score > 6.5 && score <= 8.5) || diff.includes('alta') || diff.includes('difícil') || diff.includes('dificil');
-        if (target === 'experto') return score > 8.5 || diff.includes('muy difícil') || diff.includes('experto');
-
-        return false;
+        const itemTier = this.getRecipeIdoTier(item).toLowerCase();
+        return itemTier === target;
       });
     }
 
@@ -357,23 +386,20 @@ const RecetarioModule = {
   },
 
   renderBookSpread() {
-    const leftSlot = document.getElementById('recipes-slot-left');
-    const rightSlot = document.getElementById('recipes-slot-right');
-    const leftPageNum = document.getElementById('page-num-left');
-    const rightPageNum = document.getElementById('page-num-right');
+    const grid = document.getElementById('recipes-grid-container');
     const indicator = document.getElementById('book-page-indicator');
+    const badge = document.getElementById('book-page-number-badge');
     const prevBtn = document.getElementById('btn-page-prev');
     const nextBtn = document.getElementById('btn-page-next');
 
-    if (!leftSlot || !rightSlot) return;
+    if (!grid) return;
 
     const spreadIdx = this.state.currentPageSpread;
     const totalSpreads = this.state.totalSpreads;
 
-    const leftNum = (spreadIdx - 1) * 2 + 1;
-    const rightNum = leftNum + 1;
-    if (leftPageNum) leftPageNum.textContent = `Pág. ${leftNum}`;
-    if (rightPageNum) rightPageNum.textContent = `Pág. ${rightNum}`;
+    if (badge) {
+      badge.textContent = `Pliego ${spreadIdx} de ${totalSpreads}`;
+    }
 
     if (indicator) {
       indicator.textContent = `Pliego ${spreadIdx} de ${totalSpreads} (${this.state.filteredRecipes.length} recetas)`;
@@ -385,80 +411,110 @@ const RecetarioModule = {
     const startIndex = (spreadIdx - 1) * this.state.recipesPerPageSpread;
     const spreadRecipes = this.state.filteredRecipes.slice(startIndex, startIndex + this.state.recipesPerPageSpread);
 
-    const leftRecipes = spreadRecipes.slice(0, 3);
-    const rightRecipes = spreadRecipes.slice(3, 6);
-
     if (this.state.filteredRecipes.length === 0) {
       const diffName = this.state.activeDifficultyFilter !== 'TODAS' ? ` con dificultad "${this.state.activeDifficultyFilter}"` : '';
       const matchName = this.state.activeMatchFilter === '100' ? ' 100% preparables' : (this.state.activeMatchFilter === 'ALMOST' ? ' con 1 ingrediente faltante' : '');
-      leftSlot.innerHTML = `
-        <div style="text-align: center; padding: 3rem 1rem; color: #8A7B72;">
-          <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: #4A3E37; margin-bottom: 0.5rem;">No se encontraron recetas${matchName}${diffName}</h3>
-          <p style="font-size: 0.88rem; line-height: 1.5; max-width: 440px; margin: 0 auto;">Prueba seleccionando otra dificultad o pulsa <strong>"Todas"</strong> para explorar todo el repertorio disponible con tu despensa.</p>
+      grid.innerHTML = `
+        <div style="text-align: center; grid-column: 1 / -1; padding: 4rem 1rem; color: #8A7B72;">
+          <h3 style="font-family: var(--font-display, serif); font-size: 1.35rem; color: #4A3E37; margin-bottom: 0.5rem;">No se encontraron recetas${matchName}${diffName}</h3>
+          <p style="font-size: 0.9rem; line-height: 1.6; max-width: 460px; margin: 0 auto;">Prueba seleccionando otra dificultad o pulsa <strong>"Todas"</strong> para ver todo el catálogo disponible con tu despensa.</p>
         </div>
       `;
-      rightSlot.innerHTML = '';
       return;
     }
 
-    leftSlot.innerHTML = leftRecipes.map(item => this.renderRecipeBookCard(item)).join('');
-    rightSlot.innerHTML = rightRecipes.map(item => this.renderRecipeBookCard(item)).join('');
-
-    // Asignar clics para abrir modal de detalle
-    document.querySelectorAll('.book-recipe-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const id = card.getAttribute('data-recipe-id');
-        this.openRecipeDetailModal(id);
-      });
-    });
+    grid.innerHTML = spreadRecipes.map(item => this.renderRecipeBookCard(item)).join('');
   },
 
+  /**
+   * Renderiza una tarjeta de exhibición de alta gama unificada con filtros e internacional
+   */
   renderRecipeBookCard(item) {
     const r = item.recipe;
-    const hasValidImage = Boolean(r.imageUrl && r.imageUrl.trim().length > 0);
-    const isTextOnlyClass = !hasValidImage ? 'recipe-text-only' : '';
+    const stepsCount = (r.instructions || []).length;
+    const timeDisplay = r.totalTimeMinutes > 0 ? `${r.totalTimeMinutes} min` : '35 min';
+    const scoreVal = Number((item.recipe && item.recipe.idoScore) || item.idoScore || 5.0);
+    const tierVal = this.getRecipeIdoTier(item);
+    const tierClass = tierVal.toLowerCase();
 
+    // Despensa Match Pill
     let matchPillHtml = '';
     if (item.is100Percent) {
-      matchPillHtml = `<span class="recipe-match-pill match-100" style="background:#2E7D32; color:#fff; font-weight:800;">⭐ 100% en tu Despensa</span>`;
+      matchPillHtml = `<span class="recetario-badge-match-card match-100">⭐ 100% en Despensa</span>`;
     } else if (item.isMissingOne) {
-      matchPillHtml = `<span class="recipe-match-pill match-almost" style="background:#D97706; color:#fff; font-weight:800;">⚡ Falta 1 Ingrediente</span>`;
+      matchPillHtml = `<span class="recetario-badge-match-card match-almost">⚡ Falta 1 Ingrediente</span>`;
     } else {
-      matchPillHtml = `<span class="recipe-match-pill match-partial">${item.matchedCount} de ${item.totalIngredients} (${item.matchScore}%)</span>`;
+      matchPillHtml = `<span class="recetario-badge-match-card match-partial">${item.matchedCount}/${item.totalIngredients} (${item.matchScore}%)</span>`;
     }
 
-    const platform = r.sourcePlatform || 'Cocina Tradicional';
-    const timeDisplay = r.totalTimeMinutes ? `${r.totalTimeMinutes} min` : '35 min';
-    const stepsCount = (r.instructions || []).length;
+    // Imagen con fallback
+    const imageUrl = (r.imageUrl && r.imageUrl.trim().length > 0)
+      ? r.imageUrl
+      : 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500';
 
-    // Resumen de ingredientes coincidentes en despensa
-    const matchedNames = (item.matchedNormalizedIngredients || []).slice(0, 4).join(', ');
-    const matchedNote = matchedNames.length > 0 ? `<p style="font-size: 0.76rem; color: #4A3E37; margin: 0 0 0.4rem 0;">En despensa: <strong>${matchedNames}</strong></p>` : '';
+    // Insumos crudos con marcaje de despensa
+    const rawIngs = r.rawIngredients || r.ingredients || [];
+    const previewCount = Math.min(rawIngs.length, 3);
+    const previewList = rawIngs.slice(0, previewCount);
+    const remainingCount = rawIngs.length - previewCount;
+
+    const userTokens = this.state.userIngredients.map(normalizeStr);
+    const matchedNorms = (item.matchedNormalizedIngredients || []).map(normalizeStr);
+
+    const rawHtml = previewList.map(rawText => {
+      const clean = normalizeStr(rawText);
+      const inPantry = matchedNorms.some(n => clean.includes(n) || n.includes(clean)) ||
+                       userTokens.some(u => clean.includes(u));
+
+      return `
+        <li class="exhibition-raw-item">
+          <span class="exhibition-raw-bullet" style="${inPantry ? 'color: #2E7D32; font-weight: 900;' : 'color: #8C7B73;'}">
+            ${inPantry ? '✓' : '&bull;'}
+          </span>
+          <span class="exhibition-raw-text" style="${inPantry ? 'color: #1B5E20; font-weight: 700;' : ''}">
+            ${escapeHtml(rawText)}
+          </span>
+          ${inPantry ? '<span style="font-size: 0.65rem; background: #E8F5E9; color: #2E7D32; padding: 1px 5px; border-radius: 3px; font-weight: 800; margin-left: auto;">En despensa</span>' : ''}
+        </li>
+      `;
+    }).join('');
 
     return `
-      <div class="book-recipe-card ${isTextOnlyClass}" data-recipe-id="${r.id}" title="Haz clic para abrir receta completa">
-        ${hasValidImage ? `
-          <div class="book-recipe-img-box">
-            <img src="${r.imageUrl}" alt="${r.title}" loading="lazy" onerror="this.parentElement.style.display='none'; this.closest('.book-recipe-card').classList.add('recipe-text-only');">
+      <div class="exhibition-recipe-card recetario-exhibition-card" data-recipe-id="${r.id}" title="Haz clic para ver la receta completa">
+        <div class="exhibition-card-img-wrap">
+          <img src="${imageUrl}" alt="${escapeHtml(r.title)}" class="exhibition-card-img" loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500';">
+          <span class="exhibition-origin-badge">
+            <span style="font-size: 0.75rem;">◆</span>
+            ${escapeHtml(r.sourcePlatform || 'Recetario Tradicional')}
+          </span>
+          <span class="exhibition-time-badge">${timeDisplay}</span>
+          ${matchPillHtml}
+        </div>
+        <div class="exhibition-card-content">
+          <h3 class="exhibition-card-title">${escapeHtml(r.title)}</h3>
+          <div class="exhibition-meta-row">
+            <span class="ido-badge ido-tier-${tierClass}" title="Índice de Dificultad Operativa (MCDA)">
+              ⚡ <strong>${scoreVal.toFixed(1)}</strong> · ${tierVal}
+            </span>
+            <span class="exhibition-meta-pill">${stepsCount} pasos</span>
+            <span class="exhibition-meta-pill">${r.servings || 4} porciones</span>
           </div>
-        ` : ''}
-        <div class="book-recipe-info">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; flex-wrap: wrap; gap: 0.25rem;">
-              <div style="display: flex; align-items: center; gap: 0.35rem;">
-                <span style="font-size: 0.68rem; font-weight: 800; color: #9C721D; text-transform: uppercase;">${platform}</span>
-                <span class="ido-badge ido-tier-${(item.idoTier || r.idoTier || 'Medio').toLowerCase()}" style="padding: 1px 6px; font-size: 0.65rem;">
-                  ⚡ ${Number(item.idoScore || r.idoScore || 5.0).toFixed(1)} &bull; ${item.idoTier || r.idoTier || 'Medio'}
-                </span>
-              </div>
-              ${matchPillHtml}
+          <div class="exhibition-raw-box">
+            <div class="exhibition-raw-header">
+              <span class="exhibition-raw-title">Ingredientes de preparación</span>
+              <span class="exhibition-raw-count">${rawIngs.length} en total</span>
             </div>
-            <h4 class="book-recipe-title">${r.title}</h4>
-            ${matchedNote}
+            <ul class="exhibition-raw-list">
+              ${rawHtml || '<li class="exhibition-raw-item"><span class="exhibition-raw-text" style="color:#8C7B73;font-style:italic;">Ver ingredientes al abrir</span></li>'}
+            </ul>
+            ${remainingCount > 0 ? `<span class="exhibition-raw-more">+ ${remainingCount} ingredientes más requeridos...</span>` : ''}
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; color: #8A7B72; border-top: 1px dashed rgba(0,0,0,0.08); padding-top: 0.4rem; margin-top: 0.3rem;">
-            <span>${timeDisplay} &bull; ${stepsCount} pasos</span>
-            <span style="color: var(--color-primary); font-weight: 700;">Ver preparación &rarr;</span>
+          <div class="exhibition-card-footer">
+            <button class="btn-exhibition-view" type="button">
+              <span>Ver preparación y receta</span>
+              <span>&rarr;</span>
+            </button>
           </div>
         </div>
       </div>
@@ -501,7 +557,8 @@ const RecetarioModule = {
         if (this.state.currentPageSpread > 1) {
           this.state.currentPageSpread--;
           this.renderBookSpread();
-          window.scrollTo({ top: 380, behavior: 'smooth' });
+          const target = document.getElementById('recetario-book-tome') || document.querySelector('.recetario-book-container');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
         }
       });
     }
@@ -510,9 +567,25 @@ const RecetarioModule = {
         if (this.state.currentPageSpread < this.state.totalSpreads) {
           this.state.currentPageSpread++;
           this.renderBookSpread();
-          window.scrollTo({ top: 380, behavior: 'smooth' });
+          const target = document.getElementById('recetario-book-tome') || document.querySelector('.recetario-book-container');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
         }
       });
+    }
+
+    // Delegación de clics en la cuadrícula para abrir modal
+    const grid = document.getElementById('recipes-grid-container');
+    if (grid && !grid._delegated) {
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.exhibition-recipe-card');
+        if (card) {
+          const id = card.getAttribute('data-recipe-id');
+          if (id) {
+            this.openRecipeDetailModal(id);
+          }
+        }
+      });
+      grid._delegated = true;
     }
 
     // Modal cerrar
@@ -556,12 +629,13 @@ const RecetarioModule = {
     const totalTime = r.totalTimeMinutes ? `${r.totalTimeMinutes} min` : '35 min';
     const prepTime = r.prepTimeMinutes ? `${r.prepTimeMinutes} min` : '15 min';
     const servings = r.servings ? `${r.servings} porciones` : '4 personas';
-    const difficulty = r.difficulty || 'Media';
+    const tierVal = this.getRecipeIdoTier(item);
+    const scoreVal = Number((item.recipe && item.recipe.idoScore) || item.idoScore || 5.0);
 
     if (tagEl) tagEl.textContent = `${platform} • Recetario en Español`;
     if (titleEl) titleEl.textContent = r.title || 'Receta en Español';
     if (subtitleEl) {
-      subtitleEl.textContent = `${totalTime} de preparación • ${difficulty} • ${item.totalIngredients} ingredientes requeridos`;
+      subtitleEl.textContent = `${totalTime} de preparación • Dificultad ${tierVal} • ${item.totalIngredients} ingredientes requeridos`;
     }
 
     // Banner de afinidad con la despensa
@@ -582,9 +656,9 @@ const RecetarioModule = {
       `;
     } else {
       affinityBannerHtml = `
-        <div class="recetario-affinity-banner affinity-partial">
-          <span>Coincidencia con tu despensa: Tienes <strong>${item.matchedCount} de ${item.totalIngredients}</strong> ingredientes requeridos (${item.matchScore}%).</span>
-          <span style="font-size: 0.74rem; text-transform: uppercase; background: #8C7B73; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 800;">${item.matchScore}% Afin</span>
+        <div class="recetario-affinity-banner affinity-partial" style="background: #FAF0E6; border-color: #E2CFB8;">
+          <span style="color: #5E4E45; font-weight: 700;">Tienes ${item.matchedCount} de ${item.totalIngredients} ingredientes (${item.matchScore}% de la receta).</span>
+          <span style="font-size: 0.74rem; text-transform: uppercase; background: #8C7D73; color: #FFF; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 800;">Faltan ${item.missingCount}</span>
         </div>
       `;
     }
@@ -593,7 +667,7 @@ const RecetarioModule = {
     const hasValidImage = Boolean(r.imageUrl && r.imageUrl.trim().length > 0);
     const heroImageHtml = hasValidImage ? `
       <div class="recetario-modal-hero-img">
-        <img src="${r.imageUrl}" alt="${r.title}" onerror="this.parentElement.style.display='none';">
+        <img src="${r.imageUrl}" alt="${escapeHtml(r.title)}" onerror="this.parentElement.style.display='none';">
       </div>
     ` : '';
 
@@ -609,7 +683,7 @@ const RecetarioModule = {
 
       return `
         <li class="recetario-ing-item ${isMatched ? 'in-pantry' : 'missing'}">
-          <span class="ing-text">${rawText}</span>
+          <span class="ing-text">${escapeHtml(rawText)}</span>
           <span class="ing-status-tag" style="padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; ${isMatched ? 'background: #E8F5E9; color: #2E7D32;' : 'background: #FFEBEE; color: #C62828;'}">
             ${isMatched ? '✓ En despensa' : 'Por conseguir'}
           </span>
@@ -622,20 +696,20 @@ const RecetarioModule = {
     const stepsHtml = stepsList.length > 0 ? stepsList.map((step, idx) => `
       <li class="recetario-step-item">
         <span class="recetario-step-num">${idx + 1}</span>
-        <div class="recetario-step-text">${step}</div>
+        <div class="recetario-step-text">${escapeHtml(step)}</div>
       </li>
     `).join('') : `
       <li class="recetario-step-item">
         <span class="recetario-step-num">1</span>
-        <div class="recetario-step-text">Sigue las instrucciones tradicionales de preparación para ${r.title}.</div>
+        <div class="recetario-step-text">Sigue las instrucciones tradicionales de preparación para ${escapeHtml(r.title)}.</div>
       </li>
     `;
 
     const rawIngsCount = ingsList.length;
     const stepsCountModal = stepsList.length;
     const timeTotalModal = r.totalTimeMinutes > 0 ? r.totalTimeMinutes : 35;
-    const idoScoreVal = item.idoScore || r.idoScore ? Number(item.idoScore || r.idoScore) : 5.0;
-    const idoTierVal = item.idoTier || r.idoTier || 'Medio';
+    const idoScoreVal = scoreVal;
+    const idoTierVal = tierVal;
     const idoTierClass = idoTierVal.toLowerCase();
 
     const iNormPercent = Math.min(100, Math.max(12, Math.round(((rawIngsCount - 1) / 16) * 100)));
@@ -688,7 +762,7 @@ const RecetarioModule = {
           <div class="modal-ido-bar-item">
             <div class="modal-ido-bar-header">
               <span>Pasos (35%)</span>
-              <strong>${stepsCountModal} pasos</strong>
+              <strong>${stepsCountModal} etapas</strong>
             </div>
             <div class="modal-ido-progress-bg">
               <div class="modal-ido-progress-fill" style="width: ${pNormPercent}%;"></div>
@@ -696,7 +770,7 @@ const RecetarioModule = {
           </div>
           <div class="modal-ido-bar-item">
             <div class="modal-ido-bar-header">
-              <span>Tiempo (25%)</span>
+              <span>Tiempo de Cocción (25%)</span>
               <strong>${timeTotalModal} min</strong>
             </div>
             <div class="modal-ido-progress-bg">
@@ -708,34 +782,39 @@ const RecetarioModule = {
 
       ${heroImageHtml}
 
-      <div class="recetario-detail-grid">
-        <div class="recetario-detail-column">
-          <h4 class="recetario-column-title">
-            <span>Ingredientes de Preparación</span>
-            <span style="font-size: 0.76rem; font-weight: 600; color: #8C7B73;">${ingsList.length} items</span>
+      <div class="recetario-modal-columns">
+        <!-- Columna Izquierda: Ingredientes -->
+        <div class="recetario-col-ingredients">
+          <h4 class="recetario-section-title">
+            <span>Ingredientes Requeridos</span>
+            <span class="count-tag">${rawIngsCount}</span>
           </h4>
           <ul class="recetario-ingredients-list">
             ${ingredientsHtml}
           </ul>
         </div>
 
-        <div class="recetario-detail-column">
-          <h4 class="recetario-column-title">
-            <span>Preparación Paso a Paso</span>
-            <span style="font-size: 0.76rem; font-weight: 600; color: #8C7B73;">${stepsList.length} pasos</span>
+        <!-- Columna Derecha: Pasos -->
+        <div class="recetario-col-steps">
+          <h4 class="recetario-section-title">
+            <span>Instrucciones Paso a Paso</span>
+            <span class="count-tag">${stepsCountModal}</span>
           </h4>
-          <ul class="recetario-steps-list">
+          <ol class="recetario-steps-list">
             ${stepsHtml}
-          </ul>
+          </ol>
         </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; text-align: center; border-top: 1px dashed rgba(0,0,0,0.1); padding-top: 1rem;">
+        <a href="${r.sourceUrl || '#'}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; color: #8A7B72; text-decoration: none;">
+          Receta original publicada en <strong>${platform}</strong> &rarr;
+        </a>
       </div>
     `;
 
-    body.scrollTop = 0;
-    requestAnimationFrame(() => {
-      modal.classList.add('open');
-      document.body.classList.add('modal-open');
-    });
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
   }
 };
 

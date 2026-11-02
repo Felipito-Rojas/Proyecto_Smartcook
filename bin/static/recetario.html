@@ -111,49 +111,43 @@
   </section>
 
   <!-- ========================================================================
-       EL GRAN LIBRO DE COCINA ABIERTO (SPREAD EDITORIAL)
+       EL GRAN LIBRO DE COCINA (DISPLAY DE EXHIBICIÓN DE ALTA GAMA)
        ======================================================================== -->
   <main class="recetario-book-container">
 
-    <div class="recetario-book-spread" id="recetario-book-spread">
+    <div class="recetario-book-tome" id="recetario-book-tome">
       
-      <!-- PÁGINA IZQUIERDA -->
-      <div class="book-page-left" id="book-page-left">
-        <div class="book-page-header">
-          <span class="book-chapter-tag">Recetario en Español &bull; Tomo de tu Despensa</span>
-          <span class="book-page-number" id="page-num-left">Pág. 1</span>
+      <!-- Encabezado Editorial del Libro -->
+      <div class="book-tome-header">
+        <div class="book-tome-titles">
+          <span class="book-chapter-tag">Tomo de tu Despensa &bull; Cocina en Español</span>
+          <h2 class="book-tome-title">Pliego de Preparaciones Seleccionadas</h2>
         </div>
-        <div class="book-page-recipes-slot" id="recipes-slot-left">
-          <!-- Renderizado dinámico -->
-        </div>
-      </div>
-
-      <!-- PÁGINA DERECHA -->
-      <div class="book-page-right" id="book-page-right">
-        <div class="book-page-header">
-          <span class="book-chapter-tag">SmartcookIA &bull; Alta Cocina Casera</span>
-          <span class="book-page-number" id="page-num-right">Pág. 2</span>
-        </div>
-        <div class="book-page-recipes-slot" id="recipes-slot-right">
-          <!-- Renderizado dinámico -->
+        <div class="book-tome-meta">
+          <span class="book-page-number" id="book-page-number-badge">Pliego 1</span>
         </div>
       </div>
 
-    </div>
+      <!-- Cuadrícula de Exhibición de Alta Gama (Con ingredientes raw y coincidencia en despensa) -->
+      <div class="intl-recipes-grid full-exhibition-grid recetario-grid" id="recipes-grid-container">
+        <!-- Renderizado dinámico de tarjetas exhibition-recipe-card enriquecidas -->
+      </div>
 
-    <!-- Controles de Paginación del Libro -->
-    <div class="book-pagination-controls">
-      <button class="btn-book-page-nav" id="btn-page-prev" disabled>
-        &larr; Hoja Anterior
-      </button>
+      <!-- Controles de Paginación del Libro -->
+      <div class="book-pagination-controls" style="margin-top: 2.5rem;">
+        <button class="btn-book-page-nav" id="btn-page-prev" disabled>
+          &larr; Hoja Anterior
+        </button>
 
-      <span id="book-page-indicator" style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #5E4E45;">
-        Cargando libro de recetas...
-      </span>
+        <span id="book-page-indicator" style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #5E4E45;">
+          Cargando libro de recetas...
+        </span>
 
-      <button class="btn-book-page-nav" id="btn-page-next">
-        Hoja Siguiente &rarr;
-      </button>
+        <button class="btn-book-page-nav" id="btn-page-next">
+          Hoja Siguiente &rarr;
+        </button>
+      </div>
+
     </div>
 
   </main>
