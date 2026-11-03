@@ -61,3 +61,4 @@ Se integró en toda la plataforma un **Asistente Virtual Culinario Inteligente (
 | **Frontend Widget** | `src/main/resources/static/js/chef-assistant.js` | Inyección dinámica del avatar, drawer derecho, gestión de sesión y renderizado de mensajes. |
 | **Estilos Globales** | `src/main/resources/static/css/styles.css` | Clases visuales `.chef-floating-btn`, `.chef-chat-drawer`, animaciones y diseño responsive. |
 | **Vistas Web** | `index.html`, `filtros.html`, `despensa.html`, `recetario.html`, `internacional.html`, `login.html` | Carga diferida (`defer`) del asistente en todo el sitio. |
+
