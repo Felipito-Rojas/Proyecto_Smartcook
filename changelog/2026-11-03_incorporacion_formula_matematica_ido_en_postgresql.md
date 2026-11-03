@@ -168,3 +168,4 @@ Tras la ejecución, la distribución sobre el 100% de la base de datos arrojó l
 | **UNIVERSO TOTAL** | **64.773** | **100,00 %** | **1.3 – 10.0** | **5.72** |
 
 Esta distribución valida empíricamente que la fórmula no produce sesgos hacia los extremos y representa fielmente la curva de campana de la complejidad gastronómica real.
+

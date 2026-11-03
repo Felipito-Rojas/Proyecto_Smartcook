@@ -54,3 +54,4 @@ Se reemplazó la documentación obsoleta (que hacía referencia a archivos JSON 
   - `changelog/2026-11-02_resumen_cronologico_hitos_caracteristicos_smartcookia.md`: Normalización de saltos de línea.
 - **Commit:** `b0c112a` - *"docs: actualizar README con guia completa de arranque y explicacion exhaustiva de la plataforma"*.
 - **Push:** Rama `master` sincronizada exitosamente con `origin/master`.
+
