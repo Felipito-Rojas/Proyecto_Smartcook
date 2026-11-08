@@ -452,3 +452,4 @@ Para la instancia de defensa de título o futura redacción de un artículo en c
 4. **Sobre Métodos Multicriterio en Clasificación de Procesos (MCDA / SAW):**
    - *Artículo Recomendado:* Zavadskas, E. K., Turskis, Z., & Kildienė, S. (2014). "State of art surveys of overviews on MCDM/MADM methods", *Technological and Economic Development of Economy*.
    - *Utilidad en Defensa:* Defiende la elección del método SAW (Simple Additive Weighting) de Triantaphyllou (2000) por sobre AHP o TOPSIS, demostrando que su linealidad y bajo costo computacional son ideales para ejecución masiva sobre bases de datos relacionales en tiempo real.
+

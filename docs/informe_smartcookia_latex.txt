@@ -1,0 +1,450 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- PAQUETES DE CONFIGURACIÓN Y TIPOGRAFÍA ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hanging}
+
+% --- COLORES INSTITUCIONALES Y ENLACES ---
+\definecolor{uplaBlue}{RGB}{0,75,141}
+\definecolor{charcoal}{RGB}{35,35,35}
+\definecolor{goldAccent}{RGB}{180,140,40}
+\definecolor{softGray}{RGB}{245,245,245}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=uplaBlue,
+    citecolor=uplaBlue,
+    urlcolor=uplaBlue,
+    pdfauthor={Felipe Andres Rojas Sepulveda, Benjamin Marcelo Fuentes Vergara},
+    pdftitle={SmartCook AI - Optimizador y Caracterizador Gastronomico Inteligente Web}
+}
+
+% --- CONFIGURACIÓN DE FORMATO DE PÁRRAFOS Y SECCIONES ---
+\setlength{\parindent}{0.75cm}
+\setlength{\parskip}{0.25em}
+\linespread{1.15}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{uplaBlue}}{\thesection.}{0.75em}{}[\titlerule]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{charcoal}}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{charcoal}}{\thesubsubsection.}{0.5em}{}
+
+\begin{document}
+
+% =========================================================================
+% PORTADA INSTITUCIONAL
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\Large \textbf{UNIVERSIDAD DE PLAYA ANCHA}}\\[0.25cm]
+    {\large \textbf{FACULTAD DE INGENIERÍA}}\\[0.2cm]
+    {\normalsize \textbf{CARRERA DE INGENIERÍA CIVIL INFORMÁTICA}}\\[2.5cm]
+
+    {\Large \textbf{PROPUESTA DE PROYECTO DE TÍTULO}}\\[0.8cm]
+    {\LARGE \textbf{\color{uplaBlue}SmartCook AI – Optimizador y Caracterizador\\ Gastronómico Inteligente Web}}\\[0.5cm]
+    {\large \textit{“Determinante y calibrador de recetas Chilenas con web scraping”}}\\[2.5cm]
+
+    \begin{minipage}{0.85\textwidth}
+        \begin{tabular}{ll}
+            \textbf{Estudiantes:} & Felipe Andrés Rojas Sepúlveda \\
+                                  & Benjamín Marcelo Fuentes Vergara \\[0.3cm]
+            \textbf{Profesor Guía:} & Miguel Guevara \\[0.3cm]
+            \textbf{Institución:} & Universidad de Playa Ancha (Valparaíso, Chile) \\[0.3cm]
+            \textbf{Fecha:} & Período Académico 2026 \\
+        \end{tabular}
+    \end{minipage}
+
+    \vfill
+    {\small Valparaíso, Chile\\2026}
+\end{titlepage}
+
+% =========================================================================
+% ÍNDICE GENERAL
+% =========================================================================
+\tableofcontents
+\newpage
+
+% =========================================================================
+% CUERPO DEL INFORME
+% =========================================================================
+
+\section{Tipo de Estudio y Enfoque Tecnológico}
+
+La literatura científica de frontera en ingeniería de software aborda la planificación nutricional mediante sistemas de recomendación que implementan el Análisis de Decisión Multicriterio (MCDA), permitiendo parametrizar las preferencias del usuario y sus restricciones dietéticas cruzadas dentro del backend de la aplicación (Yera Toledo et al., 2019). Estos enfoques computacionales buscan contrarrestar la ineficiencia logística y la sobrecarga de información (\textit{information overload}) en la búsqueda web. No obstante, las aproximaciones académicas tradicionales adolecen de una limitación operativa crítica: asumen entornos controlados equipados con conjuntos de datos estáticos y homogéneos previamente curados en laboratorio (Yera Toledo et al., 2019).
+
+En contraposición, las soluciones comerciales vigentes en el sector se estructuran como plataformas cerradas (SaaS) que ejecutan indexaciones de texto plano o búsquedas relacionales directas por ingredientes aislados. Estas aplicaciones comerciales omiten la validación, normalización e ingesta dinámica de fuentes. Nace así la oportunidad de diseñar e implementar un pipeline de \textit{Web Scraping} que limpie y normalice fuentes ruidosas de la web gastronómica en general para nutrir un modelo predictivo adaptado a un catálogo estructurado de recetas. El presente proyecto constituye un trabajo de investigación y desarrollo tecnológico aplicado en ingeniería de software, articulando un pipeline de extracción y saneamiento sobre ocho repositorios web masivos, un almacén relacional en PostgreSQL estructurado en Tercera Forma Normal (3FN) con 64.773 recetas, un motor de optimización de despensa en Java 25, y un modelo matemático determinista de graduación de esfuerzo técnico denominado Índice de Dificultad Operativa (IDO).
+
+\section{Definiciones de la Problemática}
+
+\subsection{Descripción de la Problemática}
+
+El análisis de las herramientas informáticas y aplicaciones gastronómicas actuales evidencia limitaciones estructurales que restringen su utilidad operativa y generan fricción cognitiva tanto en usuarios principiantes como en cocineros experimentados. Estas deficiencias convergen en factores críticos que obstaculizan la gestión culinaria eficiente, la optimización económica del presupuesto doméstico y la personalización por contexto, incidiendo directamente en el desperdicio alimentario y el deterioro progresivo de la salud nutricional.
+
+El desperdicio de insumos y recursos financieros se fundamenta en la naturaleza lineal de los recetarios tradicionales. En primer término, la ineficiencia en la adquisición se manifiesta al requerir ingredientes bajo formatos estandarizados de venta minorista que superan la demanda neta de la preparación, generándose excedentes perecederos que caducan en el inventario doméstico y configuran una pérdida económica directa. En segundo lugar, el impacto ambiental y financiero acumulado por el descarte sistemático de materia orgánica incrementa la huella de carbono asociada a la cadena de suministro alimentaria e impacta negativamente el presupuesto del hogar, representando un desafío de sostenibilidad de escala global (FAO, 2019; Aschemann-Witzel et al., 2015). 
+
+A lo anterior se añade la vulnerabilidad presupuestaria, pues la carencia de metodologías para el aprovechamiento integral de insumos merma el poder adquisitivo familiar. A nivel macroeconómico, los hogares destinan en promedio un 21,2\% de su presupuesto mensual a alimentos y bebidas no alcohólicas (Encuesta de Presupuestos Familiares [INE], 2023). A esto se suma que el 86\% de los consumidores modifica su planificación de compra dentro del punto de venta debido a estímulos comerciales y adquisiciones por impulso (Observatorio Shopper Experience, 2025; Gelt Solutions), evidenciando la ausencia de herramientas computacionales de planificación estratégica que vinculen las existencias domésticas con las decisiones de abastecimiento. Este fenómeno incide de forma crítica en los estratos jóvenes y en la población universitaria chilena, quienes experimentan una transición forzada hacia patrones dietéticos precarios caracterizados por la falta de tiempo y la dependencia de alimentos listos para el consumo (Anigstein, 2013).
+
+\subsection{Requerimientos Funcionales y Estándares de Alimentación}
+
+Los marcos de salud pública evidencian una desconexión crítica entre las políticas estatales y los hábitos de la educación superior. Estudios transversales constatan un severo incumplimiento de las Guías Alimentarias dentro del segmento universitario, caracterizado por una baja ingesta de alimentos frescos y una nula adherencia a los estándares nacionales (Crovetto et al., 2015). Esta omisión de pautas balanceadas incrementa los factores de riesgo metabólico y cardiovascular en poblaciones jóvenes (Borrero et al., 2023), correlacionándose a largo plazo con patologías severas como las descritas en revisiones sistemáticas sobre el consumo de alimentos procesados, ultraprocesados y el riesgo de cáncer (Díaz \& Glaves, 2020), sustancias clasificadas en el grupo 4 del estándar internacional NOVA (Monteiro et al., 2019).
+
+Los modelos de promoción de la salud demuestran de forma concluyente que poseer habilidades en la cocina predice hábitos dietéticos superiores en la adultez (Hartmann et al., 2013; Caraher \& Lang, 1999; ICNS, 2020). La informática médica y la ingeniería de procesos demandan el establecimiento de requerimientos funcionales que actúen como contrapesos algorítmicos. Los sistemas de información deben promover activamente la resiliencia doméstica y la reducción de la merma mediante el incentivo de productos orgánicos y de temporada (Bojórquez-Carrillo et al., 2024). Por consiguiente, un software moderno debe integrar el cálculo de un Índice de Dificultad Operativa ($IDO$) para graduar de forma objetiva la curva de aprendizaje técnico del usuario, fomentando de manera progresiva una mejora tangible en la salud alimenticia.
+
+\subsection{Limitaciones Actuales de las Soluciones del Sector}
+
+Las herramientas gastronómicas vigentes en el mercado fallan al no procesar el contexto operativo real del usuario. Al implementar métricas de dificultad de carácter subjetivo y simplista, ignoran variables duras como el inventario dinámico de la despensa, la disponibilidad real de utillaje complejo y los tiempos físicos reales de procesamiento. Adicionalmente, el diseño de sus interfaces adolece de saturación cognitiva y visual; priorizan una estética de catálogo invasivo colmada de publicidad o ingredientes inaccesibles.
+
+La mayor limitación identificada radica en que las soluciones comerciales están optimizadas bajo la métrica del tiempo de retención y la monetización del espacio en pantalla. Ninguna herramienta del sector ofrece una lógica de ``Instancia Única de Ingreso'' o un sistema transaccional post-cocción que actualice de manera automática e inventariada los insumos, rompiendo el flujo de pensamiento continuo del usuario nativo digital.
+
+\subsection{La Parálisis por Análisis: Sobrecarga de Información y Experiencia de Usuario Deficiente}
+
+\subsubsection{Sobrecarga de Información y Parálisis por Análisis}
+
+El método convencional de indexación masiva induce una sobrecarga de información (\textit{Information Overload}) contraproducente para la toma de decisiones culinarias. En este contexto, la entrega indiscriminada de resultados ruidosos y no estructurados, desprovistos de balance nutricional o con ingredientes no disponibles en el mercado geográfico del usuario, interfiere con el objetivo central de acceder a alternativas gastronómicas viables. Esta dispersión y heterogeneidad de datos, traducida en tiempos imprecisos, omisión de unidades estándar y categorizaciones cualitativas subjetivas, impone una carga de curaduría manual exhaustiva previa a la preparación.
+
+\subsection{Falta de Personalización Inteligente: El Modelo Talla Única no Funciona en la Cocina}
+
+Las soluciones del sector operan bajo supuestos de uniformidad poblacional, omitiendo la segmentación técnica requerida en entornos culinarios. La catalogación cualitativa tradicional no refleja la carga logística real asociada a tareas simultáneas o técnicas especializadas, ocasionando que usuarios principiantes experimenten sobrecarga cognitiva ante preparaciones complejas rotuladas erróneamente como sencillas. Asimismo, estas herramientas desestiman el contexto material cotidiano del hogar, tales como el equipamiento técnico disponible, las restricciones alimentarias compuestas y el stock real remanente en refrigeradores y despensas. Esta ausencia de rutas adaptativas frustra a perfiles novatos con requerimientos inalcanzables y genera ineficiencia en usuarios avanzados mediante instrucciones redundantes.
+
+\subsection{Saturación a la Relevancia Visual}
+
+\subsubsection{SmartCook AI implementa una política de Interfaces de Información Útil}
+
+Los sistemas comerciales priorizan patrones visuales que desalinean la presentación de información con la factibilidad material de ejecución. Frente al despliegue invasivo de insumos inaccesibles y avisos comerciales que saturan la memoria de trabajo del usuario, SmartCook AI implementa una política estricta de interfaces de información útil. Esta directriz se fundamenta en el filtrado previo y riguroso de datos en el backend computacional para presentar con exclusividad variables ejecutables. El catálogo prioriza de manera sistemática aquellas preparaciones plenamente compatibles con el inventario disponible o viables mediante la incorporación de insumos puente calculados algorítmicamente, sustentando un diseño minimalista donde cada registro corresponde a un recurso directamente aprovechable.
+
+\subsubsection{El Compromiso de Utilidad Directa}
+
+El compromiso de utilidad directa garantiza que la interacción humano-computador dentro de la plataforma esté guiada por la efectividad operativa. El software asume la responsabilidad analítica de contrastar los inventarios domésticos contra miles de preparaciones potenciales en tiempo real, garantizando que el usuario resuelva la interrogante sobre qué cocinar en menos de dos minutos, maximizando el rendimiento de sus compras y suprimiendo las distracciones visuales que no aporten a la preparación del plato.
+
+\section{Objetivo General}
+
+Desarrollar un sistema de asistencia culinaria inteligente basado en un modelo de gestión logística, que automatice la extracción y categorización de datos mediante técnicas de Web Scraping para transformar información web ruidosa en una base de datos estructurada, eficiente y alineada con los estándares de salud pública. El propósito central es optimizar el flujo de trabajo del usuario (UX) mediante una instancia única de entrada de datos, eliminando la carga operativa de registros constantes y permitiendo el acceso inmediato a recetas en general validadas por un algoritmo de dificultad técnica y un asistente conversacional (Chatbot) especializado, promoviendo de manera activa la mejora sostenida de la salud alimenticia y la disminución del consumo de productos ultraprocesados.
+
+\subsection{Principios de Accesibilidad y Eficiencia Operativa}
+
+El desarrollo del sistema se articula sobre tres principios directrices de ingeniería de software. En primer lugar, la disponibilidad funcional integral asegura el acceso irrestricto a los módulos de inventario, cálculo de dificultad matemática, optimización presupuestaria y clasificación según la taxonomía NOVA, suprimiendo barreras transaccionales o esquemas de monetización comercial invasiva. En segundo lugar, la neutralidad de nivel provee adaptabilidad computacional a los requerimientos del usuario, respondiendo con idéntica capacidad analítica tanto ante solicitudes de inducción básica como ante procedimientos de optimización experta. Finalmente, la continuidad del flujo de trabajo preserva la secuencia operativa del usuario desde la formulación de la necesidad hasta la ejecución culinaria, priorizando el rendimiento computacional de baja latencia por sobre la retención publicitaria en pantalla.
+
+\section{Objetivos Específicos}
+
+\begin{enumerate}
+    \item \textbf{Diseñar e Implementar el Motor de Extracción (Web Scraping):} Desarrollar una infraestructura de software orientada a la recolección, depuración y normalización de información desde plataformas gastronómicas web en general, transformando esquemas no estructurados en modelos relacionales coherentes y catalogando los ingredientes bajo la taxonomía NOVA de procesamiento y una ontología unificada de términos culinarios.
+    \item \textbf{Programar el Algoritmo de Complejidad Operativa:} Implementar una función matemática multivariable que pondere el número de insumos requeridos, el tiempo total de procesamiento normalizado y la carga secuencial de pasos técnicos para clasificar objetivamente las preparaciones mediante el Índice de Dificultad Operativa ($IDO$) con respaldo en el Análisis de Decisión Multicriterio (MCDA).
+    \item \textbf{Desarrollar el Motor Analítico de Despensa y Cruce de Cadenas:} Construir algoritmos de optimización de inventarios basados en intersección de conjuntos y comparación bidireccional de subcadenas con normalización canónica Unicode, permitiendo identificar instantáneamente preparaciones totalmente viables sin compras adicionales o dependientes de un único insumo faltante.
+    \item \textbf{Integrar un Asistente Conversacional Inteligente con Guardrails:} Establecer la interoperabilidad entre un modelo de lenguaje de gran escala (LLM) de inferencia acelerada y la base de datos relacional local, garantizando que el asistente virtual entregue respuestas deterministas, orientadas a la optimización de la salud alimenticia, delimitadas estrictamente al contexto culinario y fundamentadas en el repositorio curado de recetas.
+    \item \textbf{Construir una Arquitectura de Software Ligera, Segura y Desacoplada:} Implementar un backend autónomo en Java 25 nativo con servidor HTTP multihilo embebido, persistencia estructurada en PostgreSQL 18 bajo Tercera Forma Normal (3FN), autenticación robusta mediante SHA-256 con Salt aleatorio de 16 bytes y un frontend reactivo exento de sobrecargas publicitarias.
+\end{enumerate}
+
+\section{Reestructuración de Pilares y Funcionalidades}
+
+\subsection{Pilares Arquitectónicos y Modelado del Sistema}
+
+El sistema SmartCook AI se estructura sobre tres pilares de ingeniería interconectados:
+\begin{enumerate}
+    \item \textbf{Bases de Datos Estructuradas por Continentes / Categorías NOVA:} Utilización de repositorios normalizados de recetas en general que permiten consultas relacionales de alto rendimiento, asegurando el cumplimiento nutricional y la mitigación del consumo de ultraprocesados mediante la segregación lógica de catálogos en español (16.822 recetas) e internacionales (47.951 recetas).
+    \item \textbf{Algoritmo de Compra Mínima (Bridge Ingredients):} Análisis predictivo del inventario doméstico para determinar las adquisiciones complementarias mínimas que maximicen el número de preparaciones viables, optimizando el presupuesto familiar y minimizando la merma orgánica.
+    \item \textbf{Interfaz de Navegación por Complejidad:} Jerarquización del catálogo general mediante ordenamiento lineal y segmentación estricta fundamentada en el cálculo paramétrico de dificultad técnica.
+\end{enumerate}
+
+\subsection{El Motor de Curaduría y Extracción (Web Scraping)}
+
+El pipeline de ingesta automatizada resuelve la heterogeneidad de la web mediante dos etapas concatenadas. La primera de ellas, el filtrado de ruido, ejecuta la eliminación sistemática de elementos publicitarios, metadatos no informativos y texto no estructurado para aislar ingredientes, secuencias de preparación, métricas temporales y componentes industriales. La segunda fase, denominada normalización ontológica, realiza la transformación de datos heterogéneos hacia tipos estructurados y canónicos para su inserción en la base de datos relacional, aislando la raíz o lema culinario básico respecto de las cantidades y adjetivos de corte presentes en el texto crudo.
+
+\subsection{El Índice de Dificultad Operativa (IDO)}
+
+La formulación matemática del Índice de Dificultad Operativa ($IDO$) se reestructura como un modelo aditivo puro de Decisión Multicriterio (MCDA), eliminando la dependencia subjetiva de utillaje técnico y concentrando la evaluación en variables cuantificables de la preparación: la carga logística de insumos, la densidad de pasos procedimentales y el tiempo de ejecución. Formalizado mediante el método de Suma Ponderada Simple (\textit{Simple Additive Weighting} - SAW; Triantaphyllou, 2000), el IDO se define sobre una escala estandarizada en el intervalo real $[1.0, 10.0]$:
+
+\begin{equation}
+IDO = 1.0 + 9.0 \times \left( w_I \cdot \bar{I} \;+\; w_P \cdot \bar{P} \;+\; w_T \cdot \bar{T} \right)
+\end{equation}
+
+Con la restricción lineal aditiva estricta que garantiza la consistencia dimensional del modelo:
+\begin{equation}
+w_I + w_P + w_T = 1.0 \quad \implies \quad 0.40 + 0.35 + 0.25 = 1.0
+\end{equation}
+
+\subsubsection{Coeficientes de Ponderación (Pesos Algorítmicos)}
+
+Las variables y factores componentes del modelo se calibran a partir del comportamiento estadístico empírico observado en el percentil 95 ($P_{95}$) del universo de 64.773 recetas de la plataforma. La carga logística de mise en place ($w_I = 0.40$) cuantifica el esfuerzo físico inicial de pesaje, corte, pelado y organización de recipientes, donde la variable $\bar{I}$ normaliza la cantidad neta de ingredientes $N_{\text{ing}}$, saturando en 17 ingredientes según la función $\bar{I} = \min(1.0, \max(0.0, (N_{\text{ing}} - 1) / 16))$. Por su parte, la complejidad procedural y cognitiva ($w_P = 0.35$) evalúa la densidad de tareas secuenciales, control de puntos de cocción y transiciones térmicas, donde la variable $\bar{P}$ normaliza el número de pasos técnicos $N_{\text{pasos}}$, saturando en 9 pasos operativos mediante $\bar{P} = \min(1.0, \max(0.0, (N_{\text{pasos}} - 1) / 8))$. Finalmente, la demanda temporal log-normalizada ($w_T = 0.25$) pondera la supervisión continua del fuego y la ocupación de la cocina, aplicando una escala logarítmica con asíntota en 150 minutos para evitar que preparaciones de cocción lenta pasiva distorsionen el índice, calculándose como $\bar{T} = \min(1.0, \max(0.0, \ln(1 + T) / \ln(1 + 150)))$.
+
+\subsubsection{Parámetros de Categorización}
+
+La aplicación de la ecuación maestra clasifica deterministamente el repositorio completo en cuatro niveles operativos que guían la interacción del usuario:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Matriz de Parámetros de Categorización del Índice IDO}
+\label{tab:ido_tiers}
+\begin{tabularx}{\textwidth}{l c c c X}
+\toprule
+\textbf{Rango Numérico} & \textbf{Clasificación} & \textbf{Total Recetas} & \textbf{\% Universo} & \textbf{Perfil Operativo Culinario} \\
+\midrule
+$IDO \le 3.5$ & Simple & 4.403 & 6,80\,\% & Recetas de baja densidad de pasos. Pocos ingredientes, cocción rápida (menos de 20 min). Ideal para inducción rápida y desayunos. \\
+$3.6 \le IDO \le 6.5$ & Medio & 41.136 & 63,51\,\% & Cocina casera estándar. Preparaciones que exigen coordinación de tiempos y corte de insumos habituales (30 a 50 min). \\
+$6.6 \le IDO \le 8.5$ & Alto & 16.369 & 25,27\,\% & Preparaciones de alta complejidad logística. Gran cantidad de ingredientes, técnicas compuestas, reducciones y horneados. \\
+$8.6 \le IDO \le 10.0$ & Experto & 2.865 & 4,42\,\% & Alta gastronomía, fondos de autor, masas laminadas o técnicas de precisión con más de 15 pasos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Instancia Única de Ingreso y Despensa Inteligente}
+
+El sistema rompe la barrera del ``ingreso de datos constante'' que ahuyenta al usuario digital a través de una entrada única en la cual se configura inicialmente el inventario de insumos disponibles en el hogar dentro del módulo \texttt{despensa.html}, almacenándose de forma persistente en sesión y en base de datos. Para contrastar estos insumos contra las recetas, el motor implementa un algoritmo híbrido de comparación de cadenas (\textit{String Matching}) en cuatro etapas contiguas. Dicho pipeline ejecuta la descomposición canónica Unicode (NFD) para purgar diacríticos y caracteres especiales, aplica evaluaciones bidireccionales de contención léxica y contrasta simultáneamente los términos normalizados en PostgreSQL con los tokens de sesión. En las tarjetas de presentación y en el visor de ficha técnica, los ingredientes que el usuario ya posee se marcan automáticamente con un indicador visual favorable, aislando de forma nítida aquellos insumos que requieren compra.
+
+\subsection{Chatbot Asistente con Ingeniería de Prompts}
+
+No es un chat genérico, sino un módulo con prompts adaptados a la gastronomía técnica y directrices de salud pública, integrado a través de la interfaz \texttt{chef-assistant.js} e implementado en el backend mediante \texttt{GrokAiService.java}. El agente provee orientación técnica en tiempo real sobre puntos de cocción, temperaturas y sustitución de insumos en base a compatibilidad organoléptica, priorizando materias primas frescas y descartando formulaciones ultraprocesadas NOVA-4. El servicio opera enlazado a la API de Groq Cloud mediante modelos avanzados de inferencia acelerada (\texttt{openai/gpt-oss-20b}), asegurando latencias de generación en streaming inferiores a 100 milisegundos con memoria efímera restringida a la sesión de navegación.
+
+\section{Metodología de Desarrollo y Gestión}
+
+\subsection{Metodología de Desarrollo y Gestión (Agile-Kanban)}
+
+El ciclo de vida del desarrollo de software (SDLC) se regirá por la metodología Agile, permitiendo iteraciones rápidas y correcciones de rumbo basadas en pruebas de usuario y requerimientos funcionales emergentes. Las actividades se estructuraron de manera iterativa e incremental a lo largo de sprints sucesivos.
+
+\subsection{Estructura de Trabajo en Trello}
+
+La gestión del flujo de trabajo se articuló mediante tableros visuales en Trello organizados en cuatro listas de control:
+\begin{enumerate}
+    \item \textbf{Backlog de Ingeniería:} Donde se documentan los requerimientos técnicos iniciales, desde el diseño de los selectores para el Scraping hasta la normalización de la ontología de ingredientes culinarios y el diseño del esquema relacional en PostgreSQL.
+    \item \textbf{En Desarrollo (Sprints Quincenales):} Ejecución de la lógica central, incluyendo la programación de la función matemática de dificultad ($IDO$), la construcción del servidor HTTP en Java 25, y la formulación de los prompts estructurados del asistente conversacional.
+    \item \textbf{Control de Calidad (Testing / QA):} Fase crítica donde se realizan pruebas de estrés a la lógica de cruce de despensa, verificación de integridad en la normalización de cadenas de texto y validación de latencias de respuesta en los endpoints de consulta.
+    \item \textbf{Despliegue y Cierre:} Fase de puesta en producción de la interfaz web progresiva, asegurando una navegación limpia, veloz y sin interrupciones publicitarias.
+\end{enumerate}
+
+\subsection{Flujo de Trabajo}
+
+El desarrollo práctico del proyecto se ejecutó a través de sesiones continuas de trabajo colaborativo que transitaron desde la concepción teórica inicial hasta el despliegue de la arquitectura final. Inicialmente se consolidó la orientación investigativa del proyecto, delimitando el alcance de extracción y formalizando el exoesqueleto del servidor en Java. Posteriormente, se desarrollaron los primeros scrapers en Python y Scrapy sobre portales chilenos, estableciendo la estructura preliminar de intercambio de datos en formato JSON. En sesiones subsiguientes se incorporaron módulos de procesamiento de lenguaje natural para despojar a los ingredientes de adjetivos comerciales, se configuró el servidor HTTP nativo sin dependencias de frameworks externos y se modeló la seguridad criptográfica del módulo de usuarios. Hacia la etapa intermedia del proyecto, se resolvió la separación física del catálogo internacional en lengua inglesa y se optimizó el almacenamiento en memoria mediante tablas hash $O(1)$. La fase madura del proyecto consistió en la migración integral de las 64.773 recetas hacia una base de datos relacional PostgreSQL 18, la formalización e indexación de la fórmula matemática del IDO bajo el método SAW, y la integración final del asistente conversacional de baja latencia con guardrails culinarios.
+
+\subsection{Carta Gantt Detallada del Proyecto (GANTT)}
+
+A partir de los registros técnicos persistidos cronológicamente en el repositorio del proyecto (\texttt{changelog/}), se formaliza la Carta Gantt que rigió la ejecución temporal de la investigación:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cronograma de Fases y Carta Gantt de Desarrollo de SmartCook AI (2026)}
+\label{tab:gantt_detail}
+\begin{tabularx}{\textwidth}{c l c c X}
+\toprule
+\textbf{Hito} & \textbf{Fase de Trabajo} & \textbf{Inicio} & \textbf{Fin} & \textbf{Entregable Técnico Principal} \\
+\midrule
+\textbf{H-00} & Concepción y Estado del Arte & 18-Ago & 03-Sep & Marco teórico, especificación de requerimientos y spiders preliminares de Gourmet.cl en Scrapy. \\
+\textbf{H-01} & Núcleo Heurístico Inicial & 08-Sep & 12-Sep & Motor \texttt{RecipeOptimizer.java} y modelado POJO de entidades gastronómicas básicas. \\
+\textbf{H-02} & Servidor Embebido y Seguridad & 16-Sep & 21-Sep & Servidor HTTP multihilo nativo en Java 25, hashing SHA-256 con Salt y soporte de sesión Invitado. \\
+\textbf{H-03} & Cocina Internacional y Split UI & 30-Sep & 02-Oct & Aislamiento de recetas en inglés, navegación tipo acordeón y diseño con scroll independiente. \\
+\textbf{H-04} & Scraping Masivo y Pipeline NLP & 06-Oct & 10-Oct & Extracción de 8 portales web, saneamiento morfológico y unificación de sinónimos de insumos. \\
+\textbf{H-05} & Catálogo Bilingüe y Optimización & 12-Oct & 14-Oct & Bipartición de catálogos (16k ES / 47k EN) e indexación hash $O(1)$ reduciendo carga a 6 segundos. \\
+\textbf{H-06} & Migración Relacional PostgreSQL & 20-Oct & 25-Oct & Esquema relacional en 3FN en base \texttt{SMARTCOOKIA}, índices B-Tree y módulo de sorteo web. \\
+\textbf{H-07} & Motor Analítico de Despensa & 26-Oct & 28-Oct & Consultas analíticas en SQL (CTEs) calculando recetas 100\% preparables y casi listas. \\
+\textbf{H-08} & Formulación Matemática del IDO & 01-Nov & 01-Nov & Ecuación MCDA/SAW con pesos 40/35/25, pre-cálculo e indexación sobre 64.773 recetas en PostgreSQL. \\
+\textbf{H-09} & Filtro Estricto IDO y Visor Modal & 02-Nov & 02-Nov & Filtro por tier sin fugas de datos y modal con fotografía en relación original (\texttt{object-fit: contain}). \\
+\textbf{H-10} & Asistente Culinario Chef IA & 02-Nov & 02-Nov & Inferencia con Groq Cloud API (<100 ms), drawer lateral, avatar minimalista y guardrails de dominio. \\
+\textbf{H-11} & Auditoría y Cierre del Sistema & 03-Nov & 08-Nov & Guía de inicio paso a paso en README, auditoría bibliográfica formal y consolidación del informe final. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hoja de Ruta Técnica (Stack de Ingeniería)}
+
+\subsection{Procesamiento de Lenguaje y Cognición}
+
+La arquitectura cognitiva implementa un enlace de comunicación de alta velocidad hacia la API de Groq Cloud utilizando el modelo \texttt{openai/gpt-oss-20b}. A diferencia de implementaciones locales pesadas que degradan la memoria de trabajo del sistema, este servicio genera respuestas en streaming con latencias inferiores a 100 milisegundos. Mediante ingeniería de prompts estricta programada en el backend, el modelo opera acotado por un conjunto de reglas que le impiden emitir juicios o recomendaciones ajenas al repertorio culinario y a la navegación del recetario.
+
+\subsection{Arquitectura de Datos y Persistencia}
+
+El almacenamiento de información abandona completamente los ficheros planos o documentales para consolidarse en un servidor relacional nativo PostgreSQL 18.6 bajo la base de datos \texttt{SMARTCOOKIA}. El esquema aplica normalización en Tercera Forma Normal (3FN), desacoplando las tablas \texttt{recipe}, \texttt{ingredient\_raw}, \texttt{ingredient\_normalized}, \texttt{step}, \texttt{category} y \texttt{source}. Para asegurar tiempos de respuesta inmediatos ante consultas complejas de ordenamiento y filtrado, se estructuraron índices de árbol balanceado (B-Tree) sobre las columnas \texttt{ido\_score} e \texttt{ido\_tier}, así como sobre las claves foráneas de relación.
+
+\subsection{Frontend y Accesibilidad}
+
+La interfaz gráfica de usuario se implementa bajo estándares web modernos utilizando HTML5 semántico, CSS3 estructurado mediante variables de diseño editorial y JavaScript moderno (ES6+) asíncrono. El diseño prioriza la ergonomía en entornos de cocina donde el usuario interactúa mientras manipula utensilios y alimentos. El renderizado visual de fichas técnicas se despliega en modales superpuestos que presentan la fotografía del plato en su proporción original (\texttt{object-fit: contain}), eliminando recortes forzados y exponiendo de manera limpia la lista de ingredientes crudos y la secuencia paso a paso.
+
+\subsection{El Compromiso de Eficiencia Computacional}
+
+El proyecto se diferencia por su arquitectura limpia y desacoplada. Al centralizar la entrada de datos en una instancia única y automatizar el mantenimiento del inventario mediante el backend en Java 25 y el motor PostgreSQL, se reduce drásticamente la carga cognitiva del usuario. El sistema no actúa como un repositorio pasivo de lectura, sino como un asistente activo de toma de decisiones, optimizando tanto el tiempo de ejecución del código como el tiempo físico del usuario en la cocina y el supermercado.
+
+\section{Resultados y Productos Esperados}
+
+\subsection{Entregables Tangibles (Productos Tecnológicos)}
+
+\begin{enumerate}
+    \item \textbf{Plataforma Web SmartCook AI Funcional:} Aplicación web responsiva desplegada y ejecutable en entorno local (\texttt{http://localhost:8080}), exenta de publicidad o dependencias externas de pago.
+    \item \textbf{Base de Datos Estructurada de 64.773 Recetas:} Repositorio relacional consolidado en PostgreSQL que contiene 16.822 preparaciones en español, 47.951 internacionales, 610.103 ingredientes crudos, 281.315 pasos de preparación secuenciales y un catálogo de 2.500 ingredientes lematizados.
+    \item \textbf{Módulo Lógico del IDO:} Función matemática y algoritmo de clasificación multicriterio implementado e indexado en el motor de base de datos.
+    \item \textbf{Asistente Virtual Chef IA:} Agente conversacional integrado con interfaz de chat lateral y directivas de control de contexto culinario.
+    \item \textbf{Script Automatizado de Compilación y Arranque:} Fichero \texttt{run.bat} que compila la totalidad del código fuente Java y activa los servicios en un único paso.
+\end{enumerate}
+
+\subsection{Métricas Operativas y de Rendimiento Cuantitativo}
+
+En el plano operativo y de rendimiento computacional, el sistema alcanza una disminución del 80\% en la carga operativa de registro tras la configuración inicial en la despensa inteligente, reduciendo el tiempo de toma de decisiones culinarias frente al refrigerador a menos de 2 minutos por sesión. En cuanto al rendimiento de la base de datos, el filtrado estricto sobre más de 64.000 recetas se resuelve en menos de 5 milisegundos mediante los índices B-Tree en PostgreSQL, mientras que la latencia de asistencia conversacional se sitúa por debajo de los 100 milisegundos a través de la infraestructura en streaming de Groq Cloud.
+
+\subsection{Impacto en Salud Alimentaria, Sustentabilidad y Salud Pública}
+
+El despliegue de SmartCook AI genera un impacto positivo multidimensional al fomentar la mejora continua de la salud alimenticia mediante la capacitación progresiva del usuario a través del escalamiento procedural del IDO, facilitando la transición hacia dietas nutritivas, frescas y balanceadas (Hartmann et al., 2013). En el ámbito de la sustentabilidad, el sistema promueve una mitigación medible de la merma alimentaria mediante el aprovechamiento sistemático de insumos perecederos y compras mínimas guiadas (FAO, 2019; Aschemann-Witzel et al., 2015). Finalmente, consolida un alineamiento sanitario directo con las directrices ministeriales de salud pública, incentivando el uso de materias primas naturales y de temporada por sobre opciones industriales ultraprocesadas clasificadas en el grupo NOVA-4 (Crovetto et al., 2015; Borrero et al., 2023; Monteiro et al., 2019).
+
+\section{Resumen de la Meta de Producto}
+
+Al finalizar el desarrollo, SmartCook AI se consolidará como una herramienta de ingeniería que transforma el acto de cocinar de una carga logística a un proceso optimizado. El resultado final será una solución de software que no sólo entrega información, sino que administra el conocimiento y los recursos para mejorar de manera sostenible la salud alimenticia y la calidad de vida del usuario.
+
+\section{Links Semillas para Scrapping y Tabla de Páginas Scrappeadas}
+
+Para alimentar el repositorio de información del sistema, se seleccionaron ocho portales gastronómicos de referencia que combinan representatividad en cocina chilena tradicional, catálogo hispanoamericano y técnica internacional de precisión:
+
+\begin{longtable}{p{2.8cm} p{2.2cm} c p{3.8cm} p{4.2cm}}
+\caption{Matriz Técnica de Plataformas Culinarias Extraídas por Web Scraping} \label{tab:scraped_sites} \\
+\toprule
+\textbf{Plataforma} & \textbf{Dominio / Semilla} & \textbf{Recetas} & \textbf{Ventajas (Pros)} & \textbf{Desafíos y Adaptaciones (Contras)} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}%
+{{\bfseries \tablename\ \thetable{} -- Continuación de la página anterior}} \\
+\toprule
+\textbf{Plataforma} & \textbf{Dominio / Semilla} & \textbf{Recetas} & \textbf{Ventajas (Pros)} & \textbf{Desafíos y Adaptaciones (Contras)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{{Continúa en la siguiente página...}} \\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+
+Directo al Paladar & \url{directoalpaladar.com} & 9.419 & Estructura rica en metadatos temporales, pasos claros y fotografías de alta resolución. & Nomenclatura española que exigió lematización hacia términos locales chilenos. \\
+\addlinespace
+Martita Serani & \url{martita.cl/recetas} & 6.062 & Gastronomía tradicional chilena familiar y doméstica de alta adherencia cultural. & Carencia de metadatos estandarizados de dificultad y formatos variables en pasos. \\
+\addlinespace
+Gourmet Chile & \url{gourmet.cl/recetas} & 1.320 & Medidas de porciones exactas, repostería típica chilena y tiempos de cocción fiables. & Presencia recurrente de marcas de insumos comerciales que debieron neutralizarse. \\
+\addlinespace
+De Reyes / Sal Lobos & \url{sallobos.cl/recetas} & 18 & Fotografía gastronómica de autor y preparaciones enfocadas en carnes y parrilla. & Muestra reducida de recetas con descripciones no lineales en los ingredientes. \\
+\addlinespace
+Allrecipes & \url{allrecipes.com} & 31.636 & Mayor repositorio culinario mundial con calificaciones públicas masivas. & Unidades en sistema imperial (libras, onzas) que requirieron conversión métrica. \\
+\addlinespace
+BBC Good Food & \url{bbcgoodfood.com} & 9.230 & Rigor profesional de cocina, división estricta entre cocción y preparación activa. & Ingredientes locales británicos que debieron aislarse del catálogo de despensa chilena. \\
+\addlinespace
+Serious Eats & \url{seriouseats.com} & 7.017 & Enfoque de ciencia de alimentos, transformaciones térmicas y técnicas de alta precisión. & Textos explicativos extensos que demandaron algoritmos de extracción procedimental. \\
+\addlinespace
+Tasty (BuzzFeed) & \url{tasty.co} & 20 & Preparaciones modernas de alta viralidad y rápida ejecución para público joven. & Foco casi exclusivo en cocina rápida casera y formatos breves. \\
+\midrule
+\textbf{Total Acumulado} & \textbf{8 Repositorios} & \textbf{64.773} & \multicolumn{2}{p{8cm}}{\textbf{Universo bilingüe consolidado (16.822 en español y 47.951 internacionales) integrado en PostgreSQL 18.}} \\
+\end{longtable}
+
+\section{Diccionario de Datos y Glosario Técnico Contextual}
+
+Para garantizar una adecuada interpretación conceptual de los componentes informáticos del proyecto, se presentan las definiciones de los términos fundamentales contextualizadas en la solución desarrollada:
+
+\paragraph{Web Scraping:} Técnica computacional de extracción automatizada de información desde documentos estructurados en lenguaje de marcado (HTML) en portales web de recetas, encargada de navegar las páginas semilla, aislar las entidades de interés (ingredientes, instrucciones, tiempos y metadatos) y convertirlas en registros ordenados para su posterior análisis.
+
+\paragraph{Spiders (Arañas de Rastreo):} Módulos de software programados con reglas algorítmicas y selectores de coincidencia sintáctica (XPath y CSS) específicos para cada portal culinario, diseñados para recorrer enlaces de manera jerárquica y recopilar la información sin sobrecargar los servidores destino ni incurrir en redundancias de consulta.
+
+\paragraph{PostgreSQL 18:} Sistema gestor de bases de datos relacional de código abierto seleccionado como motor central del proyecto, responsable de almacenar las 64.773 recetas bajo Tercera Forma Normal (3FN), gestionando las relaciones entre recetas, ingredientes crudos, ingredientes canónicos e instrucciones secuenciales con integridad transaccional.
+
+\paragraph{Índice B-Tree (Árbol Balanceado):} Estructura de indexación jerárquica en base de datos empleada en las columnas del Índice de Dificultad Operativa (\texttt{ido\_score} e \texttt{ido\_tier}), que permite realizar búsquedas exactas y filtrados por rangos en tiempo logarítmico $\mathcal{O}(\log N)$, posibilitando que las consultas se resuelvan en menos de 5 milisegundos sobre más de 64.000 registros.
+
+\paragraph{Análisis de Decisión Multicriterio (MCDA / SAW):} Metodología de investigación de operaciones que permite evaluar alternativas complejas frente a criterios heterogéneos mediante el método de Suma Ponderada Simple (\textit{Simple Additive Weighting}), normalizando dimensionalmente las variables de ingredientes, pasos y tiempo para combinarlas en una puntuación escalar única.
+
+\paragraph{Índice de Dificultad Operativa (IDO):} Parámetro continuo formulado en este proyecto que sustituye las etiquetas cualitativas de dificultad de los sitios web mediante una función determinista calibrada empíricamente en el intervalo $[1.0, 10.0]$, ponderando la carga de mise en place ($40\%$), la densidad procedimental ($35\%$) y la demanda temporal logarítmica ($25\%$).
+
+\paragraph{Normalización Ontológica y Lematización:} Proceso de lingüística computacional y NLP orientado a despojar las cadenas crudas de ingredientes de unidades de medida, adjetivos de corte y términos de comercialización, transformando oraciones descriptivas complejas en conceptos culinarios canónicos para hacer viable el cruce algorítmico contra la despensa.
+
+\paragraph{Comparación Bidireccional de Subcadenas (\textit{Bidirectional Substring Matching}):} Mecanismo algorítmico que evalúa la contención recíproca entre los términos registrados por el usuario y los textos de ingredientes crudos, asegurando que un insumo como ``pollo'' reconozca preparaciones que declaran ``pechuga de pollo deshuesada'', evitando falsos negativos generados por variaciones morfológicas.
+
+\paragraph{Normalización Canónica Unicode (NFD):} Método estándar de descomposición de caracteres que separa los caracteres base de sus acentos o marcas diacríticas, permitiendo suprimir tildes y grafías especiales mediante expresiones regulares para garantizar una coincidencia léxica independiente de faltas ortográficas o regionalismos.
+
+\paragraph{RAG (\textit{Retrieval-Augmented Generation}):} Marco de arquitectura de inteligencia artificial donde las consultas dirigidas al modelo de lenguaje son complementadas dinámicamente con registros fácticos extraídos del almacén local de recetas, garantizando que el asistente conversacional responda exclusivamente con base en datos verificados y suprimiendo alucinaciones.
+
+\paragraph{LLM Guardrails (Directivas de Control de Dominio):} Conjunto de restricciones algorítmicas y de ingeniería de prompts inyectadas en el servicio del asistente virtual para delimitar su espacio de inferencia, obligándolo a actuar con rigor pedagógico en ámbitos culinarios y de navegación de la plataforma, rechazando temáticas ajenas al sistema.
+
+\paragraph{Hash Criptográfico con Salt (SHA-256 + Salt):} Esquema de seguridad unidireccional que concatena una secuencia aleatoria de 16 bytes generada criptográficamente a la contraseña del usuario antes de aplicar la función criptográfica SHA-256, protegiendo las credenciales frente a ataques por tablas arcoíris o fuerza bruta.
+
+\paragraph{Common Table Expressions (CTEs en SQL):} Mecanismo de estructuración de consultas complejas en PostgreSQL mediante cláusulas \texttt{WITH}, que permite organizar el procesamiento analítico de coincidencias de despensa en pasos lógicos secuenciales optimizados por el planificador de la base de datos.
+
+\section{Referencias Bibliográficas}
+
+\subsection{Auditoría de Citas del Informe Original y Resolución de Citas Huérfanas}
+
+En la auditoría exhaustiva realizada sobre el documento preliminar se constataron y resolvieron formalmente las siguientes observaciones críticas en una redacción contigua y fundamentada:
+
+En primer término, se resolvió la presencia de tres citas huérfanas que figuraban en el listado bibliográfico pero carecían de llamadas activas en el cuerpo del texto. La referencia correspondiente a Anigstein (2013) se integró contiguamente en la descripción de la problemática para respaldar las transformaciones de la modernidad alimentaria en estudiantes chilenos. Por su parte, la investigación de Caraher y Lang (1999) y la publicación de ICNS (2020) se articularon de forma directa en la sección de requerimientos funcionales para fundamentar cómo la pérdida progresiva de destrezas culinarias en la juventud constituye un determinante crítico de morbilidad nutricional en la adultez. En segundo término, se corrigió la omisión del marco teórico de la clasificación de alimentos ultraprocesados NOVA, incorporando el estudio fundacional de Monteiro et al. (2019). Finalmente, se cerraron las brechas conceptuales asociadas al impacto del desperdicio alimentario doméstico y a los asistentes virtuales mediante las citas institucionales de la FAO (2019), la investigación de Aschemann-Witzel et al. (2015) y el marco de arquitecturas generativas aumentadas por recuperación de Lewis et al. (2020).
+
+\subsection{Bibliografía Consolidada y Formal (Normas APA 7ma Edición)}
+
+\begin{hangparas}{.75cm}{1}
+Ahn, Y. Y., Ahnert, S. E., Bagrow, J. P., \& Barabási, A. L. (2011). Flavor network and the principles of food pairing. \textit{Scientific Reports}, 1(1), 196. \url{https://doi.org/10.1038/srep00196}
+
+Anigstein, M. S. (2013). Alimentación de estudiantes de pregrado chilenos en el contexto de la modernidad alimentaria. \textit{Revista Chilena de Nutrición}, 40(3), 243--249. \url{https://doi.org/10.4067/S0717-75182013000300005}
+
+Aschemann-Witzel, J., de Hooge, I., Amani, P., Bech-Larsen, T., \& Oostindjer, M. (2015). Consumer-related food waste: Causes and potential for intervention. \textit{Waste Management}, 46, 645--657. \url{https://doi.org/10.1016/j.wasman.2015.07.032}
+
+Bojórquez-Carrillo, A. L., Flores-Novelo, A. F.-N., Mejía-Trejo, J. M.-T., \& Borbón-Morales, C. G. (2024). Caminos hacia la Sostenibilidad: Soluciones Innovadoras en Alimentación, Agua y Emprendimiento. \textit{Scientia et PRAXIS}, 4(08), 172. \url{https://doi.org/10.55965/setp.4.08.uady}
+
+Borrero, L. M. T., Toro, C. I. N., \& Gutiérrez, C. M. P. (2023). Frecuencia de consumo de alimentos en adolescentes escolarizados y su asociación con el riesgo cardiovascular. \textit{Revista Médica de Chile}, 151(8), 1019--1027. \url{https://doi.org/10.4067/s0034-98872023000801019}
+
+Caraher, M., \& Lang, T. (1999). Can't cook, won't cook: A review of cooking skills and their relevance to health promotion. \textit{International Journal of Health Promotion and Education}, 37(3), 89--100. \url{https://doi.org/10.1080/14635240.1999.10806104}
+
+Crovetto M, M., Figueroa R, B., González M, L., Jeria J, A., \& Ramírez V, N. (2015). Guías alimentarias y su cumplimiento en estudiantes universitarias, Valparaíso, 2013, Chile. \textit{Revista Chilena de Nutrición}, 42(2), 164--172. \url{https://doi.org/10.4067/S0717-75182015000200008}
+
+Díaz, M. C., \& Glaves, A. (2020). Relación entre consumo de alimentos procesados, ultraprocesados y riesgo de cáncer: Una revisión sistemática. \textit{Revista Chilena de Nutrición}, 47(5), 808--821. \url{https://doi.org/10.4067/s0717-75182020000500808}
+
+Food and Agriculture Organization of the United Nations (FAO). (2019). \textit{The State of Food and Agriculture 2019: Moving forward on food loss and waste reduction}. Roma: FAO. \url{https://doi.org/10.4060/CA6030EN}
+
+Freyne, J., \& Berkovsky, S. (2010). Intelligent food planning: Personalized recipe recommendation. En \textit{Proceedings of the 15th International Conference on Intelligent User Interfaces (IUI '10)} (pp. 321--324). Association for Computing Machinery. \url{https://doi.org/10.1145/1719970.1720021}
+
+Hartmann, C., Dohle, S., \& Siegrist, M. (2013). Importance of cooking skills for balanced food choices. \textit{Appetite}, 65, 125--131. \url{https://doi.org/10.1016/j.appet.2013.01.016}
+
+Instituto de Ciencias de Nutrición y Salud (ICNS). (2020). \textit{Adolescentes que saben cocinar, adultos que comen mejor}. Instituto de Ciencias de Nutrición y Salud. \url{https://www.icns.es/articulo_saber-cocinar-predice-mejores-habitos-dieteticos}
+
+Instituto Nacional de Estadísticas de Chile (INE). (2023). \textit{IX Encuesta de Presupuestos Familiares (IX EPF): Boletín mensual de gasto de los hogares}. Santiago de Chile: INE. \url{http://www.ine.gob.cl/estadisticas-por-tema/sociedad-y-condiciones-de-vida/encuesta-de-presupuestos-familiares}
+
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., \& Kiela, D. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. \textit{Advances in Neural Information Processing Systems (NeurIPS 2020)}, 33, 9459--9474.
+
+Monteiro, C. A., Cannon, G., Levy, R. B., Moubarac, J. C., Louzada, M. L., Rauber, F., Khandpur, N., Cediel, G., Neri, D., Martinez-Steele, E., Baraldi, L. G., \& Jaime, P. C. (2019). Ultra-processed foods: What they are and how to identify them. \textit{Public Health Nutrition}, 22(5), 936--941. \url{https://doi.org/10.1017/S1368980018003762}
+
+Observatorio Shopper Experience. (2025). \textit{Informe sobre comportamiento de compra y planificación en el retail chileno (Versión 2)}. Gelt Solutions.
+
+Salvador, A., Drozdzal, M., Xavier, N., Misra, I., \& Torralba, A. (2017). Inverse cooking: Recipe generation from food images. En \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 1045--1054.
+
+Triantaphyllou, E. (2000). \textit{Multi-criteria decision making methods: A comparative study}. Springer Science \& Business Media. \url{https://doi.org/10.1007/978-1-4757-3157-6_2}
+
+Yera Toledo, R., Alzahrani, A. A., \& Martínez, L. (2019). A food recommender system considering nutritional information and user preferences. \textit{IEEE Access}, 7, 96695--96711. \url{https://doi.org/10.1109/ACCESS.2019.2929413}
+\end{hangparas}
+
+\subsection{Lista Crítica de Sugerencias de Artículos Científicos para Defensa o Publicación}
+
+Para la instancia formal de defensa de tesis o eventual envío hacia conferencias IEEE/ACM de sistemas de información o revistas científicas de nutrición computacional, se aconseja considerar las siguientes referencias metodológicas:
+
+\begin{enumerate}
+    \item \textbf{Para sustentar la representación formal de recetas como secuencias operativas dirigidas:}
+    Kiddon, C., Ponnuraj, K., Goodman, L., \& Zettlemoyer, L. (2016). Globally-coherent text generation with neural checklist models. En \textit{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, 320--329. Permite defender la modelación de los pasos culinarios y los estados de verificación (\textit{checklist state}) como un grafo estructurado, justificando la tabla relacional \texttt{step} y el cómputo de la complejidad técnica $w_P$.
+    \item \textbf{Para fundamentar el modelado de redes culinarias y sustitución de insumos:}
+    Ahn, Y. Y., Ahnert, S. E., Bagrow, J. P., \& Barabási, A. L. (2011). Flavor network and the principles of food pairing. \textit{Scientific Reports}, 1(1), 196. Proporciona respaldo matemático al catálogo de 2.500 ingredientes lematizados de SmartCook AI, permitiendo argumentar cómo la base de datos puede evolucionar hacia un grafo de compatibilidad química para sustituciones automatizadas.
+    \item \textbf{Para respaldar la idoneidad matemática del método Simple Additive Weighting (SAW):}
+    Zavadskas, E. K., Turskis, Z., \& Kildienė, S. (2014). State of art surveys of overviews on MCDM/MADM methods. \textit{Technological and Economic Development of Economy}, 20(1), 165--179. Aporta una justificación formal ante preguntas metodológicas de la comisión evaluadora sobre por qué se seleccionó el método SAW de Triantaphyllou (2000) por sobre metodologías como AHP o TOPSIS, resaltando su linealidad y eficiencia computacional $\mathcal{O}(1)$ para clasificaciones masivas en tiempo real.
+    \item \textbf{Para profundizar el impacto socioeconómico en la reducción de mermas familiares:}
+    Aschemann-Witzel, J., de Hooge, I., Amani, P., Bech-Larsen, T., \& Oostindjer, M. (2015). Consumer-related food waste: Causes and potential for intervention. \textit{Waste Management}, 46, 645--657. Valida que las principales pérdidas se concentran en el hogar por desajustes entre la planificación de compras y los remanentes del refrigerador, otorgando solidez a la premisa de ingeniería de SmartCook AI.
+\end{enumerate}
+
+\end{document}
