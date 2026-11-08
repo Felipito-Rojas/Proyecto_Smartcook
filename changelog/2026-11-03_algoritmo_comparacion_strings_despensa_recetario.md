@@ -120,3 +120,4 @@ Al abrir la receta para cocinar:
 ### 5. Mecanismo de Tolerancia a Fallos (*Client-side Fallback*)
 
 Si el servidor o la conexión de red experimentan lentitud, `recetario.js` ejecuta `fallbackClientComparator()`, el cual replica toda la lógica de cruce de ingredientes en la memoria del navegador (`Array.prototype.some`, `normalizeStr`), garantizando que la aplicación continúe funcionando de forma ininterrumpida y reactiva.
+
