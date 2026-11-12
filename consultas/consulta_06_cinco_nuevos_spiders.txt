@@ -1,0 +1,144 @@
+================================================================================
+CONSULTA 06: IMPLEMENTACIÓN DE 5 NUEVOS SPIDERS DE RECETAS (JSON + CSV)
+Kiwilimón | Directo al Paladar | Allrecipes | BBC Good Food | Tasty
+================================================================================
+
+Fecha: 2026-10-05
+Ubicación del proyecto: c:\Users\benja\OneDrive\Escritorio\curso-webscraping-main
+Entorno virtual: env_ia\Scripts\python.exe
+
+--------------------------------------------------------------------------------
+1. RESUMEN EJECUTIVO
+--------------------------------------------------------------------------------
+Siguiendo las decisiones adoptadas:
+- Se descartó recetasgratis.net.
+- Se implementaron spiders dedicados de alto rendimiento para las 5 páginas
+  seleccionadas (2 en español y 3 en inglés).
+- Cada spider está configurado para extraer los mismos 11 campos estandarizados
+  utilizados en De Reyes, Gourmet, Martita y Serious Eats.
+- Cada spider genera simultáneamente su archivo .json y su archivo .csv listo
+  para importar en cualquier base de datos (PostgreSQL, MySQL, SQLite, Supabase).
+- Se respetó la instrucción estricta de NO ejecutar los scrapers inmediatamente,
+  dejando los ejecutables y comandos listos para que usted los inicie cuando desee.
+
+--------------------------------------------------------------------------------
+2. DETALLE DE LOS 5 NUEVOS SPIDERS IMPLEMENTADOS
+--------------------------------------------------------------------------------
+
+[SECCIÓN ESPAÑOL]
+
+1. Kiwilimón (kiwilimon.py)
+   - Dominio: https://www.kiwilimon.com
+   - Archivos de salida: kiwilimon_recetas.json y kiwilimon_recetas.csv
+   - Enfoque técnico:
+     Extrae directamente la carga JSON incrustada por la aplicación en
+     'KL.currentcode = { recipe: ... }'. Esto garantiza la obtención exacta
+     de los ingredientes estructurados, pasos de preparación secuenciales,
+     dificultad mapeada (Fácil, Intermedio, Avanzado), porciones y tiempos
+     de cocción y preparación sin depender de motores pesados como Selenium.
+   - Categorías rastreadas: Pastas, carnes, pollo, pescados y mariscos,
+     postres, sopas, ensaladas, desayunos, comida mexicana.
+
+2. Directo al Paladar (directoalpaladar.py)
+   - Dominio: https://www.directoalpaladar.com
+   - Archivos de salida: directoalpaladar_recetas.json y directoalpaladar_recetas.csv
+   - Enfoque técnico:
+     Especializado en cocina española y mediterránea. Extrae tanto la ficha
+     editorial (article-asset-recipe-nwd) como Schema.org Recipe en formato
+     JSON-LD. Captura el desglose de tiempo (elaboración, cocción), porciones,
+     dificultad (Fácil, Media, Difícil), lista de ingredientes y pasos
+     detallados organizados bajo la cabecera 'Cómo hacer...'.
+
+[SECCIÓN INTERNACIONAL - INGLÉS]
+
+3. Allrecipes (allrecipes.py)
+   - Dominio: https://www.allrecipes.com
+   - Archivos de salida: allrecipes_recetas.json y allrecipes_recetas.csv
+   - Enfoque técnico:
+     Pertenece a la misma red Dotdash Meredith que Serious Eats. Incorpora
+     el mismo 'RequestsDownloadHandler' para evitar los bloqueos 403 de Cloudflare.
+     Extrae las recetas a través del índice maestro /recipes-a-z-6735880 y
+     categorías troncales. Parsea 'Recipe' en JSON-LD (duraciones ISO 8601 a
+     minutos/horas, lista de ingredientes e instrucciones HowToStep).
+
+4. BBC Good Food (bbcgoodfood.py)
+   - Dominio: https://www.bbcgoodfood.com
+   - Archivos de salida: bbcgoodfood_recetas.json y bbcgoodfood_recetas.csv
+   - Enfoque técnico:
+     El portal culinario insignia del Reino Unido. Integra el extractor de
+     'Skill level' para el campo dificultad ('Easy', 'More effort', 'A challenge').
+     Parsea la metadata Schema.org Recipe para tiempos (Prep, Cook), porciones
+     ('Serves / Makes'), ingredientes limpios y pasos de método enumerados.
+
+5. Tasty (tasty.py)
+   - Dominio: https://tasty.co
+   - Archivos de salida: tasty_recetas.json y tasty_recetas.csv
+   - Enfoque técnico:
+     La plataforma gastronómica de BuzzFeed, ideal para recetas rápidas y
+     virales. Extrae los esquemas JSON-LD integrados y el marcado DOM
+     de ingredientes y '.prep-steps'. Limpia títulos automáticos para entregar
+     el nombre real del plato.
+
+--------------------------------------------------------------------------------
+3. MATRIZ DE LOS 11 CAMPOS ESTANDARIZADOS
+--------------------------------------------------------------------------------
+Todos los scrapers del ecosistema (los 4 iniciales + los 5 nuevos) comparten
+idénticos campos para exportación tanto en JSON como en CSV:
+
+ 1. titulo                 : Nombre de la receta
+ 2. tiempo_de_preparacion  : Tiempo de prep (minutos / horas)
+ 3. tiempo_de_coccion      : Tiempo de cocción / horno / fuego
+ 4. porciones              : Raciones / personas
+ 5. dificultad             : Nivel de dificultad (Fácil, Media, Difícil / Skill level)
+ 6. categoria              : Categoría o tipo de plato (Pastas, Postres, etc.)
+ 7. ingredientes           : Lista de ingredientes (en CSV separados por coma)
+ 8. pasos                  : Pasos enumerados ("1. ...", "2. ...")
+ 9. imagen                 : URL de la fotografía del plato
+ 10. url                   : URL de origen de la receta
+ 11. fuente                : Nombre del portal de procedencia
+
+--------------------------------------------------------------------------------
+4. CÓMO EJECUTAR LOS SCRAPERS (USTED TIENE EL CONTROL)
+--------------------------------------------------------------------------------
+Tal como solicitó, ninguno de los scrapers se ejecutó automáticamente.
+Dispone de 3 formas cómodas para iniciarlos cuando guste:
+
+MÉTODO A: Doble clic en el archivo por lotes (Windows)
+  Haga doble clic en:
+    ejecutar_scrapers.bat
+  Se desplegará el panel interactivo con las 9 fuentes organizadas por idioma.
+
+MÉTODO B: PowerShell
+  .\ejecutar_scrapers.ps1
+
+MÉTODO C: Línea de comandos (individual o por grupo)
+  Para ejecutar uno en específico:
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --kiwilimon
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --directoalpaladar
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --allrecipes
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --bbcgoodfood
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --tasty
+
+  Para ejecutar todos los de una sección de una sola vez:
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --espanol   (1 al 5)
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --ingles    (6 al 9)
+
+  Para ejecutar absolutamente los 9 scrapers:
+    .\env_ia\Scripts\python.exe ejecutar_scrapers.py --all
+
+MÉTODO D: Directo con Scrapy (opcional)
+  cd scrapy\recetas
+  ..\..\env_ia\Scripts\scrapy crawl kiwilimon
+  ..\..\env_ia\Scripts\scrapy crawl directoalpaladar
+  ..\..\env_ia\Scripts\scrapy crawl allrecipes
+  ..\..\env_ia\Scripts\scrapy crawl bbcgoodfood
+  ..\..\env_ia\Scripts\scrapy crawl tasty
+
+--------------------------------------------------------------------------------
+5. UTILITARIO DE CONVERSIÓN RÁPIDA (convertir_json_a_csv.py)
+--------------------------------------------------------------------------------
+El conversor 'convertir_json_a_csv.py' ya fue actualizado para reconocer
+automáticamente las 9 fuentes. Si en algún momento interrumpe un scraping
+y solo tiene el archivo .json, puede regenerar el .csv en 1 segundo ejecutando:
+  .\env_ia\Scripts\python.exe convertir_json_a_csv.py
+================================================================================

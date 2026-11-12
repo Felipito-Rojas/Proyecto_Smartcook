@@ -1,0 +1,122 @@
+================================================================================
+REGISTRO DE CONSULTA Y PROCEDIMIENTO DE DESARROLLO
+Proyecto: curso-webscraping-main
+Fecha: 2026-09-16
+Objetivo: Scraping robusto de Gourmet.cl (Páginas 1 a 35) con estándar de Martita
+================================================================================
+
+*Consulta*
+El usuario solicitó aplicar los mismos criterios y métricas de calidad implementados
+en el scraper de martita.cl al spider de gourmet.cl (gurmet.py), abordando especialmente
+el problema de que algunas recetas se guardaban con 0 pasos de preparación.
+
+Campos requeridos:
+- Titulo
+- Imagen (incluso si no tiene imagen propia, guardar respaldo o vacío sin error)
+- Pasos (enumerados individualmente punto por punto, sin recetas con 0 pasos)
+- Ingredientes
+- Tiempo de preparación (formato legible y con búsqueda en la sección de preparación)
+- URL canónica (referencia de la página de origen)
+
+Condiciones adicionales:
+- Considerar las páginas 1 a la 35 del catálogo (donde las recetas están en divs con href).
+- Archivo .py listo para ejecutar directamente o vía Scrapy.
+- Creación de una carpeta de consultas en curso-webscrapping-main para registrar el procedimiento.
+
+
+--------------------------------------------------------------------------------
+*Planteamiento*
+--------------------------------------------------------------------------------
+1. Diagnóstico del problema de los "0 pasos":
+   Al analizar las páginas de Gourmet.cl, se identificó la causa raíz por la cual
+   ciertas recetas quedaban con 0 pasos en extracciones anteriores:
+   a) Recetas complejas (tortas, rellenos, masas): En Schema.org JSON-LD, estas recetas
+      no utilizan simples objetos `HowToStep` con atributo "text", sino contenedores
+      `HowToSection` donde las instrucciones están anidadas dentro de una lista
+      `itemListElement`. Los extractores convencionales que solo verifican `"text" in step`
+      omiten por completo todos los pasos dentro de una sección.
+   b) Falta de fallback a HTML: Si una receta presentaba JSON-LD incompleto o con
+      formato no estándar, no existía un rescate secundario desde el HTML. En Gourmet.cl,
+      el contenedor de preparación en HTML (`div.recipe-content`, `<p>`, `<ol><li>`)
+      siempre contiene el texto completo de las instrucciones.
+   c) Entidades HTML: Ciertos textos contenían entidades como `&#215;` que no se
+      decodificaban limpiamente.
+
+2. Arquitectura de Navegación y Paginación (Páginas 1 a 35):
+   Gourmet.cl utiliza Next.js. El catálogo en la interfaz web carga mediante llamadas
+   a su API interna:
+     https://www.gourmet.cl/api/recipes?first=40&page={page}&listOnly=true
+   - Cada una de las 35 páginas entrega hasta 40 recetas (la página 35 contiene 16),
+     sumando 1.376 recetas en total.
+   - El spider recorre las 35 páginas, obtiene el slug de cada receta y despacha una
+     petición hacia su página HTML individual: https://www.gourmet.cl/recetas/{slug}/.
+   - Además, la API proporciona metadatos de respaldo (título, imagen previa, tiempo
+     declarado y porciones) que se transmiten mediante `meta['backup_meta']` para
+     garantizar que ningún campo quede nulo si falla la página de detalle.
+
+3. Estandarización idéntica a Martita.cl:
+   - Extracción estructurada vía JSON-LD Schema.org Recipe como prioridad.
+   - Desempaquetado recursivo de instrucciones (`HowToStep`, `HowToSection`, strings).
+   - Función `_enumerate_steps()`: limpia etiquetas HTML, decodifica entidades HTML
+     con `html.unescape()`, remueve numeraciones preexistentes para evitar duplicados
+     (como '1. 1. Paso...'), y numera cada paso (`1. ...`, `2. ...`).
+   - Conversión de tiempos ISO 8601 (`PT50M` -> `50 minutos`).
+   - Función `_search_time_in_steps()`: escaneo regex en el texto de preparación si el
+     tiempo no viene explícito en los metadatos.
+
+
+--------------------------------------------------------------------------------
+*Paso a paso*
+--------------------------------------------------------------------------------
+Paso 1: Inspección de red y estructura DOM de Gourmet.cl
+  - Se analizó la respuesta de https://www.gourmet.cl/recetas/ y del endpoint
+    https://www.gourmet.cl/api/recipes?first=40&page=1&listOnly=true.
+  - Se confirmó que los nodos contienen `title`, `slug`, `featuredImage` y `recetaExtra`.
+
+Paso 2: Análisis de páginas de recetas problemáticas
+  - Se realizaron pruebas sobre recetas individuales (ej: estofado de pollo, torta
+    de palmeras, galette de cebolla, paella).
+  - Se detectó la estructura HTML del contenedor de preparación (`div.recipe-content`)
+    y la presencia de `HowToSection` en el JSON-LD.
+
+Paso 3: Desarrollo de utilidades de parseo y limpieza
+  - Implementación de `_extract_jsonld()` para localizar `@type: Recipe`.
+  - Implementación de `_iso_to_human()` para transformar duraciones a español.
+  - Implementación de `_enumerate_steps()` con función recursiva `unpack()` para
+    desanidar cualquier estructura de pasos y limpiarlos con `html.unescape()`.
+  - Implementación de `_search_time_in_steps()` para extraer tiempos de cocción/preparación
+    mencionados en el cuerpo del texto.
+
+Paso 4: Actualización del Spider en gurmet.py
+  - Se reemplazó el código básico previo por la clase `GourmetSpider`.
+  - Se configuró la descarga con `DOWNLOAD_DELAY = 0.4`, `CONCURRENT_REQUESTS = 8`
+    y `FEED_EXPORT_ENCODING = 'utf-8'`.
+  - Se configuró el ciclo `start_requests()` para iterar desde la página 1 hasta la 35.
+  - Se añadió bloque `if __name__ == '__main__':` con `CrawlerProcess` para permitir
+    la ejecución directa desde VS Code o terminal mediante `python gurmet.py`.
+
+Paso 5: Pruebas y validación
+  - Se ejecutó un crawling de prueba sobre recetas reales.
+  - Se comprobó en la salida JSON que los 5 campos requeridos se extraen íntegros,
+    los pasos están numerados correlativamente y ninguna receta queda con 0 pasos.
+
+
+--------------------------------------------------------------------------------
+*Lo aplicado*
+--------------------------------------------------------------------------------
+1. Archivo modificado:
+   - scrapy/recetas/recetas/spiders/gurmet.py
+     Contiene el spider completo, robusto y autónomo con soporte para ejecución
+     dual (`scrapy crawl gourmet` y `python gurmet.py`).
+
+2. Campos garantizados en cada receta:
+   - titulo: String limpio, decodificado de entidades HTML.
+   - imagen: URL directa de la imagen (de JSON-LD, meta og:image o API de respaldo).
+   - ingredientes: Lista de strings con cada ingrediente limpio.
+   - pasos: Lista de pasos enumerados ordenadamente ('1. ...', '2. ...'), sin 0 pasos.
+   - tiempo_de_preparacion: Duración legible en español ('50 minutos', '1 hora', etc.).
+   - url: URL canónica de la receta para dar atribución y referencia.
+
+3. Registro de procedimientos:
+   - Carpeta creada: curso-webscrapping-main/consultas/
+   - Este archivo: consultas/consulta_01_gourmet_scrapping.txt

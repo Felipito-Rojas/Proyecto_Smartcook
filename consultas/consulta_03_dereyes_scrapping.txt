@@ -1,0 +1,100 @@
+================================================================================
+REGISTRO DE CONSULTA Y PROCEDIMIENTO DE DESARROLLO
+Proyecto: curso-webscraping-main
+Archivo: consultas/consulta_03_dereyes_scrapping.txt
+Fecha: 2026-09-16
+Objetivo: Scraping de www.dereyes.cl/recetas (Imagen, Título, Tiempo en minutos,
+Dificultad, Ingredientes a la izquierda, Pasos de preparación a la derecha, URL)
+================================================================================
+
+*Consulta*
+El usuario solicitó preparar el spider dereyes.py para extraer las recetas de
+https://www.dereyes.cl/recetas con los siguientes campos y criterios:
+- Imagen (nunca vacía)
+- Titulo
+- Tiempo de preparación expresado en minutos
+- Dificultad (ej: 'Fácil', 'Intermedio', 'Avanzado')
+- Ingredientes (columna izquierda mostrada en la página)
+- Pasos de preparación (columna derecha mostrada en la página, numerados correlativamente)
+- URL de origen (para referencia y derechos de autor)
+- Archivo dereyes.py listo para ejecutar directamente o vía Scrapy.
+
+
+--------------------------------------------------------------------------------
+*Planteamiento*
+--------------------------------------------------------------------------------
+1. Análisis del catálogo y navegación:
+   - La página https://www.dereyes.cl/recetas contiene un catálogo con 18 recetas
+     tradicionales chilenas (Cazuela de Pollo, Pastel de Choclo, Empanadas de Pino, etc.).
+   - Cada tarjeta de receta enlaza a una página de detalle (/recetas/{slug}).
+
+2. Estructura de la página de detalle en De Reyes:
+   - Encabezado con <h1> y lista de definición <dl>:
+     * <dt>Dificultad</dt> <dd>Intermedio</dd>
+     * <dt>Preparación</dt> <dd>20 min</dd> (o '1 hora', '40 min (+ reposo...)')
+     * <dt>Cocción</dt> <dd>60 min</dd>
+     * <dt>Porciones</dt> <dd>6</dd>
+   - Dos columnas claramente delimitadas:
+     * Columna Izquierda: <h3>Ingredientes</h3> + <ul class="divide-y"> con cada <li>
+       conteniendo la descripción y cantidad exacta del ingrediente.
+     * Columna Derecha: <h3>Preparación</h3> + <ol class="space-y-7"> con cada <li>
+       compuesto por un <span> con el número circular y un <p> con el texto del paso.
+   - Metadatos Schema.org JSON-LD (Recipe):
+     * Incluye `name`, `prepTime` (en formato ISO como `PT20M`, `PT1H`), `recipeIngredient`
+       y `recipeInstructions`.
+     * Campo `image`: provee la imagen canónica de la receta.
+
+3. Estandarización solicitada:
+   - Conversión de tiempos a minutos: expresiones como '1 hora' se convierten a '60 minutos',
+     y '20 min' a '20 minutos'.
+   - Extracción de dificultad desde el <dl> de metadatos.
+   - Limpieza del título (eliminando puntos decorativos al final de <h1>).
+   - Extracción limpia de pasos desde los <p> internos de la lista <ol>, evitando duplicar
+     el número del <span> y formateando como '1. ...', '2. ...'.
+
+
+--------------------------------------------------------------------------------
+*Paso a paso*
+--------------------------------------------------------------------------------
+Paso 1: Exploración del sitio De Reyes
+  - Petición HTTP a https://www.dereyes.cl/recetas para identificar los 18 enlaces únicos.
+  - Petición e inspección de detalle en la receta de referencia (Cazuela de Pollo).
+
+Paso 2: Diseño de métodos auxiliares
+  - `_clean_text()`: Decodificación de entidades HTML y normalización de espacios.
+  - `_parse_to_minutes()`: Convierte expresiones en texto ('20 min', '1 hora', etc.) a minutos.
+  - `_iso_to_minutes()`: Convierte duraciones ISO 8601 ('PT20M', 'PT1H') a minutos.
+
+Paso 3: Implementación del Spider en dereyes.py
+  - Método `parse()`: Obtiene los enlaces /recetas/{slug} y despacha las peticiones.
+  - Método `parse_recipe()`:
+    * Extrae `titulo`, `imagen` y `url`.
+    * Extrae `dificultad` y `tiempo_de_preparacion` (en minutos) desde el <dl>.
+    * Extrae `ingredientes` desde la lista <ul> de la columna izquierda.
+    * Extrae `pasos` desde la lista <ol> de la columna derecha, numerando cada uno.
+  - Bloque `if __name__ == '__main__':` para permitir ejecución directa con `python dereyes.py`.
+
+Paso 4: Validación y pruebas completas
+  - Ejecución del spider contra las 18 recetas del sitio.
+  - Verificación del archivo JSON: 18 recetas extraídas exitosamente, 0 campos vacíos,
+    y correspondencia exacta con la captura enviada por el usuario.
+
+
+--------------------------------------------------------------------------------
+*Lo aplicado*
+--------------------------------------------------------------------------------
+1. Spider actualizado y probado:
+   - scrapy/recetas/recetas/spiders/dereyes.py
+
+2. Salida obtenida para cada una de las 18 recetas:
+   - `titulo`: Cazuela de Pollo, Empanadas de Pino al Horno, etc.
+   - `imagen`: URL de la imagen de la receta.
+   - `tiempo_de_preparacion`: Expresado en minutos ('20 minutos', '60 minutos', etc.).
+   - `dificultad`: 'Fácil', 'Intermedio', 'Avanzado'.
+   - `ingredientes`: Lista completa de la columna izquierda.
+   - `pasos`: Lista completa de la columna derecha de Preparación ('1. ...', '2. ...').
+   - `url`: Enlace canónico de origen para referencia de autor.
+   - `porciones`, `tiempo_de_coccion`, `categoria`: Metadatos complementarios capturados.
+
+3. Documentación persistente:
+   - consultas/consulta_03_dereyes_scrapping.txt

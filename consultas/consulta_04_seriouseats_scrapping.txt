@@ -1,0 +1,138 @@
+================================================================================
+REGISTRO DE CONSULTA Y PROCEDIMIENTO DE DESARROLLO
+Proyecto: curso-webscraping-main
+Archivo: consultas/consulta_04_seriouseats_scrapping.txt
+Fecha: 2026-09-21
+Objetivo: Scraping de Serious Eats (https://www.seriouseats.com/all-recipes-5117985)
+Campos: Prep Time (Tiempo de preparación), Ingredients (Ingredientes),
+Directions (Pasos numerados correlativamente), Título, Imagen, URL de origen y Fuente.
+================================================================================
+
+*Consulta*
+El usuario solicitó diseñar e implementar un nuevo scraper para el sitio Serious Eats
+a partir de la URL de entrada:
+https://www.seriouseats.com/all-recipes-5117985
+
+Condiciones y requerimientos específicos del usuario:
+1. Idioma en inglés original (sin traducir):
+   - Prep Time -> Tiempo de Preparación
+   - Ingredients -> Ingredientes
+   - Directions -> Pasos (enumerados)
+   - Título de la receta
+   - Imagen de la receta (nunca vacía)
+   - URL canónica de origen (para derechos y trazabilidad)
+   - Fuente ("Serious Eats")
+2. Navegación jerárquica multinivel:
+   - En la página inicial se despliegan secciones/taxonomías (Course, Ingredient, Method,
+     World Cuisine, Seasonal, Diet) y tarjetas de recetas.
+   - Al ingresar a una sección, se abren subsecciones o páginas con tarjetas de recetas.
+   - Las tarjetas conducen a las recetas individuales o a artículos recopilatorios (roundups)
+     que a su vez enlazan a las recetas.
+   - El scraper debe recorrer esta estructura jerárquica sin perder recetas y sin duplicar enlaces.
+3. No dejar ningún campo requerido vacío y mantener la consistencia con los scrapers
+   anteriores de Martita y De Reyes.
+4. Generar el registro en la carpeta consultas/ con el procedimiento de desarrollo.
+
+
+--------------------------------------------------------------------------------
+*Planteamiento*
+--------------------------------------------------------------------------------
+1. Análisis de arquitectura y navegación de Serious Eats:
+   - Sitio bajo la plataforma editorial Dotdash Meredith (anteriormente Meredith / About.com).
+   - Estructura de navegación basada en taxonomías:
+     * Nivel 1: https://www.seriouseats.com/all-recipes-5117985
+     * Nivel 2: Secciones principales (ej: /recipes-by-course-5117906, /recipes-by-ingredient-recipes-5117749).
+     * Nivel 3: Subcategorías (ej: /breakfast-brunch-recipes-5117905, /main-recipes-5117839).
+     * Nivel 4: Sub-subcategorías (ej: /pancake-recipes-5117892) y tarjetas de recetas (.mntl-card, .mntl-card-list-items).
+     * Páginas recopilatorias (roundups / articles): Artículos temáticos (ej: "10 One-Pan Dinners...")
+       que enlazan directamente en el cuerpo a las recetas individuales.
+
+2. Protección Cloudflare y Solución de Descarga:
+   - Serious Eats cuenta con Cloudflare configurado para validar fingerprints TLS de los clientes.
+   - La librería Twisted HTTP de Scrapy por defecto recibe respuesta HTTP 402 debido a la firma TLS.
+   - Para resolverlo de forma limpia, integrada y transparente, se diseñó `RequestsDownloadHandler`,
+     un Custom Download Handler para Scrapy que canaliza las peticiones mediante una sesión
+     optimizada de `requests` con User-Agent de navegador moderno, resolviendo las peticiones con
+     código HTTP 200 sin necesidad de proxys ni herramientas pesadas externas.
+
+3. Detección y Extracción Robusta de Recetas:
+   - Método `_is_recipe(response)`: Identifica si la página en curso contiene una receta analizando
+     Schema.org JSON-LD (@type == 'Recipe' o 'Recipe' in list/@graph) o contenedores HTML
+     (.mm-recipes-steps__content, .mm-recipes-structured-ingredients__list).
+   - Campos y extracción:
+     * `titulo`: Extraído de `h1.article-heading` o JSON-LD `name`.
+     * `imagen`: Extraída de JSON-LD `image`, `meta[property="og:image"]` o fallback.
+     * `tiempo_de_preparacion`: Obtenido de `div.mm-recipes-details__item` (label "Prep Time" o "Active Time"),
+       o de JSON-LD `prepTime` convertido de formato ISO 8601 (PT20M -> "20 mins", PT1H15M -> "1 hr 15 mins"),
+       con fallback a "Total Time" para recetas que no dividen el tiempo en fases.
+     * `ingredientes`: Lista extraída de `ul.mm-recipes-structured-ingredients__list li`, normalizando
+       espaciados y signos de puntuación, con fallback a JSON-LD `recipeIngredient`.
+     * `pasos`: Lista de instrucciones extraída de la lista ordenada principal de
+       `div.mm-recipes-steps__content ol:first-of-type > li`. Se excluyen elementos `<figure>`
+       y `<figcaption>` para evitar arrastrar créditos de fotografía (ej: "Serious Eats / Greg Dupree")
+       y se numeran correlativamente con formato "1. ...", "2. ...".
+     * `url`: URL canónica del recurso (`<link rel="canonical">`).
+     * `fuente`: "Serious Eats".
+     * Metadatos complementarios: `tiempo_de_coccion`, `porciones`, `categoria`.
+
+4. Deduplicación y Trazabilidad:
+   - Registro en memoria de URLs canónicas ya extraídas (`self.scraped_urls = set()`) para evitar
+     ítems duplicados generados por variantes de URLs o parámetros de seguimiento.
+   - Filtro de exclusión de rutas administrativas, políticas, cuentas de usuario y archivos multimedia.
+
+
+--------------------------------------------------------------------------------
+*Paso a paso*
+--------------------------------------------------------------------------------
+Paso 1: Inspección de DOM y taxonomías de Serious Eats
+  - Exploración de https://www.seriouseats.com/all-recipes-5117985 y verificación de nodos
+    `a.mntl-taxonomy-nodes__link` y tarjetas `a.mntl-card-list-items`.
+  - Inspección del marcado de recetas tanto recientes (2024-2026) como de archivo clásico.
+
+Paso 2: Resolución del bloqueo TLS de Cloudflare en Scrapy
+  - Implementación de la clase `RequestsDownloadHandler` dentro del spider.
+  - Registro en `custom_settings` bajo la clave `DOWNLOAD_HANDLERS` para los esquemas 'http' y 'https'.
+  - Verificación de descompresión automática y eliminación del header `content-encoding` residual.
+
+Paso 3: Desarrollo del Spider seriouseats.py
+  - Definición de selectores específicos para Dotdash Meredith (`mm-recipes-*`).
+  - Implementación de conversor de formato ISO 8601 (`_iso_to_time_str`).
+  - Implementación de `_flatten_instructions` para aplanar posibles estructuras `HowToSection`.
+  - Configuración de exclusión de créditos de autor/fotógrafo en los pasos de preparación.
+  - Soporte de ejecución directa mediante bloque `if __name__ == '__main__':`.
+
+Paso 4: Validación y pruebas unitarias
+  - Prueba de extracción con `scrapy crawl seriouseats -a max_recipes=3` y vía script Python.
+  - Verificación del archivo JSON resultante:
+    * 0 campos vacíos en los campos obligatorios.
+    * Tiempos de preparación exactos ("15 mins", "1 hr 15 mins", "35 mins", etc.).
+    * Pasos con enumeración limpia sin prefijos redundantes ni créditos de fotos.
+    * Ingredientes formateados uniformemente.
+
+
+--------------------------------------------------------------------------------
+*Lo aplicado*
+--------------------------------------------------------------------------------
+1. Nuevo Spider creado y operativo:
+   - scrapy/recetas/recetas/spiders/seriouseats.py
+
+2. Estructura de extracción implementada:
+   - `titulo`: Nombre limpio de la receta en inglés.
+   - `imagen`: URL en alta resolución del plato.
+   - `tiempo_de_preparacion`: Prep Time en inglés ("X mins", "X hr Y mins").
+   - `tiempo_de_coccion`: Cook Time cuando está disponible.
+   - `porciones`: Cantidad de porciones ("4 servings", "6 to 8", etc.).
+   - `categoria`: Categoría o curso ("Brunch", "Dinner", "Dessert", etc.).
+   - `ingredientes`: Lista limpia de ingredientes con cantidades y notas.
+   - `pasos`: Pasos ordenados y numerados ("1. ...", "2. ...").
+   - `url`: Enlace canónico de Serious Eats.
+   - `fuente`: "Serious Eats".
+
+3. Mecanismos de ejecución soportados:
+   - Vía Scrapy CLI:
+     scrapy crawl seriouseats -o seriouseats_recetas.json
+   - Vía Python directo:
+     python seriouseats.py
+
+4. Documentación generada:
+   - consultas/consulta_04_seriouseats_scrapping.txt

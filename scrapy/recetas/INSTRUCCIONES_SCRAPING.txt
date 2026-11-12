@@ -1,0 +1,104 @@
+================================================================================
+           GUÍA PASO A PASO PARA EJECUTAR EL SCRAPING DE GOURMET.CL
+================================================================================
+
+Este proyecto permite extraer todas las recetas de www.gourmet.cl/recetas 
+(páginas 1 a la 35, que contienen aproximadamente 1.376 recetas), incluyendo:
+- Título
+- Tiempo de preparación
+- Ingredientes
+- Pasos de preparación
+- Imagen
+- URL / href de la receta
+
+--------------------------------------------------------------------------------
+PASO 1: ABRIR LA TERMINAL EN LA RAÍZ DEL PROYECTO
+--------------------------------------------------------------------------------
+Asegúrate de estar en la carpeta principal del curso:
+c:\Users\benja\OneDrive\Escritorio\curso-webscraping-main
+
+Si usas PowerShell o CMD, puedes activar el entorno virtual con:
+   .\env_ia\Scripts\activate
+
+
+--------------------------------------------------------------------------------
+PASO 2: ELEGIR CÓMO EJECUTAR EL SCRAPING
+--------------------------------------------------------------------------------
+
+Tienes 2 FORMAS de ejecutarlo:
+
+================================================================================
+OPCIÓN A: USANDO EL COMANDO SCRAPY (MÉTODO RECOMENDADO)
+================================================================================
+Scrapy requiere que el comando se ejecute dentro de la carpeta donde está 
+el archivo 'scrapy.cfg' (carpeta 'scrapy/recetas').
+
+1. Navega a la carpeta del proyecto Scrapy:
+   cd scrapy\recetas
+
+2. Ejecuta el spider 'gourmet' para guardar el resultado en un archivo JSON:
+   scrapy crawl gourmet -O recetas_completas.json
+
+   (O si prefieres guardarlo en formato CSV / Excel):
+   scrapy crawl gourmet -O recetas_completas.csv
+
+3. [OPCIONAL] Para hacer una prueba rápida de solo 1 página (40 recetas) sin esperar las 35 páginas:
+   scrapy crawl gourmet -a max_pages=1 -O prueba_pagina1.json
+
+
+================================================================================
+OPCIÓN B: EJECUTAR DIRECTAMENTE CON PYTHON O EL BOTÓN "PLAY" EN VS CODE
+================================================================================
+Hemos adaptado el archivo 'gurmet.py' para que ahora también se pueda ejecutar
+directamente con Python desde cualquier directorio sin que dé error de módulo:
+
+1. Ejecuta desde la raíz con:
+   .\env_ia\Scripts\python.exe scrapy/recetas/recetas/spiders/gurmet.py
+
+   O si ya tienes el entorno virtual activado:
+   python scrapy/recetas/recetas/spiders/gurmet.py
+
+2. O abre 'gurmet.py' en VS Code y haz clic en el botón de reproducción (Play).
+
+El archivo de salida 'recetas_completas.json' se generará automáticamente.
+
+
+--------------------------------------------------------------------------------
+PASO 3: REVISAR EL RESULTADO
+--------------------------------------------------------------------------------
+Una vez finalizado, se creará el archivo 'recetas_completas.json' (o .csv) 
+con todas las recetas estructuradas en formato UTF-8 con tildes y caracteres 
+en español limpios.
+
+Ejemplo de receta extraída:
+{
+  "titulo": "Sopaipillas con pebre",
+  "tiempo_de_preparacion": "60 minutos",
+  "ingredientes": [
+    "250 g de zapallo cocido y molido",
+    "1 cdta de Polvos de Hornear Gourmet",
+    "500 g de harina sin polvos de hornear",
+    ...
+  ],
+  "pasos": [
+    "En un bowl, mezcla la harina junto con los polvos de hornear...",
+    "Espolvorea el mesón de trabajo, estira la masa...",
+    ...
+  ],
+  "imagen": "https://gourmet.iprospect.cl/wp-content/uploads/...",
+  "url": "https://www.gourmet.cl/recetas/sopaipillas-con-pebre/"
+}
+
+--------------------------------------------------------------------------------
+NOTAS SOBRE ERRORES SOLUCIONADOS
+--------------------------------------------------------------------------------
+1. Error "ModuleNotFoundError: No module named 'recetas'":
+   Ocurría porque Scrapy busca los módulos dentro de su proyecto. Se añadió
+   compatibilidad de ruta automática (sys.path) en 'gurmet.py' para que funcione 
+   tanto con 'scrapy crawl' como con 'python gurmet.py'.
+
+2. Error de TLS/Twisted:
+   Se instaló Twisted==24.3.0 en env_ia para garantizar compatibilidad con 
+   Scrapy 2.12.0 y evitar el error '_setAcceptableProtocols'.
+
+================================================================================

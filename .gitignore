@@ -1,0 +1,15 @@
+# Entornos virtuales
+env_ia/
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporales
+scratch/
+.DS_Store
+Thumbs.db

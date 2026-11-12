@@ -1,0 +1,96 @@
+================================================================================
+REGISTRO DE CONSULTA Y PROCEDIMIENTO DE DESARROLLO
+Proyecto: curso-webscraping-main
+Archivo: consultas/consulta_02_gourmet_columnas_reformateado.txt
+Fecha: 2026-09-16
+Objetivo: Reformulación de Gourmet.cl para extracción fiel de 2 columnas
+(Ingredientes a la izquierda, Preparación/Pasos a la derecha)
+================================================================================
+
+*Consulta*
+El usuario solicitó reformular el scraping de gourmet.cl (gurmet.py) desde cero,
+destacando que la estructura de Gourmet es diferente y requiriendo:
+1. No guardar ningún campo vacío bajo ninguna circunstancia.
+2. Capturar la imagen real de la receta (sin placeholders), ya que toda receta cuenta con una.
+3. Tiempo de preparación en formato limpio.
+4. Ingredientes: Extraer la columna izquierda que se muestra en la página (ver imagen de referencia),
+   incluyendo subtítulos de secciones (ej: 'Para la capa de canela:', 'Para la masa:').
+5. Pasos: Extraer la columna derecha de 'Preparación', guardándola bajo la clave 'pasos'
+   (para escalabilidad de su plataforma), numerada ordenadamente por sección.
+6. URL canónica de origen para dejar trazabilidad y referencia de autor.
+7. Considerar catálogo completo de la página 1 a la 35.
+
+
+--------------------------------------------------------------------------------
+*Planteamiento*
+--------------------------------------------------------------------------------
+1. Identificación de la receta de referencia:
+   A partir de los ingredientes y pasos de la imagen enviada ("Para la capa de canela",
+   "Para la masa", "Hornear el cinnamon loaf en el horno a 180C por 45min..."), se localizó
+   la receta exacta en Gourmet.cl:
+   - Título: "Queque Marmoleado Fácil o Cinnamon Loaf Cake"
+   - URL: https://www.gourmet.cl/recetas/queque-marmoleado-facil-o-cinnamon-loaf-cake/
+
+2. Diagnóstico de la estructura de Gourmet.cl:
+   - La página presenta dos columnas enmarcadas en `div.border.border-gray-400`:
+     * Columna Izquierda: Encabezado <h3>Ingredientes</h3> + <div class="recipe-content">
+       con párrafos `<p>` para subtítulos y `<ul><li>` para los ingredientes.
+     * Columna Derecha: Encabezado <h3>Preparación</h3> + <div class="recipe-content">
+       con párrafos `<p>` para subtítulos y `<ol><li>` para los pasos de preparación.
+   - En Schema.org JSON-LD estándar, los subtítulos de sección se pierden (se aplanan
+     en una lista sin contexto). La mejor extracción fiel a lo que el usuario ve proviene
+     directamente del contenedor HTML de ambas columnas.
+   - Imágenes: La etiqueta `<meta property="og:image">` en ocasiones apunta a un
+     `placeholder-recipe.jpg`. La foto real en alta resolución proviene de JSON-LD `image`
+     o de la API (`featuredImage.node.sourceUrl`). Se implementó un filtro estricto para
+     descartar cualquier imagen con "placeholder" y priorizar siempre la fotografía real.
+   - Detección de Tiempo: Se captura desde las insignias visibles en HTML (ej: "55 minutos")
+     o desde el metadato ISO 8601 (`PT55M`), asegurando formato limpio en español.
+
+
+--------------------------------------------------------------------------------
+*Paso a paso*
+--------------------------------------------------------------------------------
+Paso 1: Localización e inspección profunda del DOM de Gourmet.cl
+  - Análisis de los contenedores gemelos de `recipe-content` para Ingredientes y Preparación.
+  - Corrección de la duplicidad desktop/mobile mediante scoping en XPath `(...) [1]`.
+
+Paso 2: Construcción de extractores específicos por columna
+  - `_extract_ingredients_box()`:
+    Recorre los nodos hijos de la columna de Ingredientes. Captura los `<p>` como
+    encabezados de sección y los `<li>` como ingredientes individuales, limpiando viñetas.
+  - `_extract_steps_box()`:
+    Recorre los nodos hijos de la columna de Preparación. Captura subtítulos de sección
+    y numera cada paso (`1. ...`, `2. ...`), reiniciando la numeración por cada sección
+    tal cual como lo renderiza visualmente Gourmet.cl.
+
+Paso 3: Blindaje de imágenes y tiempos
+  - Priorización de imágenes de `wp-content/uploads` evitando falsos positivos de placeholders.
+  - Conversión de tiempos y fallback automático a la API y al cuerpo del texto de preparación.
+
+Paso 4: Actualización integral de gurmet.py
+  - Reescritura del archivo `scrapy/recetas/recetas/spiders/gurmet.py` con la nueva lógica.
+  - Verificación de ejecución dual (`scrapy crawl gourmet` y `python gurmet.py`).
+
+Paso 5: Validación y pruebas unitarias
+  - Pruebas directas con recetas de diferentes tipos (complejas con secciones, simples
+    de una sección, postres y platos salados).
+  - Verificación del JSON resultante: 0 campos vacíos, correspondencia exacta con la captura.
+
+
+--------------------------------------------------------------------------------
+*Lo aplicado*
+--------------------------------------------------------------------------------
+1. Spider reformulado en:
+   - scrapy/recetas/recetas/spiders/gurmet.py
+
+2. Estructura de salida generada para cada receta:
+   - `titulo`: Nombre limpio de la receta.
+   - `imagen`: URL directa de la foto del plato (sin placeholders).
+   - `tiempo_de_preparacion`: Cadena limpia ("55 minutos", "1 hora", etc.).
+   - `ingredientes`: Lista de ingredientes con subtítulos de sección cuando aplique.
+   - `pasos`: Lista de pasos de preparación numerados por sección.
+   - `url`: URL canónica de Gourmet.cl para referencia y derechos.
+
+3. Documentación persistente:
+   - consultas/consulta_02_gourmet_columnas_reformateado.txt

@@ -1,0 +1,124 @@
+================================================================================
+REGISTRO DE CONSULTA Y PROCEDIMIENTO DE DESARROLLO
+Proyecto: curso-webscraping-main
+Archivo: consultas/consulta_05_exportacion_csv_y_ejecutables.txt
+Fecha: 2026-10-05
+Objetivo: Soporte de exportación a CSV para base de datos en dereyes.py, gurmet.py,
+martita.py y seriouseats.py, y entrega de ejecutables para control del usuario.
+================================================================================
+
+*Consulta*
+El usuario solicitó:
+1. Modificar los 4 scrapers:
+   - dereyes.py
+   - gurmet.py
+   - martita.py
+   - seriouseats.py
+   Para que cada uno de ellos entregue una versión .csv para la base de datos de su proyecto,
+   de la misma forma que entrega un .json, con los mismos campos y nombres.
+2. Entregar el ejecutable para ejecutar los scrapers, con la instrucción explícita de NO
+   ejecutar de inmediato los scrapers, delegando la ejecución directamente al usuario.
+
+
+--------------------------------------------------------------------------------
+*Planteamiento*
+--------------------------------------------------------------------------------
+1. Estandarización de Campos y Nombres para Base de Datos:
+   - Se definió la lista canónica de 11 campos para todos los scrapers:
+     1. titulo
+     2. tiempo_de_preparacion
+     3. tiempo_de_coccion
+     4. porciones
+     5. dificultad
+     6. categoria
+     7. ingredientes
+     8. pasos
+     9. imagen
+     10. url
+     11. fuente
+   - Al exportar a CSV, el encabezado mantiene exactamente estos mismos nombres en
+     este orden para facilitar la importación en bases de datos relacionales (PostgreSQL,
+     MySQL, SQLite, Supabase) o MongoDB.
+
+2. Configuración Dual en Scrapy (JSON + CSV simultáneos):
+   - Scrapy permite configurar múltiples fuentes de salida en el diccionario FEEDS.
+   - En cada spider se integró la configuración en dos niveles:
+     * En `custom_settings`: Para que cualquier ejecución vía `scrapy crawl <spider>`
+       genere automáticamente ambos archivos (.json y .csv).
+     * En el bloque `if __name__ == '__main__':`: Para que la ejecución directa con Python
+       (`python <spider>.py`) también genere ambos archivos con codificación UTF-8
+       y sobreescritura habilitada (`overwrite: True`).
+
+3. Homogeneización de campos en martita.py:
+   - Se aseguró que `martita.py` también defina explícitamente `item["fuente"] = "Martita.cl"`
+     y los campos opcionales (`tiempo_de_coccion`, `porciones`, `dificultad`, `categoria`)
+     en blanco en lugar de omitirlos, garantizando que el CSV mantenga las 11 columnas
+     perfectamente alineadas.
+
+4. Diseño de Ejecutables y Herramientas de Control:
+   - Siguiendo la restricción del usuario ("no ejecutes de inmediato, yo hare esa parte"),
+     se crearon los ejecutables listos para que el usuario los active cuando lo estime conveniente:
+     * `ejecutar_scrapers.bat`: Ejecutable Windows de doble clic con menú interactivo.
+     * `ejecutar_scrapers.ps1`: Script ejecutable para PowerShell.
+     * `ejecutar_scrapers.py`: Orquestador en Python compatible con parámetros CLI (--dereyes, --gourmet, etc.).
+     * `convertir_json_a_csv.py`: Utilidad complementaria que permite al usuario convertir
+       en 2 segundos los JSONs que ya tiene descargados a CSV sin esperar a raspar nuevamente.
+
+
+--------------------------------------------------------------------------------
+*Paso a paso*
+--------------------------------------------------------------------------------
+Paso 1: Modificación de Spiders para exportación dual
+  - `dereyes.py`:
+    * Se agregó constante `EXPORT_FIELDS`.
+    * En `custom_settings`: configurado `FEEDS` para `dereyes_recetas.json` y `dereyes_recetas.csv`.
+    * En `__main__`: configurado `CrawlerProcess` con ambos feeds.
+  - `gurmet.py`:
+    * Se agregó constante `EXPORT_FIELDS`.
+    * En `custom_settings`: configurado `FEEDS` para `gourmet_recetas.json` y `gourmet_recetas.csv`.
+    * En `__main__`: configurado `CrawlerProcess` con ambos feeds.
+  - `martita.py`:
+    * Se agregó constante `EXPORT_FIELDS`.
+    * En `parse_recipe`: asignación fija de `fuente = 'Martita.cl'` y campos secundarios.
+    * En `custom_settings`: configurado `FEEDS` para `martita_recetas.json` y `martita_recetas.csv`.
+    * En `__main__`: configurado `CrawlerProcess` con ambos feeds.
+  - `seriouseats.py`:
+    * Se agregó constante `EXPORT_FIELDS`.
+    * En `custom_settings`: configurado `FEEDS` para `seriouseats_recetas.json` y `seriouseats_recetas.csv`.
+    * En `__main__`: configurado `CrawlerProcess` con ambos feeds.
+
+Paso 2: Validación de sintaxis sin ejecución de scrapers
+  - Se ejecutó `python -m py_compile` sobre los 4 archivos comprobando cero errores de sintaxis
+    e importación, respetando la instrucción de no ejecutar los procesos de descarga.
+
+Paso 3: Creación de Ejecutables para el usuario
+  - Se construyó `ejecutar_scrapers.py` con menú en consola y soporte de flags.
+  - Se construyó `ejecutar_scrapers.bat` para ejecución inmediata mediante doble clic.
+  - Se construyó `ejecutar_scrapers.ps1` para entornos PowerShell.
+  - Se construyó `convertir_json_a_csv.py` para conversión instantánea opcional.
+
+
+--------------------------------------------------------------------------------
+*Lo aplicado*
+--------------------------------------------------------------------------------
+1. Spiders actualizados:
+   - scrapy/recetas/recetas/spiders/dereyes.py
+   - scrapy/recetas/recetas/spiders/gurmet.py
+   - scrapy/recetas/recetas/spiders/martita.py
+   - scrapy/recetas/recetas/spiders/seriouseats.py
+
+2. Nuevos ejecutables en la raíz del proyecto:
+   - `ejecutar_scrapers.bat` (Doble clic o CMD)
+   - `ejecutar_scrapers.ps1` (PowerShell)
+   - `ejecutar_scrapers.py`  (Python interactivo / CLI)
+   - `convertir_json_a_csv.py` (Conversor instantáneo JSON -> CSV)
+
+3. Archivos de salida configurados:
+   - De Reyes:     `dereyes_recetas.json`     y `dereyes_recetas.csv`
+   - Gourmet.cl:   `gourmet_recetas.json`   y `gourmet_recetas.csv`
+   - Martita.cl:   `martita_recetas.json`   y `martita_recetas.csv`
+   - Serious Eats: `seriouseats_recetas.json` y `seriouseats_recetas.csv`
+
+4. Campos idénticos en ambos formatos:
+   - titulo, tiempo_de_preparacion, tiempo_de_coccion, porciones, dificultad,
+     categoria, ingredientes, pasos, imagen, url, fuente.
