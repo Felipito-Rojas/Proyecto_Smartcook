@@ -1,0 +1,1935 @@
+[
+    {
+        "nombre": "Butterfinger® Graveyard Dirt Cups",
+        "descripcion": "Sin descripción",
+        "porciones": 6,
+        "tiempo_receta": 25,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "2 (5.9-ounce) packets milk chocolate instant pudding",
+                "normalizado": [
+                    "packets milk chocolate instant pudding"
+                ]
+            },
+            {
+                "original": "6 cups whole milk",
+                "normalizado": [
+                    "cups whole milk"
+                ]
+            },
+            {
+                "original": "2 cups chocolate sandwich cookies, chopped",
+                "normalizado": [
+                    "cups chocolate sandwich cookies",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "2 ½ cups Butterfinger® Baking Bits or 4 Butterfinger® Bars, chopped",
+                "normalizado": [
+                    "cups butterfinger baking bits or butterfinger bars",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "6 Butterfinger® Fun Size Bars",
+                "normalizado": [
+                    "butterfinger fun size bars"
+                ]
+            },
+            {
+                "original": "white decorating icing",
+                "normalizado": [
+                    "white decorating icing"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. In a large bowl, combine the instant pudding packets and milk. Whip with an electric hand mixer on medium speed until combined. Set aside and allow the pudding to firm, about 5 minutes.",
+            "2. Meanwhile, combine the chopped chocolate sandwich cookies and Butterfinger® Baking Bits in a medium bowl.",
+            "3. Add 3 tablespoons of the Butterfinger® mixture to 6 clear serving cups. Add ⅓ cup chocolate pudding to each cup, followed by another layer of Butterfinger® mixture, and a final layer of pudding on top. Sprinkle with the remaining Butterfinger® mixture.",
+            "4. Write R.I.P with decorating icing at the top of each Butterfinger® Fun Size Bar. Perch the R.I.P bars inside the pudding cups, similar to a tombstone. Refrigerate for at least 1 hour before serving.",
+            "5. Enjoy!"
+        ],
+        "ID_receta": 1
+    },
+    {
+        "nombre": "Sunday Sauce",
+        "descripcion": "Sin descripción",
+        "porciones": 10,
+        "tiempo_receta": 44,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "4 tablespoons olive oil, divided",
+                "normalizado": [
+                    "tablespoons olive oil",
+                    "divided"
+                ]
+            },
+            {
+                "original": "1 lb meatballs",
+                "normalizado": [
+                    "lb meatballs"
+                ]
+            },
+            {
+                "original": "1 lb sausage",
+                "normalizado": [
+                    "lb sausage"
+                ]
+            },
+            {
+                "original": "1 lb braciole, optional",
+                "normalizado": [
+                    "lb braciole",
+                    "optional"
+                ]
+            },
+            {
+                "original": "10 cloves garlic, thinly sliced",
+                "normalizado": [
+                    "cloves garlic",
+                    "thinly sliced"
+                ]
+            },
+            {
+                "original": "2 tablespoons tomato paste",
+                "normalizado": [
+                    "tablespoons tomato paste"
+                ]
+            },
+            {
+                "original": "4 (28-ounce) cans crushed tomatoes or whole plum tomatoes",
+                "normalizado": [
+                    "cans crushed tomatoes or whole plum tomatoes"
+                ]
+            },
+            {
+                "original": "12 fresh basil leaves",
+                "normalizado": [
+                    "fresh basil leaves"
+                ]
+            },
+            {
+                "original": "2 teaspoons kosher salt",
+                "normalizado": [
+                    "teaspoons kosher salt"
+                ]
+            },
+            {
+                "original": "1 lb pasta of choice",
+                "normalizado": [
+                    "lb pasta of choice"
+                ]
+            },
+            {
+                "original": "parmigiano reggiano, for serving",
+                "normalizado": [
+                    "parmigiano reggiano",
+                    "for serving"
+                ]
+            },
+            {
+                "original": "italian bread, for serving",
+                "normalizado": [
+                    "italian bread",
+                    "for serving"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Heat 2 tablespoons of the olive oil in a large pot over medium-high heat. Add the meatballs and sear, turning every few minutes, until golden brown on all sides, 5–8 minutes total. They do not need to be cooked through at this point. Remove the meatballs and set aside.",
+            "2. In the same pot, add the sausage and sear on each side for 2 minutes until browned. Remove and set aside with the meatballs. If using the braciole, sear in the same way and set aside with the other meat.",
+            "3. Reduce the heat to medium-low and discard any excess oil from the pot. Add the 2 remaining tablespoons of olive oil to the pan. Add the garlic and sauté until fragrant but not browned, about a minute. Add the tomato paste and stir to combine with the garlic for 1 minute.",
+            "4. Pour in one can of crushed tomatoes. Use a wooden spoon to scrape up the browned bits off the bottom of the pan. Then add the remaining 3 cans of tomatoes, basil leaves, and salt. Stir well, increase the heat to medium, and bring the sauce to a gentle simmer.",
+            "5. Return all the meat to the sauce. Reduce the heat to low and gently simmer, stirring occasionally — about every 30 minutes — for 3 to 4 hours.",
+            "6. Remove all the meat from the sauce and set it aside. If you prefer a smooth sauce, use an immersion blender to blend the sauce directly in the pot, or leave it as is for a more rustic texture.",
+            "7. Bring a large pot of water to a boil and cook the pasta according to the package. Drain the pasta and return it to the same pot. Add a few ladles of sauce and toss until the pasta is evenly coated.",
+            "8. Serve the pasta with additional sauce and your choice of meat. Top with Parmigiano Reggiano and serve with crusty Italian bread.",
+            "9. Enjoy!"
+        ],
+        "ID_receta": 2
+    },
+    {
+        "nombre": "Italian Potato Flat Bread (Schiacciata Di Patate)",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 60,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "4 large Yukon Gold potatoes, peeled, divided",
+                "normalizado": [
+                    "large yukon gold potatoes",
+                    "peeled",
+                    "divided"
+                ]
+            },
+            {
+                "original": "1 ½ cups 00 flour",
+                "normalizado": [
+                    "cups flour"
+                ]
+            },
+            {
+                "original": "1 cup finely grated Parmigiano-Reggiano, divided",
+                "normalizado": [
+                    "cup finely grated parmigianoreggiano",
+                    "divided"
+                ]
+            },
+            {
+                "original": "¾ cup water",
+                "normalizado": [
+                    "cup water"
+                ]
+            },
+            {
+                "original": "½ cup extra-virgin olive oil, divided",
+                "normalizado": [
+                    "cup extravirgin olive oil",
+                    "divided"
+                ]
+            },
+            {
+                "original": "2 tablespoons fresh rosemary, chopped",
+                "normalizado": [
+                    "tablespoons fresh rosemary",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "1 ½ teaspoons kosher salt, divided",
+                "normalizado": [
+                    "teaspoons kosher salt",
+                    "divided"
+                ]
+            },
+            {
+                "original": "1 teaspoon freshly ground black pepper, divided",
+                "normalizado": [
+                    "teaspoon freshly ground black pepper",
+                    "divided"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Using the largest holes of a box grater, grate 1 of the potatoes into a large bowl. Add the flour, ⅔ cup of the Parmigiano-Reggiano, water, ¼ cup of the olive oil, rosemary, 1 teaspoon of the salt, and ½ teaspoon of the black pepper. Mix until thoroughly combined into a thick, spreadable, paste-like batter.",
+            "2. Preheat the oven to 400˚F (200˚C). Line a large rimmed baking sheet with parchment paper and drizzle with 1 tablespoon of the olive oil. Transfer the potato batter to the prepared baking sheet and spread into an even, thin layer.",
+            "3. Using a mandoline or a very sharp knife, slice the remaining 3 potatoes as thinly as possible — about ¹⁄₁₆ inch. Arrange the potato slices in a single layer over the batter until completely covered, then gently press them in with your fingers. Drizzle with the remaining olive oil, and top with the remaining ½ teaspoon salt, ½ teaspoon pepper, and ⅓ cup Parmigiano-Reggiano.",
+            "4. Bake for 45 minutes, until golden brown and crisp around the edges.",
+            "5. Enjoy!"
+        ],
+        "ID_receta": 3
+    },
+    {
+        "nombre": "One-Pan Creamy Leek Gnocchi",
+        "descripcion": "Sin descripción",
+        "porciones": 4,
+        "tiempo_receta": 30,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "50 g butter",
+                "normalizado": [
+                    "butter"
+                ]
+            },
+            {
+                "original": "15 fresh sage leaves",
+                "normalizado": [
+                    "fresh sage leaves"
+                ]
+            },
+            {
+                "original": "2 shallots, thinly sliced",
+                "normalizado": [
+                    "shallots",
+                    "thinly sliced"
+                ]
+            },
+            {
+                "original": "2 leeks, thinly sliced",
+                "normalizado": [
+                    "leeks",
+                    "thinly sliced"
+                ]
+            },
+            {
+                "original": "A splash of Worcestershire sauce",
+                "normalizado": [
+                    "a splash of worcestershire sauce"
+                ]
+            },
+            {
+                "original": "1 tablespoon wholegrain mustard",
+                "normalizado": [
+                    "tablespoon wholegrain mustard"
+                ]
+            },
+            {
+                "original": "salt, to taste",
+                "normalizado": [
+                    "salt",
+                    "to taste"
+                ]
+            },
+            {
+                "original": "freshly ground black pepper, to taste",
+                "normalizado": [
+                    "freshly ground black pepper",
+                    "to taste"
+                ]
+            },
+            {
+                "original": "350 mL chicken broth",
+                "normalizado": [
+                    "chicken broth"
+                ]
+            },
+            {
+                "original": "75 mL cream",
+                "normalizado": [
+                    "cream"
+                ]
+            },
+            {
+                "original": "1 teaspoon cornflour",
+                "normalizado": [
+                    "teaspoon cornflour"
+                ]
+            },
+            {
+                "original": "50 mL water",
+                "normalizado": [
+                    "water"
+                ]
+            },
+            {
+                "original": "500 g gnocchi, air-fried until crispy",
+                "normalizado": [
+                    "gnocchi",
+                    "airfried until crispy"
+                ]
+            },
+            {
+                "original": "cooked chicken, optional, for serving",
+                "normalizado": [
+                    "cooked chicken",
+                    "optional",
+                    "for serving"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Melt the butter in a large pan over medium heat. Add the sage leaves and cook until crispy, 1–2 minutes. Remove the crispy sage and set aside, leaving the infused butter in the pan.",
+            "2. Add the leeks and shallots to the pan and cook over medium heat, stirring occasionally, until softened, about 5 minutes.",
+            "3. Add the Worcestershire sauce and wholegrain mustard. Season with salt and pepper, and stir to incorporate.",
+            "4. Pour in the chicken bone broth and bring to a simmer. Cook until the flavours have developed, about 10 minutes.",
+            "5. Add the cream and simmer for another 5 minutes.",
+            "6. In a small bowl, whisk the cornstarch with the water until smooth. Stir the slurry into the pan and cook until the sauce has thickened, about 2 minutes.",
+            "7. Add the gnocchi and stir until evenly coated in the sauce.",
+            "8. Serve with cooked chicken, if using, and top with the crispy sage leaves.",
+            "9. Enjoy!"
+        ],
+        "ID_receta": 4
+    },
+    {
+        "nombre": "Better with Fish Sauce Chocolate Chip Cookies",
+        "descripcion": "Sin descripción",
+        "porciones": 12,
+        "tiempo_receta": 55,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 cup unsalted butter, softened",
+                "normalizado": [
+                    "cup unsalted butter",
+                    "softened"
+                ]
+            },
+            {
+                "original": "1 cup granulated sugar",
+                "normalizado": [
+                    "cup granulated sugar"
+                ]
+            },
+            {
+                "original": "½ cup packed light brown sugar",
+                "normalizado": [
+                    "cup packed light brown sugar"
+                ]
+            },
+            {
+                "original": "1 large egg",
+                "normalizado": [
+                    "large egg"
+                ]
+            },
+            {
+                "original": "1 tablespoon fish sauce, or more to taste",
+                "normalizado": [
+                    "tablespoon fish sauce",
+                    "or more to taste"
+                ]
+            },
+            {
+                "original": "1 tablespoon Japanese whiskey, optional",
+                "normalizado": [
+                    "tablespoon japanese whiskey",
+                    "optional"
+                ]
+            },
+            {
+                "original": "2 cups all purpose flour",
+                "normalizado": [
+                    "cups all purpose flour"
+                ]
+            },
+            {
+                "original": "½ teaspoon baking soda",
+                "normalizado": [
+                    "teaspoon baking soda"
+                ]
+            },
+            {
+                "original": "1.5 cups semisweet chocolate, chopped (about 2 bars)",
+                "normalizado": [
+                    "cups semisweet chocolate",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "flaky sea salt, for topping, optional",
+                "normalizado": [
+                    "flaky sea salt",
+                    "for topping",
+                    "optional"
+                ]
+            },
+            {
+                "original": "toasted sesame seed, for topping, optional",
+                "normalizado": [
+                    "toasted sesame seed",
+                    "for topping",
+                    "optional"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Line two baking sheets with parchment paper or silicone baking mats. Set aside.",
+            "2. In a large bowl, using a hand mixer, beat the butter, granulated sugar, and brown sugar until light and fluffy, about 2 minutes. Add the egg, fish sauce, and Japanese whiskey (if using) and beat until fully incorporated, about 1 minute. Add the flour and baking soda and mix on low speed until just incorporated, then fold in the chopped chocolate.",
+            "3. Using a ⅓-cup measure, scoop the dough into 12 large mounds and divide them evenly between the two prepared baking sheets. Roll each mound in your hands to smooth it into a ball. Freeze both sheets for 15 minutes.",
+            "4. Preheat the oven to 350˚F (180˚C) with a rack in the center.",
+            "5. Remove one baking sheet from the freezer and bake for 10 minutes, keeping the second sheet in the freezer until ready.",
+            "6. Wearing an oven mitt, carefully remove the pan and bang it directly on the oven rack from about 4 inches up to deflate the cookies and create rippled edges. Continue baking, banging the pan every 2 minutes for the next 6 minutes, about 3 more bangs total, until the cookies are golden at the edges and still soft in the center.",
+            "7. Let the cookies rest on the pan for 5 minutes, then transfer to a wire rack. While still warm, sprinkle with flaky sea salt and sesame seeds, if using.",
+            "8. Repeat steps 5 through 7 with the second baking sheet.",
+            "9. Enjoy!"
+        ],
+        "ID_receta": 5
+    },
+    {
+        "nombre": "Ube Steamed Buns",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 50,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "¾ cup all purpose flour",
+                "normalizado": [
+                    "cup all purpose flour"
+                ]
+            },
+            {
+                "original": "½ cup water",
+                "normalizado": [
+                    "cup water"
+                ]
+            },
+            {
+                "original": "1 g active dry yeast",
+                "normalizado": [
+                    "active dry yeast"
+                ]
+            },
+            {
+                "original": "3 ⅓ cups all purpose flour, plus more for kneading",
+                "normalizado": [
+                    "cups all purpose flour",
+                    "plus more for kneading"
+                ]
+            },
+            {
+                "original": "¾ cup warm water, up to 110˚F (43˚C)",
+                "normalizado": [
+                    "cup warm water",
+                    "up to f"
+                ]
+            },
+            {
+                "original": "2 tablespoons granulated sugar",
+                "normalizado": [
+                    "tablespoons granulated sugar"
+                ]
+            },
+            {
+                "original": "1 tablespoon neutral oil",
+                "normalizado": [
+                    "tablespoon neutral oil"
+                ]
+            },
+            {
+                "original": "4 g active dry yeast",
+                "normalizado": [
+                    "active dry yeast"
+                ]
+            },
+            {
+                "original": "1 teaspoon ube extract",
+                "normalizado": [
+                    "teaspoon ube extract"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Make the poolish: In a small bowl, stir together the flour, water, and yeast until no dry flour remains. Cover the bowl and refrigerate at least 8 hours or up to 12 hours.",
+            "2. The next day, in a large bowl or the bowl of a stand mixer, stir the poolish together with the flour, warm water, sugar, oil, yeast, and ube extract until a shaggy dough forms. If the dough is too dry, add water one teaspoon at a time. Knead by hand or with a dough hook attachment on medium speed until the dough is smooth and elastic, about 8 minutes.",
+            "3. Shape the dough into a ball and place it in a lightly oiled large bowl. Cover with a clean kitchen towel and let rise in a warm spot until roughly 1½ times its original size, about 1 hour.",
+            "4. Punch down the dough and divide it into 8 equal portions on a lightly floured surface. Shape each portion into a smooth ball and place each one on a small square of parchment paper in the steamer basket, spacing them apart to allow room to expand. Cover loosely with a kitchen towel and let proof until slightly puffy, 20 minutes.",
+            "5. Fill the steamer pot with cold water. Wrap the steamer lid in a clean kitchen towel, pulling the corners up and over the top handle, then secure them with a rubber band or clip so the fabric stays snug and away from the flame. This catches condensation and prevents water droplets from dripping onto the buns as they steam.",
+            "6. Place the steamer basket in the pot and cover with the prepared lid. Turn the heat to high. Once the water boils, reduce the heat to medium and steam the buns for 15 minutes.",
+            "7. Turn off the heat and leave the buns in the steamer, covered, for 5 minutes before lifting the lid.",
+            "8. Carefully remove the buns from the steamer and serve while still hot.",
+            "9. Enjoy!"
+        ],
+        "ID_receta": 6
+    },
+    {
+        "nombre": "Lolo’s Arroz Con Gandules",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 75,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "¼ cup olive oil",
+                "normalizado": [
+                    "cup olive oil"
+                ]
+            },
+            {
+                "original": "1 cup chopped (about ½ medium onion) sweet onion",
+                "normalizado": [
+                    "cup chopped sweet onion"
+                ]
+            },
+            {
+                "original": "8 garlic cloves, chopped",
+                "normalizado": [
+                    "garlic cloves",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "1 yellow bell pepper, chopped",
+                "normalizado": [
+                    "yellow bell pepper",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "1 bunch of fresh cilantro, chopped",
+                "normalizado": [
+                    "bunch of fresh cilantro",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "1 teaspoon dried oregano",
+                "normalizado": [
+                    "teaspoon dried oregano"
+                ]
+            },
+            {
+                "original": "½ teaspoon ground cumin",
+                "normalizado": [
+                    "teaspoon ground cumin"
+                ]
+            },
+            {
+                "original": "½ teaspoon dried basil",
+                "normalizado": [
+                    "teaspoon dried basil"
+                ]
+            },
+            {
+                "original": "½ teaspoon garlic powder",
+                "normalizado": [
+                    "teaspoon garlic powder"
+                ]
+            },
+            {
+                "original": "½ teaspoon ground turmeric",
+                "normalizado": [
+                    "teaspoon ground turmeric"
+                ]
+            },
+            {
+                "original": "1 (15-ounce) can gandules (pigeon peas), undrained",
+                "normalizado": [
+                    "can gandules",
+                    "undrained"
+                ]
+            },
+            {
+                "original": "1 (9.5-ounce) jar pimento-stuffed Spanish green olives, undrained",
+                "normalizado": [
+                    "jar pimentostuffed spanish green olives",
+                    "undrained"
+                ]
+            },
+            {
+                "original": "1 (3.25-ounce) jar brined capers, drained",
+                "normalizado": [
+                    "jar brined capers",
+                    "drained"
+                ]
+            },
+            {
+                "original": "1 packet Sazón with azafran",
+                "normalizado": [
+                    "packet sazon with azafran"
+                ]
+            },
+            {
+                "original": "1 ½ teaspoons adobo, plus more to taste",
+                "normalizado": [
+                    "teaspoons adobo",
+                    "plus more to taste"
+                ]
+            },
+            {
+                "original": "3 cups water",
+                "normalizado": [
+                    "cups water"
+                ]
+            },
+            {
+                "original": "2 cups long-grain white rice",
+                "normalizado": [
+                    "cups longgrain white rice"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Heat the olive oil in a large pot with a lid over medium heat until shimmering, about 2 minutes. Add the onion, and cook for about 5 minutes, until softened and translucent.",
+            "2. Add the garlic, and cook for about 1 minute, until fragrant. Add the bell pepper, and cook for about 4 minutes, until softened.",
+            "3. Add the cilantro, and cook for about 2 minutes, until wilted and reduced.",
+            "4. Add the cumin, oregano, basil, garlic powder, and turmeric to the pot. Cook for about 1 minute, until fragrant and evenly distributed.",
+            "5. Add the gandules and their liquid, the olives and ½ their brine, the capers, Sazón, and 1½ teaspoons of the Adobo. Stir to combine, and cook for about 5 minutes, until deepened in color.",
+            "6. Add the water, and increase the heat to high. Bring to a boil, about 8 minutes. Taste the liquid, and season with more Adobo, if needed.",
+            "7. Add the rice, and stir once to distribute evenly. Reduce the heat to low, cover tightly, and cook for 30 minutes, until the rice is fully tender and the liquid is absorbed.",
+            "8. Enjoy!"
+        ],
+        "ID_receta": 7
+    },
+    {
+        "nombre": "Andrew's Arroz Con Gandules",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 65,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "¼ cup hot water, plus more as needed",
+                "normalizado": [
+                    "cup hot water",
+                    "plus more as needed"
+                ]
+            },
+            {
+                "original": "¼ teaspoon saffron thread",
+                "normalizado": [
+                    "teaspoon saffron thread"
+                ]
+            },
+            {
+                "original": "¼ cup olive oil",
+                "normalizado": [
+                    "cup olive oil"
+                ]
+            },
+            {
+                "original": "1 ½ cups store-bought sofrito, such as Goya",
+                "normalizado": [
+                    "cups storebought sofrito",
+                    "such as goya"
+                ]
+            },
+            {
+                "original": "1 (15-ounce) can gandules (pigeon peas), drained, liquid reserved",
+                "normalizado": [
+                    "can gandules",
+                    "drained",
+                    "liquid reserved"
+                ]
+            },
+            {
+                "original": "½ cup tomato sauce",
+                "normalizado": [
+                    "cup tomato sauce"
+                ]
+            },
+            {
+                "original": "⅔ cup pimento-stuffed Spanish green olives, drained",
+                "normalizado": [
+                    "cup pimentostuffed spanish green olives",
+                    "drained"
+                ]
+            },
+            {
+                "original": "1 ½ tablespoons brined capers, drained",
+                "normalizado": [
+                    "tablespoons brined capers",
+                    "drained"
+                ]
+            },
+            {
+                "original": "1 ½ tablespoons Sazón seasoning with coriander and annatto",
+                "normalizado": [
+                    "tablespoons sazon seasoning with coriander and annatto"
+                ]
+            },
+            {
+                "original": "1 ½ teaspoons dried oregano",
+                "normalizado": [
+                    "teaspoons dried oregano"
+                ]
+            },
+            {
+                "original": "1 teaspoon ground white pepper",
+                "normalizado": [
+                    "teaspoon ground white pepper"
+                ]
+            },
+            {
+                "original": "2 bay leaves",
+                "normalizado": [
+                    "bay leaves"
+                ]
+            },
+            {
+                "original": "1 ½ teaspoons adobo seasoning, plus more to taste",
+                "normalizado": [
+                    "teaspoons adobo seasoning",
+                    "plus more to taste"
+                ]
+            },
+            {
+                "original": "2 cups long grain white rice, rinsed and drained",
+                "normalizado": [
+                    "cups long grain white rice",
+                    "rinsed and drained"
+                ]
+            },
+            {
+                "original": "½ cup chopped fresh cilantro",
+                "normalizado": [
+                    "cup chopped fresh cilantro"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Place the saffron threads in a small bowl and pour the hot water over the top. Let steep while you prepare the sofrito base.",
+            "2. Heat the olive oil in a large pot with a lid over medium heat until shimmering, about 2 minutes. Add the sofrito and cook for about 5 minutes, until fragrant and slightly darkened.",
+            "3. Add the gandules, tomato sauce, olives, capers, Sazón, oregano, white pepper, bay leaves, and 1½ teaspoons of the Adobo to the pot. Cook for about 5 minutes, until the mixture has thickened and deepened in color.",
+            "4. Add the rice to the pot and stir to coat the grains evenly. Cook for about 5 minutes, until the grains are glossy.",
+            "5. Pour the reserved gandules liquid and the saffron water into a large measuring cup, then add enough hot water to reach 3⅓ cups total. Pour the liquid into the pot and stir once to distribute evenly. Taste, and add more Adobo if needed.",
+            "6. Bring to a steady simmer over medium-high heat. Cook uncovered for about 10 minutes, until the liquid drops below the surface of the rice and small steam holes appear across the top.",
+            "7. Gently fold the rice once and level the surface. Reduce the heat to low, cover tightly, and cook for 25 minutes, until the rice is fully tender.",
+            "8. Increase the heat to medium-low and cook, covered, for about 5 minutes, until you hear a gentle dry crackling and a golden pegao (crust) forms on the bottom of the pot.",
+            "9. Turn off the heat and let the rice rest, covered, for 10 minutes.",
+            "10. Remove and discard the bay leaves. Add the cilantro and gently fold to fluff the rice. Scrape up the pegao and serve it with the rice.",
+            "11. Enjoy!"
+        ],
+        "ID_receta": 8
+    },
+    {
+        "nombre": "Stanley Tucci-Inspired Baked Ziti",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 90,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "16 oz whole milk ricotta cheese",
+                "normalizado": [
+                    "oz whole milk ricotta cheese"
+                ]
+            },
+            {
+                "original": "10 fresh basil leaves, chopped",
+                "normalizado": [
+                    "fresh basil leaves",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "3 garlic cloves, minced",
+                "normalizado": [
+                    "garlic cloves",
+                    "minced"
+                ]
+            },
+            {
+                "original": "2 cups low-moisture whole milk grated mozzarella, divided",
+                "normalizado": [
+                    "cups lowmoisture whole milk grated mozzarella",
+                    "divided"
+                ]
+            },
+            {
+                "original": "½ cup grated Parmigiano-Reggiano, divided",
+                "normalizado": [
+                    "cup grated parmigianoreggiano",
+                    "divided"
+                ]
+            },
+            {
+                "original": "1 teaspoon kosher salt",
+                "normalizado": [
+                    "teaspoon kosher salt"
+                ]
+            },
+            {
+                "original": "½ teaspoon black pepper",
+                "normalizado": [
+                    "teaspoon black pepper"
+                ]
+            },
+            {
+                "original": "5 tablespoons olive oil, divided",
+                "normalizado": [
+                    "tablespoons olive oil",
+                    "divided"
+                ]
+            },
+            {
+                "original": "2 medium zucchinis, sliced into ¼-inch rounds",
+                "normalizado": [
+                    "medium zucchinis",
+                    "sliced into inch rounds"
+                ]
+            },
+            {
+                "original": "1 lb ziti pasta",
+                "normalizado": [
+                    "lb ziti pasta"
+                ]
+            },
+            {
+                "original": "1.5 tablespoons unsalted butter",
+                "normalizado": [
+                    "tablespoons unsalted butter"
+                ]
+            },
+            {
+                "original": "1.5 tablespoons all-purpose flour",
+                "normalizado": [
+                    "tablespoons allpurpose flour"
+                ]
+            },
+            {
+                "original": "1 cup whole milk",
+                "normalizado": [
+                    "cup whole milk"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Preheat the oven to 375˚F (190˚C).",
+            "2. In a medium bowl, mix the ricotta, the basil, the garlic, ½ cup of the mozzarella, ¼ cup of the Parmigiano-Reggiano, the salt, and the black pepper. Set aside.",
+            "3. Heat ¼ cup olive oil in a large skillet over medium heat. Add the zucchini in batches and fry until golden brown, 2-3 minutes per side. Transfer to a paper towel-lined plate and set aside.",
+            "4. Bring a large pot of salted water to a boil. Add the ziti and boil for 5 minutes. Drain, reserving ½ cup of the pasta water, and transfer the ziti to a large mixing bowl. Drizzle with 1 tablespoon olive oil to keep it from sticking.",
+            "5. Make béchamel: Melt the butter in a small saucepan over medium heat. Add the flour and stir until fully combined. Slowly pour in the milk and bring to a gentle simmer, stirring constantly, until the mixture thickens enough to coat the back of a spoon, 5-7 minutes. Remove from the heat and stir in the remaining ¼ cup Parmigiano-Reggiano.",
+            "6. Add the béchamel and half of the fried zucchini to the cooked ziti; toss until the pasta is evenly coated. Transfer the pasta to a 9x13-inch baking dish.",
+            "7. Add the reserved pasta water to the ricotta mixture and stir until smooth. Dollop half of the ricotta mixture evenly over the pasta, sprinkle with the remaining mozzarella, and arrange the remaining fried zucchini on top. Finish with dollops of the remaining ricotta mixture.",
+            "8. Bake, uncovered, until the cheese is melted and the edges are bubbling, about 30-35 minutes.",
+            "9. Let the ziti rest for 5-10 minutes before serving.",
+            "10. Enjoy!"
+        ],
+        "ID_receta": 9
+    },
+    {
+        "nombre": "Butterfinger® Marshmallow Eyeball Bars",
+        "descripcion": "Sin descripción",
+        "porciones": 12,
+        "tiempo_receta": 25,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "3 tablespoons unsalted butter",
+                "normalizado": [
+                    "tablespoons unsalted butter"
+                ]
+            },
+            {
+                "original": "10 oz mini marshmallows",
+                "normalizado": [
+                    "oz mini marshmallows"
+                ]
+            },
+            {
+                "original": "5 cups puffed rice cereal",
+                "normalizado": [
+                    "cups puffed rice cereal"
+                ]
+            },
+            {
+                "original": "1 cup kettle cooked potato chips, crushed",
+                "normalizado": [
+                    "cup kettle cooked potato chips",
+                    "crushed"
+                ]
+            },
+            {
+                "original": "3 full-size Butterfinger® bars, roughly chopped, divided",
+                "normalizado": [
+                    "fullsize butterfinger bars",
+                    "roughly chopped",
+                    "divided"
+                ]
+            },
+            {
+                "original": "black decorating icing, to taste",
+                "normalizado": [
+                    "black decorating icing",
+                    "to taste"
+                ]
+            },
+            {
+                "original": "orange decorating icing, to taste",
+                "normalizado": [
+                    "orange decorating icing",
+                    "to taste"
+                ]
+            },
+            {
+                "original": "white decorating icing, to taste",
+                "normalizado": [
+                    "white decorating icing",
+                    "to taste"
+                ]
+            },
+            {
+                "original": "¼ cup small candy eyeballs",
+                "normalizado": [
+                    "cup small candy eyeballs"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. In a large pot over medium-low heat, melt the butter. Add the marshmallows, stirring occasionally for about 5 minutes, until the marshmallows have melted fully.",
+            "2. Remove the pot from the heat and fold in the crispy rice cereal, and crushed potato chips. Mix gently until everything is about ¾ of the way incorporated.",
+            "3. Allow to cool for 1 minute and then fold in the chopped Butterfinger®, reserving ¼ cup for topping, and mix until everything is evenly incorporated.",
+            "4. Line a 9x13 baking dish with parchment paper. Pour the mixture in and press down with a spatula or a measuring cup for an even, flat layer. Press reserve pieces of Butterfinger® into the top of the bars.",
+            "5. Chill for 30 minutes in the refrigerator until set. Once it sets, remove from the baking dish and cut into 2x3 inch squares.",
+            "6. Drizzle the white, black, and orange icing back and forth across each bar to create a mummy effect. Add a set of candy eyeballs to each bar, then sprinkle with additional chopped Butterfinger®.",
+            "7. Enjoy!"
+        ],
+        "ID_receta": 10
+    },
+    {
+        "nombre": "Rice Cooker 15-Bean Soup",
+        "descripcion": "Sin descripción",
+        "porciones": 4,
+        "tiempo_receta": 55,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 cup mixed dried beans and legumes, such as 15-bean soup mix",
+                "normalizado": [
+                    "cup mixed dried beans and legumes",
+                    "such as bean soup mix"
+                ]
+            },
+            {
+                "original": "½ cup konjac balls, optional",
+                "normalizado": [
+                    "cup konjac balls",
+                    "optional"
+                ]
+            },
+            {
+                "original": "1 Chinese sausage link, (or ½ cup protein of choice, such as diced chicken, diced ham)",
+                "normalizado": [
+                    "chinese sausage link"
+                ]
+            },
+            {
+                "original": "1 ½ cups chicken broth",
+                "normalizado": [
+                    "cups chicken broth"
+                ]
+            },
+            {
+                "original": "2 tablespoons soy sauce",
+                "normalizado": [
+                    "tablespoons soy sauce"
+                ]
+            },
+            {
+                "original": "¼ cup MSG (optional)",
+                "normalizado": [
+                    "cup msg"
+                ]
+            },
+            {
+                "original": "¼ cup chopped kale, or other leafy greens",
+                "normalizado": [
+                    "cup chopped kale",
+                    "or other leafy greens"
+                ]
+            },
+            {
+                "original": "2 tablespoons grated parmesan cheese, optional",
+                "normalizado": [
+                    "tablespoons grated parmesan cheese",
+                    "optional"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Rinse the dried beans and legumes under cold water, then place them in a large bowl and cover with at least 2 inches of room-temperature water. Soak for at least 8 hours, or overnight in the refrigerator. Drain before using.",
+            "2. Add the soaked beans, konjac balls (if using), sausage, chicken broth, soy sauce, and MSG (if using) to a rice cooker. Cook on the Mixed setting, or run one regular cooking cycle — this will take about 40 minutes, though timing may vary depending on your rice cooker model. Cook until the beans are completely tender.",
+            "3. Once the beans are tender, stir in the kale and Parmesan (if using). Cover the rice cooker for about 2 minutes to melt the cheese. Ladle into serving bowls and serve immediately.",
+            "4. Enjoy!"
+        ],
+        "ID_receta": 11
+    },
+    {
+        "nombre": "Pistachio Matcha With Strawberry Guava Cold Foam",
+        "descripcion": "Sin descripción",
+        "porciones": 1,
+        "tiempo_receta": 5,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 tablespoon matcha powder",
+                "normalizado": [
+                    "tablespoon matcha powder"
+                ]
+            },
+            {
+                "original": "¼ cup warm water",
+                "normalizado": [
+                    "cup warm water"
+                ]
+            },
+            {
+                "original": "1 tablespoon guava preserves, plus more for garnish",
+                "normalizado": [
+                    "tablespoon guava preserves",
+                    "plus more for garnish"
+                ]
+            },
+            {
+                "original": "1 cup pistachio milk (or milk of choice)",
+                "normalizado": [
+                    "cup pistachio milk"
+                ]
+            },
+            {
+                "original": "¼ cup heavy cream",
+                "normalizado": [
+                    "cup heavy cream"
+                ]
+            },
+            {
+                "original": "½ teaspoon strawberry powder, from crushed freeze-dried strawberries, plus more for garnish",
+                "normalizado": [
+                    "teaspoon strawberry powder",
+                    "from crushed freezedried strawberries",
+                    "plus more for garnish"
+                ]
+            },
+            {
+                "original": "ice, as needed",
+                "normalizado": [
+                    "ice",
+                    "as needed"
+                ]
+            },
+            {
+                "original": "pistachio cream, for garnish",
+                "normalizado": [
+                    "pistachio cream",
+                    "for garnish"
+                ]
+            },
+            {
+                "original": "roasted salted pistachio, crushed, for garnish",
+                "normalizado": [
+                    "roasted salted pistachio",
+                    "crushed",
+                    "for garnish"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Sift the matcha powder into a small bowl, then whisk in the warm water until smooth and frothy. Set aside.",
+            "2. Spread guava preserves around the inside of a glass. Fill the glass with ice, then pour in the pistachio milk, leaving room for your cold foam.",
+            "3. Add the heavy cream, 1 tablespoon guava preserves, and ½ teaspoon strawberry powder to a milk frother or jar with a lid. Froth or shake until thick and foamy, being careful not to overmix — the cream can turn into whipped cream if overworked. For a lighter cold foam, substitute whole milk for the heavy cream.",
+            "4. Pour the matcha over the milk, then spoon the strawberry guava cold foam over the top.",
+            "5. Drizzle with pistachio cream and garnish with a sprinkle of strawberry powder and the crushed roasted salted pistachios. Serve immediately.",
+            "6. Enjoy!"
+        ],
+        "ID_receta": 12
+    },
+    {
+        "nombre": "Italian Wedding Soup",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 60,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "1 lb 80/20 ground beef",
+                "normalizado": [
+                    "lb ground beef"
+                ]
+            },
+            {
+                "original": "½ cup italian seasoned breadcrumb",
+                "normalizado": [
+                    "cup italian seasoned breadcrumb"
+                ]
+            },
+            {
+                "original": "¼ cup whole milk",
+                "normalizado": [
+                    "cup whole milk"
+                ]
+            },
+            {
+                "original": "¼ cup freshly grated parmesan cheese",
+                "normalizado": [
+                    "cup freshly grated parmesan cheese"
+                ]
+            },
+            {
+                "original": "2 tablespoons chopped fresh flat-leaf parsley",
+                "normalizado": [
+                    "tablespoons chopped fresh flatleaf parsley"
+                ]
+            },
+            {
+                "original": "1 tablespoon garlic powder",
+                "normalizado": [
+                    "tablespoon garlic powder"
+                ]
+            },
+            {
+                "original": "1 teaspoon kosher salt",
+                "normalizado": [
+                    "teaspoon kosher salt"
+                ]
+            },
+            {
+                "original": "½ teaspoon freshly ground black pepper",
+                "normalizado": [
+                    "teaspoon freshly ground black pepper"
+                ]
+            },
+            {
+                "original": "1 large egg",
+                "normalizado": [
+                    "large egg"
+                ]
+            },
+            {
+                "original": "3 tablespoons olive oil, divided",
+                "normalizado": [
+                    "tablespoons olive oil",
+                    "divided"
+                ]
+            },
+            {
+                "original": "1 medium yellow onion, chopped",
+                "normalizado": [
+                    "medium yellow onion",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "2 carrots, peeled and chopped",
+                "normalizado": [
+                    "carrots",
+                    "peeled and chopped"
+                ]
+            },
+            {
+                "original": "2 celery stalks, chopped",
+                "normalizado": [
+                    "celery stalks",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "3 cloves garlics, minced",
+                "normalizado": [
+                    "cloves garlics",
+                    "minced"
+                ]
+            },
+            {
+                "original": "3 qt chicken stock",
+                "normalizado": [
+                    "qt chicken stock"
+                ]
+            },
+            {
+                "original": "1 parmesan rind",
+                "normalizado": [
+                    "parmesan rind"
+                ]
+            },
+            {
+                "original": "1 bay leaf",
+                "normalizado": [
+                    "bay leaf"
+                ]
+            },
+            {
+                "original": "kosher salt, to taste",
+                "normalizado": [
+                    "kosher salt",
+                    "to taste"
+                ]
+            },
+            {
+                "original": "½ rotisserie chicken, skin and bones removed, meat shredded (about 2 cups)",
+                "normalizado": [
+                    "rotisserie chicken",
+                    "skin and bones removed",
+                    "meat shredded"
+                ]
+            },
+            {
+                "original": "2 cups escarole, roughly chopped",
+                "normalizado": [
+                    "cups escarole",
+                    "roughly chopped"
+                ]
+            },
+            {
+                "original": "1 cup pearl couscous",
+                "normalizado": [
+                    "cup pearl couscous"
+                ]
+            },
+            {
+                "original": "freshly grated parmesan cheese, for garnish",
+                "normalizado": [
+                    "freshly grated parmesan cheese",
+                    "for garnish"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. In a large bowl, combine the ground beef, bread crumbs, milk, Parmesan, parsley, garlic powder, salt, pepper, and egg. Mix gently until just combined. Roll the mixture into small meatballs, about the size of a quarter. Set aside.",
+            "2. Heat 2 tablespoons of the olive oil in a large pot over medium-high heat. Sear the meatballs for 30 seconds on each side, until browned, then transfer them to a plate. Set aside.",
+            "3. Carefully drain the oil from the pot. Add the remaining 1 tablespoon of olive oil and reduce the heat to medium. Add the onion, carrots, celery, and a pinch of kosher salt. Cook for about 8 minutes, stirring occasionally, until the vegetables begin to soften. Add the garlic and cook for 1 minute, until fragrant.",
+            "4. Pour in the chicken stock, then add the Parmesan rind and bay leaf. Season with salt.",
+            "5. Increase the heat to high and bring to a boil. Then reduce the heat to low, add the meatballs and shredded chicken, and simmer for 15 minutes, until the meatballs are cooked through.",
+            "6. Stir in the couscous and simmer for 8 minutes, until al dente.",
+            "7. Remove the pot from the heat. Add the escarole in an even layer over the soup; do not stir. Cover and let stand for 3 minutes, allowing the escarole to steam and wilt. Uncover and stir the wilted escarole into the soup.",
+            "8. Remove and discard the bay leaf and Parmesan rind. Serve hot, garnished with Parmesan.",
+            "9. Enjoy!"
+        ],
+        "ID_receta": 13
+    },
+    {
+        "nombre": "Kat Lieu's Baked Frozen Sweet Potatoes",
+        "descripcion": "Sin descripción",
+        "porciones": 6,
+        "tiempo_receta": 95,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "6 Japanese sweet potatoes, long and slender",
+                "normalizado": [
+                    "japanese sweet potatoes",
+                    "long and slender"
+                ]
+            },
+            {
+                "original": "¼ cup granulated sugar, optional",
+                "normalizado": [
+                    "cup granulated sugar",
+                    "optional"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Place the sweet potatoes in the freezer and freeze for at least 4 hours or overnight.",
+            "2. Preheat the oven to 425˚F (220˚C) with a rack in the center position. Line a rimmed baking sheet with parchment paper.",
+            "3. Remove the sweet potatoes from the freezer. Rinse and scrub them under cold running water, then arrange them in a single layer on the prepared baking sheet.",
+            "4. Bake for 40 minutes, then flip the sweet potatoes and rotate the pan for even browning. Continue baking until the skins are caramelized and the sweet potatoes are fork-tender, about 40 minutes more, for 80 minutes total. Larger or thicker sweet potatoes may take longer.",
+            "5. Remove the sweet potatoes from the oven and let cool for 5 minutes.",
+            "6. If desired, cut the sweet potatoes in half lengthwise and sprinkle the cut sides evenly with the granulated sugar. Use a kitchen torch or broiler to caramelize the sugar until a crisp, golden shell forms, about 1 minute.",
+            "7. Enjoy!"
+        ],
+        "ID_receta": 14
+    },
+    {
+        "nombre": "Halloween Potato Chips",
+        "descripcion": "Sin descripción",
+        "porciones": 40,
+        "tiempo_receta": 45,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "2 large russet potatoes",
+                "normalizado": [
+                    "large russet potatoes"
+                ]
+            },
+            {
+                "original": "2 medium orange sweet potatoes",
+                "normalizado": [
+                    "medium orange sweet potatoes"
+                ]
+            },
+            {
+                "original": "3 tablespoons neutral oil, such as avocado or vegetable oil",
+                "normalizado": [
+                    "tablespoons neutral oil",
+                    "such as avocado or vegetable oil"
+                ]
+            },
+            {
+                "original": "1 tablespoon pumpkin spice",
+                "normalizado": [
+                    "tablespoon pumpkin spice"
+                ]
+            },
+            {
+                "original": "½ teaspoon kosher salt",
+                "normalizado": [
+                    "teaspoon kosher salt"
+                ]
+            },
+            {
+                "original": "3 tablespoons granulated sugar",
+                "normalizado": [
+                    "tablespoons granulated sugar"
+                ]
+            },
+            {
+                "original": "½ teaspoon cinnamon",
+                "normalizado": [
+                    "teaspoon cinnamon"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Preheat the oven to 350˚F (180˚C). Line 2 large baking sheets with parchment paper.",
+            "2. Scrub the russet and sweet potatoes thoroughly and pat dry. Using a mandoline or very sharp knife, slice the potatoes lengthwise into ⅛-inch-thick slices. Keep the slices as large and uniform as possible so there is enough surface area for the cookie cutters.",
+            "3. Use small Halloween cookie cutters — pumpkin shapes work well for the sweet potatoes and ghost shapes for the russet potatoes — to punch shapes from the potato slices. Press the cutter firmly through each slice, then carefully remove the excess potato around the shape. Save the scraps for another use.",
+            "4. Arrange the potato shapes in a single layer on a clean kitchen towel or paper towels. Gently pat both sides dry to remove as much surface moisture as possible.",
+            "5. Arrange the potato shapes in a single layer on the prepared baking sheets, making sure they do not overlap. Drizzle with the oil, then sprinkle with the pumpkin spice and salt.",
+            "6. Bake for 25 minutes, flipping the chips halfway through, until the edges are crisp and the centers are dry.",
+            "7. While the chips bake, make the cinnamon sugar: in a small bowl, stir together the granulated sugar and cinnamon. Set aside.",
+            "8. Remove the chips from the oven and immediately transfer them to a wire rack. Lightly sprinkle with the cinnamon sugar and let cool completely, about 5 minutes, until crisp. Serve immediately, or store in an airtight container at room temperature for up to 2 days.",
+            "9. Enjoy!"
+        ],
+        "ID_receta": 15
+    },
+    {
+        "nombre": "Shepherd’s Pie",
+        "descripcion": "Sin descripción",
+        "porciones": 8,
+        "tiempo_receta": 125,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "3 ¼ lb Yukon Gold potatoes, peeled and quartered",
+                "normalizado": [
+                    "lb yukon gold potatoes",
+                    "peeled and quartered"
+                ]
+            },
+            {
+                "original": "2 tablespoons kosher salt, divided",
+                "normalizado": [
+                    "tablespoons kosher salt",
+                    "divided"
+                ]
+            },
+            {
+                "original": "⅔ cup heavy cream, at room temperature",
+                "normalizado": [
+                    "cup heavy cream",
+                    "at room temperature"
+                ]
+            },
+            {
+                "original": "7 tablespoons unsalted butter, cubed",
+                "normalizado": [
+                    "tablespoons unsalted butter",
+                    "cubed"
+                ]
+            },
+            {
+                "original": "⅔ cup finely grated parmesan cheese",
+                "normalizado": [
+                    "cup finely grated parmesan cheese"
+                ]
+            },
+            {
+                "original": "½ cup unsalted butter, (1 stick)",
+                "normalizado": [
+                    "cup unsalted butter"
+                ]
+            },
+            {
+                "original": "1 tablespoon white pepper",
+                "normalizado": [
+                    "tablespoon white pepper"
+                ]
+            },
+            {
+                "original": "1 tablespoon vegetable oil",
+                "normalizado": [
+                    "tablespoon vegetable oil"
+                ]
+            },
+            {
+                "original": "1 ¼ lb ground lamb",
+                "normalizado": [
+                    "lb ground lamb"
+                ]
+            },
+            {
+                "original": "1 ¼ lb 80/20 ground beef",
+                "normalizado": [
+                    "lb ground beef"
+                ]
+            },
+            {
+                "original": "3 ½ tablespoons all-purpose flour",
+                "normalizado": [
+                    "tablespoons allpurpose flour"
+                ]
+            },
+            {
+                "original": "1 large yellow onion, finely diced",
+                "normalizado": [
+                    "large yellow onion",
+                    "finely diced"
+                ]
+            },
+            {
+                "original": "2 large carrots, peeled and finely diced",
+                "normalizado": [
+                    "large carrots",
+                    "peeled and finely diced"
+                ]
+            },
+            {
+                "original": "2 celery stalks, finely diced",
+                "normalizado": [
+                    "celery stalks",
+                    "finely diced"
+                ]
+            },
+            {
+                "original": "2 tablespoons minced garlic",
+                "normalizado": [
+                    "tablespoons minced garlic"
+                ]
+            },
+            {
+                "original": "1 ¼ cups chicken stock",
+                "normalizado": [
+                    "cups chicken stock"
+                ]
+            },
+            {
+                "original": "8 teaspoons unflavored gelatin",
+                "normalizado": [
+                    "teaspoons unflavored gelatin"
+                ]
+            },
+            {
+                "original": "3 tablespoons tomato paste",
+                "normalizado": [
+                    "tablespoons tomato paste"
+                ]
+            },
+            {
+                "original": "1 ¼ cups red wine",
+                "normalizado": [
+                    "cups red wine"
+                ]
+            },
+            {
+                "original": "2 tablespoons worcestershire sauce",
+                "normalizado": [
+                    "tablespoons worcestershire sauce"
+                ]
+            },
+            {
+                "original": "1 large bay leaf",
+                "normalizado": [
+                    "large bay leaf"
+                ]
+            },
+            {
+                "original": "4 fresh thyme sprigs",
+                "normalizado": [
+                    "fresh thyme sprigs"
+                ]
+            },
+            {
+                "original": "2 fresh sage sprigs",
+                "normalizado": [
+                    "fresh sage sprigs"
+                ]
+            },
+            {
+                "original": "1 ¼ cups frozen peas",
+                "normalizado": [
+                    "cups frozen peas"
+                ]
+            },
+            {
+                "original": "1 tablespoon kosher salt, plus more to taste",
+                "normalizado": [
+                    "tablespoon kosher salt",
+                    "plus more to taste"
+                ]
+            },
+            {
+                "original": "freshly ground black pepper, to taste",
+                "normalizado": [
+                    "freshly ground black pepper",
+                    "to taste"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Make the mashed potatoes: Place the potatoes and 1 tablespoon of the salt in a large pot. Add enough water to cover the potatoes, and bring to a boil over high heat. Reduce the heat to medium, and simmer, uncovered, until the potatoes are easily pierced with a fork, 10–15 minutes. Remove the pot from the heat and drain the potatoes into a colander.",
+            "2. Place a potato ricer directly over a large bowl. Fill the ricer basket with a few pieces of cooked potato, squeeze the handles together to press the potatoes through the holes and into the bowl, and repeat until all of the potatoes have been riced.",
+            "3. Return the empty pot to the stove over low heat. Add the heavy cream and cubed butter, and heat until the cream begins to steam and the butter has melted. Add the Parmesan and gently stir until melted. Add the riced potatoes and gently stir until completely incorporated and smooth. Season with the remaining 1 tablespoon kosher salt, white pepper, and additional salt to taste. Remove from the heat, cover, and set aside.",
+            "4. Brown the Meats: Heat the vegetable oil in a large skillet over medium-high heat. Press the ground lamb into a single flat layer and sear, undisturbed, for 4 minutes, until a deep brown crust forms. Flip, then break the meat into uniform crumbles using a potato masher. Transfer the cooked lamb to a plate. Drain the excess fat by tilting the skillet and spooning the rendered grease into a bowl, leaving approximately 1 to 2 tablespoons of fat in the skillet.",
+            "5. Repeat the browning process with the ground beef. Once browned, spoon off some of the excess liquid fat from the skillet, and add the lamb back in with the beef. Sprinkle the flour evenly over the cooked meat, stirring continuously for 1 to 2 minutes, so it thoroughly coats the mixture and no flour streaks remain.",
+            "6. Add in the onion, carrots, celery, and garlic to the pot, stirring and cooking until slightly softened, about 4 minutes.",
+            "7. Bloom the gelatin: In a small bowl, combine the gelatin and chicken stock, stir together, and set aside.",
+            "8. Add the tomato paste to the meat and vegetable mixture and stir over medium-high heat for 1 minute. Pour in the red wine, increase the heat to high, and bring to a simmer, scraping up any browned bits from the bottom of the skillet, until the liquid has nearly evaporated.",
+            "9. Pour the chicken stock and gelatin mixture into the skillet along with the Worcestershire sauce and stir well. Add the thyme, sage, and bay leaf. Bring to a simmer, then reduce the heat to low and cook, uncovered, for 20 minutes, until the sauce has reduced and thickened.",
+            "10. Remove the skillet from the heat. Discard the thyme sprigs, sage sprigs, and bay leaf. Fold in the peas and season with the 1 tablespoon kosher salt, plus more to taste, and black pepper.",
+            "11. Preheat the oven to 400˚F (200˚C). Spread the meat filling in an even layer in a 9x13-inch baking dish. Top with the mashed potatoes, spreading them into peaks and swooshes rather than smoothing them flat. Pour the melted butter evenly over the top.",
+            "12. Bake for 25–30 minutes, until the top is golden brown and the filling is bubbling at the edges. Remove from the oven and let rest for 10-15 minutes before serving.",
+            "13. Enjoy!"
+        ],
+        "ID_receta": 16
+    },
+    {
+        "nombre": "Mom And Nonna's Italian Penicillin",
+        "descripcion": "Sin descripción",
+        "porciones": 6,
+        "tiempo_receta": 65,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "6 cups water",
+                "normalizado": [
+                    "cups water"
+                ]
+            },
+            {
+                "original": "4 cups chicken broth, or vegetable broth",
+                "normalizado": [
+                    "cups chicken broth",
+                    "or vegetable broth"
+                ]
+            },
+            {
+                "original": "3 celery ribs, cut in half",
+                "normalizado": [
+                    "celery ribs",
+                    "cut in half"
+                ]
+            },
+            {
+                "original": "3 carrots, cut in half",
+                "normalizado": [
+                    "carrots",
+                    "cut in half"
+                ]
+            },
+            {
+                "original": "6 garlic cloves",
+                "normalizado": [
+                    "garlic cloves"
+                ]
+            },
+            {
+                "original": "1 yellow onion, peeled and whole",
+                "normalizado": [
+                    "yellow onion",
+                    "peeled and whole"
+                ]
+            },
+            {
+                "original": "1 teaspoon kosher salt",
+                "normalizado": [
+                    "teaspoon kosher salt"
+                ]
+            },
+            {
+                "original": "¼ teaspoon black pepper",
+                "normalizado": [
+                    "teaspoon black pepper"
+                ]
+            },
+            {
+                "original": "1 tablespoon chicken bouillon powder, plus more to taste",
+                "normalizado": [
+                    "tablespoon chicken bouillon powder",
+                    "plus more to taste"
+                ]
+            },
+            {
+                "original": "1 lb dry Pastina",
+                "normalizado": [
+                    "lb dry pastina"
+                ]
+            },
+            {
+                "original": "parmigiano-reggiano, for topping",
+                "normalizado": [
+                    "parmigianoreggiano",
+                    "for topping"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. In a large pot, stir together the water and broth. Add the celery, carrots, garlic, onion, salt, and pepper then bring to a boil over medium-high heat.",
+            "2. Once boiling, reduce the heat to medium-low, partially cover the pot, and simmer for 45 minutes until the vegetables are cooked through and very tender.",
+            "3. Using a slotted spoon, remove the vegetables and transfer them to a blender. Add 2 cups of broth and the chicken bouillon powder, then blend until smooth.",
+            "4. Pour the blended vegetable mixture back into the pot and stir to incorporate. Keep warm over low heat.",
+            "5. Cook the pastina according to package directions, then drain. Divide the pastina among bowls, ladle the broth over the top, and finish with a generous grating of Parmigiano-Reggiano.",
+            "6. Enjoy!"
+        ],
+        "ID_receta": 17
+    },
+    {
+        "nombre": "Polish Pickle Soup",
+        "descripcion": "Sin descripción",
+        "porciones": 4,
+        "tiempo_receta": 55,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "2 teaspoons olive oil",
+                "normalizado": [
+                    "teaspoons olive oil"
+                ]
+            },
+            {
+                "original": "1 small yellow onion, diced",
+                "normalizado": [
+                    "small yellow onion",
+                    "diced"
+                ]
+            },
+            {
+                "original": "4 garlic cloves, minced",
+                "normalizado": [
+                    "garlic cloves",
+                    "minced"
+                ]
+            },
+            {
+                "original": "1 leek, cleaned and minced",
+                "normalizado": [
+                    "leek",
+                    "cleaned and minced"
+                ]
+            },
+            {
+                "original": "1 large carrot, peeled and chopped",
+                "normalizado": [
+                    "large carrot",
+                    "peeled and chopped"
+                ]
+            },
+            {
+                "original": "4 (4-inch) dill pickles, brined in salt water, not vinegar, roughly chopped",
+                "normalizado": [
+                    "dill pickles",
+                    "brined in salt water",
+                    "not vinegar",
+                    "roughly chopped"
+                ]
+            },
+            {
+                "original": "½ cup pickle brine",
+                "normalizado": [
+                    "cup pickle brine"
+                ]
+            },
+            {
+                "original": "5 cups chicken broth",
+                "normalizado": [
+                    "cups chicken broth"
+                ]
+            },
+            {
+                "original": "1 bay leaf",
+                "normalizado": [
+                    "bay leaf"
+                ]
+            },
+            {
+                "original": "1 ½ lb Yukon Gold potatoes, peeled and cut into 1-inch pieces",
+                "normalizado": [
+                    "lb yukon gold potatoes",
+                    "peeled and cut into inch pieces"
+                ]
+            },
+            {
+                "original": "¾ cup full fat sour cream",
+                "normalizado": [
+                    "cup full fat sour cream"
+                ]
+            },
+            {
+                "original": "2 teaspoons fresh dill, chopped",
+                "normalizado": [
+                    "teaspoons fresh dill",
+                    "chopped"
+                ]
+            },
+            {
+                "original": "kosher salt, to taste",
+                "normalizado": [
+                    "kosher salt",
+                    "to taste"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Heat a large soup pot or Dutch oven over medium heat. Add the olive oil.",
+            "2. Add the onion, garlic, and leek. Cook for 5 minutes, stirring occasionally, until the onion and leek have softened.",
+            "3. Add the carrots, pickles, pickle brine, and broth. Bring to a simmer and cook for 3 minutes, then add the bay leaf and potatoes.",
+            "4. Simmer the soup for 20 minutes, or until the potatoes are nearly fork-tender. Taste and season with additional salt, if needed.",
+            "5. Place the sour cream in a medium bowl. Slowly drizzle 1 cup of the hot broth into the sour cream while continuously whisking — this tempers the sour cream so it won't curdle when added to the pot.",
+            "6. Slowly pour the sour cream mixture into the pot, stirring to incorporate. Reduce heat to low and simmer for 5 minutes.",
+            "7. Stir in the fresh dill.",
+            "8. Enjoy!"
+        ],
+        "ID_receta": 18
+    },
+    {
+        "nombre": "Rotel Cheese Fries",
+        "descripcion": "Sin descripción",
+        "porciones": 10,
+        "tiempo_receta": 35,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "2 (24-ounce) bags seasoned waffle frys",
+                "normalizado": [
+                    "bags seasoned waffle frys"
+                ]
+            },
+            {
+                "original": "32 oz velveeta cheese, cut into 1-inch cubes",
+                "normalizado": [
+                    "oz velveeta cheese",
+                    "cut into inch cubes"
+                ]
+            },
+            {
+                "original": "2 (10-ounce) can diced tomatoes and green chiles, 1 can drained",
+                "normalizado": [
+                    "can diced tomatoes and green chiles",
+                    "can drained"
+                ]
+            },
+            {
+                "original": "¼ cup whole milk, plus more as needed",
+                "normalizado": [
+                    "cup whole milk",
+                    "plus more as needed"
+                ]
+            },
+            {
+                "original": "3 teaspoons creole seasoning, plus more to taste",
+                "normalizado": [
+                    "teaspoons creole seasoning",
+                    "plus more to taste"
+                ]
+            },
+            {
+                "original": "sour cream, for garnish",
+                "normalizado": [
+                    "sour cream",
+                    "for garnish"
+                ]
+            },
+            {
+                "original": "chopped scallion, for garnish",
+                "normalizado": [
+                    "chopped scallion",
+                    "for garnish"
+                ]
+            },
+            {
+                "original": "fresh jalapeno, thinly sliced, for garnish",
+                "normalizado": [
+                    "fresh jalapeno",
+                    "thinly sliced",
+                    "for garnish"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Bake the waffle fries according to the package directions until golden and crispy.",
+            "2. Meanwhile, add the Velveeta and both cans of Rotel (one drained, one with its liquid) to a large saucepan over medium-low heat. Cook, stirring occasionally, until the cheese is completely melted and smooth, 8–10 minutes.",
+            "3. Stir in the milk to loosen the sauce to your desired consistency, adding more a splash at a time as needed. Add the Creole seasoning (we prefer Slap Ya Mama) and stir to incorporate. Taste and add more seasoning as desired.",
+            "4. Arrange the crispy waffle fries on a large platter or serving dish. Pour the cheese sauce over the fries and top with sour cream, scallions, and jalapeños. Serve immediately. Leftover cheese sauce can be stored in an airtight container in the refrigerator for up to 3 days; reheat gently over low heat, adding a splash of milk to loosen if needed.",
+            "5. Enjoy!"
+        ],
+        "ID_receta": 19
+    },
+    {
+        "nombre": "50-Clove Garlic Pepperoni Cheese Breadsticks",
+        "descripcion": "Sin descripción",
+        "porciones": 10,
+        "tiempo_receta": 75,
+        "dificultad": "Fácil",
+        "ingredientes": [
+            {
+                "original": "50 garlic cloves",
+                "normalizado": [
+                    "garlic cloves"
+                ]
+            },
+            {
+                "original": "½ cup extra virgin olive oil",
+                "normalizado": [
+                    "cup extra virgin olive oil"
+                ]
+            },
+            {
+                "original": "½ tablespoon kosher salt",
+                "normalizado": [
+                    "tablespoon kosher salt"
+                ]
+            },
+            {
+                "original": "½ cup unsalted butter, melted",
+                "normalizado": [
+                    "cup unsalted butter",
+                    "melted"
+                ]
+            },
+            {
+                "original": "2 tablespoons chopped fresh flat-leaf parsley",
+                "normalizado": [
+                    "tablespoons chopped fresh flatleaf parsley"
+                ]
+            },
+            {
+                "original": "1 cup full-fat greek yogurt",
+                "normalizado": [
+                    "cup fullfat greek yogurt"
+                ]
+            },
+            {
+                "original": "1.5 tablespoons dry ranch dressing mix",
+                "normalizado": [
+                    "tablespoons dry ranch dressing mix"
+                ]
+            },
+            {
+                "original": "1 tablespoon garlic paste",
+                "normalizado": [
+                    "tablespoon garlic paste"
+                ]
+            },
+            {
+                "original": "1 tablespoon chopped fresh flat-leaf parsley",
+                "normalizado": [
+                    "tablespoon chopped fresh flatleaf parsley"
+                ]
+            },
+            {
+                "original": "all-purpose flour, as needed",
+                "normalizado": [
+                    "allpurpose flour",
+                    "as needed"
+                ]
+            },
+            {
+                "original": "2 1-pound packages store-bought pizza doughs, brought to room temperature",
+                "normalizado": [
+                    "pound packages storebought pizza doughs",
+                    "brought to room temperature"
+                ]
+            },
+            {
+                "original": "90 pepperoni slices, divided",
+                "normalizado": [
+                    "pepperoni slices",
+                    "divided"
+                ]
+            },
+            {
+                "original": "20 mozzarella string cheese sticks, divided",
+                "normalizado": [
+                    "mozzarella string cheese sticks",
+                    "divided"
+                ]
+            },
+            {
+                "original": "1 large egg, beaten",
+                "normalizado": [
+                    "large egg",
+                    "beaten"
+                ]
+            },
+            {
+                "original": "chopped fresh flat-leaf parsley, for garnish",
+                "normalizado": [
+                    "chopped fresh flatleaf parsley",
+                    "for garnish"
+                ]
+            }
+        ],
+        "preparacion": [
+            "1. Preheat the oven to 400˚F (200˚C). Line two 13 x 18-inch rimmed baking sheets with parchment paper and lightly coat with nonstick cooking spray.",
+            "2. Make the garlic paste: Add the garlic cloves to a large food processor and pulse until finely minced, scraping down the sides of the bowl as needed. Add the olive oil and kosher salt, then process until a smooth, thick paste forms with no large pieces of garlic remaining. Set aside.",
+            "3. Make the garlic butter: In a small bowl, stir together the melted butter, 3 tablespoons of the garlic paste, and parsley until well combined. Set aside.",
+            "4. Make the garlic ranch dip: In a small bowl, stir together the Greek yogurt, ranch seasoning, 1 tablespoon of the garlic paste and parsley until smooth and well combined. Refrigerate for at least 15 minutes to allow the flavors to meld.",
+            "5. Place one portion of room temperature pizza dough on a lightly floured work surface and roll into a 15 x 12-inch rectangle. Using a pizza cutter or sharp knife, cut the dough vertically into 5 equal strips, each about 3-inches wide.",
+            "6. Spread 1 teaspoon of the garlic paste down the center of each strip, leaving about 2 inches uncovered at the top and bottom and a ½-inch border along the long sides. Top each strip with 9 pepperoni slices, slightly overlapping them. Place 2 mozzarella cheese sticks end to end lengthwise over the pepperoni.",
+            "7. Fold the top and bottom edges of each dough strip over the filling. Fold the long sides over the mozzarella, then firmly pinch all the seams together to completely enclose the filling. Transfer seam-side down to the prepared baking sheet. Repeat with the remaining dough and filling ingredients.",
+            "8. Brush the tops of the breadsticks evenly with the beaten egg and sprinkle with the Parmesan.",
+            "9. Bake for 15 minutes, or until the breadsticks are puffed and golden brown.",
+            "10. While the breadsticks are still hot, generously brush them with the garlic butter and garnish with chopped parsley.",
+            "11. Let cool for about 5 minutes, then serve warm with the garlic ranch dip. Store any leftovers in an airtight container in the refrigerator for up to 3 days and reheat in a 350˚F (180˚C) oven for 8 to 10 minutes.",
+            "12. Enjoy!"
+        ],
+        "ID_receta": 20
+    }
+]
