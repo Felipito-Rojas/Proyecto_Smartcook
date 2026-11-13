@@ -921,8 +921,7 @@
             {
                 "original": "1.00 taza(s) cebolla(s) picada fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -1053,8 +1052,7 @@
             {
                 "original": "0.50 cebolla(s) picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -1307,8 +1305,7 @@
             {
                 "original": "0.50 cebolla(s) picada fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -1780,8 +1777,7 @@
             {
                 "original": "1.50 cebolla(s) finamente picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -1955,8 +1951,7 @@
             {
                 "original": "5gr aceituna(s) verdes, deshuesadas",
                 "normalizado": [
-                    "aceituna verdes",
-                    "deshuesadas"
+                    "aceituna verdes"
                 ]
             },
             {
@@ -2375,7 +2370,7 @@
             {
                 "original": "pitilla para amarrar",
                 "normalizado": [
-                    "pitilla para amarrar"
+                    "pitilla"
                 ]
             }
         ],
@@ -3602,8 +3597,7 @@
             {
                 "original": "1.00 taza(s) espinaca(s) cocidas y estrujadas",
                 "normalizado": [
-                    "espinaca",
-                    "estrujadas"
+                    "espinaca"
                 ]
             },
             {
@@ -4641,8 +4635,7 @@
             {
                 "original": "1.00 cebolla(s) picada fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -5471,7 +5464,7 @@
             {
                 "original": "0.50 kg almeja(s) son concha",
                 "normalizado": [
-                    "almeja son concha"
+                    "almeja"
                 ]
             },
             {
@@ -6099,7 +6092,7 @@
             {
                 "original": "6.00 cucharada(s) mayonesa es preferible la hecha en casa",
                 "normalizado": [
-                    "mayonesa es preferible la hecha en casa"
+                    "mayonesa"
                 ]
             },
             {
@@ -6249,7 +6242,7 @@
             {
                 "original": "lechuga(s) para adornar",
                 "normalizado": [
-                    "lechuga para adornar"
+                    "lechuga"
                 ]
             },
             {
@@ -7565,8 +7558,7 @@
             {
                 "original": "1.00 cucharada(s) cebolla(s) picada fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -9513,7 +9505,7 @@
             {
                 "original": "colador para adornar",
                 "normalizado": [
-                    "colador para adornar"
+                    "colador"
                 ]
             }
         ],
@@ -9736,7 +9728,7 @@
             {
                 "original": "perejil picado para adornar",
                 "normalizado": [
-                    "perejil para adornar"
+                    "perejil"
                 ]
             },
             {
@@ -11719,7 +11711,11 @@
             {
                 "original": "0.50 taza(s) aceituna(s) negras sin cuesco y en tajadas",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "aceituna negras"
+=======
+                    "aceituna negras sin cuesco"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -14045,8 +14041,7 @@
             {
                 "original": "3.00 cucharada(s) cebolla(s) picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -14167,8 +14162,7 @@
             {
                 "original": "1.00 cebolla(s) picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -14694,8 +14688,7 @@
             {
                 "original": "lúcuma(s) 1/2 cajita congeladas, descongeladas",
                 "normalizado": [
-                    "lucuma cajita congeladas",
-                    "descongeladas"
+                    "lucuma cajita congeladas"
                 ]
             }
         ],
@@ -15107,8 +15100,7 @@
             {
                 "original": "50gr frutilla(s) congeladas y descongeladas",
                 "normalizado": [
-                    "frutilla congeladas",
-                    "descongeladas"
+                    "frutilla congeladas"
                 ]
             },
             {
@@ -15554,7 +15546,7 @@
             {
                 "original": "15gr chocolate(s) para derretir rallado",
                 "normalizado": [
-                    "chocolate para derretir"
+                    "chocolate"
                 ]
             },
             {
@@ -17760,7 +17752,7 @@
             {
                 "original": "azúcar para espolvorear",
                 "normalizado": [
-                    "azucar para espolvorear"
+                    "azucar"
                 ]
             },
             {
@@ -18403,8 +18395,7 @@
             {
                 "original": "0.50 taza(s) almendra(s) tostadas y fileteadas",
                 "normalizado": [
-                    "almendra tostadas",
-                    "fileteadas"
+                    "almendra tostadas"
                 ]
             },
             {
@@ -22057,8 +22048,7 @@
             {
                 "original": "2.00 cebolla(s) picadas y amortiguadas",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguadas"
+                    "cebolla"
                 ]
             },
             {
@@ -22458,8 +22448,7 @@
             {
                 "original": "1.00 cebolla(s) grande, picada fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -24032,8 +24021,7 @@
             {
                 "original": "16.00 lonja(s) jamón serrano, delgadas",
                 "normalizado": [
-                    "jamon serrano",
-                    "delgadas"
+                    "jamon serrano"
                 ]
             },
             {
@@ -25398,9 +25386,7 @@
             },
             {
                 "original": "2.00 taza(s) pescado(s) cocido y cortado en cubos",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "0.50 taza(s) aceite ",
@@ -25843,8 +25829,7 @@
             {
                 "original": "2.00 taza(s) choclo en granos, congelados",
                 "normalizado": [
-                    "choclo",
-                    "congelados"
+                    "choclo"
                 ]
             },
             {
@@ -26837,7 +26822,7 @@
             {
                 "original": "1.00 taza(s) frutilla(s) para adornar",
                 "normalizado": [
-                    "frutilla para adornar"
+                    "frutilla"
                 ]
             }
         ],
@@ -27621,8 +27606,7 @@
             {
                 "original": "1.00 cebolla(s) picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -27652,7 +27636,7 @@
             {
                 "original": "ciboulette picado para adornar",
                 "normalizado": [
-                    "ciboulette para adornar"
+                    "ciboulette"
                 ]
             }
         ],
@@ -30945,8 +30929,7 @@
             {
                 "original": "6.00 tomate(s) pelados y en tajadas",
                 "normalizado": [
-                    "tomate",
-                    "tajadas"
+                    "tomate"
                 ]
             },
             {
@@ -31522,8 +31505,7 @@
             {
                 "original": "2.00 cebolla(s) picadas y amortiguadas",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguadas"
+                    "cebolla"
                 ]
             },
             {
@@ -33934,8 +33916,7 @@
             {
                 "original": "12.00 locos cocidos y cortados en cuadrados",
                 "normalizado": [
-                    "locos",
-                    "cuadrados"
+                    "locos"
                 ]
             },
             {
@@ -34196,8 +34177,7 @@
             {
                 "original": "1.00 cucharada(s) cebolla(s) picada muy fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -34252,8 +34232,7 @@
             {
                 "original": "1.00 kg surtido de mariscos congelado y descongelado",
                 "normalizado": [
-                    "surtido de mariscos congelado",
-                    "descongelado"
+                    "surtido de mariscos congelado"
                 ]
             },
             {
@@ -34656,8 +34635,7 @@
             {
                 "original": "1.00 palta(s) pelada y cortada en tiras delgadas",
                 "normalizado": [
-                    "palta",
-                    "delgadas"
+                    "palta"
                 ]
             },
             {
@@ -34810,8 +34788,7 @@
             {
                 "original": "1.00 palta(s) pelada y cortada en tiras delgadas",
                 "normalizado": [
-                    "palta",
-                    "delgadas"
+                    "palta"
                 ]
             },
             {
@@ -40466,7 +40443,7 @@
             {
                 "original": "4.00 parte(s) azúcar para revolcar por 1 de canela",
                 "normalizado": [
-                    "parte azucar para revolcar por de canela"
+                    "parte azucar"
                 ]
             }
         ],
@@ -45015,7 +44992,7 @@
             {
                 "original": "25gr queso para fundir",
                 "normalizado": [
-                    "queso para fundir"
+                    "queso"
                 ]
             },
             {
@@ -45554,7 +45531,7 @@
             {
                 "original": "40gr frambuesa(s) para mezclar",
                 "normalizado": [
-                    "frambuesa para mezclar"
+                    "frambuesa"
                 ]
             },
             {
@@ -47693,7 +47670,7 @@
             {
                 "original": "azúcar para la ralladura de naranja",
                 "normalizado": [
-                    "azucar para la ralladura de naranja"
+                    "azucar"
                 ]
             },
             {
@@ -48705,8 +48682,7 @@
             {
                 "original": "8.00 supremas de pollo, lavadas y secas",
                 "normalizado": [
-                    "supremas de pollo",
-                    "lavadas"
+                    "supremas de pollo"
                 ]
             },
             {
@@ -51364,8 +51340,7 @@
             {
                 "original": "3.00 tomate(s) maduros, pelados y rebanados",
                 "normalizado": [
-                    "tomate",
-                    "rebanados"
+                    "tomate"
                 ]
             },
             {
@@ -51609,7 +51584,11 @@
             {
                 "original": "1.00 cucharada(s) harina sin polvos, cernida",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "harina"
+=======
+                    "harina sin polvos"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             }
         ],
@@ -51688,8 +51667,7 @@
             {
                 "original": "2.00 taza(s) espinaca(s) cocidas y licuadas",
                 "normalizado": [
-                    "espinaca",
-                    "licuadas"
+                    "espinaca"
                 ]
             },
             {
@@ -51825,7 +51803,7 @@
             {
                 "original": "1.00 taza(s) azúcar para acaramelar molde",
                 "normalizado": [
-                    "azucar para acaramelar molde"
+                    "azucar"
                 ]
             },
             {
@@ -53454,8 +53432,7 @@
             {
                 "original": "0.25 taza(s) agua caliente, si es necesario",
                 "normalizado": [
-                    "agua",
-                    "si es necesario"
+                    "agua"
                 ]
             },
             {
@@ -53742,8 +53719,7 @@
             {
                 "original": "0.50 kg ciruela(s) secas y remojadas",
                 "normalizado": [
-                    "ciruela",
-                    "remojadas"
+                    "ciruela"
                 ]
             },
             {
@@ -55879,7 +55855,7 @@
             {
                 "original": "caramelo (s) para adornar",
                 "normalizado": [
-                    "caramelo para adornar"
+                    "caramelo"
                 ]
             }
         ],
@@ -56094,7 +56070,7 @@
             {
                 "original": "lechuga(s) para adornar",
                 "normalizado": [
-                    "lechuga para adornar"
+                    "lechuga"
                 ]
             }
         ],
@@ -58290,7 +58266,7 @@
             {
                 "original": "caviar para adornar",
                 "normalizado": [
-                    "caviar para adornar"
+                    "caviar"
                 ]
             }
         ],
@@ -61265,8 +61241,7 @@
             {
                 "original": "0.50 cucharada(s) comino entero, tostado y machacado",
                 "normalizado": [
-                    "comino",
-                    "tostado"
+                    "comino"
                 ]
             },
             {
@@ -62795,7 +62770,7 @@
             {
                 "original": "menta (hojas) para adornar",
                 "normalizado": [
-                    "menta para adornar"
+                    "menta"
                 ]
             },
             {
@@ -65211,7 +65186,7 @@
             {
                 "original": "jugo de limón para aliñar",
                 "normalizado": [
-                    "jugo de limon para alinar"
+                    "jugo de limon"
                 ]
             },
             {
@@ -65814,7 +65789,7 @@
             {
                 "original": "20gr queso para fundir",
                 "normalizado": [
-                    "queso para fundir"
+                    "queso"
                 ]
             },
             {
@@ -66037,7 +66012,7 @@
             {
                 "original": "5gr azucar flor para adornar",
                 "normalizado": [
-                    "azucar flor para adornar"
+                    "azucar flor"
                 ]
             }
         ],
@@ -66459,7 +66434,7 @@
             {
                 "original": "azucar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -66705,7 +66680,7 @@
             {
                 "original": "1.00 sobre(s) pescado(s) frito maggi para rebozar",
                 "normalizado": [
-                    "pescado frito maggi para rebozar"
+                    "pescado frito maggi"
                 ]
             },
             {
@@ -66755,7 +66730,7 @@
             {
                 "original": "oregano para espolvorear",
                 "normalizado": [
-                    "oregano para espolvorear"
+                    "oregano"
                 ]
             }
         ],
@@ -68077,8 +68052,7 @@
             {
                 "original": "0.50 kg papa(s) peladas y revanadas",
                 "normalizado": [
-                    "papa",
-                    "revanadas"
+                    "papa"
                 ]
             },
             {
@@ -68802,7 +68776,7 @@
             {
                 "original": "alcaparras para adornar",
                 "normalizado": [
-                    "alcaparras para adornar"
+                    "alcaparras"
                 ]
             }
         ],
@@ -70042,7 +70016,7 @@
             {
                 "original": "crustones para  decorar",
                 "normalizado": [
-                    "crustones para decorar"
+                    "crustones"
                 ]
             }
         ],
@@ -70844,7 +70818,7 @@
             {
                 "original": "agua suficiente para hacer la salsa",
                 "normalizado": [
-                    "agua suficiente para hacer la salsa"
+                    "agua suficiente"
                 ]
             },
             {
@@ -70902,7 +70876,7 @@
             {
                 "original": "manjar para rellenar",
                 "normalizado": [
-                    "manjar para rellenar"
+                    "manjar"
                 ]
             },
             {
@@ -71614,13 +71588,13 @@
             {
                 "original": "2.00 kg papa(s) para rallar",
                 "normalizado": [
-                    "papa para rallar"
+                    "papa"
                 ]
             },
             {
                 "original": "2.00 kg papa(s) para cocer",
                 "normalizado": [
-                    "papa para cocer"
+                    "papa"
                 ]
             },
             {
@@ -72366,7 +72340,7 @@
             {
                 "original": "8.00 fierrito(s) para los anticuchos",
                 "normalizado": [
-                    "fierrito para los anticuchos"
+                    "fierrito"
                 ]
             }
         ],
@@ -73131,7 +73105,7 @@
                 "original": "1.00 taza(s) vino de arroz u otro vino, también se puede utilizar alcohol fuerte, como coñac, whisky.",
                 "normalizado": [
                     "vino de arroz u otro vino",
-                    "tambien se puede utilizar alcohol fuerte",
+                    "tambien",
                     "como conac",
                     "whisky"
                 ]
@@ -73255,8 +73229,7 @@
             {
                 "original": "1.00 kg manteca de cerdo, derretida",
                 "normalizado": [
-                    "manteca de cerdo",
-                    "derretida"
+                    "manteca de cerdo"
                 ]
             },
             {
@@ -76012,7 +75985,7 @@
             {
                 "original": "crema chantilly  para  adornar",
                 "normalizado": [
-                    "crema chantilly para adornar"
+                    "crema chantilly"
                 ]
             },
             {
@@ -76574,7 +76547,7 @@
                 "original": "frutilla(s) o frambuesas para adornar",
                 "normalizado": [
                     "frutilla",
-                    "frambuesas para adornar"
+                    "frambuesas"
                 ]
             }
         ],
@@ -76617,9 +76590,7 @@
             },
             {
                 "original": "4.00 cucharada(s) té ",
-                "normalizado": [
-                    "te"
-                ]
+                "normalizado": []
             }
         ],
         "preparacion": [
@@ -77501,7 +77472,7 @@
             {
                 "original": "azúcar para los huesillos",
                 "normalizado": [
-                    "azucar para los huesillos"
+                    "azucar"
                 ]
             }
         ],
@@ -78862,7 +78833,7 @@
             {
                 "original": "crema chantilly  para  adornar",
                 "normalizado": [
-                    "crema chantilly para adornar"
+                    "crema chantilly"
                 ]
             }
         ],
@@ -79064,7 +79035,7 @@
             {
                 "original": "molde(s)  pequeños  rizado de papel  para  las trufas",
                 "normalizado": [
-                    "molde rizado de papel para las trufas"
+                    "molde rizado de papel"
                 ]
             }
         ],
@@ -82933,8 +82904,12 @@
             {
                 "original": "4.00 diente(s) ajo(s) grandes y partidos por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "ajo",
                     "partidos por la"
+=======
+                    "ajo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             }
         ],
@@ -87656,8 +87631,7 @@
             {
                 "original": "0.50 kg camaron(es) grandes pelados y desvenados",
                 "normalizado": [
-                    "camaron",
-                    "desvenados"
+                    "camaron"
                 ]
             },
             {
@@ -88447,7 +88421,7 @@
             {
                 "original": "jugo de limón para aliñar",
                 "normalizado": [
-                    "jugo de limon para alinar"
+                    "jugo de limon"
                 ]
             },
             {
@@ -88932,7 +88906,7 @@
             {
                 "original": "caramelo (s) pequeños para el relleno",
                 "normalizado": [
-                    "caramelo para el relleno"
+                    "caramelo"
                 ]
             },
             {
@@ -89120,7 +89094,7 @@
             {
                 "original": "mantequilla para untar una fuente",
                 "normalizado": [
-                    "mantequilla para untar fuente"
+                    "mantequilla"
                 ]
             }
         ],
@@ -89144,7 +89118,6 @@
                 "original": "0.50 taza(s) pan remojado en agua, bien estilado y pasado por cedazo",
                 "normalizado": [
                     "pan remojado en agua",
-                    "estilado",
                     "pasado por cedazo"
                 ]
             },
@@ -89841,7 +89814,7 @@
             {
                 "original": "perejil picado finito para espolvorear",
                 "normalizado": [
-                    "perejil finito para espolvorear"
+                    "perejil finito"
                 ]
             },
             {
@@ -89998,7 +89971,7 @@
             {
                 "original": "1.00 sobre(s) base para preparar pescado frito",
                 "normalizado": [
-                    "base para preparar pescado frito"
+                    "base"
                 ]
             },
             {
@@ -91409,7 +91382,7 @@
             {
                 "original": "almendra(s) picadas para espolvorear",
                 "normalizado": [
-                    "almendra para espolvorear"
+                    "almendra"
                 ]
             }
         ],
@@ -92796,8 +92769,12 @@
             {
                 "original": "1.00 tarro(s) pera(s) al natural, partidas por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "pera al natural",
                     "partidas por la"
+=======
+                    "pera al natural"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -94333,7 +94310,6 @@
                 "original": "0.50 taza(s) pan remojado en agua, estilado y pasado por cedazo",
                 "normalizado": [
                     "pan remojado en agua",
-                    "estilado",
                     "pasado por cedazo"
                 ]
             },
@@ -94953,8 +94929,7 @@
             {
                 "original": "1.00 kg corvina trozada y descuerada",
                 "normalizado": [
-                    "corvina",
-                    "descuerada"
+                    "corvina"
                 ]
             },
             {
@@ -96062,8 +96037,7 @@
             {
                 "original": "1.00 cucharada(s) cebolla(s) picada muy finita y amortiguada",
                 "normalizado": [
-                    "cebolla finita",
-                    "amortiguada"
+                    "cebolla finita"
                 ]
             },
             {
@@ -96179,7 +96153,7 @@
             {
                 "original": "1.00 sobre(s) base para rebozar pescado frito",
                 "normalizado": [
-                    "base para rebozar pescado frito"
+                    "base"
                 ]
             },
             {
@@ -96316,8 +96290,7 @@
             {
                 "original": "1.00 naranja(s) pequeña, rebanada",
                 "normalizado": [
-                    "naranja",
-                    "rebanada"
+                    "naranja"
                 ]
             }
         ],
@@ -96790,8 +96763,12 @@
             {
                 "original": "60gr almendra(s) tostadas, peladas y partidas por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "almendra tostadas",
                     "partidas por la"
+=======
+                    "almendra tostadas"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -97267,7 +97244,7 @@
             {
                 "original": "queso gruyere rallado para espolvorear",
                 "normalizado": [
-                    "queso gruyere para espolvorear"
+                    "queso gruyere"
                 ]
             },
             {
@@ -97326,7 +97303,7 @@
             {
                 "original": "vino blanco lo suficiente para tapar los champiñones secos",
                 "normalizado": [
-                    "vino blanco lo suficiente para tapar los champinones"
+                    "vino blanco lo suficiente"
                 ]
             },
             {
@@ -98251,7 +98228,7 @@
             {
                 "original": "2.00 taza(s) café de azúcar para las claras",
                 "normalizado": [
-                    "cafe de azucar para las claras"
+                    "cafe de azucar"
                 ]
             },
             {
@@ -98326,7 +98303,7 @@
             {
                 "original": "2.00 taza(s) café de azúcar para las claras",
                 "normalizado": [
-                    "cafe de azucar para las claras"
+                    "cafe de azucar"
                 ]
             },
             {
@@ -99227,8 +99204,7 @@
             {
                 "original": "0.50 taza(s) arroz salvaje colado y estilado",
                 "normalizado": [
-                    "arroz salvaje",
-                    "estilado"
+                    "arroz salvaje"
                 ]
             },
             {
@@ -99382,8 +99358,7 @@
             {
                 "original": "8.00 papa(s) grandes y lavadas",
                 "normalizado": [
-                    "papa",
-                    "lavadas"
+                    "papa"
                 ]
             },
             {
@@ -99916,8 +99891,7 @@
             {
                 "original": "1.00 cebolla(s) picada a pluma finita y amortiguada",
                 "normalizado": [
-                    "cebolla a pluma finita",
-                    "amortiguada"
+                    "cebolla a pluma finita"
                 ]
             },
             {
@@ -100019,7 +99993,7 @@
             {
                 "original": "rodaja(s) de limón para adornar la fuente",
                 "normalizado": [
-                    "limon para adornar la fuente"
+                    "limon"
                 ]
             }
         ],
@@ -100041,8 +100015,7 @@
             {
                 "original": "rama(s) brócoli pequeñas y delgadas",
                 "normalizado": [
-                    "brocoli",
-                    "delgadas"
+                    "brocoli"
                 ]
             },
             {
@@ -100079,7 +100052,7 @@
                 "original": "6gr queso roquefort o azul que es más suave",
                 "normalizado": [
                     "queso roquefort",
-                    "azul que es mas suave"
+                    "azul que"
                 ]
             },
             {
@@ -100406,8 +100379,12 @@
                 "original": "lonja(s) salmón ahumado, delgadas, las necesarias",
                 "normalizado": [
                     "salmon ahumado",
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "delgadas",
                     "las necesarias"
+=======
+                    "necesarias"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -100563,7 +100540,7 @@
             {
                 "original": "1.50 taza(s) arroz ojalá el que se usa para hacer risotto",
                 "normalizado": [
-                    "arroz ojala el que se usa para hacer risotto"
+                    "arroz ojala el que se usa"
                 ]
             },
             {
@@ -100612,8 +100589,7 @@
             {
                 "original": "2.00 bolsa(s) berros se usan sólo las hojas bien lavadas y estiladas",
                 "normalizado": [
-                    "bolsa berros se usan solo las lavadas",
-                    "estiladas"
+                    "bolsa berros se usan solo las lavadas"
                 ]
             },
             {
@@ -100828,7 +100804,7 @@
             {
                 "original": "2.00 taza(s) leche para remojar el biscochuelo",
                 "normalizado": [
-                    "leche para remojar el biscochuelo"
+                    "leche"
                 ]
             },
             {
@@ -102259,9 +102235,7 @@
             },
             {
                 "original": "mermelada (sabor a gusto)",
-                "normalizado": [
-                    "mermelada"
-                ]
+                "normalizado": []
             },
             {
                 "original": "almendra(s) picadas",
@@ -105314,8 +105288,7 @@
             {
                 "original": "2.00 cucharada(s) leche o más",
                 "normalizado": [
-                    "leche",
-                    "mas"
+                    "leche"
                 ]
             }
         ],
@@ -105756,7 +105729,7 @@
             {
                 "original": "40gr frambuesa(s) para mezclar",
                 "normalizado": [
-                    "frambuesa para mezclar"
+                    "frambuesa"
                 ]
             },
             {
@@ -107626,7 +107599,7 @@
             {
                 "original": "cilantro para espolvorear al servir",
                 "normalizado": [
-                    "cilantro para espolvorear al servir"
+                    "cilantro"
                 ]
             },
             {
@@ -108691,8 +108664,7 @@
             {
                 "original": "2.00 plátano(s) pelados y rebanados",
                 "normalizado": [
-                    "platano",
-                    "rebanados"
+                    "platano"
                 ]
             },
             {
@@ -108711,8 +108683,7 @@
             {
                 "original": "1.00 manzana(s) grande pelada y rebanada",
                 "normalizado": [
-                    "manzana",
-                    "rebanada"
+                    "manzana"
                 ]
             },
             {
@@ -109080,7 +109051,7 @@
             {
                 "original": "0.50 kg sobrecostillas para el pino (es más jugosa)",
                 "normalizado": [
-                    "sobrecostillas para el pino"
+                    "sobrecostillas"
                 ]
             },
             {
@@ -109559,8 +109530,7 @@
             {
                 "original": "8.00 rebanada(s) de pan de molde fritas y partidas en 4 a lo largo",
                 "normalizado": [
-                    "rebanada de pan de molde fritas",
-                    "partidas"
+                    "rebanada de pan de molde fritas"
                 ]
             },
             {
@@ -110525,7 +110495,7 @@
             {
                 "original": "2.00 cucharada(s) sopera(s) azúcar flor para espolvorear",
                 "normalizado": [
-                    "sopera azucar flor para espolvorear"
+                    "sopera azucar flor"
                 ]
             },
             {
@@ -111274,7 +111244,7 @@
             {
                 "original": "berros para adornar",
                 "normalizado": [
-                    "berros para adornar"
+                    "berros"
                 ]
             },
             {
@@ -111972,7 +111942,7 @@
             {
                 "original": "agua hirviendo para escaldar las lechugas",
                 "normalizado": [
-                    "agua para escaldar las lechugas"
+                    "agua"
                 ]
             }
         ],
@@ -112458,8 +112428,7 @@
             {
                 "original": "0.50 taza(s) almendra(s) peladas y doradas",
                 "normalizado": [
-                    "almendra",
-                    "doradas"
+                    "almendra"
                 ]
             },
             {
@@ -114833,7 +114802,7 @@
             {
                 "original": "agua tibia para unir",
                 "normalizado": [
-                    "agua para unir"
+                    "agua"
                 ]
             },
             {
@@ -115957,7 +115926,11 @@
             {
                 "original": "leche con un poco de sal para formar una masa blanda",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "leche con poco de sal para formar masa blanda"
+=======
+                    "leche con sal"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -115996,7 +115969,7 @@
                 "original": "aguardiente o whisky para cubrir el hielo",
                 "normalizado": [
                     "aguardiente",
-                    "whisky para cubrir el hielo"
+                    "whisky"
                 ]
             },
             {
@@ -117929,7 +117902,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -118073,7 +118046,7 @@
             {
                 "original": "harina la cantidad suficiente para formar una masa blanda",
                 "normalizado": [
-                    "harina la cantidad suficiente para formar masa blanda"
+                    "harina la cantidad suficiente"
                 ]
             }
         ],
@@ -119555,7 +119528,7 @@
             {
                 "original": "2.00 taza(s) salsa blanca para cubrir",
                 "normalizado": [
-                    "salsa blanca para cubrir"
+                    "salsa blanca"
                 ]
             }
         ],
@@ -120782,8 +120755,7 @@
             {
                 "original": "2.00 betarraga(s) cocidas y cortadas en tajadas",
                 "normalizado": [
-                    "betarraga",
-                    "tajadas"
+                    "betarraga"
                 ]
             },
             {
@@ -122033,8 +122005,12 @@
             {
                 "original": "4.00 taza(s) frutilla(s) bien lavadas y partidas por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "frutilla lavadas",
                     "partidas por la"
+=======
+                    "frutilla lavadas"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -122100,8 +122076,7 @@
                 "original": "2.00 tomate(s) pelados,  picados en cuadritos pequeños y aliñados a gusto",
                 "normalizado": [
                     "tomate",
-                    "cuadritos",
-                    "alinados"
+                    "cuadritos"
                 ]
             },
             {
@@ -122147,7 +122122,7 @@
             {
                 "original": "1.00 sobre(s) base para rebozar",
                 "normalizado": [
-                    "base para rebozar"
+                    "base"
                 ]
             },
             {
@@ -122408,15 +122383,13 @@
             {
                 "original": "2.00 tomate(s) pelados y rebanados",
                 "normalizado": [
-                    "tomate",
-                    "rebanados"
+                    "tomate"
                 ]
             },
             {
                 "original": "1.00 pepino(s) pelado y rebanado fino",
                 "normalizado": [
-                    "pepino",
-                    "rebanado"
+                    "pepino"
                 ]
             },
             {
@@ -123149,9 +123122,7 @@
         "ingredientes": [
             {
                 "original": "0.50 kg plateada cortada en 4 trozos",
-                "normalizado": [
-                    "plateada"
-                ]
+                "normalizado": []
             },
             {
                 "original": "3.00 cucharada(s) aceite ",
@@ -123200,8 +123171,7 @@
             {
                 "original": "1.00 zanahoria(s) pelada y rebanada",
                 "normalizado": [
-                    "zanahoria",
-                    "rebanada"
+                    "zanahoria"
                 ]
             }
         ],
@@ -126578,9 +126548,7 @@
         "ingredientes": [
             {
                 "original": "1.00 kg pescado(s) (merluza o corvina)",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "1.00 taza(s) jugo de limón",
@@ -129043,14 +129011,17 @@
                 "original": "25gr ciruela(s) secas, remojadas y sin cuesco",
                 "normalizado": [
                     "ciruela",
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "remojadas"
+=======
+                    "sin cuesco"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
                 "original": "1.00 tarro(s) castaña(s) en conserva, estiladas",
                 "normalizado": [
-                    "castana en conserva",
-                    "estiladas"
+                    "castana en conserva"
                 ]
             },
             {
@@ -129326,9 +129297,7 @@
         "ingredientes": [
             {
                 "original": "1.00 pescado(s) (sierra de 1 kilo)",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "3.00 cucharada(s) perejil picado",
@@ -129497,8 +129466,7 @@
             {
                 "original": "0.25 kg porotos verdes, quebrados y cocidos",
                 "normalizado": [
-                    "porotos verdes",
-                    "quebrados"
+                    "porotos verdes"
                 ]
             },
             {
@@ -130401,7 +130369,7 @@
             {
                 "original": "2.00 taza(s) harina PARA LA MASA",
                 "normalizado": [
-                    "harina para la masa"
+                    "harina"
                 ]
             },
             {
@@ -131138,7 +131106,7 @@
             {
                 "original": "pitilla para amarrar",
                 "normalizado": [
-                    "pitilla para amarrar"
+                    "pitilla"
                 ]
             }
         ],
@@ -131638,7 +131606,7 @@
             {
                 "original": "chocolate(s) para fundir",
                 "normalizado": [
-                    "chocolate para fundir"
+                    "chocolate"
                 ]
             }
         ],
@@ -131740,7 +131708,7 @@
             {
                 "original": "10gr chocolate(s) para fundir",
                 "normalizado": [
-                    "chocolate para fundir"
+                    "chocolate"
                 ]
             },
             {
@@ -132884,7 +132852,7 @@
             {
                 "original": "1.00 cucharada(s) manteca para dorar",
                 "normalizado": [
-                    "manteca para dorar"
+                    "manteca"
                 ]
             },
             {
@@ -133687,7 +133655,7 @@
             {
                 "original": "15gr chocolate(s) para fundir",
                 "normalizado": [
-                    "chocolate para fundir"
+                    "chocolate"
                 ]
             }
         ],
@@ -134615,8 +134583,7 @@
             {
                 "original": "1.00 melón(es) de cáscara lisa y bien formado",
                 "normalizado": [
-                    "melon de cascara lisa",
-                    "formado"
+                    "melon de cascara lisa"
                 ]
             },
             {
@@ -137335,8 +137302,7 @@
             {
                 "original": "1.00 huevo(s) duro, rebanado",
                 "normalizado": [
-                    "huevo",
-                    "rebanado"
+                    "huevo"
                 ]
             },
             {
@@ -139044,8 +139010,7 @@
             {
                 "original": "manjar o mermelada para rellenar",
                 "normalizado": [
-                    "manjar",
-                    "mermelada para rellenar"
+                    "manjar"
                 ]
             }
         ],
@@ -141595,9 +141560,7 @@
             {
                 "original": "0.50 kg mote fresco, lavado y estilado",
                 "normalizado": [
-                    "mote",
-                    "lavado",
-                    "estilado"
+                    "mote"
                 ]
             },
             {
@@ -142305,7 +142268,11 @@
             {
                 "original": "agua mineral para completar el vaso",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "agua mineral para completar el"
+=======
+                    "agua mineral"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             }
         ],
@@ -145355,7 +145322,7 @@
                 "original": "mantequilla y pan rallado para  el molde",
                 "normalizado": [
                     "mantequilla",
-                    "pan para el molde"
+                    "pan"
                 ]
             }
         ],
@@ -148395,7 +148362,7 @@
             {
                 "original": "10gr queso para derretir",
                 "normalizado": [
-                    "queso para derretir"
+                    "queso"
                 ]
             }
         ],
@@ -149818,7 +149785,7 @@
             {
                 "original": "azúcar para espolvorear la fruta",
                 "normalizado": [
-                    "azucar para espolvorear la fruta"
+                    "azucar"
                 ]
             }
         ],
@@ -149863,8 +149830,7 @@
             {
                 "original": "1.00 taza(s) nueces peladas y partidas",
                 "normalizado": [
-                    "nueces",
-                    "partidas"
+                    "nueces"
                 ]
             },
             {
@@ -151599,7 +151565,7 @@
             {
                 "original": "1.00 sobre(s) base para rebozar",
                 "normalizado": [
-                    "base para rebozar"
+                    "base"
                 ]
             },
             {
@@ -153361,9 +153327,7 @@
         "ingredientes": [
             {
                 "original": "0.50 kg pescado(s) cortado en tiras",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "2.00 zanahoria(s) cortadas en tiras largas",
@@ -153746,8 +153710,7 @@
             {
                 "original": "30gr frambuesa(s) limpias, lavadas y secas",
                 "normalizado": [
-                    "frambuesa limpias",
-                    "lavadas"
+                    "frambuesa limpias"
                 ]
             },
             {
@@ -153879,9 +153842,7 @@
             {
                 "original": "1.00 hoja(s) masa para horno rectangular hojaldrada, preparada o comprada",
                 "normalizado": [
-                    "masa para horno rectangular hojaldrada",
-                    "preparada",
-                    "comprada"
+                    "masa para horno rectangular hojaldrada"
                 ]
             },
             {
@@ -154077,7 +154038,7 @@
             {
                 "original": "1.00 lechuga(s) para adornar",
                 "normalizado": [
-                    "lechuga para adornar"
+                    "lechuga"
                 ]
             }
         ],
@@ -154612,7 +154573,7 @@
             {
                 "original": "hoja(s) lechuga(s) para adornar",
                 "normalizado": [
-                    "lechuga para adornar"
+                    "lechuga"
                 ]
             }
         ],
@@ -156256,7 +156217,7 @@
             {
                 "original": "leche caliente la necesaria para formar la salsa",
                 "normalizado": [
-                    "leche la necesaria para formar la salsa"
+                    "leche la necesaria"
                 ]
             },
             {
@@ -158002,7 +157963,7 @@
             {
                 "original": "harina la suficiente para formar  las croquetas",
                 "normalizado": [
-                    "harina la suficiente para formar las croquetas"
+                    "harina la suficiente"
                 ]
             },
             {
@@ -158387,7 +158348,7 @@
             {
                 "original": "adobo para los camarones",
                 "normalizado": [
-                    "adobo para los camarones"
+                    "adobo"
                 ]
             },
             {
@@ -158426,7 +158387,7 @@
             {
                 "original": "0.50 kg harina para la masa",
                 "normalizado": [
-                    "harina para la masa"
+                    "harina"
                 ]
             },
             {
@@ -159925,7 +159886,7 @@
             {
                 "original": "almendra(s) para para adornar",
                 "normalizado": [
-                    "almendra para para adornar"
+                    "almendra"
                 ]
             }
         ],
@@ -163064,8 +163025,7 @@
             {
                 "original": "1.00 paquete(s) de pan molde, tostado",
                 "normalizado": [
-                    "pan molde",
-                    "tostado"
+                    "pan molde"
                 ]
             },
             {
@@ -163447,7 +163407,7 @@
             {
                 "original": "mantequilla para el molde",
                 "normalizado": [
-                    "mantequilla para el molde"
+                    "mantequilla"
                 ]
             }
         ],
@@ -163655,7 +163615,7 @@
             {
                 "original": "harina la suficiente para hacer una masa muy blanda",
                 "normalizado": [
-                    "harina la suficiente para hacer masa blanda"
+                    "harina la suficiente"
                 ]
             }
         ],
@@ -166911,7 +166871,7 @@
             {
                 "original": "agua tibia para la masa",
                 "normalizado": [
-                    "agua para la masa"
+                    "agua"
                 ]
             }
         ],
@@ -167283,7 +167243,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             },
             {
@@ -168293,7 +168253,7 @@
                 "original": "pimentón(es) cocido o aceitunas para adornar",
                 "normalizado": [
                     "pimenton",
-                    "aceitunas para adornar"
+                    "pimenton aceitunas"
                 ]
             },
             {
@@ -168609,8 +168569,7 @@
             {
                 "original": "1.00 kg porotos verdes, partidos y cocidos",
                 "normalizado": [
-                    "porotos verdes",
-                    "partidos"
+                    "porotos verdes"
                 ]
             },
             {
@@ -168781,7 +168740,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -168929,7 +168888,11 @@
                 "original": "0.50 kg porotos verdes, despuntados y sin hilos",
                 "normalizado": [
                     "porotos verdes",
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "despuntados"
+=======
+                    "sin hilos"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -169239,9 +169202,7 @@
             {
                 "original": "0.25 kg porotos verdes, deshilados y quebrados",
                 "normalizado": [
-                    "porotos verdes",
-                    "deshilados",
-                    "quebrados"
+                    "porotos verdes"
                 ]
             },
             {
@@ -170050,8 +170011,7 @@
             {
                 "original": "2.00 taza(s) verduras surtidas, cocidas, estiladas y picadas.",
                 "normalizado": [
-                    "verduras surtidas",
-                    "estiladas"
+                    "verduras surtidas"
                 ]
             },
             {
@@ -171822,7 +171782,7 @@
             {
                 "original": "coco(s) rallado para espolvorear",
                 "normalizado": [
-                    "coco para espolvorear"
+                    "coco"
                 ]
             }
         ],
@@ -171935,8 +171895,7 @@
             {
                 "original": "20gr pasas remojadas en leche y estiladas",
                 "normalizado": [
-                    "pasas remojadas en leche",
-                    "estiladas"
+                    "pasas remojadas en leche"
                 ]
             },
             {
@@ -172124,8 +172083,7 @@
             {
                 "original": "4.00 zanahoria(s) peladas y relladas",
                 "normalizado": [
-                    "zanahoria",
-                    "relladas"
+                    "zanahoria"
                 ]
             },
             {
@@ -172762,7 +172720,7 @@
             {
                 "original": "1.00 biscochuelo para cubrir el molde",
                 "normalizado": [
-                    "biscochuelo para cubrir el molde"
+                    "biscochuelo"
                 ]
             },
             {
@@ -172962,8 +172920,7 @@
             {
                 "original": "8.00 papa(s) medianas, partidas en cuatro",
                 "normalizado": [
-                    "papa",
-                    "partidas"
+                    "papa"
                 ]
             },
             {
@@ -173156,9 +173113,7 @@
         "ingredientes": [
             {
                 "original": "2.00 taza(s) pescado(s) cocido desmenuzado",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "4.00 huevo(s) ",
@@ -173636,8 +173591,7 @@
             {
                 "original": "1.00 taza(s) azúcar flor , cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             },
             {
@@ -174250,7 +174204,7 @@
             {
                 "original": "40gr crema para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             },
             {
@@ -174304,7 +174258,7 @@
             {
                 "original": "15gr crema para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             },
             {
@@ -174504,8 +174458,7 @@
             {
                 "original": "75.00 gr fruta(s) secas (avellanas, almendras, nueces) pelados, picados y tostados",
                 "normalizado": [
-                    "fruta",
-                    "tostados"
+                    "fruta"
                 ]
             }
         ],
@@ -175929,7 +175882,7 @@
                 "original": "harina y manteca para la lata del horno",
                 "normalizado": [
                     "harina",
-                    "manteca para la del horno"
+                    "manteca"
                 ]
             }
         ],
@@ -175989,8 +175942,7 @@
             {
                 "original": "nueces molidas peladas y molidas para espolvorear",
                 "normalizado": [
-                    "nueces",
-                    "espolvorear"
+                    "nueces"
                 ]
             }
         ],
@@ -176541,7 +176493,7 @@
             {
                 "original": "durazno(s) los que desee; hay que cuidar que esté madura",
                 "normalizado": [
-                    "durazno los que desee hay que cuidar que este"
+                    "durazno"
                 ]
             }
         ],
@@ -178319,7 +178271,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             },
             {
@@ -179357,8 +179309,7 @@
             {
                 "original": "5gr pasas remojadas y estiladas",
                 "normalizado": [
-                    "pasas remojadas",
-                    "estiladas"
+                    "pasas remojadas"
                 ]
             },
             {
@@ -179751,7 +179702,7 @@
             {
                 "original": "1.50 kg carne de vacuno para guisar",
                 "normalizado": [
-                    "carne de vacuno para guisar"
+                    "carne de vacuno"
                 ]
             },
             {
@@ -180099,7 +180050,7 @@
             {
                 "original": "perejil para adornar",
                 "normalizado": [
-                    "perejil para adornar"
+                    "perejil"
                 ]
             }
         ],
@@ -180421,7 +180372,11 @@
             {
                 "original": "agua para cubrir las rodajas",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "agua para cubrir las"
+=======
+                    "agua"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -181171,7 +181126,7 @@
             {
                 "original": "1.00 masa para el pastel",
                 "normalizado": [
-                    "masa para el pastel"
+                    "masa"
                 ]
             }
         ],
@@ -181393,7 +181348,11 @@
             {
                 "original": "0.33 taza(s) aceituna(s) sin cuescos, partidas por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "aceituna"
+=======
+                    "aceituna sin cuescos"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -181645,8 +181604,7 @@
             {
                 "original": "0.75 kg porotos verdes, cocinados, fríos y escurridos",
                 "normalizado": [
-                    "porotos verdes",
-                    "cocinados"
+                    "porotos verdes"
                 ]
             },
             {
@@ -181768,8 +181726,7 @@
             {
                 "original": "1.00 taza(s) mandarina(s) peladas y separadas en gajos",
                 "normalizado": [
-                    "mandarina",
-                    "separadas"
+                    "mandarina"
                 ]
             },
             {
@@ -181879,7 +181836,7 @@
             {
                 "original": "ramito de perejil para adornar",
                 "normalizado": [
-                    "ramito de perejil para adornar"
+                    "ramito de perejil"
                 ]
             },
             {
@@ -182403,7 +182360,7 @@
             {
                 "original": "jarabe de guinda para endulzar a gusto",
                 "normalizado": [
-                    "jarabe de guinda para endulzar"
+                    "jarabe de guinda"
                 ]
             },
             {
@@ -185720,8 +185677,7 @@
             {
                 "original": "4gr almendra(s) peladas y fileteadas",
                 "normalizado": [
-                    "almendra",
-                    "fileteadas"
+                    "almendra"
                 ]
             },
             {
@@ -186975,8 +186931,7 @@
             {
                 "original": "1.00 masa de hojaldre, congelada",
                 "normalizado": [
-                    "masa de hojaldre",
-                    "congelada"
+                    "masa de hojaldre"
                 ]
             },
             {
@@ -187787,7 +187742,7 @@
             {
                 "original": "mantequilla para untar",
                 "normalizado": [
-                    "mantequilla para untar"
+                    "mantequilla"
                 ]
             },
             {
@@ -188013,8 +187968,7 @@
             {
                 "original": "2.00 taza(s) porotos verdes, cocidos y aliñados",
                 "normalizado": [
-                    "porotos verdes",
-                    "alinados"
+                    "porotos verdes"
                 ]
             },
             {
@@ -190032,8 +189986,7 @@
             {
                 "original": "1.00 naranja(s) grande, pelada y rebanada",
                 "normalizado": [
-                    "naranja",
-                    "rebanada"
+                    "naranja"
                 ]
             },
             {
@@ -190110,7 +190063,7 @@
             {
                 "original": "0.25 taza(s) perejil para adornar",
                 "normalizado": [
-                    "perejil para adornar"
+                    "perejil"
                 ]
             },
             {
@@ -192870,7 +192823,7 @@
             {
                 "original": "1.00 ramito de perejil para adornar",
                 "normalizado": [
-                    "ramito de perejil para adornar"
+                    "ramito de perejil"
                 ]
             }
         ],
@@ -193220,7 +193173,7 @@
             {
                 "original": "masa de hoja para envolver el estofado",
                 "normalizado": [
-                    "masa de para envolver el estofado"
+                    "masa"
                 ]
             },
             {
@@ -193490,7 +193443,7 @@
             {
                 "original": "1.00 masa blanda para el pastel",
                 "normalizado": [
-                    "masa blanda para el pastel"
+                    "masa blanda"
                 ]
             }
         ],
@@ -193983,8 +193936,7 @@
             {
                 "original": "0.50 repollo(s) picado,  para enslada",
                 "normalizado": [
-                    "repollo",
-                    "enslada"
+                    "repollo"
                 ]
             },
             {
@@ -194577,8 +194529,7 @@
                 "original": "6.00 cucharada(s) margarina o mantequilla, suavizada",
                 "normalizado": [
                     "margarina",
-                    "mantequilla",
-                    "suavizada"
+                    "mantequilla"
                 ]
             },
             {
@@ -195586,8 +195537,7 @@
             {
                 "original": "4.00 tajada(s) queso port salut, descremado",
                 "normalizado": [
-                    "tajada queso port salut",
-                    "descremado"
+                    "tajada queso port salut"
                 ]
             },
             {
@@ -197939,7 +197889,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -198116,7 +198066,7 @@
             {
                 "original": "3.00 cucharada(s) azúcar para acaramelar",
                 "normalizado": [
-                    "azucar para acaramelar"
+                    "azucar"
                 ]
             },
             {
@@ -200284,8 +200234,7 @@
             {
                 "original": "5gr nueces peladas y partidas",
                 "normalizado": [
-                    "nueces",
-                    "partidas"
+                    "nueces"
                 ]
             },
             {
@@ -200524,8 +200473,7 @@
                 "original": "1.00 mata (s) apio de tallos y hojas sanas, lavadas",
                 "normalizado": [
                     "mata apio de tallos",
-                    "sanas",
-                    "lavadas"
+                    "sanas"
                 ]
             },
             {
@@ -200969,15 +200917,13 @@
             {
                 "original": "0.50 kg porotos verdes, lavados y secos",
                 "normalizado": [
-                    "porotos verdes",
-                    "lavados"
+                    "porotos verdes"
                 ]
             },
             {
                 "original": "5.00 zanahoria(s) tiernas,  lavadas y secas",
                 "normalizado": [
-                    "zanahoria tiernas",
-                    "lavadas"
+                    "zanahoria tiernas"
                 ]
             },
             {
@@ -202961,7 +202907,6 @@
             {
                 "original": "ensalada (s) y papas cocidas para acompañar",
                 "normalizado": [
-                    "ensalada",
                     "papas"
                 ]
             }
@@ -206879,7 +206824,7 @@
                 "original": "crema pastelera o manjar para rellenar",
                 "normalizado": [
                     "crema pastelera",
-                    "manjar para rellenar"
+                    "crema manjar"
                 ]
             }
         ],
@@ -207062,7 +207007,7 @@
             {
                 "original": "1.00 taza(s) crema para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             }
         ],
@@ -207113,7 +207058,7 @@
             {
                 "original": "1.00 taza(s) crema para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             }
         ],
@@ -207303,8 +207248,7 @@
             {
                 "original": "1.00 taza(s) cebolla(s) perlas pequeñas cocidas y estiladas",
                 "normalizado": [
-                    "cebolla perlas",
-                    "estiladas"
+                    "cebolla perlas"
                 ]
             },
             {
@@ -207316,8 +207260,7 @@
             {
                 "original": "25gr papa(s) pequeñas, peladas y partidas en mitades",
                 "normalizado": [
-                    "papa",
-                    "partidas"
+                    "papa"
                 ]
             },
             {
@@ -210146,7 +210089,7 @@
             {
                 "original": "1.00 cucharada(s) mantequilla para untar en el fondo de la fuente",
                 "normalizado": [
-                    "mantequilla para untar en el fondo de la fuente"
+                    "mantequilla"
                 ]
             },
             {
@@ -210308,7 +210251,7 @@
             {
                 "original": "champaña para rellenar",
                 "normalizado": [
-                    "champana para rellenar"
+                    "champana"
                 ]
             }
         ],
@@ -211480,8 +211423,7 @@
             {
                 "original": "queso rallado o en láminas para fundir",
                 "normalizado": [
-                    "queso",
-                    "fundir"
+                    "queso"
                 ]
             },
             {
@@ -211618,7 +211560,7 @@
             {
                 "original": "0.50 cucharada(s) harina para unir",
                 "normalizado": [
-                    "harina para unir"
+                    "harina"
                 ]
             }
         ],
@@ -212601,9 +212543,7 @@
             },
             {
                 "original": "ensalada (s) a gusto para acompañar",
-                "normalizado": [
-                    "ensalada"
-                ]
+                "normalizado": []
             }
         ],
         "preparacion": [
@@ -213609,13 +213549,13 @@
             {
                 "original": "4.00 cucharada(s) agua para el almíbar",
                 "normalizado": [
-                    "agua para el almibar"
+                    "agua"
                 ]
             },
             {
                 "original": "mantequilla para untar el molde",
                 "normalizado": [
-                    "mantequilla para untar el molde"
+                    "mantequilla"
                 ]
             }
         ],
@@ -213780,7 +213720,7 @@
             {
                 "original": "aceituna(s) para el fondo del molde",
                 "normalizado": [
-                    "aceituna para el fondo del molde"
+                    "aceituna"
                 ]
             },
             {
@@ -214492,8 +214432,7 @@
             {
                 "original": "1.00 taza(s) azúcar flor, cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             },
             {
@@ -215746,7 +215685,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -216214,7 +216153,7 @@
                 "original": "crema de vainilla o manjar  para rellenar",
                 "normalizado": [
                     "crema de vainilla",
-                    "manjar para rellenar"
+                    "crema de manjar"
                 ]
             },
             {
@@ -217068,8 +217007,7 @@
             {
                 "original": "1almendra(s) peladas y partidas",
                 "normalizado": [
-                    "almendra",
-                    "partidas"
+                    "almendra"
                 ]
             },
             {
@@ -217368,8 +217306,7 @@
             {
                 "original": "1.00 cebolla(s) chica cortada fina y rehogada",
                 "normalizado": [
-                    "cebolla chica",
-                    "rehogada"
+                    "cebolla chica"
                 ]
             },
             {
@@ -218860,7 +218797,7 @@
             {
                 "original": "salsa de chocolate para cubrir (optativo)",
                 "normalizado": [
-                    "salsa de chocolate para cubrir"
+                    "salsa de chocolate"
                 ]
             }
         ],
@@ -219105,8 +219042,7 @@
             {
                 "original": "papa(s) doradas y ensaladas frescas, para acompañar.",
                 "normalizado": [
-                    "papa doradas",
-                    "ensaladas"
+                    "papa doradas"
                 ]
             }
         ],
@@ -219136,15 +219072,13 @@
             {
                 "original": "2.00 cebolla(s) chicas, partidas en trozos grandes",
                 "normalizado": [
-                    "cebolla chicas",
-                    "partidas"
+                    "cebolla chicas"
                 ]
             },
             {
                 "original": "4.00 papa(s) peladas y partidas en cuatro",
                 "normalizado": [
-                    "papa",
-                    "partidas"
+                    "papa"
                 ]
             },
             {
@@ -219286,8 +219220,7 @@
             {
                 "original": "1.00 taza(s) espinaca(s) picadita y salteada",
                 "normalizado": [
-                    "espinaca",
-                    "salteada"
+                    "espinaca"
                 ]
             },
             {
@@ -219387,8 +219320,7 @@
             {
                 "original": "papa(s) fritas, embasadas, para acompañar",
                 "normalizado": [
-                    "papa fritas",
-                    "embasadas"
+                    "papa fritas"
                 ]
             }
         ],
@@ -221249,7 +221181,7 @@
             {
                 "original": "harina para rebozar",
                 "normalizado": [
-                    "harina para rebozar"
+                    "harina"
                 ]
             },
             {
@@ -223215,7 +223147,7 @@
             {
                 "original": "mantequilla para untar el molde",
                 "normalizado": [
-                    "mantequilla para untar el molde"
+                    "mantequilla"
                 ]
             },
             {
@@ -223627,8 +223559,7 @@
             {
                 "original": "1.00 tarro(s) leche ideal, refrigerado",
                 "normalizado": [
-                    "leche ideal",
-                    "refrigerado"
+                    "leche ideal"
                 ]
             },
             {
@@ -223850,8 +223781,7 @@
             {
                 "original": "1.00 kg masa de gluten, preparada",
                 "normalizado": [
-                    "masa de gluten",
-                    "preparada"
+                    "masa de gluten"
                 ]
             },
             {
@@ -224274,7 +224204,7 @@
                 "original": "queso o verduras para rellenar",
                 "normalizado": [
                     "queso",
-                    "verduras para rellenar"
+                    "verduras"
                 ]
             }
         ],
@@ -226416,7 +226346,7 @@
                 "original": "cereza(s) marrasquinos y crema de vainilla para adornar",
                 "normalizado": [
                     "cereza marrasquinos",
-                    "crema de vainilla para adornar"
+                    "crema de vainilla"
                 ]
             }
         ],
@@ -231751,9 +231681,7 @@
             },
             {
                 "original": "1.00 taza(s) pescado(s) cocido y picado (sin espinas)",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "2.00 huevo(s) duros",
@@ -232435,7 +232363,7 @@
             {
                 "original": "canela en polvo para espolvorear",
                 "normalizado": [
-                    "canela en polvo para espolvorear"
+                    "canela en polvo"
                 ]
             }
         ],
@@ -235407,8 +235335,7 @@
             {
                 "original": "0.25 taza(s) cebolla(s) picada muy fina y bien amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             }
         ],
@@ -236900,8 +236827,7 @@
             {
                 "original": "2.00 tomate(s) pelados y rebanados",
                 "normalizado": [
-                    "tomate",
-                    "rebanados"
+                    "tomate"
                 ]
             },
             {
@@ -236932,9 +236858,7 @@
             },
             {
                 "original": "ensalada (s) a gusto para acompañar",
-                "normalizado": [
-                    "ensalada"
-                ]
+                "normalizado": []
             }
         ],
         "preparacion": [
@@ -237104,8 +237028,7 @@
             {
                 "original": "1.00 quesillo individual, rebanado  fino",
                 "normalizado": [
-                    "quesillo individual",
-                    "rebanado"
+                    "quesillo individual"
                 ]
             },
             {
@@ -240139,8 +240062,7 @@
             {
                 "original": "1.00 pechuga(s) de pollo, cocida y fileteada",
                 "normalizado": [
-                    "pechuga de pollo",
-                    "fileteada"
+                    "pechuga de pollo"
                 ]
             },
             {
@@ -240353,8 +240275,7 @@
             {
                 "original": "3.00 tomate(s) pelados y rebanados",
                 "normalizado": [
-                    "tomate",
-                    "rebanados"
+                    "tomate"
                 ]
             },
             {
@@ -240425,8 +240346,7 @@
             {
                 "original": "0.50 taza(s) nueces peladas y partidas",
                 "normalizado": [
-                    "nueces",
-                    "partidas"
+                    "nueces"
                 ]
             },
             {
@@ -240463,8 +240383,7 @@
             {
                 "original": "azúcar flor,  cernida para espolvorear",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -240554,7 +240473,7 @@
             {
                 "original": "1.00 sobre(s) base para apanar carnes",
                 "normalizado": [
-                    "base para apanar carnes"
+                    "base"
                 ]
             },
             {
@@ -240572,14 +240491,12 @@
             {
                 "original": "cilantro para espolvorear (optativo)",
                 "normalizado": [
-                    "cilantro para espolvorear"
+                    "cilantro"
                 ]
             },
             {
                 "original": "ensalada (s) a gusto para acompañar",
-                "normalizado": [
-                    "ensalada"
-                ]
+                "normalizado": []
             }
         ],
         "preparacion": [
@@ -240882,8 +240799,7 @@
             {
                 "original": "1.00 manzana(s) ácida, cortada en rodajas delgadas",
                 "normalizado": [
-                    "manzana acida",
-                    "delgadas"
+                    "manzana acida"
                 ]
             },
             {
@@ -242481,8 +242397,7 @@
             {
                 "original": "2.00 huevo(s) duros, duros troceados",
                 "normalizado": [
-                    "huevo",
-                    "troceados"
+                    "huevo"
                 ]
             },
             {
@@ -242867,7 +242782,7 @@
             {
                 "original": "20gr queso mozzarella u otro queso para fundir",
                 "normalizado": [
-                    "queso mozzarella u otro queso para fundir"
+                    "queso mozzarella u otro queso"
                 ]
             },
             {
@@ -246042,7 +245957,7 @@
             {
                 "original": "harina para espolvorear",
                 "normalizado": [
-                    "harina para espolvorear"
+                    "harina"
                 ]
             },
             {
@@ -248713,8 +248628,7 @@
             {
                 "original": "12.00 damasco(s) maduros o una taza de mermelada",
                 "normalizado": [
-                    "damasco",
-                    "mermelada"
+                    "damasco"
                 ]
             },
             {
@@ -256084,7 +255998,7 @@
             {
                 "original": "nueces molidas para espolvorear",
                 "normalizado": [
-                    "nueces para espolvorear"
+                    "nueces"
                 ]
             }
         ],
@@ -256960,8 +256874,7 @@
             {
                 "original": "5.00 cucharada(s) azúcar flor, cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             },
             {
@@ -257815,8 +257728,7 @@
             {
                 "original": "0.25 taza(s) azúcar flor, cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             }
         ],
@@ -257940,7 +257852,7 @@
             {
                 "original": "leche para remojar",
                 "normalizado": [
-                    "leche para remojar"
+                    "leche"
                 ]
             },
             {
@@ -258212,8 +258124,7 @@
             {
                 "original": "2.00 locos cocidos y rebanados",
                 "normalizado": [
-                    "locos",
-                    "rebanados"
+                    "locos"
                 ]
             },
             {
@@ -258583,8 +258494,7 @@
             {
                 "original": "10gr aceituna(s) negras, deshuesadas y picadas",
                 "normalizado": [
-                    "aceituna negras",
-                    "deshuesadas"
+                    "aceituna negras"
                 ]
             },
             {
@@ -258802,7 +258712,7 @@
             {
                 "original": "margarina para enmantequillar",
                 "normalizado": [
-                    "margarina para enmantequillar"
+                    "margarina"
                 ]
             },
             {
@@ -259142,7 +259052,7 @@
             {
                 "original": "pan rallado para espolvorear",
                 "normalizado": [
-                    "pan para espolvorear"
+                    "pan"
                 ]
             },
             {
@@ -259233,7 +259143,7 @@
             {
                 "original": "perejil picado fino para espolvorear",
                 "normalizado": [
-                    "perejil para espolvorear"
+                    "perejil"
                 ]
             },
             {
@@ -259427,7 +259337,7 @@
             {
                 "original": "mantequilla para untar",
                 "normalizado": [
-                    "mantequilla para untar"
+                    "mantequilla"
                 ]
             },
             {
@@ -259600,7 +259510,7 @@
             {
                 "original": "50gr crema para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             },
             {
@@ -261835,9 +261745,7 @@
             },
             {
                 "original": "2.00 porción (es) de té frío",
-                "normalizado": [
-                    "te"
-                ]
+                "normalizado": []
             },
             {
                 "original": "hielo ",
@@ -263012,8 +262920,7 @@
             {
                 "original": "20gr aceituna(s) negras, deshuesadas y cortadas en juliana",
                 "normalizado": [
-                    "aceituna negras",
-                    "deshuesadas"
+                    "aceituna negras"
                 ]
             },
             {
@@ -267883,8 +267790,7 @@
                 "original": "almendra(s) avellanas y piñones, pelados y tostados",
                 "normalizado": [
                     "almendra avellanas",
-                    "pinones",
-                    "tostados"
+                    "pinones"
                 ]
             },
             {
@@ -268485,8 +268391,7 @@
             {
                 "original": "0.75 taza(s) callampa(s) secas, remojadas",
                 "normalizado": [
-                    "callampa",
-                    "remojadas"
+                    "callampa"
                 ]
             },
             {
@@ -269700,7 +269605,7 @@
             {
                 "original": "aceite para untar el fondo de la asadera",
                 "normalizado": [
-                    "aceite para untar el fondo de la asadera"
+                    "aceite"
                 ]
             }
         ],
@@ -269875,7 +269780,7 @@
             {
                 "original": "0.25 kg asiento u otra carne para la cacerola",
                 "normalizado": [
-                    "asiento u otra carne para la cacerola"
+                    "asiento u otra carne"
                 ]
             },
             {
@@ -271973,9 +271878,7 @@
             },
             {
                 "original": "ensalada (s) a gusto para acompañar",
-                "normalizado": [
-                    "ensalada"
-                ]
+                "normalizado": []
             }
         ],
         "preparacion": [
@@ -272372,7 +272275,7 @@
             {
                 "original": "rodaja(s) de naranja para adornar",
                 "normalizado": [
-                    "naranja para adornar"
+                    "naranja"
                 ]
             }
         ],
@@ -272522,8 +272425,7 @@
             {
                 "original": "pasta(s) de mariscos y pescado",
                 "normalizado": [
-                    "pasta de mariscos",
-                    "pescado"
+                    "pasta de mariscos"
                 ]
             },
             {
@@ -272535,8 +272437,7 @@
             {
                 "original": "ají cortados y ahuecados",
                 "normalizado": [
-                    "aji",
-                    "ahuecados"
+                    "aji"
                 ]
             },
             {
@@ -274222,7 +274123,7 @@
             {
                 "original": "aceituna(s) para adornar",
                 "normalizado": [
-                    "aceituna para adornar"
+                    "aceituna"
                 ]
             }
         ],
@@ -274305,8 +274206,7 @@
             {
                 "original": "4.00 cucharadita(s) azúcar flor, cernido",
                 "normalizado": [
-                    "azucar flor",
-                    "cernido"
+                    "azucar flor"
                 ]
             },
             {
@@ -274907,8 +274807,7 @@
             {
                 "original": "rodaja(s) de baguete pinceladas en aceite y horneadas",
                 "normalizado": [
-                    "baguete pinceladas en aceite",
-                    "horneadas"
+                    "baguete pinceladas en aceite"
                 ]
             },
             {
@@ -275288,8 +275187,7 @@
             {
                 "original": "1.00 cebolla(s) picada muy fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -276119,7 +276017,7 @@
             {
                 "original": "4.00 torreja(s) de tocino picado frit optativo para adornar",
                 "normalizado": [
-                    "torreja de tocino frit optativo para adornar"
+                    "torreja de tocino frit optativo"
                 ]
             }
         ],
@@ -278240,8 +278138,7 @@
             {
                 "original": "1.00 zanahoria(s) pelada y cortada delgada",
                 "normalizado": [
-                    "zanahoria",
-                    "delgada"
+                    "zanahoria"
                 ]
             },
             {
@@ -278982,7 +278879,11 @@
             {
                 "original": "20gr ciruela(s) secas sin corazón y remojadas",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "ciruela"
+=======
+                    "ciruela sin corazon"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             }
         ],
@@ -279551,8 +279452,7 @@
             {
                 "original": "8.00 presas corvina limpia y fileteada",
                 "normalizado": [
-                    "corvina limpia",
-                    "fileteada"
+                    "corvina limpia"
                 ]
             },
             {
@@ -279741,7 +279641,11 @@
                 "original": "1.00 taza(s) jugo de limón colado o un poco más si es necesario",
                 "normalizado": [
                     "jugo de limon",
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "poco mas si es necesario"
+=======
+                    "jugo de limon mas"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -280309,8 +280213,7 @@
             {
                 "original": "1.00 cebolla(s) morada cortada en ruedas y amortiguada",
                 "normalizado": [
-                    "cebolla morada en ruedas",
-                    "amortiguada"
+                    "cebolla morada en ruedas"
                 ]
             },
             {
@@ -280437,8 +280340,7 @@
             {
                 "original": "0.75 cebolla(s) picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -280612,8 +280514,7 @@
             {
                 "original": "7.00 papa(s) medianas cocidas, peladas y cortadas en bocados",
                 "normalizado": [
-                    "papa",
-                    "bocados"
+                    "papa"
                 ]
             },
             {
@@ -283211,8 +283112,7 @@
             {
                 "original": "0.50 cebolla(s) picada y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -283237,7 +283137,7 @@
             {
                 "original": "lechuga(s) para adornar",
                 "normalizado": [
-                    "lechuga para adornar"
+                    "lechuga"
                 ]
             }
         ],
@@ -283270,8 +283170,7 @@
             {
                 "original": "0.50 cebolla(s) picada fina y amortiguada",
                 "normalizado": [
-                    "cebolla",
-                    "amortiguada"
+                    "cebolla"
                 ]
             },
             {
@@ -287404,7 +287303,7 @@
             {
                 "original": "agua para rociar",
                 "normalizado": [
-                    "agua para rociar"
+                    "agua"
                 ]
             },
             {
@@ -288435,8 +288334,7 @@
             {
                 "original": "0.25 kg queso fresco, rebanado",
                 "normalizado": [
-                    "queso",
-                    "rebanado"
+                    "queso"
                 ]
             },
             {
@@ -288972,7 +288870,7 @@
             {
                 "original": "1.00 sobre(s) base para rebozar",
                 "normalizado": [
-                    "base para rebozar"
+                    "base"
                 ]
             },
             {
@@ -290825,8 +290723,7 @@
             {
                 "original": "1.00 kg pierna de cerdo,cortada en tajadas",
                 "normalizado": [
-                    "pierna de cerdo",
-                    "tajadas"
+                    "pierna de cerdo"
                 ]
             },
             {
@@ -291436,7 +291333,7 @@
             {
                 "original": "8.00 cucharada(s) curacao para rellenar",
                 "normalizado": [
-                    "curacao para rellenar"
+                    "curacao"
                 ]
             },
             {
@@ -291448,7 +291345,7 @@
             {
                 "original": "champaña para relllenar",
                 "normalizado": [
-                    "champana para relllenar"
+                    "champana"
                 ]
             },
             {
@@ -291618,8 +291515,7 @@
             {
                 "original": "4.00 taza(s) café chicas de café recien hecho y azucarado",
                 "normalizado": [
-                    "cafe chicas de cafe recien hecho",
-                    "azucarado"
+                    "cafe chicas de cafe recien hecho"
                 ]
             },
             {
@@ -292338,8 +292234,7 @@
             {
                 "original": "miga de pan remojadas en leche y exprimidas",
                 "normalizado": [
-                    "miga de pan remojadas en leche",
-                    "exprimidas"
+                    "miga de pan remojadas en leche"
                 ]
             },
             {
@@ -294794,8 +294689,7 @@
             {
                 "original": "1.00 taza(s) azúcar flor, cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             }
         ],
@@ -296242,7 +296136,7 @@
             {
                 "original": "0.25 taza(s) azúcar para acaramelar",
                 "normalizado": [
-                    "azucar para acaramelar"
+                    "azucar"
                 ]
             }
         ],
@@ -299105,8 +298999,7 @@
             {
                 "original": "1.00 hoja(s) cereza(s) ácidas, deshuesadas",
                 "normalizado": [
-                    "cereza acidas",
-                    "deshuesadas"
+                    "cereza acidas"
                 ]
             },
             {
@@ -299773,7 +299666,7 @@
             {
                 "original": "queso rallado para espolvorear",
                 "normalizado": [
-                    "queso para espolvorear"
+                    "queso"
                 ]
             },
             {
@@ -299905,7 +299798,7 @@
             {
                 "original": "mantequilla para untar una fuente de horno",
                 "normalizado": [
-                    "mantequilla para untar fuente de horno"
+                    "mantequilla"
                 ]
             },
             {
@@ -300010,8 +299903,7 @@
             {
                 "original": "0.25 kg azúcar flor, cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             },
             {
@@ -300035,7 +299927,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             }
         ],
@@ -300428,8 +300320,7 @@
             {
                 "original": "1.00 taza(s) azúcar flor, cernida",
                 "normalizado": [
-                    "azucar flor",
-                    "cernida"
+                    "azucar flor"
                 ]
             },
             {
@@ -300485,7 +300376,7 @@
                 "original": "mantequilla o margarina para untar los moldes",
                 "normalizado": [
                     "mantequilla",
-                    "margarina para untar los moldes"
+                    "margarina"
                 ]
             }
         ],
@@ -300540,7 +300431,7 @@
             {
                 "original": "azúcar flor para cubrir los dulces",
                 "normalizado": [
-                    "azucar flor para cubrir los dulces"
+                    "azucar flor"
                 ]
             },
             {
@@ -300578,7 +300469,7 @@
             {
                 "original": "harina la necesaria para formar la masa",
                 "normalizado": [
-                    "harina la necesaria para formar la masa"
+                    "harina la necesaria"
                 ]
             },
             {
@@ -301335,15 +301226,18 @@
             {
                 "original": "1.00 taza(s) aceituna(s) negras, extra grandes, sin semillas",
                 "normalizado": [
-                    "aceituna negras",
-                    "extra"
+                    "aceituna negras extra"
                 ]
             },
             {
                 "original": "6.00 huevo(s) duros, partidos por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "huevo",
                     "partidos por la"
+=======
+                    "huevo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -301977,7 +301871,7 @@
             {
                 "original": "mantequilla para untar el molde",
                 "normalizado": [
-                    "mantequilla para untar el molde"
+                    "mantequilla"
                 ]
             },
             {
@@ -304838,8 +304732,7 @@
             {
                 "original": "3.00 choclo(s) cocidos y rebanados",
                 "normalizado": [
-                    "choclo",
-                    "rebanados"
+                    "choclo"
                 ]
             },
             {
@@ -304933,8 +304826,7 @@
             {
                 "original": "3.00 choclo(s) cocidos y rebanados",
                 "normalizado": [
-                    "choclo",
-                    "rebanados"
+                    "choclo"
                 ]
             },
             {
@@ -305422,8 +305314,7 @@
             {
                 "original": "0.67 tarro(s) grande(s) manteca vegetal, tibia y derretida",
                 "normalizado": [
-                    "manteca vegetal",
-                    "derretida"
+                    "manteca vegetal"
                 ]
             },
             {
@@ -305547,8 +305438,7 @@
             {
                 "original": "2.00 taza(s) caldo de verduras concentrado, preparado",
                 "normalizado": [
-                    "caldo de verduras concentrado",
-                    "preparado"
+                    "caldo de verduras concentrado"
                 ]
             },
             {
@@ -306079,8 +305969,7 @@
             {
                 "original": "10gr champiñones lavados y rebanados",
                 "normalizado": [
-                    "champinones lavados",
-                    "rebanados"
+                    "champinones lavados"
                 ]
             },
             {
@@ -307277,7 +307166,7 @@
             {
                 "original": "soda para rellenar",
                 "normalizado": [
-                    "soda para rellenar"
+                    "soda"
                 ]
             }
         ],
@@ -307761,7 +307650,7 @@
             {
                 "original": "champaña para rellenar",
                 "normalizado": [
-                    "champana para rellenar"
+                    "champana"
                 ]
             }
         ],
@@ -309446,7 +309335,7 @@
             {
                 "original": "agua mineral para completar",
                 "normalizado": [
-                    "agua mineral para completar"
+                    "agua mineral"
                 ]
             },
             {
@@ -309714,8 +309603,7 @@
             {
                 "original": "0.50 Botella de champaña, helada",
                 "normalizado": [
-                    "champana",
-                    "helada"
+                    "champana"
                 ]
             },
             {
@@ -311332,9 +311220,7 @@
             },
             {
                 "original": "2.00 cucharada(s) té ",
-                "normalizado": [
-                    "te"
-                ]
+                "normalizado": []
             },
             {
                 "original": "4.00 rodaja(s) de limón",
@@ -312264,9 +312150,7 @@
             {
                 "original": "1.00 tallo de apio, delgado y rebanado",
                 "normalizado": [
-                    "tallo de apio",
-                    "delgado",
-                    "rebanado"
+                    "tallo de apio"
                 ]
             },
             {
@@ -312340,8 +312224,7 @@
             {
                 "original": "0.50 kg uva(s) blancas (sin pepas), lavadas y secas",
                 "normalizado": [
-                    "uva blancas",
-                    "lavadas"
+                    "uva blancas"
                 ]
             },
             {
@@ -313509,8 +313392,7 @@
             {
                 "original": "15.00 manzana(s) grandes y ácidas",
                 "normalizado": [
-                    "manzana",
-                    "acidas"
+                    "manzana"
                 ]
             },
             {
@@ -313699,8 +313581,7 @@
             {
                 "original": "16.00 manzana(s) verdes y ácidas",
                 "normalizado": [
-                    "manzana verdes",
-                    "acidas"
+                    "manzana verdes"
                 ]
             },
             {
@@ -316639,8 +316520,12 @@
             {
                 "original": "4.00 diente(s) ajo(s) grandes, partidos por la mitad",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/martita_recetas_Normalizada.json
                     "ajo",
                     "partidos por la"
+=======
+                    "ajo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/martita_recetas_Normalizada.json
                 ]
             },
             {
@@ -319480,7 +319365,7 @@
             {
                 "original": "1.00 taza(s) azúcar para acaramelar",
                 "normalizado": [
-                    "azucar para acaramelar"
+                    "azucar"
                 ]
             },
             {
@@ -319811,8 +319696,7 @@
             {
                 "original": "0.25 taza(s) leche o más",
                 "normalizado": [
-                    "leche",
-                    "mas"
+                    "leche"
                 ]
             },
             {
@@ -321855,7 +321739,7 @@
             {
                 "original": "mantequilla para untar un molde",
                 "normalizado": [
-                    "mantequilla para untar molde"
+                    "mantequilla"
                 ]
             }
         ],
@@ -325980,7 +325864,7 @@
             {
                 "original": "hielo molido para cubrir al servir",
                 "normalizado": [
-                    "hielo para cubrir al servir"
+                    "hielo"
                 ]
             }
         ],
@@ -328308,7 +328192,7 @@
             {
                 "original": "masa de  panqueques lista para rellenar",
                 "normalizado": [
-                    "masa de panqueques lista para rellenar"
+                    "masa de panqueques lista"
                 ]
             }
         ],
@@ -329029,8 +328913,7 @@
             {
                 "original": "1.00 cucharada(s) rasa(s) pimienta entera y chancada",
                 "normalizado": [
-                    "rasa pimienta",
-                    "chancada"
+                    "rasa pimienta"
                 ]
             },
             {
@@ -329208,7 +329091,7 @@
             {
                 "original": "1.00 sobre(s) base para apanar carnes",
                 "normalizado": [
-                    "base para apanar carnes"
+                    "base"
                 ]
             },
             {
@@ -329402,8 +329285,7 @@
             {
                 "original": "1.00 tomate(s) pelado y rebanado",
                 "normalizado": [
-                    "tomate",
-                    "rebanado"
+                    "tomate"
                 ]
             },
             {
@@ -331419,9 +331301,7 @@
         "ingredientes": [
             {
                 "original": "75gr pescado(s) (pescada, merluza, congrio)",
-                "normalizado": [
-                    "pescado"
-                ]
+                "normalizado": []
             },
             {
                 "original": "0.50 kg papa(s) ",
@@ -341348,8 +341228,7 @@
             {
                 "original": "25gr papa(s) cocidas y aplastadas",
                 "normalizado": [
-                    "papa",
-                    "aplastadas"
+                    "papa"
                 ]
             },
             {
@@ -342233,7 +342112,7 @@
                 "original": "lechuga(s) y huevo duro para adornar",
                 "normalizado": [
                     "lechuga",
-                    "huevo para adornar"
+                    "huevo"
                 ]
             }
         ],
@@ -343793,7 +343672,7 @@
             {
                 "original": "1.00 sobre(s) base para guisar pollo",
                 "normalizado": [
-                    "base para guisar pollo"
+                    "base"
                 ]
             },
             {
@@ -343874,7 +343753,7 @@
                 "original": "3.00 diente(s) ajo(s) y zanahoria para mechar",
                 "normalizado": [
                     "ajo",
-                    "zanahoria para mechar"
+                    "zanahoria"
                 ]
             },
             {
@@ -343953,8 +343832,7 @@
             {
                 "original": "1.00 zanahoria(s) pelada y rebanada",
                 "normalizado": [
-                    "zanahoria",
-                    "rebanada"
+                    "zanahoria"
                 ]
             },
             {
@@ -344994,7 +344872,7 @@
             {
                 "original": "1.00 sobre(s) base para guisar carne",
                 "normalizado": [
-                    "base para guisar carne"
+                    "base"
                 ]
             },
             {
@@ -345147,7 +345025,7 @@
             {
                 "original": "1.00 sobre(s) base para apanar carne",
                 "normalizado": [
-                    "base para apanar carne"
+                    "base"
                 ]
             },
             {
@@ -345208,7 +345086,7 @@
             {
                 "original": "1.00 sobre(s) base para guisar pollo",
                 "normalizado": [
-                    "base para guisar pollo"
+                    "base"
                 ]
             },
             {
@@ -345658,8 +345536,7 @@
             {
                 "original": "0.50 kg tapapecho cortado en trozos largos y delgados",
                 "normalizado": [
-                    "tapapecho en largos",
-                    "delgados"
+                    "tapapecho en largos"
                 ]
             },
             {
@@ -346325,7 +346202,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             },
             {
@@ -346647,9 +346524,7 @@
             {
                 "original": "10gr champiñones frescos, lavados y rebanados",
                 "normalizado": [
-                    "champinones",
-                    "lavados",
-                    "rebanados"
+                    "champinones"
                 ]
             },
             {
@@ -346674,7 +346549,6 @@
                 "original": "6.00 fondos de alcachofa cocidos, rebanados y salteados en mantequilla",
                 "normalizado": [
                     "fondos de alcachofa",
-                    "rebanados",
                     "salteados en mantequilla"
                 ]
             },
@@ -346735,8 +346609,7 @@
             {
                 "original": "3.00 tomate(s) chicos, pelados y rebanados",
                 "normalizado": [
-                    "tomate chicos",
-                    "rebanados"
+                    "tomate chicos"
                 ]
             },
             {
@@ -347234,7 +347107,7 @@
             {
                 "original": "1.00 sobre(s) base para guisar carne",
                 "normalizado": [
-                    "base para guisar carne"
+                    "base"
                 ]
             },
             {
@@ -347556,8 +347429,7 @@
             {
                 "original": "2.00 locos cocidos y rebanados",
                 "normalizado": [
-                    "locos",
-                    "rebanados"
+                    "locos"
                 ]
             },
             {
@@ -348185,7 +348057,7 @@
                 "original": "miel de palma o abejas para  bañar",
                 "normalizado": [
                     "miel de palma",
-                    "abejas para banar"
+                    "miel de abejas"
                 ]
             }
         ],
@@ -348290,7 +348162,7 @@
             {
                 "original": "salsa de caramelo para bañar",
                 "normalizado": [
-                    "salsa de caramelo para banar"
+                    "salsa de caramelo"
                 ]
             }
         ],
@@ -349093,7 +348965,7 @@
             {
                 "original": "masa para los panqueques",
                 "normalizado": [
-                    "masa para los panqueques"
+                    "masa"
                 ]
             },
             {
@@ -350739,7 +350611,7 @@
                 "normalizado": [
                     "mermelada de damasco",
                     "crema pastelera",
-                    "manjar para rellenar"
+                    "crema manjar"
                 ]
             },
             {
@@ -351460,7 +351332,7 @@
             {
                 "original": "0.25 kg crema fresca para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             },
             {
@@ -351884,7 +351756,7 @@
             {
                 "original": "perejil picado fino para espolvorear",
                 "normalizado": [
-                    "perejil para espolvorear"
+                    "perejil"
                 ]
             },
             {
@@ -352048,7 +351920,7 @@
             {
                 "original": "azúcar flor para espolvorear",
                 "normalizado": [
-                    "azucar flor para espolvorear"
+                    "azucar flor"
                 ]
             },
             {
@@ -352279,7 +352151,7 @@
             {
                 "original": "pitilla para amarrar",
                 "normalizado": [
-                    "pitilla para amarrar"
+                    "pitilla"
                 ]
             }
         ],
@@ -353113,7 +352985,7 @@
                 "original": "nueces picadas y crema para adornar",
                 "normalizado": [
                     "nueces",
-                    "crema para adornar"
+                    "crema"
                 ]
             }
         ],
@@ -353322,8 +353194,7 @@
             {
                 "original": "4.00 taza(s) berros en ramitas, bien lavados",
                 "normalizado": [
-                    "berros",
-                    "lavados"
+                    "berros"
                 ]
             },
             {
@@ -353486,8 +353357,7 @@
             {
                 "original": "2.00 taza(s) frambuesa(s) congeladas, descongeladas",
                 "normalizado": [
-                    "frambuesa congeladas",
-                    "descongeladas"
+                    "frambuesa congeladas"
                 ]
             },
             {
@@ -353705,7 +353575,7 @@
             {
                 "original": "perejil para espolvorear",
                 "normalizado": [
-                    "perejil para espolvorear"
+                    "perejil"
                 ]
             },
             {
@@ -354068,9 +353938,7 @@
             },
             {
                 "original": "ensalada (s) a gusto para acompañar",
-                "normalizado": [
-                    "ensalada"
-                ]
+                "normalizado": []
             }
         ],
         "preparacion": [
@@ -354402,7 +354270,7 @@
             {
                 "original": "caramelo (s) líquido para el molde",
                 "normalizado": [
-                    "caramelo liquido para el molde"
+                    "caramelo liquido"
                 ]
             },
             {
@@ -354433,7 +354301,7 @@
             {
                 "original": "60gr crema para batir",
                 "normalizado": [
-                    "crema para batir"
+                    "crema"
                 ]
             },
             {
@@ -354855,7 +354723,7 @@
             {
                 "original": "agua suficiente para hacer cocer la lengua",
                 "normalizado": [
-                    "agua suficiente para hacer cocer la lengua"
+                    "agua suficiente"
                 ]
             },
             {
@@ -355274,7 +355142,7 @@
             {
                 "original": "aceituna(s) para adornar",
                 "normalizado": [
-                    "aceituna para adornar"
+                    "aceituna"
                 ]
             }
         ],
