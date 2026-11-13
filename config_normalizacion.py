@@ -11,6 +11,10 @@ PHRASES_CONTEXTO = [
     "al gusto", "a gusto", "al final", "se cocina aparte", "y se sirve en bol", "hirviendo",
     "opcional", "para la salsa", "para freir", "para decorar", "para el caramelo",
     "para pintar", "para la pasta", "para acompanar", "para servir",
+<<<<<<< Updated upstream:config_normalizacion.py
+=======
+    "un poco de", "un poco", "poco de", "poco",
+>>>>>>> Stashed changes:Norm_App/config_normalizacion.py
     "en cuadraditos finos", "en cuadraditos", "en cubitos", "en cubos", "en rodajas", 
     "en juliana", "en tiras", "en trozos", "en cuartos", "en mitades", "en rebanadas",
     "en dados", "en laminas", "en bastones", "en pluma", "en gajos", "en lonjas", "en pedazos",
@@ -95,6 +99,7 @@ NOMBRES_COMPUESTOS = [
     "pan de molde blanco",
     "pan de molde integral",
     "pan de molde",
+<<<<<<< Updated upstream:config_normalizacion.py
     "carne molida"
 ]
 
@@ -104,3 +109,122 @@ PALABRAS_SOSPECHOSAS = [
     "en", "de", "para", "con", "o", "y", "cada", "uno", "sin", "a", "al", "las", "los", "el", "la",
     "bien", "muy"
 ]
+=======
+    "carne molida",
+    # Compuestos protegidos con excepciones (sin / no / without)
+    "sin lactosa",
+    "sin gluten",
+    "sin sal",
+    "sin azucar",
+    "without salt",
+    "without gluten",
+    "without sugar",
+    "gluten free",
+    "all-purpose flour",
+    "baking powder",
+    "baking soda",
+    "olive oil",
+    "black pepper",
+    "brown sugar",
+    "sour cream",
+    "cream cheese"
+]
+
+# =====================================================================
+# STOPWORDS Y CONECTORES POR IDIOMA
+# =====================================================================
+
+# Stopwords en español (artículos, preposiciones y conectores gramaticales de unión)
+STOPWORDS_ES = [
+    "el", "la", "los", "las", "un", "una", "unos", "unas",
+    "de", "del", "al", "a", "para", "en", "con", "por"
+]
+
+# Stopwords en inglés (articles, prepositions, connecting words)
+STOPWORDS_EN = [
+    "the", "a", "an", "some",
+    "of", "for", "in", "with", "by", "to", "at"
+]
+
+# Conectores residuales que suelen quedar expuestos en los extremos
+CONECTORES_ES = ["de", "del", "al", "a", "en", "con", "para", "por", "y", "e", "o", "u"]
+CONECTORES_EN = ["of", "in", "with", "for", "by", "to", "at", "and", "or"]
+
+# Conectores a eliminar genéricos (para compatibilidad)
+CONECTORES_ELIMINAR = ["de", "en", "con", "para"]
+
+# EXCEPCIONES: Palabras que NUNCA deben tratarse como stopwords ni eliminarse
+# porque alteran radicalmente el significado o la restricción de la receta
+EXCEPCIONES_STOPWORDS_ES = {"sin", "no"}
+EXCEPCIONES_STOPWORDS_EN = {"without", "not", "no"}
+
+# Configuración en inglés para soporte multilingüe
+PHRASES_CONTEXTO_EN = [
+    "to taste", "for garnish", "for frying", "for cooking", "for baking", "for serving",
+    "for decoration", "for dipping", "for dressing", "optional", "divided", "at room temperature", 
+    "chilled", "melted", "softened", "drained", "rinsed",
+    "without skin", "without seeds", "without bones", "without baking powder",
+    "skinless", "boneless", "seedless"
+]
+
+PALABRAS_NUMERO_EN = [
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "half", "quarter", "third"
+]
+
+UNIDADES_EN = [
+    "cup", "cups", "tbsp", "tablespoon", "tablespoons", "tsp", "teaspoon", "teaspoons", 
+    "oz", "ounce", "ounces", "lb", "lbs", "pound", "pounds", "clove", "cloves", 
+    "pinch", "pinches", "can", "cans", "package", "packages", "pkg", "pkgs", 
+    "slice", "slices", "bunch", "bunches", "head", "heads", "stalk", "stalks", 
+    "bottle", "bottles", "jar", "jars", "bag", "bags", "dash", "dashes"
+]
+
+ADJETIVOS_PREPARACION_EN = [
+    "thinly sliced", "finely chopped", "coarsely chopped", "thinly cut",
+    "chopped", "minced", "sliced", "diced", "peeled", "seeded", "pitted", 
+    "halved", "quartered", "crushed", "grated", "shredded", "cooked", "raw", 
+    "fresh", "frozen", "dry", "dried", "large", "medium", "small", "thin", 
+    "thick", "warm", "cold", "hot", "finely", "coarsely", "thinly"
+]
+
+PALABRAS_SOSPECHOSAS = [
+    "en", "de", "para", "con", "o", "y", "cada", "uno", "a", "al", "las", "los", "el", "la",
+    "bien", "muy"
+]
+
+PALABRAS_SOSPECHOSAS_EN = [
+    "in", "of", "for", "with", "or", "and", "each", "one", "a", "the", "an", "at", "by", "to",
+    "well", "very"
+]
+
+def obtener_stopwords(idioma: str = 'es') -> list:
+    """Devuelve la lista de stopwords según el idioma ('es' o 'en')."""
+    return STOPWORDS_EN if (idioma or '').lower() == 'en' else STOPWORDS_ES
+
+def obtener_conectores(idioma: str = 'es') -> list:
+    """Devuelve la lista de conectores según el idioma ('es' o 'en')."""
+    return CONECTORES_EN if (idioma or '').lower() == 'en' else CONECTORES_ES
+
+def obtener_excepciones_stopwords(idioma: str = 'es') -> set:
+    """Devuelve el conjunto de palabras protegidas que no deben eliminarse como stopwords."""
+    return EXCEPCIONES_STOPWORDS_EN if (idioma or '').lower() == 'en' else EXCEPCIONES_STOPWORDS_ES
+
+def obtener_phrases_contexto(idioma: str = 'es') -> list:
+    """Devuelve frases de contexto según el idioma."""
+    if (idioma or '').lower() == 'en':
+        return PHRASES_CONTEXTO_EN
+    return PHRASES_CONTEXTO
+
+def obtener_adjetivos(idioma: str = 'es') -> list:
+    """Devuelve adjetivos de preparación según el idioma."""
+    if (idioma or '').lower() == 'en':
+        return ADJETIVOS_PREPARACION_EN
+    return ADJETIVOS_PREPARACION
+
+def obtener_unidades(idioma: str = 'es') -> list:
+    """Devuelve unidades de medida según el idioma."""
+    if (idioma or '').lower() == 'en':
+        return UNIDADES + UNIDADES_EN
+    return UNIDADES
+>>>>>>> Stashed changes:Norm_App/config_normalizacion.py

@@ -61,4 +61,49 @@ def validar_resultados(resultados_generados: list) -> list:
                     "normalizado": n
                 })
                 
+<<<<<<< Updated upstream:validacion_normalizacion.py
     return sospechosos
+=======
+    return sospechosos
+
+CAMPOS_OBLIGATORIOS = [
+    "ID_receta", "nombre", "descripcion", "porciones", "tiempo_receta", 
+    "dificultad", "ingredientes", "preparacion"
+]
+
+def validar_estructura_receta(receta: dict) -> tuple:
+    """
+    Paso 10 del flujo de trabajo:
+    Valida la estructura formal de una receta para garantizar que cumple
+    estrictamente con el contrato JSON esperado.
+    Retorna (es_valida: bool, errores: list).
+    """
+    errores = []
+    if not isinstance(receta, dict):
+        return False, ["La receta no es un diccionario."]
+        
+    for campo in CAMPOS_OBLIGATORIOS:
+        if campo not in receta:
+            errores.append(f"Falta campo obligatorio '{campo}'.")
+            
+    # Validar estructura de ingredientes
+    ingredientes = receta.get("ingredientes")
+    if not isinstance(ingredientes, list):
+        errores.append("El campo 'ingredientes' debe ser una lista.")
+    else:
+        for idx, ing in enumerate(ingredientes):
+            if not isinstance(ing, dict):
+                errores.append(f"Ingrediente #{idx} no es un diccionario.")
+                continue
+            if "original" not in ing or not isinstance(ing["original"], str):
+                errores.append(f"Ingrediente #{idx} no tiene campo 'original' de tipo string.")
+            if "normalizado" not in ing or not isinstance(ing["normalizado"], list):
+                errores.append(f"Ingrediente #{idx} no tiene campo 'normalizado' de tipo lista.")
+                
+    # Validar preparación
+    preparacion = receta.get("preparacion")
+    if preparacion is not None and not isinstance(preparacion, list):
+        errores.append("El campo 'preparacion' debe ser una lista.")
+        
+    return len(errores) == 0, errores
+>>>>>>> Stashed changes:Norm_App/validacion_normalizacion.py

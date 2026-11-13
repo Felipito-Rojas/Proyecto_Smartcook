@@ -9,7 +9,12 @@
             {
                 "original": "600 g de posta negra picada a cuchillo o molida gruesa",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "posta negra a cuchillo"
+=======
+                    "posta negra a cuchillo",
+                    "posta negra"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -61,7 +66,11 @@
                 "original": "150 g de manteca de cerdo o margarina fría",
                 "normalizado": [
                     "manteca de cerdo",
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "manteca de margarina"
+=======
+                    "manteca margarina"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -85,7 +94,11 @@
             {
                 "original": "2 yemas de huevo para la masa",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "yemas de huevo para la masa"
+=======
+                    "yemas de huevo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -109,7 +122,11 @@
             {
                 "original": "1 huevo batido con 1 cucharada de leche para pincelar",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "huevo con de leche para pincelar"
+=======
+                    "huevo con de leche"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             }
         ],
@@ -127,6 +144,10 @@
             "11. Hornea a 220 °C por 18-22 min hasta dorado profundo, rotando bandeja.",
             "12. Reposa 3-5 min sobre rejilla y sirve con pebre."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 1
     },
     {
@@ -145,15 +166,23 @@
             {
                 "original": "600 g de posta negra molida gruesa o picada a cuchillo",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "posta negra",
                     "a cuchillo"
+=======
+                    "posta negra o a cuchillo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
                 "original": "2 presas de pollo cocidas y deshilachadas (opcional)",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "pollo",
                     "deshilachadas"
+=======
+                    "pollo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -203,7 +232,11 @@
             {
                 "original": "6 huevos crudos para el \"pichón\" (opcional)",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "huevos para el pichon"
+=======
+                    "huevos"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -228,7 +261,11 @@
             {
                 "original": "3 cucharadas de Azúcar De Reyes para gratinar",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "azucar para gratinar"
+=======
+                    "azucar"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -251,6 +288,10 @@
             "9. Hornea 220 °C por 12-15 min hasta dorado intenso.",
             "10. Reposa 5 min y sirve hirviendo en la misma paila con ensalada chilena."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 2
     },
     {
@@ -263,7 +304,11 @@
             {
                 "original": "6 presas de pollo con piel (trutro, encuentro, pechuga partida)",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "pollo"
+=======
+                    "pollo con piel"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -345,6 +390,10 @@
             "8. Apaga, sazona con sal y pimienta al final. Rectifica.",
             "9. Sirve en plato hondo: presa, papa, zapallo, choclo, porotos verdes + caldo. Cilantro encima. Arroz en bol aparte."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 3
     },
     {
@@ -411,7 +460,11 @@
             {
                 "original": "1 cucharada de mantequilla para el molde",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "mantequilla para el molde"
+=======
+                    "mantequilla"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             }
         ],
@@ -425,6 +478,10 @@
             "7. Hornear a 180 °C por 45-50 minutos hasta que esté firme y dorado. Dejar enfriar 15 minutos.",
             "8. Desmoldar invirtiendo sobre un plato. El caramelo se derramará como salsa y los duraznos quedarán como decoración arriba. Servir tibio o frío."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 4
     },
     {
@@ -529,6 +586,10 @@
             "7. Hornear a 170 °C por 45-50 minutos. Cubrir con papel aluminio si se dora muy rápido.",
             "8. Al sacar, pincelar con el ron reservado mientras está tibio. Dejar enfriar. Espolvorear con azúcar flor antes de servir."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 5
     },
     {
@@ -585,6 +646,10 @@
             "6. Colocar en una bandeja enharinada, cubrir y dejar reposar 15 minutos más.",
             "7. Cocinar en una sartén de hierro a fuego medio-bajo, 7-8 minutos por lado, o en el horno a 200 °C por 18-20 minutos hasta que estén dorados."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 6
     },
     {
@@ -622,7 +687,11 @@
             {
                 "original": "1 huevo para pincelar",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "huevo para pincelar"
+=======
+                    "huevo"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -648,6 +717,10 @@
             "6. Disponer las empanadas en una bandeja con papel manteca. Pincelar con huevo batido para lograr un dorado parejo.",
             "7. Hornear a 200 °C por 20-25 minutos hasta que estén doradas y el queso se derrita por dentro. Servir calientes."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 7
     },
     {
@@ -735,6 +808,10 @@
             "5. Agregar el cilantro y perejil picado. Dejar reposar en el refrigerador al menos 15 minutos antes de servir.",
             "6. Servir fría como plato principal liviano o como acompañamiento. Se conserva bien en el refrigerador por 2 días."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 8
     },
     {
@@ -820,6 +897,10 @@
             "5. Una vez listo el arroz, soltar con un tenedor y mezclar con el sofrito de atún y verduras.",
             "6. Agregar el jugo de limón y el cilantro picado. Rectificar sal y pimienta. Servir caliente, y si quieres al estilo chileno clásico, con rodajas de huevo duro encima."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 9
     },
     {
@@ -874,6 +955,10 @@
             "4. En la misma sartén freír los huevos, salar y dejar la yema jugosa.",
             "5. Servir en plato: una montaña de arroz en el centro, huevo frito encima y plátano dorado al lado. Pimienta recién molida."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 10
     },
     {
@@ -961,6 +1046,10 @@
             "6. Las lentejas están listas cuando estén tiernas pero no deshechas. Sazonar con sal y pimienta. Retirar el laurel.",
             "7. Servir calientes, idealmente con un huevo frito encima y ensalada chilena de tomate y cebolla."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 11
     },
     {
@@ -1054,6 +1143,10 @@
             "5. Agregar los Fideos Spaghetti De Reyes partidos directamente al caldo. Cocinar destapado 10-12 minutos hasta que los fideos estén al dente y el caldo haya espesado.",
             "6. Sazonar con sal y pimienta. Retirar el laurel. Debe quedar caldoso pero espeso. Servir bien caliente con un buen pebre al lado."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 12
     },
     {
@@ -1111,7 +1204,11 @@
             {
                 "original": "Tiras de panca (de las propias hojas) para atar",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "tiras de panca para atar"
+=======
+                    "tiras de panca"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -1131,6 +1228,10 @@
             "7. Tapa, hervor 35-45 min hasta que la pasta se separe limpia de la hoja.",
             "8. Sirve caliente con ensalada chilena. Cada comensal abre la suya en el plato."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 13
     },
     {
@@ -1159,7 +1260,11 @@
             {
                 "original": "30 ml aceite vegetal para tostar las cabezas",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "aceite vegetal para tostar las cabezas"
+=======
+                    "aceite vegetal"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -1177,7 +1282,11 @@
             {
                 "original": "300 ml de leche entera para remojar la miga",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "leche para remojar la miga"
+=======
+                    "leche"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             },
             {
@@ -1227,7 +1336,11 @@
                 "original": "320 g de queso mantecoso o chanco rallado grueso (80 g por paila)",
                 "normalizado": [
                     "queso mantecoso",
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "queso chanco"
+=======
+                    "chanco"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             }
         ],
@@ -1242,6 +1355,10 @@
             "8. Reparte en pailas de greda precalentadas, cubre con 80 g de queso por paila y gratina a 230 °C 5-7 min.",
             "9. Sirve INMEDIATAMENTE con pan tostado."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 14
     },
     {
@@ -1292,7 +1409,11 @@
             {
                 "original": "1 L de agua tibia para enjuagar el mote",
                 "normalizado": [
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
                     "agua para enjuagar el mote"
+=======
+                    "agua"
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
                 ]
             }
         ],
@@ -1306,6 +1427,10 @@
             "7. Deja enfriar completo y refrigera 4 h mínimo (idealmente 24 h).",
             "8. Sirve en vaso alto: mote + 1-2 huesillos + almíbar bien frío. Sin hielo."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 15
     },
     {
@@ -1371,6 +1496,10 @@
             "6. Escurre sobre rejilla. Sirve calientes con pebre o palta, o pasadas en almíbar de chancaca.",
             "7. Para almíbar: reduce chancaca con agua, cáscara de naranja, canela y clavos 25-30 min a punto hilo. Sumerge las sopaipillas 30 seg por lado."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 16
     },
     {
@@ -1464,6 +1593,10 @@
             "5. Freír los huevos aparte en Aceite De Reyes, dejando la yema blanda.",
             "6. Servir cada porción con un huevo frito encima y cilantro picado. La yema al romperse baña el charquicán."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 17
     },
     {
@@ -1543,6 +1676,10 @@
             "5. Incorporar el choclo desgranado y cocinar 15 minutos más. El choclo aporta dulzor y cremosidad.",
             "6. Sazonar con sal y pimienta. Apagar el fuego y agregar las hojas de albahaca fresca. Tapar y dejar reposar 5 minutos antes de servir."
         ],
+<<<<<<< Updated upstream:recetas_normalizadas/dereyes_recetas_Normalizada.json
+=======
+        "idioma": "es",
+>>>>>>> Stashed changes:Norm_App/recetas_normalizadas/dereyes_recetas_Normalizada.json
         "ID_receta": 18
     }
 ]
