@@ -17,6 +17,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -106,6 +107,7 @@ public class ApiHandler implements HttpHandler {
             resp.put("token", token);
             resp.put("username", user.getUsername());
             resp.put("email", user.getEmail());
+            resp.put("role", user.getRole());
             resp.put("message", "¡Bienvenido a tu cocina en SmartcookIA!");
             sendJson(exchange, 201, JsonUtil.toJson(resp));
 
@@ -127,6 +129,7 @@ public class ApiHandler implements HttpHandler {
             resp.put("token", token);
             resp.put("username", user.getUsername());
             resp.put("email", user.getEmail());
+            resp.put("role", user.getRole());
             resp.put("savedExistingIngredients", user.getSavedExistingIngredients());
             resp.put("savedPotentialIngredients", user.getSavedPotentialIngredients());
             sendJson(exchange, 200, JsonUtil.toJson(resp));
@@ -141,6 +144,7 @@ public class ApiHandler implements HttpHandler {
             Map<String, Object> resp = new HashMap<>();
             resp.put("username", user.getUsername());
             resp.put("email", user.getEmail());
+            resp.put("role", user.getRole());
             resp.put("savedExistingIngredients", user.getSavedExistingIngredients());
             resp.put("savedPotentialIngredients", user.getSavedPotentialIngredients());
             sendJson(exchange, 200, JsonUtil.toJson(resp));
@@ -159,12 +163,15 @@ public class ApiHandler implements HttpHandler {
             @SuppressWarnings("unchecked")
             List<String> potential = (List<String>) req.get("potentialIngredients");
 
-            if (existing != null) user.setSavedExistingIngredients(existing);
+            if (existing != null) {
+                user.setSavedExistingIngredients(existing);
+                authService.saveUserPantry(user, existing);
+            }
             if (potential != null) user.setSavedPotentialIngredients(potential);
 
             Map<String, Object> resp = new HashMap<>();
             resp.put("success", true);
-            resp.put("message", "Despensa guardada correctamente");
+            resp.put("message", "Despensa guardada y sincronizada correctamente en base de datos");
             sendJson(exchange, 200, JsonUtil.toJson(resp));
         } else {
             sendError(exchange, 405, "Método no permitido");
@@ -461,6 +468,10 @@ public class ApiHandler implements HttpHandler {
     private void sendJson(HttpExchange exchange, int statusCode, String jsonResponse) throws IOException {
         byte[] bytes = jsonResponse.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+        exchange.getResponseHeaders().set("X-Frame-Options", "SAMEORIGIN");
+        exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
+        exchange.getResponseHeaders().set("X-XSS-Protection", "1; mode=block");
         exchange.sendResponseHeaders(statusCode, bytes.length);
         try (OutputStream os = exchange.getResponseBody()) {
             os.write(bytes);
@@ -486,15 +497,62 @@ public class ApiHandler implements HttpHandler {
     // ENDPOINTS DE BASE DE DATOS POSTGRESQL (DOCKER / LOCAL)
     // =========================================================================
 
+    private boolean requireAdmin(HttpExchange exchange) throws IOException {
+        String token = extractToken(exchange);
+        User user = authService.getUserByToken(token);
+        if (user == null) {
+            sendError(exchange, 401, "No autenticado: se requiere sesión activa de Administrador");
+            return false;
+        }
+        if (!user.isAdmin()) {
+            sendError(exchange, 403, "Acceso denegado: esta operación requiere rol Administrador (ADMIN)");
+            return false;
+        }
+        return true;
+    }
+
     private void handleDatabase(HttpExchange exchange, String path, String method) throws IOException {
         DatabaseService db = DatabaseService.getInstance();
         if ((path.equals("/api/db/status") || path.equals("/api/db")) && "GET".equalsIgnoreCase(method)) {
             sendJson(exchange, 200, JsonUtil.toJson(db.getStatus()));
         } else if (path.equals("/api/db/recipes") && "GET".equalsIgnoreCase(method)) {
+            if (!requireAdmin(exchange)) return;
             Map<String, Object> resp = new HashMap<>();
             resp.put("success", true);
             resp.put("recipes", db.getRecipes("all", null, null, null, null, 10, 0));
             sendJson(exchange, 200, JsonUtil.toJson(resp));
+        } else if (path.equals("/api/db/schema") && "GET".equalsIgnoreCase(method)) {
+            if (!requireAdmin(exchange)) return;
+            sendJson(exchange, 200, JsonUtil.toJson(db.getRelationalSchema()));
+        } else if (path.equals("/api/db/table-data") && "GET".equalsIgnoreCase(method)) {
+            if (!requireAdmin(exchange)) return;
+            String query = exchange.getRequestURI().getQuery();
+            String table = "recipe";
+            int page = 1;
+            int limit = 25;
+            String search = null;
+
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    String[] kv = param.split("=", 2);
+                    if (kv.length == 2) {
+                        String key = kv[0].toLowerCase();
+                        String val = URLDecoder.decode(kv[1], StandardCharsets.UTF_8);
+                        if (key.equals("table")) {
+                            table = val;
+                        } else if (key.equals("page")) {
+                            try { page = Integer.parseInt(val); } catch (Exception ignored) {}
+                        } else if (key.equals("limit")) {
+                            try { limit = Integer.parseInt(val); } catch (Exception ignored) {}
+                        } else if (key.equals("search")) {
+                            search = val;
+                        }
+                    }
+                }
+            }
+
+            Map<String, Object> data = db.getTableData(table, page, limit, search);
+            sendJson(exchange, 200, JsonUtil.toJson(data));
         } else {
             sendError(exchange, 404, "Endpoint de base de datos no encontrado: " + path);
         }
@@ -549,5 +607,4 @@ public class ApiHandler implements HttpHandler {
 
         sendError(exchange, 404, "Endpoint de IA no encontrado: " + path);
     }
-
 }

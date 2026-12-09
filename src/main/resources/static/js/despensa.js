@@ -34,6 +34,14 @@ const DespensaModule = {
 
   loadSessionPantry() {
     try {
+      // 1. Si hay usuario autenticado con despensa en PostgreSQL
+      if (typeof AuthModule !== 'undefined' && AuthModule.currentUser && Array.isArray(AuthModule.currentUser.savedExistingIngredients) && AuthModule.currentUser.savedExistingIngredients.length > 0) {
+        this.state.sessionIngredients = [...AuthModule.currentUser.savedExistingIngredients];
+        this.saveSessionPantry(true);
+        return;
+      }
+
+      // 2. Fallback a sesión local
       const sessionData = sessionStorage.getItem('smartcook_pantry_ingredients') || 
                           localStorage.getItem('smartcook_pantry_ingredients');
       if (sessionData) {
@@ -48,11 +56,27 @@ const DespensaModule = {
     }
   },
 
-  saveSessionPantry() {
+  saveSessionPantry(skipSync = false) {
     try {
       const dataStr = JSON.stringify(this.state.sessionIngredients);
       sessionStorage.setItem('smartcook_pantry_ingredients', dataStr);
       localStorage.setItem('smartcook_pantry_ingredients', dataStr);
+      localStorage.setItem('smartcook_existing', dataStr);
+
+      // Sincronización persistente en base de datos PostgreSQL si el usuario ha iniciado sesión
+      if (!skipSync && typeof AuthModule !== 'undefined' && AuthModule.token) {
+        fetch('/api/auth/save-inventory', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AuthModule.token}`
+          },
+          body: JSON.stringify({
+            existingIngredients: this.state.sessionIngredients,
+            potentialIngredients: []
+          })
+        }).catch(() => {});
+      }
     } catch(e) {
       console.warn('Error al guardar en sesión:', e);
     }
@@ -166,6 +190,124 @@ const DespensaModule = {
         this.renderCatalog();
       });
     }
+
+    // 6. Modal y Compartir Ingredientes (WhatsApp, Correo y Portapapeles)
+    const shareBtn = document.getElementById('btn-share-pantry');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => this.openShareModal());
+    }
+
+    const closeShareBtn = document.getElementById('btn-close-share-modal');
+    if (closeShareBtn) {
+      closeShareBtn.addEventListener('click', () => this.closeShareModal());
+    }
+
+    const modalBackdrop = document.getElementById('modal-share-pantry');
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) this.closeShareModal();
+      });
+    }
+
+    const whatsappBtn = document.getElementById('btn-share-whatsapp');
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener('click', () => this.shareViaWhatsApp());
+    }
+
+    const emailBtn = document.getElementById('btn-share-email');
+    if (emailBtn) {
+      emailBtn.addEventListener('click', () => this.shareViaEmail());
+    }
+
+    const copyBtn = document.getElementById('btn-share-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => this.copyShareList());
+    }
+  },
+
+  openShareModal() {
+    const modal = document.getElementById('modal-share-pantry');
+    if (!modal) return;
+
+    if (this.state.sessionIngredients.length === 0) {
+      alert('Aún no has seleccionado ningún ingrediente en tu despensa.');
+      return;
+    }
+
+    const countElem = document.getElementById('share-modal-count');
+    if (countElem) {
+      countElem.textContent = `Ingredientes Activos (${this.state.sessionIngredients.length})`;
+    }
+
+    const previewElem = document.getElementById('share-modal-preview');
+    if (previewElem) {
+      previewElem.innerHTML = this.state.sessionIngredients
+        .map(ing => `<div style="padding: 0.2rem 0; display: flex; align-items: center; gap: 0.4rem;">
+          <span style="color: #A83827; font-weight: 700;">•</span> <span>${this.escapeHtml(ing)}</span>
+        </div>`)
+        .join('');
+    }
+
+    const copyBtn = document.getElementById('btn-share-copy');
+    if (copyBtn) {
+      copyBtn.textContent = '📋 Copiar lista al portapapeles';
+    }
+
+    modal.style.display = 'flex';
+  },
+
+  closeShareModal() {
+    const modal = document.getElementById('modal-share-pantry');
+    if (modal) modal.style.display = 'none';
+  },
+
+  formatShareListText() {
+    const list = this.state.sessionIngredients;
+    const header = `🍳 *SmartCook IA - Mis Ingredientes Seleccionados*\nTotal insumos activos: ${list.length}\n\n`;
+    const items = list.map(item => `• ${item}`).join('\n');
+    const footer = `\n\n📋 Mi Despensa de Familiarización — SmartCook IA`;
+    return header + items + footer;
+  },
+
+  shareViaWhatsApp() {
+    const text = this.formatShareListText();
+    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  },
+
+  shareViaEmail() {
+    const list = this.state.sessionIngredients;
+    const subject = `Mis Ingredientes Seleccionados - SmartCook IA`;
+    const body = `Hola,\n\nTe comparto mi lista de ingredientes activos de familiarización desde SmartCook IA (${list.length} insumos):\n\n` +
+                 list.map(i => `- ${i}`).join('\n') +
+                 `\n\nGenerado por SmartCook IA - Plataforma Gastronómica Inteligente.`;
+    window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  },
+
+  copyShareList() {
+    const text = this.formatShareListText();
+    navigator.clipboard.writeText(text).then(() => {
+      const copyBtn = document.getElementById('btn-share-copy');
+      if (copyBtn) {
+        copyBtn.textContent = '¡Copiado al portapapeles! ✓';
+        setTimeout(() => {
+          if (copyBtn) copyBtn.textContent = '📋 Copiar lista al portapapeles';
+        }, 2500);
+      }
+    }).catch(err => {
+      console.warn('Error al copiar:', err);
+    });
+  },
+
+  escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag] || tag));
   },
 
   hasIngredient(name) {

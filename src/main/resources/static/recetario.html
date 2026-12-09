@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartcookIA — Gran Recetario de tu Despensa</title>
-  <meta name="description" content="Libro de cocina interactivo con recetas en español calculadas a partir de los ingredientes de tu despensa.">
-  
+  <meta name="description"
+    content="Libro de cocina interactivo con recetas en español calculadas a partir de los ingredientes de tu despensa.">
+
   <!-- Tipografía Editorial: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
-  
+
   <!-- Hoja de Estilos -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="page-recetario-book">
 
   <!-- ========================================================================
@@ -41,14 +44,58 @@
         <a href="despensa.html" class="nav-item active">
           MI DESPENSA <span class="nav-pill-ia">IA</span>
         </a>
-        <a href="login.html" class="nav-item">MI CUENTA</a>
+        <a href="database.html" class="nav-item nav-admin-only" style="display: none;">
+          DATA BASE <span class="nav-pill-admin">ADMIN</span>
+        </a>
       </nav>
 
       <div class="header-actions">
-        <div id="user-profile-widget" class="user-profile-widget" style="display: none;">
-          <div class="user-avatar-initial" id="user-avatar-text">C</div>
-          <span class="user-display-name" id="user-display-name">chef_demo</span>
-          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">Salir</button>
+        <!-- Widget de Usuario Logueado con Menú Desplegable Flotante -->
+        <div id="user-profile-widget" class="user-profile-dropdown-wrap" style="display: none;">
+          <button id="user-avatar-btn" class="user-avatar-btn" type="button" aria-haspopup="true" aria-expanded="false"
+            title="Mi Cuenta y Sesión">
+            <span class="user-avatar-initial" id="user-avatar-text">U</span>
+            <span class="user-avatar-status-dot"></span>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" style="display: none;">
+            <div class="user-dropdown-header">
+              <div class="user-dropdown-avatar" id="dropdown-user-avatar">U</div>
+              <div class="user-dropdown-info">
+                <strong class="user-dropdown-name" id="dropdown-user-name">Usuario</strong>
+                <span class="user-dropdown-role" id="dropdown-user-role">Chef Gourmet</span>
+                <span class="user-dropdown-email" id="dropdown-user-email">sesion@smartcookia.com</span>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-links">
+              <a href="login.html" class="user-dropdown-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Mi Perfil &amp; Credenciales</span>
+              </a>
+              <a href="despensa.html" class="user-dropdown-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Mi Despensa Guardada</span>
+              </a>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-footer">
+              <button class="btn-dropdown-logout" id="btn-logout" type="button">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Cerrar sesión</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <a href="login.html" class="btn-nav-login" id="btn-open-auth" title="Iniciar sesión">
@@ -79,28 +126,37 @@
       </p>
 
       <!-- Barra de Resumen de Ingredientes de la Sesión -->
-      <div style="background: #FFFFFF; border: 1.5px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.85rem 1.25rem; margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 4px 15px rgba(58,41,35,0.04);">
+      <div
+        style="background: #FFFFFF; border: 1.5px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.85rem 1.25rem; margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 4px 15px rgba(58,41,35,0.04);">
         <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
-          <span style="font-size: 0.78rem; font-weight: 800; color: #5E4E45; text-transform: uppercase; letter-spacing: 0.05em;">Ingredientes en tu Despensa:</span>
+          <span
+            style="font-size: 0.78rem; font-weight: 800; color: #5E4E45; text-transform: uppercase; letter-spacing: 0.05em;">Ingredientes
+            en tu Despensa:</span>
           <div id="active-pantry-pills-bar" style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
             <!-- Renderizado dinámico de píldoras -->
           </div>
         </div>
-        <a href="despensa.html" class="btn-guide-action" style="padding: 0.4rem 0.95rem; font-size: 0.78rem; text-decoration: none;">
+        <a href="despensa.html" class="btn-guide-action"
+          style="padding: 0.4rem 0.95rem; font-size: 0.78rem; text-decoration: none;">
           <span>&larr; Modificar ingredientes</span>
         </a>
       </div>
 
       <!-- Filtros de Afinidad del Libro -->
-      <div class="filter-segmented-capsule" style="margin-top: 1.25rem; justify-content: center;" id="recetario-filter-capsule">
+      <div class="filter-segmented-capsule" style="margin-top: 1.25rem; justify-content: center;"
+        id="recetario-filter-capsule">
         <button class="btn-category-tab active" data-match="ALL">Todas con Coincidencias</button>
         <button class="btn-category-tab" data-match="100">100% Preparables (Listas)</button>
         <button class="btn-category-tab" data-match="ALMOST">Falta 1 Ingrediente</button>
       </div>
 
       <!-- Filtros de Dificultad (IDO): Orden de Fácil a Más Difícil por Defecto -->
-      <div class="filter-segmented-capsule" style="margin-top: 0.65rem; justify-content: center; gap: 0.4rem; flex-wrap: wrap;" id="recetario-difficulty-capsule">
-        <span style="font-size: 0.74rem; font-weight: 800; color: #5E4E45; text-transform: uppercase; align-self: center; margin-right: 0.4rem; letter-spacing: 0.05em;">Dificultad (IDO):</span>
+      <div class="filter-segmented-capsule"
+        style="margin-top: 0.65rem; justify-content: center; gap: 0.4rem; flex-wrap: wrap;"
+        id="recetario-difficulty-capsule">
+        <span
+          style="font-size: 0.74rem; font-weight: 800; color: #5E4E45; text-transform: uppercase; align-self: center; margin-right: 0.4rem; letter-spacing: 0.05em;">Dificultad
+          (IDO):</span>
         <button class="btn-category-tab active" data-difficulty="TODAS">Todas</button>
         <button class="btn-category-tab" data-difficulty="Simple">🟢 Simple (&le; 3.5)</button>
         <button class="btn-category-tab" data-difficulty="Medio">🟡 Medio (3.6 - 6.5)</button>
@@ -116,7 +172,7 @@
   <main class="recetario-book-container">
 
     <div class="recetario-book-tome" id="recetario-book-tome">
-      
+
       <!-- Encabezado Editorial del Libro -->
       <div class="book-tome-header">
         <div class="book-tome-titles">
@@ -139,7 +195,8 @@
           &larr; Hoja Anterior
         </button>
 
-        <span id="book-page-indicator" style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #5E4E45;">
+        <span id="book-page-indicator"
+          style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #5E4E45;">
           Cargando libro de recetas...
         </span>
 
@@ -210,4 +267,5 @@
   <script src="js/recetario.js"></script>
   <script src="js/chef-assistant.js" defer></script>
 </body>
+
 </html>

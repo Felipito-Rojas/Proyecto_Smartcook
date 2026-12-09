@@ -3,6 +3,14 @@ scratch/
 .DS_Store
 Thumbs.db
 target/
+bin/
+__pycache__/
+*.pyc
 
+# Secretos y configuraciones locales
 .env
 grok.key
+db_config.ini
+
+# Configuraciones locales de asistentes
+.agents/

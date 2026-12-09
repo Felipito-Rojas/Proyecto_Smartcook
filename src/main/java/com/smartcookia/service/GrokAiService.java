@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 public class GrokAiService {
 
     private static GrokAiService instance;
-    private String storedApiKey = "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";
+    private String storedApiKey = "";
     private final HttpClient httpClient;
 
     private static final String XAI_API_URL = "https://api.x.ai/v1/chat/completions";
@@ -42,8 +42,8 @@ public class GrokAiService {
         "- ¿Qué es el IDO?: Es el Índice de Dificultad Operativa, un modelo matemático multicriterio (MCDA, Triantaphyllou 2000) característico de cada receta que mide el esfuerzo técnico y logístico real.\n" +
         "- ¿Cómo se calcula el IDO?: Se ponderan 3 variables: Mise en Place / número de insumos (40%), Pasos de preparación (35%) y Tiempo total de cocción (25%). La escala va de 1.0 a 10.0 con 4 niveles: Simple (≤ 3.5), Medio (3.6 - 6.5), Alto (6.6 - 8.5) y Experto (≥ 8.6).\n" +
         "- Cocina en Español vs. Cocina Internacional:\n" +
-        "  * Cocina en Español (16.819 recetas): Platos hispanos y tradicionales de Directo al Paladar, Gourmet, Martita Serani y De Reyes, 100% integrados con el cruce de tu despensa casera.\n" +
-        "  * Cocina Internacional (47.903 recetas): Repertorio global en inglés proveniente de Allrecipes, BBC Good Food, Serious Eats y Tasty, libre de filtros de despensa para explorar técnicas del mundo.\n" +
+        "  * Cocina en Español (16.822 recetas): Platos hispanos y tradicionales de Directo al Paladar, Gourmet, Martita Serani y De Reyes, 100% integrados con el cruce de tu despensa casera.\n" +
+        "  * Cocina Internacional (47.951 recetas): Repertorio global en inglés proveniente de Allrecipes, BBC Good Food, Serious Eats y Tasty, libre de filtros de despensa para explorar técnicas del mundo.\n" +
         "- Mi Despensa Inteligente: Permite registrar los ingredientes disponibles en tu hogar y cruzarlos contra más de 16.000 insumos para hallar recetas 100% listas para cocinar (sin compras) o que les falte 1 ingrediente.\n" +
         "- Navegación: El usuario puede filtrar por dificultad IDO, tiempo de preparación, número de pasos y portales de origen.";
 

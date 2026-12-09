@@ -41,14 +41,46 @@
         <a href="despensa.html" class="nav-item active">
           MI DESPENSA <span class="nav-pill-ia">IA</span>
         </a>
-        <a href="login.html" class="nav-item">MI CUENTA</a>
+        <a href="database.html" class="nav-item nav-admin-only" style="display: none;">
+          DATA BASE <span class="nav-pill-admin">ADMIN</span>
+        </a>
       </nav>
 
       <div class="header-actions">
-        <div id="user-profile-widget" class="user-profile-widget" style="display: none;">
-          <div class="user-avatar-initial" id="user-avatar-text">C</div>
-          <span class="user-display-name" id="user-display-name">chef_demo</span>
-          <button class="btn-logout-pill" id="btn-logout" title="Cerrar sesión">Salir</button>
+        <!-- Widget de Usuario Logueado con Menú Desplegable Flotante -->
+        <div id="user-profile-widget" class="user-profile-dropdown-wrap" style="display: none;">
+          <button id="user-avatar-btn" class="user-avatar-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Mi Cuenta y Sesión">
+            <span class="user-avatar-initial" id="user-avatar-text">U</span>
+            <span class="user-avatar-status-dot"></span>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" style="display: none;">
+            <div class="user-dropdown-header">
+              <div class="user-dropdown-avatar" id="dropdown-user-avatar">U</div>
+              <div class="user-dropdown-info">
+                <strong class="user-dropdown-name" id="dropdown-user-name">Usuario</strong>
+                <span class="user-dropdown-role" id="dropdown-user-role">Chef Gourmet</span>
+                <span class="user-dropdown-email" id="dropdown-user-email">sesion@smartcookia.com</span>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-links">
+              <a href="login.html" class="user-dropdown-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Perfil &amp; Credenciales</span>
+              </a>
+              <a href="despensa.html" class="user-dropdown-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span>Mi Despensa Guardada</span>
+              </a>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-footer">
+              <button class="btn-dropdown-logout" id="btn-logout" type="button">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <span>Cerrar sesión</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <a href="login.html" class="btn-nav-login" id="btn-open-auth" title="Iniciar sesión">
@@ -117,7 +149,10 @@
           </div>
 
           <!-- Acciones de sesión -->
-          <div style="display: flex; justify-content: flex-end; margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-warm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-warm);">
+            <button class="btn-share-pantry" id="btn-share-pantry" title="Compartir mis ingredientes por WhatsApp o Correo" style="font-size: 0.78rem; font-weight: 700; color: #2C221E; background: #F4EBE1; border: 1px solid #D8C8B8; border-radius: 999px; padding: 0.35rem 0.75rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s ease;">
+              <span>📲</span> Compartir lista
+            </button>
             <button class="btn-source-action" id="btn-clear-session-pantry" style="font-size: 0.76rem; color: #A83827; background: transparent; border: none; cursor: pointer; text-decoration: underline;">
               Vaciar despensa
             </button>
@@ -191,6 +226,45 @@
     </div>
 
   </main>
+
+  <!-- Modal Compartir Ingredientes de Despensa -->
+  <div id="modal-share-pantry" style="display: none; position: fixed; inset: 0; background: rgba(26,20,18,0.68); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(4px); padding: 1rem;">
+    <div style="background: #FFFFFF; border-radius: 20px; width: 100%; max-width: 480px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); overflow: hidden; border: 1px solid #E6DDD5;">
+      <div style="background: linear-gradient(135deg, #FAF6F0, #F3EDE2); padding: 1.25rem 1.5rem; border-bottom: 1px solid #E6DDD5; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <span style="font-size: 1.6rem;">🍳</span>
+          <div>
+            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #2C221E; letter-spacing: -0.02em;">Mis Ingredientes</h3>
+            <p style="margin: 0; font-size: 0.78rem; color: #7A6961;">Repertorio de familiarización para tu compra o cocina</p>
+          </div>
+        </div>
+        <button id="btn-close-share-modal" style="background: #EDE4D8; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #5C4A42;">&times;</button>
+      </div>
+
+      <div style="padding: 1.25rem 1.5rem;">
+        <p style="font-size: 0.8rem; font-weight: 700; color: #A83827; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem 0;" id="share-modal-count">
+          Ingredientes Activos (0)
+        </p>
+        <div id="share-modal-preview" style="background: #FAF8F5; border: 1px solid #EAE3D9; border-radius: 12px; padding: 0.85rem 1rem; max-height: 180px; overflow-y: auto; font-size: 0.88rem; color: #3A2E28; line-height: 1.6; margin-bottom: 1.25rem;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <button id="btn-share-whatsapp" style="background: #25D366; color: #FFFFFF; border: none; border-radius: 12px; padding: 0.8rem 1rem; font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; transition: transform 0.15s ease;">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            WhatsApp
+          </button>
+          <button id="btn-share-email" style="background: #2C221E; color: #FFFFFF; border: none; border-radius: 12px; padding: 0.8rem 1rem; font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; transition: transform 0.15s ease;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            Correo
+          </button>
+        </div>
+
+        <button id="btn-share-copy" style="width: 100%; background: #F3EDE2; color: #4A3B32; border: 1px solid #D8C8B8; border-radius: 12px; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: background 0.15s ease;">
+          📋 Copiar lista al portapapeles
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        FOOTER EDITORIAL

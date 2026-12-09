@@ -190,8 +190,37 @@ const AuthModule = {
 
     // Logout
     if (btnLogout) {
-      btnLogout.addEventListener('click', () => {
+      btnLogout.addEventListener('click', (e) => {
+        e.preventDefault();
         this.logout();
+      });
+    }
+
+    // Toggle desplegable de perfil de usuario
+    const userAvatarBtn = document.getElementById('user-avatar-btn');
+    const userDropdownMenu = document.getElementById('user-dropdown-menu');
+    if (userAvatarBtn && userDropdownMenu) {
+      userAvatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = userDropdownMenu.style.display === 'block';
+        userDropdownMenu.style.display = isOpen ? 'none' : 'block';
+        userAvatarBtn.setAttribute('aria-expanded', (!isOpen).toString());
+      });
+
+      // Cerrar al hacer clic fuera del widget
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#user-profile-widget')) {
+          userDropdownMenu.style.display = 'none';
+          userAvatarBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Cerrar con Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && userDropdownMenu.style.display === 'block') {
+          userDropdownMenu.style.display = 'none';
+          userAvatarBtn.setAttribute('aria-expanded', 'false');
+        }
       });
     }
   },
@@ -464,6 +493,7 @@ const AuthModule = {
       this.currentUser = {
         username: data.username,
         email: data.email,
+        role: data.role || (data.username === 'chef_demo' ? 'ADMIN' : 'USER'),
         savedExisting: data.savedExistingIngredients || [],
         savedPotential: data.savedPotentialIngredients || []
       };
@@ -534,6 +564,7 @@ const AuthModule = {
       this.currentUser = {
         username: data.username,
         email: data.email,
+        role: data.role || (data.username === 'chef_demo' ? 'ADMIN' : 'USER'),
         savedExisting: [],
         savedPotential: []
       };
@@ -628,6 +659,7 @@ const AuthModule = {
       this.currentUser = {
         username: data.username,
         email: data.email,
+        role: data.role || (data.username === 'chef_demo' ? 'ADMIN' : 'USER'),
         savedExisting: data.savedExistingIngredients || [],
         savedPotential: data.savedPotentialIngredients || []
       };
@@ -664,21 +696,72 @@ const AuthModule = {
     if (!this.currentUser) return;
 
     const btnOpenAuth = document.getElementById('btn-open-auth');
+    const btnOpenRegister = document.getElementById('btn-open-register');
     const widget = document.getElementById('user-profile-widget');
     const userName = document.getElementById('user-display-name');
     const userAvatar = document.getElementById('user-avatar-text');
+    const dropdownAvatar = document.getElementById('dropdown-user-avatar');
+    const dropdownName = document.getElementById('dropdown-user-name');
+    const dropdownEmail = document.getElementById('dropdown-user-email');
+    const dropdownRole = document.getElementById('dropdown-user-role');
 
     if (btnOpenAuth) btnOpenAuth.style.display = 'none';
-    if (widget) widget.style.display = 'flex';
-    if (userName) userName.textContent = this.currentUser.username;
-    if (userAvatar) userAvatar.textContent = this.currentUser.username.charAt(0).toUpperCase();
+    if (btnOpenRegister) btnOpenRegister.style.display = 'none';
+    if (widget) widget.style.display = 'inline-flex';
+
+    const uname = this.currentUser.username || 'Chef';
+    const initial = uname.charAt(0).toUpperCase();
+    const isAdmin = this.currentUser.role === 'ADMIN' || uname.toLowerCase() === 'chef_demo';
+    
+    // Control de visibilidad de enlaces exclusivos de Administrador en el menú principal
+    document.querySelectorAll('.nav-admin-only').forEach(el => {
+      el.style.display = isAdmin ? 'inline-flex' : 'none';
+    });
+
+    if (userAvatar) userAvatar.textContent = initial;
+    if (dropdownAvatar) dropdownAvatar.textContent = initial;
+    if (userName) userName.textContent = uname;
+    if (dropdownName) {
+      dropdownName.innerHTML = isAdmin ? `${uname} <span style="display:inline-block; font-size:0.7rem; background:#FFEDD5; color:#C2410C; border:1px solid #FDBA74; border-radius:999px; padding:0.1rem 0.45rem; vertical-align:middle; margin-left:0.35rem; font-weight:800;">ADMIN</span>` : uname;
+    }
+    if (dropdownEmail) dropdownEmail.textContent = this.currentUser.email || (this.currentUser.isGuest ? 'Modo Invitado Activo' : 'Sesión Activa');
+    
+    let displayRole = 'Chef Gourmet';
+    if (isAdmin) {
+      displayRole = '⭐ Administrador Master';
+    } else if (this.currentUser.isGuest) {
+      displayRole = 'Invitado de Honor';
+    }
+    if (dropdownRole) dropdownRole.textContent = displayRole;
+
+    // Inyectar sección exclusiva de administración en el menú flotante
+    const dropdownLinks = document.querySelector('.user-dropdown-links');
+    if (dropdownLinks) {
+      let adminBox = dropdownLinks.querySelector('.user-dropdown-admin-box');
+      if (isAdmin) {
+        if (!adminBox) {
+          adminBox = document.createElement('div');
+          adminBox.className = 'user-dropdown-admin-box';
+          adminBox.innerHTML = `
+            <span class="user-dropdown-admin-label">Modo Administrador</span>
+            <a href="database.html" class="user-dropdown-item admin-item">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7c0-1.657 3.582-3 8-3s8 1.343 8 3v10c0 1.657-3.582 3-8 3s-8-1.343-8-3V7z"></path><path d="M4 12c0 1.657 3.582 3 8 3s8-1.343 8-3"></path></svg>
+              <span>Data Base (PostgreSQL)</span>
+            </a>
+          `;
+          dropdownLinks.appendChild(adminBox);
+        }
+      } else if (adminBox) {
+        adminBox.remove();
+      }
+    }
 
     // Si estamos en login.html y hay usuario activo, renderizar la tarjeta de perfil activa con glassmorfismo 50%
     if (window.location.pathname.includes('login.html')) {
       const card = document.querySelector('.auth-page-card');
       if (card && !card.querySelector('.profile-active-card')) {
         const initial = (this.currentUser.username || 'C').charAt(0).toUpperCase();
-        const role = this.currentUser.isGuest ? 'Invitado de Honor' : 'Chef Gourmet Registrado';
+        const role = isAdmin ? '⭐ Administrador Master' : (this.currentUser.isGuest ? 'Invitado de Honor' : 'Chef Gourmet Registrado');
         const pantryCount = this._getPantryCount();
 
         card.innerHTML = `
@@ -732,10 +815,23 @@ const AuthModule = {
     localStorage.removeItem('smartcook_user');
 
     const btnOpenAuth = document.getElementById('btn-open-auth');
+    const btnOpenRegister = document.getElementById('btn-open-register');
     const widget = document.getElementById('user-profile-widget');
+    const userDropdownMenu = document.getElementById('user-dropdown-menu');
+    const userAvatarBtn = document.getElementById('user-avatar-btn');
 
     if (btnOpenAuth) btnOpenAuth.style.display = 'inline-flex';
+    if (btnOpenRegister) btnOpenRegister.style.display = 'inline-flex';
     if (widget) widget.style.display = 'none';
+    if (userDropdownMenu) userDropdownMenu.style.display = 'none';
+    if (userAvatarBtn) userAvatarBtn.setAttribute('aria-expanded', 'false');
+
+    // Ocultar enlaces de administrador al cerrar sesión
+    document.querySelectorAll('.nav-admin-only').forEach(el => {
+      el.style.display = 'none';
+    });
+    const adminBox = document.querySelector('.user-dropdown-admin-box');
+    if (adminBox) adminBox.remove();
 
     if (!silent) {
       this.showToast('Has cerrado sesión correctamente', 'success');
@@ -799,8 +895,8 @@ const AuthModule = {
   // =========================================================================
 
   setupPergaminoTriggers() {
-    // Interceptar enlaces de "MI CUENTA", "Ingresar", o cualquier enlace a login.html en cualquier página
-    document.querySelectorAll('a[href*="login.html"], .nav-item[href*="login.html"]').forEach(link => {
+    // Interceptar enlaces de "Ingresar" que van a login.html (si no estamos en login.html)
+    document.querySelectorAll('.btn-nav-login').forEach(link => {
       link.addEventListener('click', (e) => {
         if (!window.location.pathname.endsWith('login.html')) {
           e.preventDefault();
@@ -808,17 +904,6 @@ const AuthModule = {
         }
       });
     });
-
-    // Clic en el widget de perfil del usuario logueado en la cabecera
-    const userWidget = document.getElementById('user-profile-widget');
-    if (userWidget) {
-      userWidget.style.cursor = 'pointer';
-      userWidget.title = 'Abrir perfil de cuenta';
-      userWidget.addEventListener('click', (e) => {
-        if (e.target && e.target.id === 'btn-logout') return;
-        this.openPergamino();
-      });
-    }
 
     // Tecla Escape para cerrar
     document.addEventListener('keydown', (e) => {

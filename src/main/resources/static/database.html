@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Base &bull; Motor PostgreSQL &bull; SmartcookIA Admin</title>
+
+  <!-- Tipografías de Prestigio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="platform-body">
+
+  <!-- ========================================================================
+       CABECERA EDITORIAL DE ALTA GAMA CON MENÚ DE NAVEGACIÓN
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-top-bar">
+
+      <!-- Logotipo de Lujo con Isotipo Heráldico -->
+      <a href="index.html" class="brand-block" title="SmartcookIA - Volver al Inicio">
+        <div class="brand-logo-frame">
+          <img src="images/logo.jpg" alt="SmartcookIA Logo" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Smartcook<span class="accent-gold">IA</span></span>
+          <span class="brand-subtitle">HAUTE CUISINE &amp; RECETARIO INTELIGENTE</span>
+        </div>
+      </a>
+
+      <!-- Menú de Navegación Central -->
+      <nav class="header-nav-menu" aria-label="Navegación principal">
+        <a href="index.html" class="nav-item">INICIO</a>
+        <a href="filtros.html" class="nav-item">COCINA EN ESPAÑOL</a>
+        <a href="internacional.html" class="nav-item">COCINA INTERNACIONAL</a>
+        <a href="despensa.html" class="nav-item">
+          MI DESPENSA <span class="nav-pill-ia">IA</span>
+        </a>
+        <a href="database.html" class="nav-item nav-admin-only active">
+          DATA BASE <span class="nav-pill-admin">ADMIN</span>
+        </a>
+      </nav>
+
+      <!-- Acciones de Cabecera (Derecha) -->
+      <div class="header-actions">
+        <!-- Botón explícito de retorno rápido -->
+        <a href="index.html" class="btn-return-portal" title="Regresar al Portal Principal" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #FAF6F0; border: 1.5px solid #D8C8B8; color: #4A3B32; font-size: 0.82rem; font-weight: 700; padding: 0.5rem 0.95rem; border-radius: 999px; text-decoration: none; transition: all 0.2s ease;">
+          <span>&larr;</span> Volver al Portal
+        </a>
+
+        <!-- Widget de Usuario Logueado con Menú Desplegable Flotante -->
+        <div id="user-profile-widget" class="user-profile-dropdown-wrap" style="display: none;">
+          <button id="user-avatar-btn" class="user-avatar-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Mi Cuenta y Sesión">
+            <span class="user-avatar-initial" id="user-avatar-text">U</span>
+            <span class="user-avatar-status-dot"></span>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" style="display: none;">
+            <div class="user-dropdown-header">
+              <div class="user-dropdown-avatar" id="dropdown-user-avatar">U</div>
+              <div class="user-dropdown-info">
+                <strong class="user-dropdown-name" id="dropdown-user-name">Usuario</strong>
+                <span class="user-dropdown-role" id="dropdown-user-role">Chef Gourmet</span>
+                <span class="user-dropdown-email" id="dropdown-user-email">sesion@smartcookia.com</span>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-links">
+              <a href="login.html" class="user-dropdown-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Perfil &amp; Credenciales</span>
+              </a>
+              <a href="despensa.html" class="user-dropdown-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span>Mi Despensa Guardada</span>
+              </a>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-footer">
+              <button class="btn-dropdown-logout" id="btn-logout" type="button">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <span>Cerrar sesión</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a href="login.html" class="btn-nav-login" id="btn-open-auth" title="Iniciar sesión">
+          <span>Ingresar</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       BARRERA DE SEGURIDAD (ADMIN GATE)
+       Visible únicamente si el usuario no tiene permisos de Administrador
+       ======================================================================== -->
+  <div id="admin-gate" class="admin-gate-card" style="display: none;">
+    <div class="admin-gate-icon">🔒</div>
+    <h2 class="admin-gate-title">Área Restringida &bull; Solo Administrador</h2>
+    <p class="admin-gate-desc">
+      El módulo <strong>Data Base Explorer</strong> permite la inspección en vivo de todas las tablas de PostgreSQL, esquemas JDBC y datos del motor. Para visualizar este panel debes iniciar sesión con la cuenta de <strong>Administrador</strong> (<code>chef_demo</code>).
+    </p>
+    <div class="admin-gate-actions">
+      <button class="btn-pantry-cta" id="btn-gate-login" type="button">
+        <span>Acceder como Administrador (chef_demo)</span>
+      </button>
+      <a href="index.html" class="btn-header-action">
+        <span>Volver al Portal</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL DEL DASHBOARD DE BASE DE DATOS (ADMIN ONLY)
+       ======================================================================== -->
+  <main class="db-dashboard-container" id="admin-db-content" style="display: none;">
+
+    <!-- Encabezado Editorial -->
+    <div class="db-status-header">
+      <div>
+        <div class="db-status-eyebrow">
+          <span class="gold-line"></span>
+          <span>MOTOR DE DATOS EN VIVO &bull; DOCKER &amp; POSTGRESQL ENGINE</span>
+        </div>
+        <h1 class="db-status-title">
+          Data Base Explorer<br>
+          <span class="accent-gold">&amp; Dashboard de PostgreSQL</span>
+        </h1>
+        <p class="db-status-desc">
+          Inspección visual en tiempo real de la base de datos <code>SMARTCOOKIA</code>. Permite explorar esquemas, conteos de tuplas y consultar datos reales paginados de cualquier tabla de forma amigable y sin complicaciones.
+        </p>
+      </div>
+
+      <div class="db-status-controls">
+        <button class="btn-db-refresh" id="btn-db-refresh" type="button" title="Probar conexión y refrescar datos">
+          <span>Actualizar Diagnóstico</span>
+          <span class="btn-arrow">&circlearrowright;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. Tarjetas Métricas de Salud del Motor -->
+    <div class="db-metrics-grid">
+      <div class="db-metric-card">
+        <span class="db-metric-label">Estado de Conexión</span>
+        <div class="db-metric-val-wrap">
+          <span class="db-indicator-dot online" id="db-status-badge"></span>
+          <span class="db-metric-val" id="db-status-text">Comprobando...</span>
+        </div>
+      </div>
+
+      <div class="db-metric-card">
+        <span class="db-metric-label">Motor / Versión</span>
+        <div class="db-metric-val-wrap">
+          <span class="db-metric-val" id="db-version">PostgreSQL 18</span>
+        </div>
+      </div>
+
+      <div class="db-metric-card">
+        <span class="db-metric-label">Endpoint &amp; Base de Datos</span>
+        <div class="db-metric-val-wrap">
+          <span class="db-metric-val" id="db-endpoint">localhost:5432 / SMARTCOOKIA</span>
+        </div>
+      </div>
+
+      <div class="db-metric-card">
+        <span class="db-metric-label">Tamaño en Disco &bull; Latencia</span>
+        <div class="db-metric-val-wrap">
+          <span class="db-metric-val" id="db-size">322 MB</span>
+          <span style="color: #8C7B73; font-size: 0.82rem; margin-left: 0.35rem;" id="db-ping">(- ms)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Rack de Selección de Tablas de PostgreSQL -->
+    <div class="db-tables-section-title">
+      <span class="accent-gold">&bull;</span>
+      <span>Tablas Disponibles en PostgreSQL (Haz clic en una tabla para inspeccionar sus registros)</span>
+    </div>
+    <div class="db-tables-grid" id="db-tables-grid">
+      <!-- Generado dinámicamente por js/database-admin.js -->
+    </div>
+
+    <!-- 3. Panel Explorador de Tabla en Vivo (Data Grid Real) -->
+    <section class="db-explorer-panel">
+      <!-- Barra Superior de la Tabla Activa -->
+      <div class="db-explorer-toolbar">
+        <div class="db-explorer-title-box">
+          <span class="db-explorer-table-badge" id="db-active-table-title">Tabla: recipe</span>
+          <span style="font-size: 0.85rem; color: #6E5D54;" id="db-active-table-desc">Catálogo maestro de recetas</span>
+        </div>
+
+        <div class="db-explorer-tools">
+          <input type="text" class="db-search-input" id="db-search-input" placeholder="🔍 Buscar registros en tiempo real...">
+          
+          <select class="db-select-limit" id="db-select-limit" title="Filas por página">
+            <option value="15">15 filas</option>
+            <option value="25" selected>25 filas</option>
+            <option value="50">50 filas</option>
+            <option value="100">100 filas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tira de Esquema de Columnas de la Tabla -->
+      <div class="db-schema-strip" id="db-schema-strip">
+        <!-- Inyectado por js/database-admin.js -->
+      </div>
+
+      <!-- Tabla de Datos Dinámica con Scroll Horizontal Suave -->
+      <div class="db-table-scroll-container">
+        <table class="db-dynamic-table" aria-label="Registros de la tabla seleccionada">
+          <thead id="db-table-head">
+            <!-- Encabezados dinámicos -->
+          </thead>
+          <tbody id="db-table-body">
+            <!-- Filas dinámicas -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Barra Inferior de Paginación -->
+      <div class="db-pagination-bar">
+        <span class="db-page-counter" id="db-page-counter">Cargando paginación...</span>
+
+        <div class="db-page-buttons">
+          <button class="btn-db-page" id="btn-page-first" title="Primera página">&laquo; Primera</button>
+          <button class="btn-db-page" id="btn-page-prev" title="Página anterior">&lsaquo; Anterior</button>
+          <button class="btn-db-page" id="btn-page-next" title="Página siguiente">Siguiente &rsaquo;</button>
+          <button class="btn-db-page" id="btn-page-last" title="Última página">Última &raquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. MODELO RELACIONAL DINÁMICO (DIAGRAMA ER INTERACTIVO EN VIVO)
+         Visible al scrollear en el main
+         ====================================================================== -->
+    <section class="erd-section" id="erd-section">
+      <div class="erd-header">
+        <div>
+          <div class="db-status-eyebrow">
+            <span class="gold-line"></span>
+            <span>ESTRUCTURA EN VIVO &bull; INFORMATION_SCHEMA (3FN)</span>
+          </div>
+          <h2 class="erd-title">Modelo Relacional de Tablas</h2>
+          <p class="erd-subtitle">
+            Visualización dinámica de las entidades, claves primarias (<code>PK</code>), claves foráneas (<code>FK</code>) y cardinalidades reales extraídas directamente desde <code>PostgreSQL</code>. Arrastra cualquier tabla para reorganizar el diagrama o haz clic para resaltar sus relaciones.
+          </p>
+        </div>
+
+        <div class="erd-controls">
+          <button type="button" class="btn-erd-tool" id="btn-erd-toggle-cols" title="Alternar entre todas las columnas o solo claves">
+            <span>Solo PK / FK</span>
+          </button>
+          <div class="erd-zoom-group" aria-label="Control de zoom del diagrama">
+            <button type="button" class="btn-erd-zoom" id="btn-erd-zoom-out" title="Alejar">&minus;</button>
+            <span class="erd-zoom-val" id="erd-zoom-val">92%</span>
+            <button type="button" class="btn-erd-zoom" id="btn-erd-zoom-in" title="Acercar">+</button>
+          </div>
+          <button type="button" class="btn-erd-tool primary" id="btn-erd-reset" title="Restablecer posiciones y zoom">
+            <span>&circlearrowright; Restablecer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Leyenda del Modelo -->
+      <div class="erd-legend-bar">
+        <span class="erd-legend-item"><span class="erd-badge pk">PK</span> Clave Primaria</span>
+        <span class="erd-legend-item"><span class="erd-badge fk">FK</span> Clave Foránea</span>
+        <span class="erd-legend-item"><span class="erd-legend-line"></span> Relación 1 : N (Padre &rarr; Hijo)</span>
+        <span class="erd-legend-hint">Arrastra las tarjetas para moverlas &bull; Clic en <strong>Ver datos</strong> para inspeccionar filas</span>
+      </div>
+
+      <!-- Lienzo Interactivo con SVG y Tarjetas Arrastrables -->
+      <div class="erd-viewport" id="erd-viewport">
+        <div class="erd-canvas" id="erd-canvas">
+          <svg class="erd-svg-layer" id="erd-svg-layer" aria-hidden="true"></svg>
+          <div class="erd-nodes-layer" id="erd-nodes-layer">
+            <div class="erd-loading-msg">Cargando modelo relacional desde PostgreSQL...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tira de Relaciones (Foreign Keys) Interactivas -->
+      <div class="erd-relations-panel">
+        <div class="erd-relations-title">
+          <span class="accent-gold">&bull;</span>
+          <span>Restricciones Referenciales Activas (Foreign Keys)</span>
+          <span class="erd-relations-count" id="erd-relations-count">0 relaciones</span>
+        </div>
+        <div class="erd-relations-chips" id="erd-relations-list">
+          <!-- Renderizado dinámico por js/database-admin.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER EDITORIAL
+       ======================================================================== -->
+  <footer class="app-footer platform-footer">
+    <div class="footer-inner-wrap">
+      <div class="footer-top-row">
+        <div class="footer-brand-box">
+          <div class="footer-brand-logo">
+            <span class="footer-brand-monogram">SC</span>
+            <span class="footer-brand-name">Smartcook IA</span>
+          </div>
+          <p class="footer-brand-tagline">
+            Plataforma de alta gastronomía, scraping de recetas y optimización de despensa con Inteligencia Artificial.
+          </p>
+        </div>
+
+        <div class="footer-nav-columns">
+          <div>
+            <div class="footer-nav-col-title">Exploración</div>
+            <ul class="footer-nav-links">
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="filtros.html">Filtros &amp; Recetas</a></li>
+              <li><a href="internacional.html">Cocina Internacional</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-nav-col-title">Administración</div>
+            <ul class="footer-nav-links">
+              <li><a href="database.html">Data Base (PostgreSQL)</a></li>
+              <li><a href="login.html">Mi Cuenta</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 Smartcook IA &bull; Todos los derechos reservados.</span>
+        <span>Consola Administrativa de Base de Datos &bull; Universidad de Playa Ancha</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/editorial-ui.js"></script>
+  <script src="js/database-admin.js"></script>
+</body>
+</html>

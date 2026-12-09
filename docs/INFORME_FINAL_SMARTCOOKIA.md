@@ -37,12 +37,14 @@
 4. [Objetivos Específicos](#objetivos-específicos)
 5. [Reestructuración de Pilares y Funcionalidades](#reestructuración-de-pilares-y-funcionalidades)
    - [Pilares Arquitectónicos y Modelado del Sistema](#pilares-arquitectónicos-y-modelado-del-sistema)
-   - [El Motor de Curaduría y Extracción (Web Scraping)](#el-motor-de-curaduría-y-extracción-web-scraping)
+   - [El Motor de Curaduría y Extracción: La Seguidilla de Web Scraping](#el-motor-de-curaduría-y-extracción-la-seguidilla-de-web-scraping)
+   - [El Dilema de Normalización y el Motor Norm_App](#el-dilema-de-normalización-y-el-motor-norm_app)
    - [El Índice de Dificultad Operativa (IDO)](#el-índice-de-dificultad-operativa-ido)
      - [Coeficientes de Ponderación (Pesos Algorítmicos)](#coeficientes-de-ponderación-pesos-algorítmicos)
      - [Parámetros de Categorización](#parámetros-de-categorización)
-   - [Instancia Única de Ingreso y Despensa Inteligente](#instancia-única-de-ingreso-y-despensa-inteligente)
-   - [Chatbot Asistente con Ingeniería de Prompts](#chatbot-asistente-con-ingeniería-de-prompts)
+   - [Instancia Única de Ingreso, Despensa Persistente y Exportación Omnicanal](#instancia-única-de-ingreso-despensa-persistente-y-exportación-omnicanal)
+   - [Chatbot Asistente con Ingeniería de Prompts y Guardrails](#chatbot-asistente-con-ingeniería-de-prompts-y-guardrails)
+   - [Control de Acceso (RBAC), Data Base Explorer y Blindaje](#control-de-acceso-rbac-data-base-explorer-y-blindaje)
 6. [Metodología de Desarrollo y Gestión](#metodología-de-desarrollo-y-gestión)
    - [Metodología de Desarrollo y Gestión (Agile-Kanban)](#metodología-de-desarrollo-y-gestión-agile-kanban)
    - [Estructura de Trabajo en Trello](#estructura-de-trabajo-en-trello)
@@ -144,8 +146,8 @@ Desarrollar una plataforma web integral y motor computacional de asistencia culi
 1. **Diseñar y Desplegar el Pipeline de Extracción Masiva (Web Scraping) y NLP:** Construir una infraestructura automatizada de *spiders* y scrapers para recolectar, sanear y normalizar más de **64.700 recetas** gastronómicas desde portales nacionales (Gourmet.cl, Martita Serani, De Reyes/Sal Lobos), hispanos (Directo al Paladar) e internacionales (BBC Good Food, Allrecipes, Serious Eats, Tasty), resolviendo la heterogeneidad morfológica mediante un catálogo unificado de 2.500 ingredientes lematizados.
 2. **Formular, Implementar y Persistir el Algoritmo del Índice de Dificultad Operativa (IDO):** Modelar matemáticamente la complejidad culinaria mediante Análisis de Decisión Multicriterio (MCDA / SAW), ponderando el esfuerzo de *mise en place* ($w_I = 0.40$), la carga cognitiva de pasos técnicos ($w_P = 0.35$) y la demanda temporal log-normalizada ($w_T = 0.25$), persistiendo e indexando los puntajes resultantes en una escala estandarizada de 1.0 a 10.0 en **PostgreSQL 18** para consultas sub-milisegundo.
 3. **Construir el Motor Analítico de Despensa y Cruce de Cadenas (*String Matching*):** Implementar algoritmos de intersección de conjuntos y comparación bidireccional de subcadenas con normalización canónica Unicode (NFD) para cruzar instantáneamente los insumos registrados por el usuario con los ingredientes crudos de las recetas, categorizándolas en preparaciones "100% en Despensa" y "Viables con 1 Insumo Faltante".
-4. **Integrar un Asistente Conversacional Inteligente con Guardrails Culinarios ("Chef IA"):** Desarrollar un servicio de inferencia de ultrabaja latencia (<100 ms) respaldado por la API de Groq Cloud (modelo `openai/gpt-oss-20b` / Grok architecture), dotado de delimitación estricta de dominio (*system prompt guardrails*) para responder dudas exclusivas sobre técnicas de cocina, cálculo del IDO, uso de despensa y orientación dentro de la plataforma.
-5. **Implementar una Arquitectura de Software Ligera, Segura y Desacoplada:** Desarrollar el backend en **Java 17+/25 nativo** con servidor HTTP multihilo embebido (cero dependencias externas pesadas), base de datos relacional PostgreSQL en 3FN, autenticación segura mediante derivación criptográfica **SHA-256 con Salt aleatorio de 16 bytes**, y frontend reactivo Vanilla ES6 con diseño editorial de alto impacto visual.
+4. **Integrar un Asistente Conversacional Inteligente con Guardrails Culinarios ("Chef IA"):** Desarrollar un servicio de inferencia de baja latencia (<100 ms) respaldado por la API de **Groq Cloud** (modelo `openai/gpt-oss-20b`, con soporte *fallback* opcional para `grok-2-latest` de xAI), dotado de delimitación estricta de dominio mediante *System Prompt Engineering* y guardrails para responder dudas exclusivas sobre técnicas de cocina, cálculo del IDO, uso de despensa y orientación dentro de la plataforma.
+5. **Implementar una Arquitectura de Software Ligera, Segura, Desacoplada y Contenerizada:** Desarrollar el backend en **Java 17+/25 nativo** con servidor HTTP multihilo embebido, base de datos relacional PostgreSQL 18 en 3FN, autenticación segura mediante derivación criptográfica **SHA-256 con Salt aleatorio de 16 bytes**, control de acceso basado en roles (**RBAC**), panel administrativo de base de datos con modelo relacional dinámico, contenerización con **Docker / Docker Compose**, suite de pruebas unitarias automatizadas (23 tests) y frontend reactivo Vanilla ES6.
 
 ---
 
@@ -168,9 +170,27 @@ flowchart LR
 2. **Motor Determinista de Coincidencia de Despensa:** Algoritmo que clasifica la viabilidad culinaria según el inventario disponible en el hogar.
 3. **Caracterización Matemática por Complejidad:** Jerarquización de catálogo por esfuerzo operativo objetivo, permitiendo filtrar estrictamente por niveles *Simple, Medio, Alto* y *Experto*.
 
-### El Motor de Curaduría y Extracción (Web Scraping)
-- **Filtrado de Ruido:** Supresión de encabezados publicitarios, scripts de rastreo y metadatos irrelevantes.
-- **Normalización Ontológica y Lingüística:** Aislamiento del término esencial del ingrediente eliminando preposiciones, adjetivos de corte (*"en cubitos"*, *"picado fino"*) y medidas comerciales.
+### El Motor de Curaduría y Extracción: La Seguidilla de Web Scraping
+
+La ingesta de datos reales desde la web abierta constituyó una de las fases de mayor complejidad operativa del proyecto, ejecutada mediante un módulo dedicado de extracción (`Curso-webscrapping` / `scraping_recetas`) construido sobre el framework **Scrapy** en Python (`scrapy.cfg`, `recetas_scraper/`):
+
+- **Arquitectura de Spiders Modulares:** Se desarrollaron arañas específicas (ej. `dereyes_spider.py`) y extractores especializados para recorrer de manera controlada la paginación de 8 portales heterogéneos (4 en español y 4 internacionales), capturando títulos, descripciones, porciones, tiempos, ingredientes, pasos y URLs de imágenes bajo un esquema común (`RecetaItem`).
+- **Seguidilla de Scrapeos y Saneamiento Estructural (`procesar_recetas.py`):** Debido a que cada portal publicaba sus fichas con estructuras DOM y formatos dispares (por ejemplo, `"1 hr 20 min"`, `"35 mins"`, o campos nombrados indistintamente `pasos` vs `preparacion`), se implementó una etapa de posprocesamiento unificado con la función `extract_minutes()` para convertir expresiones temporales textuales en enteros estandarizados en minutos.
+- **Pipeline de Validación (`ValidationPipeline`):** Cada registro extraído atravesó un filtro automático de calidad que verificó la completitud de campos críticos (`nombre`, `descripcion`, `porciones`, `tiempo_receta`, `dificultad`, `ingredientes`, `preparacion`), descartando o registrando errores de integridad, asignando identificadores consecutivos (`ID_receta`) y exportando lotes consolidados en formato JSON y CSV (`dereyes_recetas.json`, `directoalpaladar_recetas.json`, `allrecipes_recetas.json`, `bbcgoodfood_recetas.json`, `tasty_recetas.json`).
+
+### El Dilema de Normalización y el Motor Norm_App
+
+Tras completar la extracción masiva, surgió el **Dilema de Normalización**: los **610.103 registros de ingredientes crudos** recolectados contenían ruido sintáctico, cantidades comerciales, adjetivos de estado y descripciones de corte (por ejemplo, *"2 cebollas moradas medianas picadas en cubitos"*). Si se dejaba únicamente el texto crudo, el motor de búsqueda de despensa no podía emparejar de forma rápida y dinámica un insumo simple como *"cebolla"*. Por el contrario, si se sobrescribía y eliminaba el texto original, la receta perdía la información práctica indispensable para cocinar (cantidades exactas, unidades y tipo de corte).
+
+Para resolver este dilema sin sacrificar la usabilidad culinaria ni el dinamismo de búsqueda, se diseñó el proyecto complementario **`Norm_App`** (`normalizar_recetas.py`), un pipeline NLP modular en Python de 7 etapas con pruebas automatizadas previas (`pruebas_normalizacion.py`):
+
+1. **Limpieza Básica (`limpieza_texto.py`):** Estandarización de caracteres, minúsculas y saneamiento inicial.
+2. **Remoción de Cantidades y Unidades (`cantidades_unidades.py`):** Eliminación de magnitudes y medidas (`"40g"`, `"2 cdas"`, `"1 taza"`).
+3. **Extracción de Contexto y Adjetivos (`extractor_ingrediente.py`):** Supresión de presentaciones (`"en cubitos"`, `"rallado"`) y calificativos (`"fresco"`, `"rojo"`, `"maduro"`).
+4. **Separación Compuesta (`separador_ingredientes.py`):** Desdoblamiento de líneas múltiples separadas por `,`, `"y"` u `"o"` en tokens independientes.
+5. **Reglas Generales (`reglas_normalizacion.py`):** Limpieza residual de puntuación y conectores expuestos.
+6. **Auditoría de Calidad (`validacion_normalizacion.py`):** Detección automática de resultados sospechosos o vacíos tras la transformación.
+7. **Persistencia Dual en PostgreSQL 3FN:** La base de datos conserva **ambas representaciones**: la tabla `ingredient_raw` (**610.103 filas**) mantiene la instrucción humana exacta para el cocinero, mientras que `ingredient_normalized` (**608.374 filas**) y `term` (**42.340 tokens**) almacenan los conceptos canónicos generados por `Norm_App`, habilitando búsquedas instantáneas y cruces dinámicos con `despensa.html`.
 
 ---
 
@@ -207,16 +227,21 @@ El índice IDO clasifica el catálogo en cuatro niveles operativos estrictos:
 
 ---
 
-### Instancia Única de Ingreso y Despensa Inteligente
-- **Cero Entrada Reiterativa:** El usuario registra su stock una sola vez en `despensa.html`. El sistema almacena la despensa en `sessionStorage` y en base de datos PostgreSQL si el usuario está autenticado.
-- **Doble Cruce Híbrido (*String Matching*):** Compara los tokens canónicos del usuario con los ingredientes crudos mediante descomposición Unicode NFD y contención bidireccional (`includes`). En las tarjetas y en el modal de receta, los insumos que ya se poseen se marcan con un visto verde (`✓ En despensa`), destacando visualmente sólo aquellos que faltan por comprar.
+### Instancia Única de Ingreso, Despensa Persistente y Exportación Omnicanal
+- **Cero Entrada Reiterativa y Enfoque de Familiarización:** El usuario registra los insumos habituales de su hogar una sola vez en `despensa.html` (catálogo de 2.500 ingredientes normalizados). Se descartó el descuento destructivo automático de inventario tras cocinar para evitar confusiones en la reposición de insumos.
+- **Persistencia Relacional (`app_user_pantry`):** La selección se guarda en `sessionStorage`/`localStorage` para invitados y se sincroniza automáticamente con PostgreSQL (`/api/auth/save-inventory`) cuando el usuario inicia sesión.
+- **Doble Cruce Híbrido (*String Matching*):** Compara los tokens canónicos del usuario con los ingredientes mediante descomposición Unicode NFD y contención bidireccional (`includes`), marcando con visto verde (`✓ En despensa`) los insumos disponibles.
+- **Exportación Omnicanal:** Incorporación del botón **Compartir lista** en `despensa.html` (`despensa.js`) con envío directo a **WhatsApp** (`api.whatsapp.com/send`), **Correo Electrónico** (`mailto:`) y **Portapapeles**.
 
-### Chatbot Asistente con Ingeniería de Prompts
-- **Agente "Chef IA":** Botón flotante circular en la esquina inferior derecha (`bottom: 28px; right: 28px`) con avatar minimalista de chef con gorro clásico (*toque blanche*).
-- **Despliegue Lateral (Drawer):** Se desliza suavemente sobre el margen derecho sin recargar la página ni tapar los filtros de navegación.
-- **Inferencia en Ultrabaja Latencia (<100 ms):** Conexión vía HTTP/JSON hacia Groq Cloud API con streaming de tokens.
-- **Guardrails de Dominio Culinario:** System prompt configurado para rechazar consultas ajenas a la cocina, asistiendo exclusivamente en dudas sobre el IDO, recetas de la web, sustitución de ingredientes y técnicas culinarias.
-- **Memoria Efímera:** Conversación preservada durante la sesión activa en el navegador (`sessionStorage`) para garantizar privacidad total.
+### Chatbot Asistente con Ingeniería de Prompts y Guardrails
+- **Agente "Chef IA" (`GrokAiService.java` & `chef-assistant.js`):** Botón flotante circular en la esquina inferior derecha (`bottom: 28px; right: 28px`) con avatar minimalista de chef (*toque blanche*) y despliegue en panel lateral (*drawer*).
+- **Inferencia en Baja Latencia (<100 ms):** Conexión vía HTTP/JSON hacia **Groq Cloud API** ejecutando el modelo `openai/gpt-oss-20b` (con soporte *fallback* opcional hacia `grok-2-latest` de xAI para claves que no usen prefijo `gsk_`).
+- **System Prompt Guardrails (Sin RAG en vivo):** El asistente opera mediante directivas estrictas de sistema (*System Prompt Engineering*) que delimitan su dominio exclusivamente a gastronomía, cálculo del IDO y navegación de SmartcookIA, rechazando consultas ajenas. La conversación se mantiene de forma efímera en `sessionStorage`.
+
+### Control de Acceso (RBAC), Data Base Explorer y Blindaje
+- **Roles de Usuario (RBAC):** Se incorporó la columna `role` (`ADMIN` / `USER`) en la tabla `app_user` (`AuthService.java`, `User.java`). La cuenta `chef_demo` posee privilegios `ADMIN`, mientras todo nuevo registro recibe automáticamente el rol `USER`. El menú superior adapta sus enlaces dinámicamente (`auth.js`) e implementa protección RBAC real en el backend (`HTTP 401`/`403`) y barrera de acceso (`admin-gate`) en vistas administrativas.
+- **Dashboard `Data Base Explorer` (`database.html` & `database-admin.js`):** Consola visual exclusiva para `ADMIN` que reemplaza la antigua vista de diagnóstico de portada, permitiendo inspeccionar en vivo las **9 tablas** de PostgreSQL (`recipe`, `ingredient_raw`, `ingredient_normalized`, `step`, `category`, `term`, `source`, `app_user`, `app_user_pantry`), sus esquemas SQL, tamaño en disco (`322 MB`), paginación, búsqueda reactiva, enmascaramiento automático de hashes sensibles y un **Modelo Relacional interactivo (Diagrama ER)** con flechas SVG dinámicas.
+- **Seguridad HTTP, Secretos, Docker y QA:** Neutralización de claves privadas en código fuente (lectura vía `GROQ_API_KEY`, `.env` o `grok.key` protegidos en `.gitignore` y documentados en `.env.example`); cabeceras de blindaje en `StaticFileHandler.java` y `ApiHandler.java` (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `X-XSS-Protection`); contenerización mediante `Dockerfile` y `docker-compose.yml` (`postgres:18-alpine`); y suite de **23 pruebas unitarias automatizadas** (`TestRunner.java`, `IdoCalculator.java`, `test.bat`).
 
 ---
 
@@ -253,6 +278,8 @@ A continuación se presenta el flujo cronológico de sesiones de trabajo del equ
 | **01-Nov-2026** | Formulación matemática del IDO | Implementación de modelo MCDA / SAW en PostgreSQL | Adición de columnas `ido_score` e `ido_tier`. Ponderación 40/35/25 con tiempo logarítmico. Validación en 64.773 recetas. |
 | **02-Nov-2026** | Asistente Chef IA y visor de recetas | Integración de Groq API y tarjetas de exhibición | Botón flotante derecho con avatar de chef. Visor modal con imagen original (`contain`). Filtro estricto por dificultad IDO. |
 | **03-Nov-2026** | Documentación integral y entrega final | Actualización exhaustiva del README y changelogs | Guía paso a paso de arranque de servicios, documentación de string matching y consolidación de repositorio en GitHub. |
+| **17-Nov-2026** | Blindaje, Docker y QA (H-12) | Seguridad HTTP, persistencia despensa, Docker y suite de pruebas | Tablas `app_user` y `app_user_pantry`, envío WhatsApp/Correo, `.env.example`, `Dockerfile`, `docker-compose.yml`, `IdoCalculator` y pruebas unitarias. |
+| **21-Nov-2026** | Roles RBAC y Data Base Explorer (H-13) | Gobernanza por roles y dashboard PostgreSQL en vivo | Columna `role` (`ADMIN`/`USER`), menú desplegable limpio, barrera `admin-gate` y visor de 10 tablas reales en `database.html`. |
 
 ---
 
@@ -289,6 +316,9 @@ gantt
     section Fase 8: Cierre & Entrega
     README Integral & Guía de Arranque        :done, doc1, 2026-11-03, 2026-11-03
     Auditoría Bibliográfica & Informe Final   :done, doc2, 2026-11-03, 2026-11-08
+    section Fase 9: Producción, Seguridad & RBAC
+    Seguridad HTTP, Docker & QA (H-12)        :done, prd1, 2026-11-17, 2026-11-17
+    Roles RBAC & Data Base Explorer (H-13)    :done, prd2, 2026-11-21, 2026-11-21
 ```
 
 #### Tabla de Desglose de Actividades Gantt
@@ -307,15 +337,17 @@ gantt
 | **H-09** | Filtro Estricto IDO & Visor | 02-Nov-2026 | 02-Nov-2026 | Filtro por tier sin fugas, tarjetas con marcaje `✓` de despensa, visor modal con fotografía original (`contain`). | Interfaz web de alta fidelidad tipo libro de recetas. |
 | **H-10** | Asistente Virtual Chef IA | 02-Nov-2026 | 02-Nov-2026 | Chatbot flotante con Groq API (<100 ms), avatar de chef, panel lateral derecho, guardrails culinarios y sesión efímera. | `chef-assistant.js` integrado en todas las páginas web. |
 | **H-11** | Cierre Técnico & Auditoría | 03-Nov-2026 | 08-Nov-2026 | Actualización de README con guía de inicio, registro de string matching, auditoría bibliográfica y consolidación. | Informe final de tesis consolidado y sincronizado en Git. |
+| **H-12** | Blindaje, Docker & QA | 17-Nov-2026 | 17-Nov-2026 | Purgado de secretos, cabeceras HTTP, `app_user_pantry`, WhatsApp/Correo, Docker Compose y pruebas unitarias. | `Dockerfile`, `docker-compose.yml`, `test.bat` (23/23 OK). |
+| **H-13** | Roles RBAC & Data Base Explorer | 21-Nov-2026 | 21-Nov-2026 | Control de acceso `ADMIN`/`USER`, menú desplegable de perfil a la derecha y visor PostgreSQL en vivo de 10 tablas. | `database.html`, `database-admin.js` y `admin-gate` operativo. |
 
 ---
 
 ## Hoja de Ruta Técnica (Stack de Ingeniería)
 
 ### Procesamiento de Lenguaje y Cognición
-- **Inferencia LLM:** Groq Cloud API ejecutando modelos de lenguaje masivo de alta velocidad (`openai/gpt-oss-20b` / Grok).
-- **Latencia:** Procesamiento en streaming con tiempo de respuesta inferior a **100 milisegundos**.
-- **Guardrails Algorítmicos:** Delimitación de contexto mediante ingeniería de prompts en el backend (`GrokAiService.java`), restringiendo respuestas exclusivamente al dominio gastronómico y navegación de la plataforma.
+- **Inferencia LLM:** **Groq Cloud API** ejecutando el modelo `openai/gpt-oss-20b` (con soporte *fallback* opcional hacia `grok-2-latest` de xAI).
+- **Latencia:** Procesamiento de respuestas con tiempo inferior a **100 milisegundos** en Groq Cloud.
+- **Guardrails Algorítmicos:** Delimitación de contexto mediante *System Prompt Engineering* en el backend (`GrokAiService.java`), restringiendo respuestas exclusivamente al dominio gastronómico y navegación de la plataforma (sin RAG vectorial en vivo).
 
 ### Arquitectura de Datos y Persistencia
 - **Motor Relacional:** PostgreSQL 18.6 nativo sobre base de datos relacional `SMARTCOOKIA` normalizada en Tercera Forma Normal (3FN).
@@ -361,6 +393,16 @@ Al finalizar su implementación, **SmartCook AI** se consolida como una solució
 
 ---
 
+## Conclusión Final del Proyecto
+
+La evolución integral de **SmartCook AI** demuestra que resolver la planificación alimentaria en el hogar no depende únicamente de acumular recetas o conectar un modelo de lenguaje, sino de articular una cadena completa de ingeniería de datos y software determinista:
+
+1. **Superación de la Heterogeneidad Web (`Curso-webscrapping` / `scraping_recetas`):** La seguidilla de scrapeos sobre 8 portales nacionales e internacionales comprobó que la web culinaria carece de estándares uniformes. La implementación de spiders en Scrapy junto con `ValidationPipeline` y normalizadores temporales (`extract_minutes`) permitió transformar contenido HTML ruidoso en un corpus estructurado y validado de **64.773 recetas**.
+2. **Resolución del Dilema de Normalización (`Norm_App`):** El desarrollo de `Norm_App` evidenció la tensión entre la legibilidad humana y la eficiencia computacional. Al conservar `ingredient_raw` (**610.103 filas**) para la lectura exacta en cocina y generar en paralelo `ingredient_normalized` (**608.374 filas**) y `term` (**42.340 tokens**) mediante un pipeline NLP de 7 etapas, el sistema logró búsquedas dinámicas instantáneas sin perder cantidades ni cortes culinarios.
+3. **Rigor Matemático, Seguridad y Escalabilidad:** La migración a PostgreSQL 18 en 3FN con el modelo multicriterio **IDO (MCDA/SAW)** reemplazó etiquetas subjetivas por un calibrador objetivo $[1.0, 10.0]$. Sumado a esto, la incorporación de **RBAC (`ADMIN`/`USER`)**, el visor administrativo **`Data Base Explorer`** con modelo relacional dinámico, la exportación omnicanal (WhatsApp/Correo), el blindaje de secretos/cabeceras HTTP, la contenerización en **Docker Compose** y la verificación mediante **23 pruebas unitarias automatizadas** consolidan a SmartCook AI como una plataforma reproducible, segura y lista para entornos productivos reales.
+
+---
+
 ## Links Semillas para Scrapping y Tabla de Páginas Scrappeadas
 
 A continuación se presenta la matriz completa de las 8 fuentes web de recetas gastronómicas extraídas, saneadas y procesadas dentro del ecosistema SmartCook AI:
@@ -392,7 +434,7 @@ En el contexto de la arquitectura de ingeniería de software de SmartCook AI, lo
 - **Normalización Ontológica y Lematización:** Proceso de Procesamiento de Lenguaje Natural (NLP) aplicado a los textos crudos de ingredientes para aislar el lema o raíz culinaria básica (ej: transformar *"2 cebollas moradas medianas picadas en cubitos"* en el concepto canónico *"cebolla"*), permitiendo cruces computacionales fiables contra la despensa del usuario.
 - **Comparación Bidireccional de Subcadenas (*Bidirectional Substring Matching*):** Algoritmo que evalúa si el token normalizado de la despensa está contenido en la frase cruda de la receta (`rawText.includes(token)`) o si el término del ingrediente está contenido en el insumo del usuario (`token.includes(rawText)`), resolviendo variaciones idiomáticas y cortes gastronómicos.
 - **Normalización Canónica Unicode (NFD):** Proceso de descomposición canónica de caracteres tipográficos que desglosa las letras con acento en su carácter base más su diacrítico (ej: `á` $\rightarrow$ `a` + `´`), permitiendo eliminar tildes de forma limpia mediante expresiones regulares (`[\u0300-\u036f]`) para evitar fallos de coincidencia entre *"jamón"* y *"jamon"*.
-- **RAG (*Retrieval-Augmented Generation*):** Patrón de arquitectura de inteligencia artificial donde un modelo de lenguaje masivo (LLM) es alimentado dinámicamente con fragmentos de información verídica recuperados de una base de datos local previa generación de la respuesta, garantizando que el asistente responda con base en el catálogo de recetas real y eliminando alucinaciones.
+- **RAG (*Retrieval-Augmented Generation* — Referencia Teórica / Trabajo Futuro):** Patrón de arquitectura de inteligencia artificial donde un modelo de lenguaje masivo (LLM) es alimentado dinámicamente con fragmentos recuperados de una base de datos previa generación de la respuesta (Lewis et al., 2020). En la versión actual de SmartCook AI, el asistente "Chef IA" utiliza **System Prompt Engineering con Guardrails** estáticos (sin recuperación RAG dinámica por consulta), quedando el acoplamiento RAG vectorial sobre PostgreSQL como línea natural de evolución futura.
 - **LLM Guardrails (Rieles de Protección Culinaria):** Conjunto de directivas de sistema (*System Prompts*) y filtros sintácticos inyectados en el agente de IA que delimitan de forma estricta su campo de respuesta, forzándolo a responder únicamente sobre gastronomía, cálculo del IDO y navegación de SmartCook AI, rechazando cordialmente preguntas fuera de contexto.
 - **Hash Criptográfico con Salt (SHA-256 + Salt):** Algoritmo unidireccional de seguridad informática donde a cada contraseña de usuario se le concatena una cadena aleatoria de 16 bytes generada criptográficamente (*Salt*) antes de computar el resumen SHA-256. Esto impide ataques de diccionario y el uso de tablas arcoíris (*rainbow tables*), protegiendo la privacidad de los usuarios.
 - **Common Table Expressions (CTEs en SQL):** Cláusulas `WITH` utilizadas en PostgreSQL para estructurar subconsultas analíticas complejas en pasos secuenciales legibles y optimizados por el motor de base de datos, esenciales para calcular de forma dinámica las recetas 100% compatibles con la despensa.
