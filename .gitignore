@@ -12,3 +12,6 @@ env/
 scratch/
 .DS_Store
 Thumbs.db
+
+# Documentos internos
+docs/
