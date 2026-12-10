@@ -1,24 +1,25 @@
-version: '3.8'
 
 services:
   # Servicio de Base de Datos Relacional PostgreSQL 18
   db:
     image: postgres:18-alpine
-    container_name: smartcook_db
     restart: unless-stopped
+
     environment:
       POSTGRES_DB: ${DB_NAME:-SMARTCOOKIA}
       POSTGRES_USER: ${DB_USER:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-rapaz}
-    ports:
-      - "${DB_PORT:-5432}:5432"
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requerida}
+
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
+
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d SMARTCOOKIA"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 30s
+
     networks:
       - smartcook_net
 
@@ -27,28 +28,32 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: smartcook_app
+
     restart: unless-stopped
+
     depends_on:
       db:
         condition: service_healthy
+
     environment:
       DB_HOST: db
       DB_PORT: 5432
       DB_NAME: ${DB_NAME:-SMARTCOOKIA}
       DB_USER: ${DB_USER:-postgres}
-      DB_PASSWORD: ${DB_PASSWORD:-rapaz}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requerida}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-    ports:
-      - "8080:8080"
+
+    expose:
+      - "8080"
+
     networks:
       - smartcook_net
 
+# Volumen persistente de PostgreSQL
 volumes:
   postgres_data:
-    name: smartcook_postgres_data
 
+# Red interna de comunicación entre servicios
 networks:
   smartcook_net:
-    name: smartcook_network
     driver: bridge
